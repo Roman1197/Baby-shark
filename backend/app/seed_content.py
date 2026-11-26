@@ -22,6 +22,7 @@ EXERCISES: dict[str, dict] = {
         ],
         what_to_watch_for="Relaxed hands, slower breathing, nuzzling. Their face should stay clear so they can breathe easily.",
         duration_minutes=5, domain="social", materials=["Light blanket"], is_free_preview=True,
+        animation_key="cuddle",
     ),
     "face_time": dict(
         title="Gentle face time",
@@ -33,6 +34,7 @@ EXERCISES: dict[str, dict] = {
         ],
         what_to_watch_for="Brief moments of steady gaze. Looking away is their way of saying 'break please'.",
         duration_minutes=2, domain="sensory", materials=[], is_free_preview=True,
+        animation_key="face",
     ),
     "narrate_day": dict(
         title="Narrate your day",
@@ -44,6 +46,7 @@ EXERCISES: dict[str, dict] = {
         ],
         what_to_watch_for="Stillness while listening, small movements toward your voice.",
         duration_minutes=3, domain="language", materials=[], is_free_preview=True,
+        animation_key="coo",
     ),
     "contrast_cards": dict(
         title="Black-and-white card gaze",
@@ -55,6 +58,7 @@ EXERCISES: dict[str, dict] = {
         ],
         what_to_watch_for="Widened eyes or a pause in movement while they focus.",
         duration_minutes=3, domain="sensory", materials=["High-contrast cards (or draw bold shapes)"],
+        animation_key="contrast",
     ),
     "chest_tummy": dict(
         title="Tummy-to-chest time",
@@ -67,6 +71,7 @@ EXERCISES: dict[str, dict] = {
         ],
         what_to_watch_for=f"Small head lifts or turns. {SAFETY_AWAKE}",
         duration_minutes=2, domain="motor", materials=[], is_free_preview=True,
+        animation_key="tummy",
     ),
     "rattle_listen": dict(
         title="Soft rattle listening",
@@ -78,6 +83,7 @@ EXERCISES: dict[str, dict] = {
         ],
         what_to_watch_for="Stilling, blinking or a slight turn toward the sound.",
         duration_minutes=2, domain="language", materials=["Soft rattle"],
+        animation_key="sound",
     ),
     "floor_tummy": dict(
         title="Floor tummy time, short and sweet",
@@ -90,6 +96,7 @@ EXERCISES: dict[str, dict] = {
         ],
         what_to_watch_for=f"Head lifts, pushing with forearms. {SAFETY_AWAKE}",
         duration_minutes=3, domain="motor", materials=["Blanket"],
+        animation_key="tummy",
     ),
     "slow_tracking": dict(
         title="Slow tracking",
@@ -101,6 +108,7 @@ EXERCISES: dict[str, dict] = {
         ],
         what_to_watch_for="Eyes following for a short distance. Smooth tracking comes over the coming weeks.",
         duration_minutes=3, domain="sensory", materials=["Contrast card (optional)"],
+        animation_key="tracking",
     ),
     "coo_conversation": dict(
         title="Coo conversation",
@@ -112,6 +120,7 @@ EXERCISES: dict[str, dict] = {
         ],
         what_to_watch_for="Mouth movements, little sounds, wiggles of excitement.",
         duration_minutes=3, domain="language", materials=[],
+        animation_key="coo",
     ),
     "bicycle_legs": dict(
         title="Gentle bicycle legs",
@@ -123,6 +132,7 @@ EXERCISES: dict[str, dict] = {
         ],
         what_to_watch_for="Relaxed legs and curious looks. Never force a movement.",
         duration_minutes=2, domain="motor", materials=[],
+        animation_key="legs",
     ),
     "mirror_moments": dict(
         title="Mirror moments",
@@ -134,6 +144,7 @@ EXERCISES: dict[str, dict] = {
         ],
         what_to_watch_for="Long looks, wide eyes, and maybe a smile.",
         duration_minutes=3, domain="social", materials=["Unbreakable baby mirror"],
+        animation_key="mirror",
     ),
     "care_song": dict(
         title="Sing-song care routine",
@@ -145,6 +156,7 @@ EXERCISES: dict[str, dict] = {
         ],
         what_to_watch_for="Calming as the familiar song starts.",
         duration_minutes=3, domain="language", materials=[],
+        animation_key="song",
     ),
     "face_to_face_tummy": dict(
         title="Tummy time, eye to eye",
@@ -157,6 +169,7 @@ EXERCISES: dict[str, dict] = {
         ],
         what_to_watch_for=f"Longer head lifts and looking up at you. {SAFETY_AWAKE}",
         duration_minutes=3, domain="motor", materials=["Blanket"],
+        animation_key="tummy",
     ),
     "texture_palms": dict(
         title="Texture touch",
@@ -168,6 +181,7 @@ EXERCISES: dict[str, dict] = {
         ],
         what_to_watch_for="Fingers curling, toes spreading, focused attention.",
         duration_minutes=3, domain="sensory", materials=["Soft cloth", "Silky scarf"],
+        animation_key="touch",
     ),
     "smile_back": dict(
         title="Smile-back game",
@@ -179,6 +193,7 @@ EXERCISES: dict[str, dict] = {
         ],
         what_to_watch_for="Brightening eyes, mouth movements, a first social smile.",
         duration_minutes=3, domain="social", materials=[],
+        animation_key="smile",
     ),
 }
 

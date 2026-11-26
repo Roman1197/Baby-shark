@@ -61,12 +61,12 @@ fun EmptyView(title: String, body: String) {
 fun OfflineBanner(visible: Boolean) {
     if (!visible) return
     Row(
-        Modifier.fillMaxWidth().background(Color(0xFFFFF4E0), RoundedCornerShape(12.dp)).padding(12.dp),
+        Modifier.fillMaxWidth().background(MaterialTheme.colorScheme.secondaryContainer, RoundedCornerShape(12.dp)).padding(12.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Icon(Icons.Filled.CloudOff, contentDescription = null, tint = Color(0xFF8A5A00))
+        Icon(Icons.Filled.CloudOff, contentDescription = null, tint = MaterialTheme.colorScheme.onSecondaryContainer)
         Spacer(Modifier.width(8.dp))
-        Text("Offline: showing your saved plan. Changes will sync later.", color = Color(0xFF8A5A00),
+        Text("Offline: showing your saved plan. Changes will sync later.", color = MaterialTheme.colorScheme.onSecondaryContainer,
             style = MaterialTheme.typography.bodySmall)
     }
 }
@@ -98,6 +98,10 @@ fun DomainChip(domain: Domain) {
 fun ExerciseCardView(card: ExerciseCard, onOpen: () -> Unit, onToggleDone: () -> Unit) {
     Card(Modifier.fillMaxWidth().clickable(onClick = onOpen), elevation = CardDefaults.cardElevation(1.dp)) {
         Row(Modifier.padding(16.dp), verticalAlignment = Alignment.CenterVertically) {
+            com.babyshark.app.ui.animation.ExerciseAnimation(
+                card.animationKey, card.domain, Modifier.width(64.dp), height = 64.dp, animated = false,
+            )
+            Spacer(Modifier.width(12.dp))
             Column(Modifier.weight(1f)) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     DomainChip(card.domain)

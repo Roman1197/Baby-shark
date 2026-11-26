@@ -4,7 +4,7 @@ from datetime import datetime
 
 from pydantic import BaseModel, Field, model_validator
 
-from app.schemas.common import ApiModel, Domain, StepType, WeekNumber
+from app.schemas.common import AnimationKey, ApiModel, Domain, StepType, WeekNumber
 
 
 # ---------- Weeks ----------
@@ -91,6 +91,7 @@ class ExerciseBase(BaseModel):
     materials: list[str] = Field(default_factory=list)
     media_url: str | None = None
     is_free_preview: bool = False
+    animation_key: AnimationKey | None = None
 
 
 class ExerciseCreate(ExerciseBase):
@@ -107,6 +108,7 @@ class ExerciseUpdate(BaseModel):
     materials: list[str] | None = None
     media_url: str | None = None
     is_free_preview: bool | None = None
+    animation_key: AnimationKey | None = None
 
 
 class ExerciseOut(ExerciseBase, ApiModel):

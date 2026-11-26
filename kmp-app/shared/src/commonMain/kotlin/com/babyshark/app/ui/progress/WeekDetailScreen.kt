@@ -79,11 +79,11 @@ fun WeekDetailScreen(
                     Text(w.title, style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.SemiBold)
                     if (w.summary.isNotBlank()) Text(w.summary)
                 }
-                if (w.parentGuidance.isNotBlank()) item {
+                if (w.parentGuidance.isNotBlank()) item { com.babyshark.app.ui.animation.Appear {
                     Card(colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.primaryContainer)) {
                         Column(Modifier.padding(16.dp)) { Text("For you", style = MaterialTheme.typography.labelLarge); Text(w.parentGuidance) }
                     }
-                }
+                } }
                 if (w.leapOrStageNote.isNotBlank()) item {
                     Text(w.leapOrStageNote, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 }

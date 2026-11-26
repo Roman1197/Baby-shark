@@ -49,3 +49,13 @@ def test_milestones_within_0_52():
 def test_placeholder_titles_cover_5_to_52():
     for n in range(5, 53):
         assert placeholder_title(n) != f"Week {n}", n
+
+
+def test_every_seed_exercise_has_a_valid_animation():
+    from typing import get_args
+
+    from app.schemas.common import AnimationKey
+
+    valid = set(get_args(AnimationKey))
+    for key, e in EXERCISES.items():
+        assert e.get("animation_key") in valid, key

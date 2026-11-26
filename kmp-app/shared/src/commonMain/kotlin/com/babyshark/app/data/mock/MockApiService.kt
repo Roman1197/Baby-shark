@@ -312,7 +312,7 @@ class MockApiService(private val store: MockStore, private val latencyMs: Long =
             id = e.id, title = e.title, shortSummary = e.summary, durationMinutes = e.minutes, domain = e.domain,
             isFreePreview = e.free, locked = !visible, completed = exDone(s, baby, e.id, week),
             instructions = e.instructions.takeIf { visible }, whatToWatchFor = e.watchFor.takeIf { visible },
-            materials = e.materials.takeIf { visible }, mediaUrl = null,
+            materials = e.materials.takeIf { visible }, mediaUrl = null, animationKey = e.animation,
         )
     }
 

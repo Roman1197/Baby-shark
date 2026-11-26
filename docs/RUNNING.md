@@ -93,7 +93,7 @@ On GitHub, open **Actions → latest ci run → Artifacts → babyshark-debug-ap
 
 1. Make the backend reachable from the phone. Use either a deployed URL (`https://…`) or, on the same Wi-Fi, your computer's LAN IP with `uvicorn app.main:app --host 0.0.0.0 --port 8000`, which gives `http://<LAN-IP>:8000`.
 2. Open **Actions → ci → Run workflow**, enter that URL in `api_base_url`, and run it. To set it permanently, add a repo variable `API_BASE_URL`. Setting it to `mock` gives demo mode.
-3. Each CI run signs with a fresh debug key. If an install fails with "app not installed", uninstall the previous version first.
+3. All builds are signed with the same debug key (`kmp-app/androidApp/debug.keystore`), so a newer APK installs over an older one and keeps your data. Release builds must use a private key stored in CI secrets.
 
 **iOS:** follow [`kmp-app/iosApp/README.md`](../kmp-app/iosApp/README.md) to create the Xcode shell, then run on a simulator. It reaches the API at `http://localhost:8000`.
 

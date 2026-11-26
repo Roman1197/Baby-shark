@@ -22,6 +22,8 @@ import com.babyshark.app.domain.AgeCalculator
 import com.babyshark.app.ui.common.*
 import com.babyshark.app.ui.onboarding.DatePickerSheet
 import com.babyshark.app.ui.onboarding.TIME_BUDGETS
+import com.babyshark.app.ui.theme.AppTheme
+import com.babyshark.app.ui.theme.ThemePicker
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -111,7 +113,14 @@ class ProfileViewModel(private val repo: AppRepository, private val billing: Bil
 }
 
 @Composable
-fun ProfileScreen(vm: ProfileViewModel, snackbar: SnackbarHostState, onUpgrade: () -> Unit, onSignedOut: () -> Unit) {
+fun ProfileScreen(
+    vm: ProfileViewModel,
+    snackbar: SnackbarHostState,
+    onUpgrade: () -> Unit,
+    onSignedOut: () -> Unit,
+    theme: AppTheme = AppTheme.Default,
+    onThemeChange: (AppTheme) -> Unit = {},
+) {
     val state by vm.state.collectAsState()
     val form by vm.form.collectAsState()
     val saving by vm.saving.collectAsState()
@@ -146,6 +155,9 @@ fun ProfileScreen(vm: ProfileViewModel, snackbar: SnackbarHostState, onUpgrade: 
                 }
                 Button(onClick = { vm.save() }, enabled = !saving && f.name.isNotBlank() && f.validation is AgeCalculator.Result.Ok,
                     modifier = Modifier.fillMaxWidth()) { Text(if (saving) "Saving…" else "Save changes") }
+
+                SectionTitle("Appearance")
+                ThemePicker(selected = theme, onSelect = onThemeChange)
 
                 SectionTitle("Notifications")
                 Row(verticalAlignment = Alignment.CenterVertically) {

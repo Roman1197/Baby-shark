@@ -17,6 +17,24 @@ export const STEP_TYPE_LABEL: Record<StepType, string> = {
   check_in: "Check-in",
   milestone_focus: "Milestone focus",
 };
+export type AnimationKey =
+  | "cuddle" | "face" | "coo" | "contrast" | "tummy" | "sound"
+  | "tracking" | "legs" | "mirror" | "song" | "touch" | "smile";
+/** Looping illustrations available in the app (mirrors AnimationKey in backend/app/schemas/common.py). */
+export const ANIMATION_LABEL: Record<AnimationKey, string> = {
+  cuddle: "Cuddle (heartbeat)",
+  face: "Face to face",
+  coo: "Talking / cooing",
+  contrast: "High-contrast shapes",
+  tummy: "Tummy time",
+  sound: "Rattle / sounds",
+  tracking: "Eyes tracking",
+  legs: "Bicycle legs",
+  mirror: "Mirror",
+  song: "Singing",
+  touch: "Texture touch",
+  smile: "Smiles",
+};
 export const MIN_WEEK = 0;
 export const MAX_WEEK = 52;
 
@@ -95,6 +113,7 @@ export interface Exercise {
   materials: string[];
   media_url: string | null;
   is_free_preview: boolean;
+  animation_key: AnimationKey | null;
 }
 export type ExerciseInput = Omit<Exercise, "id">;
 

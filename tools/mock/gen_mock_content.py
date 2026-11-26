@@ -43,7 +43,8 @@ def generate() -> str:
         "",
         "internal object MockContent {",
         "    data class Ex(val id: Long, val title: String, val summary: String, val instructions: List<String>,",
-        "                  val watchFor: String, val minutes: Int, val domain: Domain, val materials: List<String>, val free: Boolean)",
+        "                  val watchFor: String, val minutes: Int, val domain: Domain, val materials: List<String>, val free: Boolean,",
+        "                  val animation: String?)",
         "    data class Step(val id: Long, val order: Int, val type: StepType, val title: String, val description: String, val exerciseId: Long?)",
         "    data class Week(val number: Int, val title: String, val summary: String, val guidance: String, val stageNote: String,",
         "                    val published: Boolean, val exerciseIds: List<Long>, val steps: List<Step>)",
@@ -56,7 +57,8 @@ def generate() -> str:
         lines.append(
             f"        Ex({ex_ids[key]}, {kstr(e['title'])}, {kstr(e['short_summary'])}, {klist(e['instructions_json'])},\n"
             f"           {kstr(e['what_to_watch_for'])}, {e['duration_minutes']}, Domain.{e['domain'].upper()}, "
-            f"{klist(e['materials'])}, {'true' if e.get('is_free_preview') else 'false'}),"
+            f"{klist(e['materials'])}, {'true' if e.get('is_free_preview') else 'false'}, "
+            f"{kstr(e['animation_key']) if e.get('animation_key') else 'null'}),"
         )
     lines += ["    )", "", "    val weeks: List<Week> = listOf("]
 

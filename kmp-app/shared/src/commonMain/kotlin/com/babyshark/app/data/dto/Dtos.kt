@@ -142,6 +142,7 @@ data class ExerciseCard(
     @SerialName("what_to_watch_for") val whatToWatchFor: String? = null,
     val materials: List<String>? = null,
     @SerialName("media_url") val mediaUrl: String? = null,
+    @SerialName("animation_key") val animationKey: String? = null,
 )
 
 @Serializable

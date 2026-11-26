@@ -94,14 +94,14 @@ private fun TodayContent(
             }
         }
         t.leapOrStageNote?.let { note ->
-            item {
+            item { com.babyshark.app.ui.animation.Appear {
                 Card(colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.secondaryContainer)) {
                     Column(Modifier.padding(16.dp)) {
                         Text("This stage", style = MaterialTheme.typography.labelLarge)
                         Text(note)
                     }
                 }
-            }
+            } }
         }
         if (t.age.curriculumComplete) {
             item { EmptyView("What a first year!", "${t.babyName} has completed the 0–12 month path. You can still revisit any week in Progress.") }

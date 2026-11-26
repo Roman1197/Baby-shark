@@ -6,7 +6,8 @@ import com.babyshark.app.data.dto.StepType
 
 internal object MockContent {
     data class Ex(val id: Long, val title: String, val summary: String, val instructions: List<String>,
-                  val watchFor: String, val minutes: Int, val domain: Domain, val materials: List<String>, val free: Boolean)
+                  val watchFor: String, val minutes: Int, val domain: Domain, val materials: List<String>, val free: Boolean,
+                  val animation: String?)
     data class Step(val id: Long, val order: Int, val type: StepType, val title: String, val description: String, val exerciseId: Long?)
     data class Week(val number: Int, val title: String, val summary: String, val guidance: String, val stageNote: String,
                     val published: Boolean, val exerciseIds: List<Long>, val steps: List<Step>)
@@ -15,35 +16,35 @@ internal object MockContent {
 
     val exercises: List<Ex> = listOf(
         Ex(1, "Skin-to-skin cuddle", "Warm, calming closeness that helps your baby settle and feel safe.", listOf("Sit or recline comfortably, propped up with pillows.", "Place your baby, in just a nappy, upright on your bare chest.", "Cover their back with a light blanket.", "Breathe slowly and let them listen to your heartbeat."),
-           "Relaxed hands, slower breathing, nuzzling. Their face should stay clear so they can breathe easily.", 5, Domain.SOCIAL, listOf("Light blanket"), true),
+           "Relaxed hands, slower breathing, nuzzling. Their face should stay clear so they can breathe easily.", 5, Domain.SOCIAL, listOf("Light blanket"), true, "cuddle"),
         Ex(2, "Gentle face time", "Your face is your baby's favourite thing to look at.", listOf("Hold your baby so your face is about 20–30 cm (8–12 in) from theirs.", "Make slow, simple expressions: a wide smile, raised eyebrows, an 'O' mouth.", "Pause between expressions to give them time to look."),
-           "Brief moments of steady gaze. Looking away is their way of saying 'break please'.", 2, Domain.SENSORY, listOf(), true),
+           "Brief moments of steady gaze. Looking away is their way of saying 'break please'.", 2, Domain.SENSORY, listOf(), true, "face"),
         Ex(3, "Narrate your day", "Talk softly through everyday care. Every word builds language.", listOf("During a nappy change or feed, describe what you're doing in a soft voice.", "Use simple words: 'Now the clean nappy. All done!'", "Leave little pauses, as if it's a conversation."),
-           "Stillness while listening, small movements toward your voice.", 3, Domain.LANGUAGE, listOf(), true),
+           "Stillness while listening, small movements toward your voice.", 3, Domain.LANGUAGE, listOf(), true, "coo"),
         Ex(4, "Black-and-white card gaze", "High-contrast shapes are easiest for newborn eyes to see.", listOf("Hold a black-and-white card 20–30 cm (8–12 in) from your baby's face.", "Keep it still for a few seconds while they look.", "Try a second pattern, then stop while they're still interested."),
-           "Widened eyes or a pause in movement while they focus.", 3, Domain.SENSORY, listOf("High-contrast cards (or draw bold shapes)"), false),
+           "Widened eyes or a pause in movement while they focus.", 3, Domain.SENSORY, listOf("High-contrast cards (or draw bold shapes)"), false, "contrast"),
         Ex(5, "Tummy-to-chest time", "The gentlest start to tummy time: on you.", listOf("Recline at about 45° with your back supported.", "Lay your baby tummy-down on your chest, head turned to one side.", "Talk or sing softly so they want to lift their head toward your voice.", "Stop after 1–2 minutes or sooner if they fuss."),
-           "Small head lifts or turns. Only while your baby is awake and you're right there. For sleep, always place your baby on their back.", 2, Domain.MOTOR, listOf(), true),
+           "Small head lifts or turns. Only while your baby is awake and you're right there. For sleep, always place your baby on their back.", 2, Domain.MOTOR, listOf(), true, "tummy"),
         Ex(6, "Soft rattle listening", "Gentle sounds help your baby notice where sounds come from.", listOf("Shake a soft rattle quietly about 30 cm to one side of your baby's head.", "Wait a few seconds. Then try the other side.", "Keep it gentle. Newborns prefer soft sounds."),
-           "Stilling, blinking or a slight turn toward the sound.", 2, Domain.LANGUAGE, listOf("Soft rattle"), false),
+           "Stilling, blinking or a slight turn toward the sound.", 2, Domain.LANGUAGE, listOf("Soft rattle"), false, "sound"),
         Ex(7, "Floor tummy time, short and sweet", "A minute or two at a time builds neck and shoulder strength.", listOf("Lay a blanket on a firm, flat floor.", "Place your baby on their tummy and lie down face-to-face with them.", "Aim for 1–2 minutes, a few times a day. Short sessions count.", "Roll them onto their back for a rest whenever they've had enough."),
-           "Head lifts, pushing with forearms. Only while your baby is awake and you're right there. For sleep, always place your baby on their back.", 3, Domain.MOTOR, listOf("Blanket"), false),
+           "Head lifts, pushing with forearms. Only while your baby is awake and you're right there. For sleep, always place your baby on their back.", 3, Domain.MOTOR, listOf("Blanket"), false, "tummy"),
         Ex(8, "Slow tracking", "Following a moving face or toy strengthens eye coordination.", listOf("Hold your face or a contrast card where your baby can see it.", "Once they're looking, move it very slowly to one side.", "Bring it back to the middle, then try the other side."),
-           "Eyes following for a short distance. Smooth tracking comes over the coming weeks.", 3, Domain.SENSORY, listOf("Contrast card (optional)"), false),
+           "Eyes following for a short distance. Smooth tracking comes over the coming weeks.", 3, Domain.SENSORY, listOf("Contrast card (optional)"), false, "tracking"),
         Ex(9, "Coo conversation", "Take turns: their sound, your reply.", listOf("Hold your baby face-to-face when they're calm and alert.", "When they make any sound, wait a moment, then copy it back warmly.", "Pause again and give them time to 'answer'."),
-           "Mouth movements, little sounds, wiggles of excitement.", 3, Domain.LANGUAGE, listOf(), false),
+           "Mouth movements, little sounds, wiggles of excitement.", 3, Domain.LANGUAGE, listOf(), false, "coo"),
         Ex(10, "Gentle bicycle legs", "Soft leg movements for body awareness, and often tummy comfort.", listOf("Lay your baby on their back on a soft, flat surface.", "Hold their lower legs and move them slowly in a cycling motion.", "Do 5–6 slow rounds, then rest. Stop if they resist."),
-           "Relaxed legs and curious looks. Never force a movement.", 2, Domain.MOTOR, listOf(), false),
+           "Relaxed legs and curious looks. Never force a movement.", 2, Domain.MOTOR, listOf(), false, "legs"),
         Ex(11, "Mirror moments", "Babies love looking at faces, including their own.", listOf("Hold your baby in front of a baby-safe mirror, or prop an unbreakable one beside them during tummy time.", "Point and say, 'Who's that? That's you!'", "Smile at them in the mirror."),
-           "Long looks, wide eyes, and maybe a smile.", 3, Domain.SOCIAL, listOf("Unbreakable baby mirror"), false),
+           "Long looks, wide eyes, and maybe a smile.", 3, Domain.SOCIAL, listOf("Unbreakable baby mirror"), false, "mirror"),
         Ex(12, "Sing-song care routine", "A simple song turns routine care into connection.", listOf("Pick one short song, or make one up, for nappy changes.", "Sing it slowly and the same way each time.", "Repetition helps your baby recognise the routine."),
-           "Calming as the familiar song starts.", 3, Domain.LANGUAGE, listOf(), false),
+           "Calming as the familiar song starts.", 3, Domain.LANGUAGE, listOf(), false, "song"),
         Ex(13, "Tummy time, eye to eye", "Getting down to your baby's level makes tummy time more fun.", listOf("Place your baby on their tummy on a firm, flat surface.", "Lie on your tummy facing them, so your eyes are at their level.", "Smile, talk and make faces to encourage head lifts.", "2–3 minutes is plenty. Rest whenever they need to."),
-           "Longer head lifts and looking up at you. Only while your baby is awake and you're right there. For sleep, always place your baby on their back.", 3, Domain.MOTOR, listOf("Blanket"), false),
+           "Longer head lifts and looking up at you. Only while your baby is awake and you're right there. For sleep, always place your baby on their back.", 3, Domain.MOTOR, listOf("Blanket"), false, "tummy"),
         Ex(14, "Texture touch", "Different textures on palms and feet build body awareness.", listOf("Gather 2–3 safe textures: a soft cloth, a silky scarf, a wooden spoon.", "Gently stroke each one across your baby's palm or sole.", "Name each texture: 'soft', 'smooth'."),
-           "Fingers curling, toes spreading, focused attention.", 3, Domain.SENSORY, listOf("Soft cloth", "Silky scarf"), false),
+           "Fingers curling, toes spreading, focused attention.", 3, Domain.SENSORY, listOf("Soft cloth", "Silky scarf"), false, "touch"),
         Ex(15, "Smile-back game", "Social smiles often appear around now. Give them lots to smile at.", listOf("When your baby is calm and alert, smile broadly and say their name.", "Wait. Give them a few seconds to respond.", "If they smile, celebrate warmly. If not, that's completely fine. Try again another time."),
-           "Brightening eyes, mouth movements, a first social smile.", 3, Domain.SOCIAL, listOf(), false),
+           "Brightening eyes, mouth movements, a first social smile.", 3, Domain.SOCIAL, listOf(), false, "smile"),
     )
 
     val weeks: List<Week> = listOf(

@@ -6,7 +6,7 @@ from typing import Literal
 from pydantic import BaseModel
 
 from app.schemas.baby import BabyAge
-from app.schemas.common import Domain, MilestoneStatusValue, StepType
+from app.schemas.common import AnimationKey, Domain, MilestoneStatusValue, StepType
 
 MEDICAL_DISCLAIMER = (
     "These activities support everyday play and development. They don't replace advice from your "
@@ -28,6 +28,7 @@ class ExerciseCard(BaseModel):
     what_to_watch_for: str | None
     materials: list[str] | None
     media_url: str | None
+    animation_key: AnimationKey | None = None  # not premium content, so it's sent even when locked
 
 
 class TodayResponse(BaseModel):

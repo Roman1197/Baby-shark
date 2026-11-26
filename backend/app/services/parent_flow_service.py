@@ -111,6 +111,7 @@ def _card(ex: Exercise, *, premium: bool, completed: bool) -> ExerciseCard:
         what_to_watch_for=ex.what_to_watch_for if visible else None,
         materials=list(ex.materials) if visible else None,
         media_url=ex.media_url if visible else None,
+        animation_key=ex.animation_key,  # type: ignore[arg-type]
     )
 
 

@@ -28,7 +28,9 @@ import com.babyshark.app.ui.progress.ProgressScreen
 import com.babyshark.app.ui.progress.ProgressViewModel
 import com.babyshark.app.ui.progress.WeekDetailScreen
 import com.babyshark.app.ui.progress.WeekDetailViewModel
+import com.babyshark.app.ui.theme.AppTheme
 import com.babyshark.app.ui.theme.BabySharkTheme
+import kotlinx.coroutines.launch
 import com.babyshark.app.ui.today.ExerciseDetailScreen
 import com.babyshark.app.ui.today.TodayScreen
 import com.babyshark.app.ui.today.TodayViewModel
@@ -70,10 +72,17 @@ fun App(graph: AppGraph) {
         resetTo(if (id != null) Route.Main else Route.Onboarding)
     }
 
-    BabySharkTheme {
+    val themeName by graph.tokens.themeName.collectAsState(initial = null)
+    val theme = AppTheme.fromName(themeName)
+    val scope = rememberCoroutineScope()
+    val setTheme: (AppTheme) -> Unit = { t -> scope.launch { graph.tokens.saveTheme(t.name) } }
+
+    BabySharkTheme(theme) {
         Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
             when (val route = stack.last()) {
-                Route.Splash -> LoadingView("")
+                Route.Splash -> Box(Modifier.fillMaxSize(), contentAlignment = androidx.compose.ui.Alignment.Center) {
+                    com.babyshark.app.ui.common.AppLogo(size = 160.dp)
+                }
                 Route.Onboarding -> OnboardingFlow(viewModel { OnboardingViewModel(repo) }) { name, week ->
                     babyId = null // re-read below
                     resetTo(Route.Paywall(name, week))
@@ -129,6 +138,7 @@ fun App(graph: AppGraph) {
                                     Tab.PROFILE -> ProfileScreen(
                                         viewModel(key = "profile-$id") { ProfileViewModel(repo, graph.billing, id) }, snackbar,
                                         onUpgrade = { unlock("Your baby", 0) }, onSignedOut = toOnboarding,
+                                        theme = theme, onThemeChange = setTheme,
                                     )
                                 }
                             }

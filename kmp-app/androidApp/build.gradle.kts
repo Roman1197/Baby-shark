@@ -18,6 +18,16 @@ android {
         buildConfigField("String", "API_BASE_URL", "\"$apiBaseUrl\"")
         versionCode = providers.gradleProperty("versionCode").orNull?.toIntOrNull() ?: 1
     }
+    // One fixed debug key for every build (local and CI), so a newer APK installs over an older one.
+    // Debug-only and intentionally public; release builds must use a private key from CI secrets.
+    signingConfigs {
+        getByName("debug") {
+            storeFile = file("debug.keystore")
+            storePassword = "android"
+            keyAlias = "androiddebugkey"
+            keyPassword = "android"
+        }
+    }
     buildFeatures {
         compose = true
         buildConfig = true

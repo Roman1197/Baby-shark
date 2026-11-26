@@ -2,7 +2,7 @@
 import { useState } from "react";
 import { ErrorBox } from "@/components/StateViews";
 import { api } from "@/lib/api";
-import { DOMAIN_LABEL, DOMAINS, type Domain, type Exercise, type ExerciseInput } from "@/lib/types";
+import { ANIMATION_LABEL, DOMAIN_LABEL, DOMAINS, type AnimationKey, type Domain, type Exercise, type ExerciseInput } from "@/lib/types";
 
 const EMPTY: ExerciseInput = {
   title: "",
@@ -14,6 +14,7 @@ const EMPTY: ExerciseInput = {
   materials: [],
   media_url: null,
   is_free_preview: false,
+  animation_key: null,
 };
 
 export function ExerciseForm({
@@ -125,6 +126,19 @@ export function ExerciseForm({
             </>
           )}
         </div>
+      </div>
+      <div>
+        <label className="label">App animation</label>
+        <select
+          className="input"
+          value={f.animation_key ?? ""}
+          onChange={(e) => set("animation_key", (e.target.value || null) as AnimationKey | null)}
+        >
+          <option value="">Automatic (based on domain)</option>
+          {(Object.keys(ANIMATION_LABEL) as AnimationKey[]).map((k) => (
+            <option key={k} value={k}>{ANIMATION_LABEL[k]}</option>
+          ))}
+        </select>
       </div>
       <label className="flex items-center gap-2 text-sm">
         <input type="checkbox" checked={f.is_free_preview} onChange={(e) => set("is_free_preview", e.target.checked)} />

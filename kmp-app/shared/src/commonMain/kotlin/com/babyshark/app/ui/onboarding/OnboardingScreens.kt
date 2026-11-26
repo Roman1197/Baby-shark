@@ -84,6 +84,9 @@ private fun Heading(title: String, subtitle: String? = null) {
 
 @Composable
 private fun Welcome() {
+    Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
+        com.babyshark.app.ui.common.AppLogo(size = 140.dp, filledWeeks = 52)
+    }
     Heading(
         "Calm, simple play for your baby's first year",
         "5–10 minutes a day of age-matched activities, week by week from birth to 12 months. No pressure, no guilt.",
@@ -182,9 +185,11 @@ private fun Trust() {
     Heading("Why short, age-matched play works")
     Card {
         Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-            Text("• Babies learn through brief, repeated, loving interactions. A few minutes is enough.")
-            Text("• Each week's activities match what babies are typically ready for at that age.")
-            Text("• Everything is gentle and follows your baby's cues. Stopping early is always okay.")
+            listOf(
+                "• Babies learn through brief, repeated, loving interactions. A few minutes is enough.",
+                "• Each week's activities match what babies are typically ready for at that age.",
+                "• Everything is gentle and follows your baby's cues. Stopping early is always okay.",
+            ).forEachIndexed { i, line -> com.babyshark.app.ui.animation.Appear(i) { Text(line) } }
             // Parent feedback: show only real quotes collected with consent (e.g. served from the backend).
             // Don't ship invented testimonials.
             PARENT_QUOTES.firstOrNull()?.let { q ->

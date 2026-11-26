@@ -14,11 +14,19 @@ import okio.Path.Companion.toPath
 fun createDataStore(path: String): DataStore<Preferences> =
     PreferenceDataStoreFactory.createWithPath(produceFile = { path.toPath() })
 
-/** Small key-value settings: auth tokens and the selected baby. */
+/** Small key-value settings: auth tokens, the selected baby and the theme. */
 class TokenStore(private val store: DataStore<Preferences>) {
     private val access = stringPreferencesKey("access_token")
     private val refresh = stringPreferencesKey("refresh_token")
     private val babyId = longPreferencesKey("baby_id")
+    private val theme = stringPreferencesKey("theme")
+
+    /** Selected app theme name (see ui/theme/AppTheme). Kept across sign-out. */
+    val themeName: Flow<String?> = store.data.map { it[theme] }
+
+    suspend fun saveTheme(name: String) {
+        store.edit { it[theme] = name }
+    }
 
     val activeBabyId: Flow<Long?> = store.data.map { it[babyId] }
 
@@ -34,7 +42,8 @@ class TokenStore(private val store: DataStore<Preferences>) {
         store.edit { it[babyId] = id }
     }
 
+    /** Sign-out: forget the account and baby, keep device preferences such as the theme. */
     suspend fun clear() {
-        store.edit { it.clear() }
+        store.edit { it.remove(access); it.remove(refresh); it.remove(babyId) }
     }
 }

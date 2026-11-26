@@ -109,6 +109,7 @@ class Exercise(Base):
     materials: Mapped[list[str]] = mapped_column(JSON, default=list)
     media_url: Mapped[str | None] = mapped_column(String(500), nullable=True)
     is_free_preview: Mapped[bool] = mapped_column(Boolean, default=False)
+    animation_key: Mapped[str | None] = mapped_column(String(32), nullable=True)
 
 
 class WeekStep(Base):
