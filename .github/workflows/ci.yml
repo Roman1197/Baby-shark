@@ -18,6 +18,8 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
+      - name: Curriculum JSON is valid and up to date
+        run: python content/curriculum/build.py --check
       - name: Demo-mode content is in sync with the backend seed
         run: python tools/mock/gen_mock_content.py --check
       - name: Contract graph is in sync with code

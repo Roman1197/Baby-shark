@@ -1,0 +1,2004 @@
+{
+  "metadata": {
+    "curriculum": "Baby Shark first-year development path",
+    "schema_version": "1.0",
+    "age_scope": "Infants, Week 0 to Week 52 after birth",
+    "safety_reminder": "These activities are educational play guidance for healthy infants. They do not replace advice from your pediatrician or another qualified health professional. Always supervise your baby, follow their cues and stop when they're tired or upset. Do tummy time only while your baby is awake and watched, and always put your baby to sleep on their back. If you have any concerns about your baby's development, health or movement, contact your pediatrician.",
+    "premature_note": "For babies born before 37 weeks, use adjusted (corrected) age to choose the week. The app calculates this automatically.",
+    "domain_mapping": {
+      "motor": "motor",
+      "sensory_vision": "sensory (vision, touch and other senses)",
+      "language_hearing": "language",
+      "social_emotional": "social"
+    },
+    "fields_note": "app_animation_key is an extra field. It maps each exercise to the app's built-in looping animation (exercises.animation_key), so content can ship before custom Lottie or Rive animations exist.",
+    "part": 1,
+    "weeks_covered": "0–12"
+  },
+  "weeks": [
+    {
+      "week_number": 0,
+      "week_title": "Week 0: Gentle Arrival & Skin-to-Skin Bonding",
+      "developmental_stage_summary": "In the first days after birth your baby's nervous system is adjusting to air, light, gravity and hunger cycles all at once. Vision is blurry beyond about 20–30 cm, but newborns already prefer face-like patterns and recognise their parent's voice and smell from the womb. Sleep, feeding and closeness take up almost all of their energy, and that is exactly right.",
+      "why_this_week_matters": "This week isn't about 'training' anything. It's about regulation: helping your baby's heart rate, breathing, temperature and stress hormones settle through closeness. A regulated baby can later spend precious awake minutes looking, listening and moving, which is where every later milestone begins. Calm, warm contact now builds the secure base that makes exploration possible later.",
+      "exercises": [
+        {
+          "exercise_id": "w00_skin_to_skin_settle",
+          "step_order": 1,
+          "title": "Skin-to-Skin Settle",
+          "domain": "social_emotional",
+          "duration_minutes": 10,
+          "materials_needed": [
+            "None (parent's bare chest)",
+            "Light blanket",
+            "Pillows to recline"
+          ],
+          "step_by_step_instructions": [
+            "Recline at about 45° with pillows behind your back, so you can relax completely without slumping.",
+            "Place your baby, in just a nappy, upright on your bare chest, tummy to your tummy, with their head turned to one side and nose and mouth clearly visible.",
+            "Cover their back with a light blanket and rest one hand across their back and one under their bottom.",
+            "Breathe slowly and let them hear your heartbeat. There's nothing to do except be together.",
+            "If you feel sleepy, move your baby to their own safe sleep space on their back before you nod off."
+          ],
+          "purpose_and_benefits": "Chest-to-chest contact stabilises your baby's heart rate, breathing and temperature (thermoregulation through your skin) and lowers stress hormones in both of you. It activates the calming parasympathetic nervous system, supports feeding cues and milk let-down, and lays the first foundations of secure attachment: the felt sense that the world responds to their needs.",
+          "why_important_this_week": "In Week 0 your baby has just left a warm, rhythmic, sound-filled environment. Skin-to-skin recreates those familiar signals (heartbeat, warmth, your voice and smell) at the moment their nervous system is least able to self-regulate, which makes it the most powerful settling tool of the newborn period.",
+          "what_to_watch_for": "Good signs: relaxed fists opening, slower and even breathing, nuzzling or rooting, drifting into calm sleep. Safety: keep the airway clear (face visible, chin not tucked onto chest), check skin colour stays pink, and never do skin-to-skin when you are very drowsy, on a sofa you might fall asleep on, or after alcohol or sedating medication.",
+          "animation_spec": {
+            "scene_setup": "Soft side view at a 30-degree angle of a parent reclining on cream pillows on a sofa; newborn in a nappy lying upright on the parent's chest under a pale peach blanket; warm window light from the left.",
+            "keyframe_sequence": [
+              {
+                "time": "0–3s",
+                "action": "Parent settles back against the pillows; hands slide gently into place, one across baby's back, one under the bottom."
+              },
+              {
+                "time": "3–7s",
+                "action": "Baby's head turns softly to one side; a dotted outline briefly highlights the clear nose and mouth."
+              },
+              {
+                "time": "7–12s",
+                "action": "Both chests rise and fall slowly in sync; baby's curled fingers gradually open on the parent's skin."
+              },
+              {
+                "time": "12–15s",
+                "action": "A small heart pulses softly above them twice, then fades, returning to the starting pose."
+              }
+            ],
+            "visual_cues_and_overlays": [
+              "Gentle circular 'heartbeat' pulse at the chest, about 60 beats per minute",
+              "Label 'Face visible, airway clear' with a dotted outline around the baby's nose and mouth",
+              "Small '≈45°' recline angle arc beside the parent's back"
+            ],
+            "style_and_loop_rules": "Warm flat-vector illustration with soft 2.5D shading; calming pastel palette (cream #FFF4E8, peach #F4A98A, honey #F2CF8C, rose #E8A0A8, sage #A9C4A2, cocoa line-work #6B4E45); ease-in-out curves on every movement; no sudden flashes, strobing, fast cuts or jarring motion; the final frame matches the first for a seamless loop. Breathing motion is the loop driver: one full breath cycle is about 5 seconds, repeated three times."
+          },
+          "app_animation_key": "cuddle"
+        },
+        {
+          "exercise_id": "w00_face_gaze_20cm",
+          "step_order": 2,
+          "title": "Face Gazing at Feeding Distance",
+          "domain": "sensory_vision",
+          "duration_minutes": 3,
+          "materials_needed": [
+            "None (your face)"
+          ],
+          "step_by_step_instructions": [
+            "Choose a calm, alert moment: eyes open, body relaxed, after a feed rather than when hungry.",
+            "Hold your baby in the crook of your arm so your face is about 20–30 cm (8–12 in) from theirs, the distance of a breastfeed or bottle feed.",
+            "Stay still and let them find your eyes. Then make slow, simple expressions: a wide smile, raised eyebrows, a soft 'O' mouth.",
+            "Pause for several seconds between expressions; newborns need time to process.",
+            "Stop when they look away, yawn or hiccup. These are signs they've had enough."
+          ],
+          "purpose_and_benefits": "Faces are the richest visual stimulus a newborn can see: strong contrast at the hairline, eyes and mouth. Gazing trains early focusing (accommodation), brief visual fixation and attention, and begins the face-processing networks of the brain that later support recognising people and reading emotions. It also releases bonding hormones for parent and baby.",
+          "why_important_this_week": "In Week 0 your baby's sharpest focus is almost exactly the distance between your face and theirs during a feed, and they already prefer face-like patterns over anything else. Practising at this distance matches what their visual system can actually use right now, before focusing range and contrast sensitivity improve over the coming weeks.",
+          "what_to_watch_for": "Good signs: brief steady gaze, stilling of the body, widening eyes, small mouth movements. Enough: turning away, closing eyes, frowning, sneezing, hiccups or fussing. Respect the break and try again at another awake moment.",
+          "animation_spec": {
+            "scene_setup": "Close side view of a parent seated in a rocking chair cradling a newborn in the crook of the left arm; faces in profile facing each other; plain cream background with a soft vignette.",
+            "keyframe_sequence": [
+              {
+                "time": "0–3s",
+                "action": "Baby's eyes open and drift, then settle on the parent's eyes."
+              },
+              {
+                "time": "3–7s",
+                "action": "Parent slowly smiles wide; baby's body becomes still and focused."
+              },
+              {
+                "time": "7–12s",
+                "action": "Parent raises eyebrows and forms a gentle 'O' mouth; baby's mouth makes a tiny matching movement."
+              },
+              {
+                "time": "12–15s",
+                "action": "Baby softly looks away; parent pauses with a relaxed face, returning to the neutral start."
+              }
+            ],
+            "visual_cues_and_overlays": [
+              "Dashed distance line between the faces labelled '20–30 cm'",
+              "Soft glow on the parent's eyes and mouth, the high-contrast features baby fixes on",
+              "Small 'pause' icon during the look-away beat, cueing parents to wait"
+            ],
+            "style_and_loop_rules": "Warm flat-vector illustration with soft 2.5D shading; calming pastel palette (cream #FFF4E8, peach #F4A98A, honey #F2CF8C, rose #E8A0A8, sage #A9C4A2, cocoa line-work #6B4E45); ease-in-out curves on every movement; no sudden flashes, strobing, fast cuts or jarring motion; the final frame matches the first for a seamless loop. Expression changes are slow (at least 1.5 seconds each); the loop resets on the neutral face."
+          },
+          "app_animation_key": "face"
+        },
+        {
+          "exercise_id": "w00_soft_voice_hello",
+          "step_order": 3,
+          "title": "Soft Voice Hello",
+          "domain": "language_hearing",
+          "duration_minutes": 3,
+          "materials_needed": [
+            "None (your voice)"
+          ],
+          "step_by_step_instructions": [
+            "During a nappy change or while holding your baby, speak softly in a slightly higher, sing-song voice (often called 'parentese').",
+            "Say their name and describe what you're doing: 'Hello, Noa. Here's your clean nappy.'",
+            "Leave a 3–5 second pause after each phrase, as if waiting for an answer.",
+            "Keep the room calm. Turn off the TV so your voice is the main sound."
+          ],
+          "purpose_and_benefits": "Newborns already recognise their parent's voice from the womb. Slow, melodic speech helps the auditory cortex separate speech from background noise, tunes the brain to the rhythm (prosody) of your language, and starts the turn-taking pattern that underlies conversation. Familiar voices also lower stress responses.",
+          "why_important_this_week": "In Week 0 hearing is already well developed while vision is still limited, so your voice is one of the clearest connections your baby has with you. Early exposure to a familiar voice in calm surroundings strengthens language pathways long before the first coos appear around Weeks 6–8.",
+          "what_to_watch_for": "Good signs: stilling, eyes widening, turning slightly toward your voice, calmer breathing. Too much: startling, arching, crying. Lower your volume, slow down, or simply hold them quietly.",
+          "animation_spec": {
+            "scene_setup": "Top-down 45-degree view of a changing mat with a newborn in a white onesie; parent leaning over with a gentle smile; soft cream and sage tones.",
+            "keyframe_sequence": [
+              {
+                "time": "0–3s",
+                "action": "Parent leans in and says 'Hello' (shown as a soft speech-wave icon); baby's arms relax."
+              },
+              {
+                "time": "3–7s",
+                "action": "Pause: three small dots pulse above the parent; baby's eyes widen and turn toward the voice."
+              },
+              {
+                "time": "7–12s",
+                "action": "Parent speaks a second short phrase while fastening the nappy; slow sound waves ripple outward."
+              },
+              {
+                "time": "12–15s",
+                "action": "Another pause; baby makes a tiny mouth movement, and the frame returns to the start."
+              }
+            ],
+            "visual_cues_and_overlays": [
+              "Rounded speech-wave arcs in peach for the parent's voice",
+              "Pulsing 'pause… 3–5 s' dots during the waiting beats",
+              "Small badge: 'Soft, slow, sing-song'"
+            ],
+            "style_and_loop_rules": "Warm flat-vector illustration with soft 2.5D shading; calming pastel palette (cream #FFF4E8, peach #F4A98A, honey #F2CF8C, rose #E8A0A8, sage #A9C4A2, cocoa line-work #6B4E45); ease-in-out curves on every movement; no sudden flashes, strobing, fast cuts or jarring motion; the final frame matches the first for a seamless loop. Sound waves expand slowly and fade completely before the loop restarts."
+          },
+          "app_animation_key": "coo"
+        }
+      ]
+    },
+    {
+      "week_number": 1,
+      "week_title": "Week 1: Finding a Rhythm & Chest-to-Chest Tummy Time",
+      "developmental_stage_summary": "Your baby is starting to show short, predictable cycles of feeding, sleep and quiet alertness, usually just a few minutes of alert time at once. Primitive reflexes (rooting, grasp, startle) are strong, and neck muscles are weak but already working whenever your baby lifts or turns their head.",
+      "why_this_week_matters": "Short, gentle bursts of activity during quiet-alert windows teach your baby's body that awake time can be calm and enjoyable. Starting tummy time on your chest now, when it's most comfortable, builds tolerance for the floor tummy time that strengthens the neck, shoulders and back muscles needed for head control in Weeks 8–12.",
+      "exercises": [
+        {
+          "exercise_id": "w01_chest_tummy_time",
+          "step_order": 1,
+          "title": "Chest-to-Chest Tummy Time",
+          "domain": "motor",
+          "duration_minutes": 3,
+          "materials_needed": [
+            "None (parent's chest)",
+            "Pillows to recline"
+          ],
+          "step_by_step_instructions": [
+            "Recline at about 45° on a bed or sofa, well supported by pillows.",
+            "Lay your baby tummy-down on your chest, head turned to one side, arms tucked under their shoulders.",
+            "Talk or sing softly so they want to lift or turn their head toward your face.",
+            "Gently switch the side their head faces halfway through.",
+            "Stop after 1–3 minutes, or sooner if they fuss, and return them to your arms."
+          ],
+          "purpose_and_benefits": "Even tiny head lifts against gravity strengthen the neck extensors and upper back, while weight-bearing on the forearms starts shoulder stability. Changing head direction balances neck muscles and helps prevent a flat spot on the back of the head (positional plagiocephaly). Movement against gravity also feeds the vestibular (balance) system.",
+          "why_important_this_week": "In Week 1 your baby spends most of their time on their back for safe sleep, so they need deliberate awake time on their tummy. Your chest is the gentlest possible surface: warm, reclined so gravity is lighter, and close to your face, which motivates a lift before your baby is ready for the floor.",
+          "what_to_watch_for": "Good signs: brief head lifts or turns, pushing with forearms, curious looking. Stop if their face becomes pressed into your chest, they become very red or upset, or they fall asleep. Sleep is always on the back in their own cot. Tummy time is for awake, supervised moments only.",
+          "animation_spec": {
+            "scene_setup": "Side view at eye level of a parent reclined at 45° on a sofa with a newborn lying tummy-down on the parent's chest; the parent's hand rests on the baby's back; soft honey and cream palette.",
+            "keyframe_sequence": [
+              {
+                "time": "0–3s",
+                "action": "Baby lies with cheek on the parent's chest, arms tucked under the shoulders."
+              },
+              {
+                "time": "3–7s",
+                "action": "Parent's speech bubble appears; baby slowly lifts the head 1–2 cm and turns toward the parent's face."
+              },
+              {
+                "time": "7–12s",
+                "action": "Head lowers gently and turns to the other side; parent's hand stays steady on the back."
+              },
+              {
+                "time": "12–15s",
+                "action": "Baby rests calmly, returning to the starting pose."
+              }
+            ],
+            "visual_cues_and_overlays": [
+              "Soft glow on the back of baby's neck and shoulders, showing the muscles working",
+              "Curved dashed arrow showing the small upward head lift",
+              "Badge: 'Awake & supervised only'"
+            ],
+            "style_and_loop_rules": "Warm flat-vector illustration with soft 2.5D shading; calming pastel palette (cream #FFF4E8, peach #F4A98A, honey #F2CF8C, rose #E8A0A8, sage #A9C4A2, cocoa line-work #6B4E45); ease-in-out curves on every movement; no sudden flashes, strobing, fast cuts or jarring motion; the final frame matches the first for a seamless loop. The head lift is small and slow (about 2 seconds up, 2 seconds down), never a sudden jerk."
+          },
+          "app_animation_key": "tummy"
+        },
+        {
+          "exercise_id": "w01_contrast_card_gaze",
+          "step_order": 2,
+          "title": "Black-and-White Card Gaze",
+          "domain": "sensory_vision",
+          "duration_minutes": 3,
+          "materials_needed": [
+            "High-contrast black-and-white card (or bold shapes drawn with a black marker on white paper)"
+          ],
+          "step_by_step_instructions": [
+            "Lay your baby on their back on a play mat, or hold them in your lap, when they're calm and alert.",
+            "Hold one high-contrast card still, 20–30 cm from their face, slightly to the side of centre where newborns often look first.",
+            "Wait patiently for them to find it; it can take several seconds.",
+            "After they've looked for a while, swap to a different simple pattern (stripes, bullseye, checkerboard).",
+            "Stop after 2–3 patterns or as soon as they look away."
+          ],
+          "purpose_and_benefits": "Newborn retinas and visual pathways respond best to strong light–dark edges. High-contrast patterns give the developing visual cortex clear signals to fixate on, building visual attention span, contrast sensitivity and the early coordination of both eyes on one target.",
+          "why_important_this_week": "In Week 1 colour vision and fine detail are still very limited, so bold black-and-white shapes are among the few things your baby can see clearly. Offering them now gives the visual system meaningful practice during a period of rapid growth, ahead of smoother eye tracking in Weeks 2–6.",
+          "what_to_watch_for": "Good signs: a sustained stare, widened eyes, body stillness, pausing mid-suck. Signs of overload: looking away, blinking, frowning, fussing. Shorter is better. Stop while they're still interested.",
+          "animation_spec": {
+            "scene_setup": "Top-down view of a newborn on their back on a cream play mat; parent's hand enters from the right holding a black-and-white striped card; minimal background.",
+            "keyframe_sequence": [
+              {
+                "time": "0–3s",
+                "action": "Parent's hand brings the striped card into view and holds it still, slightly right of centre."
+              },
+              {
+                "time": "3–7s",
+                "action": "Baby's eyes shift and lock on the card; a soft focus ring appears around the pupils."
+              },
+              {
+                "time": "7–12s",
+                "action": "Card gently cross-fades to a bullseye pattern; baby keeps looking."
+              },
+              {
+                "time": "12–15s",
+                "action": "Baby looks away; the hand withdraws the card and the frame resets."
+              }
+            ],
+            "visual_cues_and_overlays": [
+              "Distance indicator '20–30 cm' from the eyes to the card",
+              "Focus-ring animation around the baby's eyes when fixation happens",
+              "Note: 'Hold still, wait, swap patterns slowly'"
+            ],
+            "style_and_loop_rules": "Warm flat-vector illustration with soft 2.5D shading; calming pastel palette (cream #FFF4E8, peach #F4A98A, honey #F2CF8C, rose #E8A0A8, sage #A9C4A2, cocoa line-work #6B4E45); ease-in-out curves on every movement; no sudden flashes, strobing, fast cuts or jarring motion; the final frame matches the first for a seamless loop. Pattern swaps are slow cross-fades (1 second); no flashing between black and white."
+          },
+          "app_animation_key": "contrast"
+        },
+        {
+          "exercise_id": "w01_heartbeat_hum",
+          "step_order": 3,
+          "title": "Heartbeat Hum",
+          "domain": "language_hearing",
+          "duration_minutes": 3,
+          "materials_needed": [
+            "None (your voice)"
+          ],
+          "step_by_step_instructions": [
+            "Hold your baby upright against your chest, their ear near your breastbone.",
+            "Hum a simple, low tune slowly. Your chest vibrates and your baby can feel it as well as hear it.",
+            "Sway gently from side to side in time with the hum.",
+            "End by softly saying their name, then pause and listen."
+          ],
+          "purpose_and_benefits": "Humming combines sound, vibration and rhythmic movement, linking hearing with touch and balance. This multisensory input calms the nervous system and helps the brain begin to recognise musical patterns and the rhythms of speech, the building blocks of later listening and language.",
+          "why_important_this_week": "In Week 1 your baby still prefers sounds and sensations that resemble the womb: low frequencies, rhythmic movement and your heartbeat. Humming bridges that familiar world and the new one, and it's a calming tool you'll use during the fussier evenings that often begin around Weeks 2–6.",
+          "what_to_watch_for": "Good signs: relaxing body, slower breathing, nestling in, eyes softening. If they startle or cry, lower the volume and slow the sway.",
+          "animation_spec": {
+            "scene_setup": "Front three-quarter view of a parent standing and holding a newborn upright against the chest, baby's cheek resting on the breastbone; soft rose and cream palette.",
+            "keyframe_sequence": [
+              {
+                "time": "0–3s",
+                "action": "Parent begins humming; small concentric vibration rings appear on the chest."
+              },
+              {
+                "time": "3–7s",
+                "action": "Parent sways gently left; baby's shoulders relax."
+              },
+              {
+                "time": "7–12s",
+                "action": "Parent sways gently right; musical-note shapes drift softly upward and fade."
+              },
+              {
+                "time": "12–15s",
+                "action": "Parent says the baby's name; a small pause icon appears, then the frame returns to the start."
+              }
+            ],
+            "visual_cues_and_overlays": [
+              "Concentric vibration rings at the chest, pulsing slowly",
+              "Side-to-side sway arrow showing a small arc",
+              "Floating pastel music notes"
+            ],
+            "style_and_loop_rules": "Warm flat-vector illustration with soft 2.5D shading; calming pastel palette (cream #FFF4E8, peach #F4A98A, honey #F2CF8C, rose #E8A0A8, sage #A9C4A2, cocoa line-work #6B4E45); ease-in-out curves on every movement; no sudden flashes, strobing, fast cuts or jarring motion; the final frame matches the first for a seamless loop. Sway cycle about 3 seconds per side; notes fade fully before the loop restarts."
+          },
+          "app_animation_key": "song"
+        }
+      ]
+    },
+    {
+      "week_number": 2,
+      "week_title": "Week 2: High Contrast & Slow Visual Tracking",
+      "developmental_stage_summary": "Your baby's alert periods are lengthening slightly, and many babies become a bit fussier in the late afternoon or evening, which is normal. Their eyes can now briefly follow a slow-moving face or bold shape for a short distance, and neck strength is improving with every lift.",
+      "why_this_week_matters": "Brief slow tracking practice this week gives the eye muscles and brain circuits a chance to work together before smooth tracking and binocular coordination mature around Weeks 6–8. Continuing short tummy-time sessions keeps building the neck strength needed for steady head lifts.",
+      "exercises": [
+        {
+          "exercise_id": "w02_slow_horizontal_tracking",
+          "step_order": 1,
+          "title": "Slow Horizontal Tracking",
+          "domain": "sensory_vision",
+          "duration_minutes": 3,
+          "materials_needed": [
+            "High-contrast card or your face"
+          ],
+          "step_by_step_instructions": [
+            "Lay your baby on their back or hold them semi-reclined facing you when they're calm and alert.",
+            "Hold the card (or your face) 20–30 cm away in the centre until they focus on it.",
+            "Move it very slowly, about 2–3 seconds, a short way toward one side, then pause.",
+            "Bring it back to the centre slowly, pause, then repeat toward the other side.",
+            "Do 3–4 slow passes, then stop."
+          ],
+          "purpose_and_benefits": "Following a slow-moving target trains the eye muscles and the brain's smooth-pursuit circuits, and links what the eyes see with head movement. This early tracking is the foundation of later skills like following people across a room, reaching accurately, and eventually reading.",
+          "why_important_this_week": "In Week 2 newborn vision is limited to about 20–30 cm and favours high-contrast edges. Slow, short horizontal movements match what the eyes can follow now, before both eyes learn to converge and track together smoothly in Weeks 6–8.",
+          "what_to_watch_for": "Good signs: eyes following for a short distance, even in jumps; brief head turning. It's normal for tracking to be jerky or to stop partway. Stop if they look away, yawn or fuss.",
+          "animation_spec": {
+            "scene_setup": "Front view of a newborn on their back on a cream mat; parent's hand holds a black-and-white bullseye card above; baby's eyes are large and clear.",
+            "keyframe_sequence": [
+              {
+                "time": "0–3s",
+                "action": "Card held at centre; baby's eyes settle on it."
+              },
+              {
+                "time": "3–7s",
+                "action": "Card slides slowly left along a short arc; baby's eyes follow in small steps."
+              },
+              {
+                "time": "7–12s",
+                "action": "Card pauses, then glides back to centre and on to the right; eyes follow and the head turns slightly."
+              },
+              {
+                "time": "12–15s",
+                "action": "Card returns to centre and rests; the frame resets."
+              }
+            ],
+            "visual_cues_and_overlays": [
+              "Dashed arc arrow showing the slow left-centre-right path",
+              "Distance label '20–30 cm'",
+              "Speed hint: '2–3 seconds per side'"
+            ],
+            "style_and_loop_rules": "Warm flat-vector illustration with soft 2.5D shading; calming pastel palette (cream #FFF4E8, peach #F4A98A, honey #F2CF8C, rose #E8A0A8, sage #A9C4A2, cocoa line-work #6B4E45); ease-in-out curves on every movement; no sudden flashes, strobing, fast cuts or jarring motion; the final frame matches the first for a seamless loop. Movement speed is constant and slow; the loop ends exactly at the centre position."
+          },
+          "app_animation_key": "tracking"
+        },
+        {
+          "exercise_id": "w02_reclined_chest_lift",
+          "step_order": 2,
+          "title": "Reclined Chest Lift Practice",
+          "domain": "motor",
+          "duration_minutes": 3,
+          "materials_needed": [
+            "None (parent's chest)",
+            "Pillows"
+          ],
+          "step_by_step_instructions": [
+            "Recline at about 45° with your baby tummy-down on your chest.",
+            "Place your hands lightly on their back and bottom to keep them stable.",
+            "Call their name softly and smile when they look up.",
+            "Over the session, recline a little further back to make lifting slightly harder.",
+            "End after 2–3 minutes, or sooner if they tire."
+          ],
+          "purpose_and_benefits": "Adjusting the recline angle gradually increases the effect of gravity, progressively loading the neck and upper back muscles in small, safe steps. This builds strength and endurance for head control and shoulder stability.",
+          "why_important_this_week": "In Week 2 your baby is a little stronger than last week but still finds the floor hard. Fine-tuning your recline lets you offer just the right challenge: enough to build strength, not so much that tummy time becomes stressful.",
+          "what_to_watch_for": "Good signs: head lifts lasting a second or two, looking at your face, pushing with forearms. Enough: face-planting, crying, very red face. Awake and supervised only; sleep is always on the back.",
+          "animation_spec": {
+            "scene_setup": "Side view of a parent on a sofa gradually leaning further back; baby on the chest; a small angle indicator beside the parent.",
+            "keyframe_sequence": [
+              {
+                "time": "0–3s",
+                "action": "Parent reclines at 45°; baby rests on the chest."
+              },
+              {
+                "time": "3–7s",
+                "action": "Parent calls the baby's name; baby lifts the head and looks up."
+              },
+              {
+                "time": "7–12s",
+                "action": "Parent reclines slightly further (angle shifts to about 35°); baby lifts again, a little more effortfully."
+              },
+              {
+                "time": "12–15s",
+                "action": "Baby rests the head down; parent returns to 45° and the frame resets."
+              }
+            ],
+            "visual_cues_and_overlays": [
+              "Angle gauge animating from 45° to 35°",
+              "Glow on the neck and upper back muscles during lifts",
+              "Badge: 'Awake & supervised only'"
+            ],
+            "style_and_loop_rules": "Warm flat-vector illustration with soft 2.5D shading; calming pastel palette (cream #FFF4E8, peach #F4A98A, honey #F2CF8C, rose #E8A0A8, sage #A9C4A2, cocoa line-work #6B4E45); ease-in-out curves on every movement; no sudden flashes, strobing, fast cuts or jarring motion; the final frame matches the first for a seamless loop. Recline changes are slow (3 seconds); the head lift is gentle with easing in and out."
+          },
+          "app_animation_key": "tummy"
+        },
+        {
+          "exercise_id": "w02_coo_pause_turns",
+          "step_order": 3,
+          "title": "Pause-and-Respond Turns",
+          "domain": "language_hearing",
+          "duration_minutes": 3,
+          "materials_needed": [
+            "None"
+          ],
+          "step_by_step_instructions": [
+            "Hold your baby face-to-face during a calm, alert moment.",
+            "When they make any sound (a grunt, sigh or squeak), wait a moment.",
+            "Gently copy the sound back with a warm, surprised face.",
+            "Pause again for 5 seconds, giving them time to 'answer'."
+          ],
+          "purpose_and_benefits": "Responding to your baby's sounds teaches the earliest rule of conversation: I make a sound and something happens. This serve-and-return interaction strengthens the brain's language and social circuits, encourages your baby to vocalise more, and builds attention to the human voice.",
+          "why_important_this_week": "In Week 2 your baby's sounds are mostly reflexive, but they're already noticing that their sounds get a response. Starting turn-taking now prepares the brain for deliberate cooing around Weeks 6–8, when back-and-forth 'conversations' really take off.",
+          "what_to_watch_for": "Good signs: your baby watches your mouth, quiets after your response, or makes another sound. If they turn away, give them a rest. This is meant to feel unhurried.",
+          "animation_spec": {
+            "scene_setup": "Close-up front view of a parent's face and a newborn's face, held facing each other; soft peach background.",
+            "keyframe_sequence": [
+              {
+                "time": "0–3s",
+                "action": "Baby makes a small sound, shown as a tiny speech bubble."
+              },
+              {
+                "time": "3–7s",
+                "action": "Parent pauses (pause dots), then copies the sound with a delighted expression."
+              },
+              {
+                "time": "7–12s",
+                "action": "Longer pause; baby watches the parent's mouth."
+              },
+              {
+                "time": "12–15s",
+                "action": "Baby makes another small sound; the frame resets."
+              }
+            ],
+            "visual_cues_and_overlays": [
+              "Alternating speech bubbles: small for baby, peach for parent",
+              "Pause indicator '…5 s'",
+              "Label 'Serve & return'"
+            ],
+            "style_and_loop_rules": "Warm flat-vector illustration with soft 2.5D shading; calming pastel palette (cream #FFF4E8, peach #F4A98A, honey #F2CF8C, rose #E8A0A8, sage #A9C4A2, cocoa line-work #6B4E45); ease-in-out curves on every movement; no sudden flashes, strobing, fast cuts or jarring motion; the final frame matches the first for a seamless loop. Bubbles fade in and out gently; the loop restarts on baby's first sound."
+          },
+          "app_animation_key": "coo"
+        }
+      ]
+    },
+    {
+      "week_number": 3,
+      "week_title": "Week 3: Body Awareness & Comfort Movement",
+      "developmental_stage_summary": "Movements still look jerky and the startle reflex is strong, but your baby is beginning to notice their own limbs and the feel of different touches. Wind and tummy discomfort are common now, and many babies have a predictable fussy period.",
+      "why_this_week_matters": "Gentle, rhythmic limb movements and varied touch help your baby's brain build a map of their own body (proprioception). That map supports controlled kicking, reaching and rolling later on. Calm movement routines also give you tools for comfort during common fussy periods.",
+      "exercises": [
+        {
+          "exercise_id": "w03_bicycle_legs_comfort",
+          "step_order": 1,
+          "title": "Gentle Bicycle Legs",
+          "domain": "motor",
+          "duration_minutes": 3,
+          "materials_needed": [
+            "Soft blanket or play mat"
+          ],
+          "step_by_step_instructions": [
+            "Lay your baby on their back on a soft, flat surface, at least 30 minutes after a feed.",
+            "Hold their lower legs gently just above the ankles.",
+            "Move the legs slowly in a cycling motion, bringing knees toward the tummy one at a time.",
+            "Do 5–6 slow rounds, then rest with knees gently bent toward the tummy for a few seconds.",
+            "Stop immediately if they resist, stiffen or cry."
+          ],
+          "purpose_and_benefits": "Slow alternating leg movements stimulate the hip and knee joints and the muscles around them, giving the brain proprioceptive feedback about where the legs are. Gentle knee-to-tummy pressure may also help some babies pass wind, and the reciprocal (alternating) pattern is the same one used later for crawling and walking.",
+          "why_important_this_week": "In Week 3 many babies are uncomfortable with wind, and their legs are still mostly tucked in the curled newborn position. Gentle passive movement now supports comfort and body awareness, and introduces the alternating leg pattern before your baby starts kicking more deliberately in Weeks 6–10.",
+          "what_to_watch_for": "Good signs: relaxed legs, interested looks, passing wind, calmer tummy. Never force a movement. If you notice that one leg seems stiff, clicks or moves very differently from the other, mention it to your pediatrician.",
+          "animation_spec": {
+            "scene_setup": "Top-down 45-degree view of a newborn on their back on a sage play mat; parent's hands hold the lower legs; baby wears a short-sleeved onesie so the legs are visible.",
+            "keyframe_sequence": [
+              {
+                "time": "0–3s",
+                "action": "Parent's hands gently hold just above the ankles; baby lies relaxed."
+              },
+              {
+                "time": "3–7s",
+                "action": "Right knee bends slowly toward the tummy as the left leg straightens."
+              },
+              {
+                "time": "7–12s",
+                "action": "Legs alternate smoothly through two slow cycling rounds."
+              },
+              {
+                "time": "12–15s",
+                "action": "Both knees rest gently bent toward the tummy, then legs relax back to the start."
+              }
+            ],
+            "visual_cues_and_overlays": [
+              "Circular dashed arrows around each knee showing the cycling path",
+              "Soft glow on the hips and tummy",
+              "Tip: 'Slow and gentle. Stop if baby resists'"
+            ],
+            "style_and_loop_rules": "Warm flat-vector illustration with soft 2.5D shading; calming pastel palette (cream #FFF4E8, peach #F4A98A, honey #F2CF8C, rose #E8A0A8, sage #A9C4A2, cocoa line-work #6B4E45); ease-in-out curves on every movement; no sudden flashes, strobing, fast cuts or jarring motion; the final frame matches the first for a seamless loop. Each cycle takes about 3 seconds; the legs end in the same relaxed position they began in."
+          },
+          "app_animation_key": "legs"
+        },
+        {
+          "exercise_id": "w03_hand_unfolding_touch",
+          "step_order": 2,
+          "title": "Hand-Unfolding Texture Touch",
+          "domain": "sensory_vision",
+          "duration_minutes": 3,
+          "materials_needed": [
+            "Soft muslin cloth",
+            "Silky scarf"
+          ],
+          "step_by_step_instructions": [
+            "Hold your baby in your lap, semi-reclined, during a calm moment.",
+            "Gently stroke the back of their hand. This often helps a tight fist relax and open.",
+            "Slowly brush the soft cloth across their open palm, then the silky scarf, naming each one: 'soft', 'smooth'.",
+            "Let their fingers curl around the fabric if they want to.",
+            "Repeat with the other hand, then stop."
+          ],
+          "purpose_and_benefits": "Different textures on the palm stimulate the many touch receptors in the hands and help integrate the strong palmar grasp reflex. Encouraging the hand to open supports the transition toward voluntary opening and grasping, and tactile input contributes to body awareness. (In this curriculum the sensory_vision domain covers all the senses, including touch.)",
+          "why_important_this_week": "In Week 3 hands are usually kept in tight fists because of the grasp reflex. Gentle touch that invites the hands to open prepares for the open-hand exploration and batting at toys that develop around Weeks 9–12.",
+          "what_to_watch_for": "Good signs: fingers uncurling, gripping the fabric, focused stillness. Too much: pulling the hand away, fussing. Keep fabrics clean and out of reach afterwards, and never leave loose cloth near a sleeping baby.",
+          "animation_spec": {
+            "scene_setup": "Close-up of a baby's hand in the parent's palm; a pastel muslin cloth brushes across the open palm; warm cream background.",
+            "keyframe_sequence": [
+              {
+                "time": "0–3s",
+                "action": "The baby's tight fist rests in the parent's hand; the parent's thumb strokes the back of the hand."
+              },
+              {
+                "time": "3–7s",
+                "action": "Fingers slowly uncurl, revealing the palm."
+              },
+              {
+                "time": "7–12s",
+                "action": "Muslin brushes across the palm; tiny ripple rings appear; fingers curl around the cloth."
+              },
+              {
+                "time": "12–15s",
+                "action": "Fingers release; the hand relaxes and the frame returns to the start."
+              }
+            ],
+            "visual_cues_and_overlays": [
+              "Ripple rings at the point of touch",
+              "Labels 'soft' and 'smooth' appear beside each fabric",
+              "Gentle highlight on the palm"
+            ],
+            "style_and_loop_rules": "Warm flat-vector illustration with soft 2.5D shading; calming pastel palette (cream #FFF4E8, peach #F4A98A, honey #F2CF8C, rose #E8A0A8, sage #A9C4A2, cocoa line-work #6B4E45); ease-in-out curves on every movement; no sudden flashes, strobing, fast cuts or jarring motion; the final frame matches the first for a seamless loop. Fabric movement is slow and silky; the hand returns to a relaxed fist at the loop point."
+          },
+          "app_animation_key": "touch"
+        },
+        {
+          "exercise_id": "w03_name_song_routine",
+          "step_order": 3,
+          "title": "Name-Song Routine",
+          "domain": "language_hearing",
+          "duration_minutes": 3,
+          "materials_needed": [
+            "None"
+          ],
+          "step_by_step_instructions": [
+            "Choose one short, simple song and put your baby's name in it.",
+            "Sing it slowly at the same moment each day, such as during the nappy change or before a bath.",
+            "Keep the melody and words the same every time.",
+            "Smile and make eye contact on your baby's name."
+          ],
+          "purpose_and_benefits": "Repetition of the same melody and words helps the brain detect patterns, an essential skill for learning language. Hearing their name in a predictable, warm context builds early recognition, and a familiar routine song helps your baby anticipate what comes next, which supports emotional regulation.",
+          "why_important_this_week": "In Week 3 your baby is starting to recognise repeated experiences. A consistent song creates a dependable cue at a time when routines are still forming, and it lays groundwork for responding to their name around 24–36 weeks.",
+          "what_to_watch_for": "Good signs: calming at the start of the familiar song, focused attention, small movements of excitement. If they're upset, the song can still soothe. Keep it slow.",
+          "animation_spec": {
+            "scene_setup": "Top-down view of a baby on a changing mat; parent leaning over singing; pastel music notes float between them.",
+            "keyframe_sequence": [
+              {
+                "time": "0–3s",
+                "action": "Parent begins singing; the first notes float up."
+              },
+              {
+                "time": "3–7s",
+                "action": "Baby's name appears in a soft banner; the parent smiles and makes eye contact."
+              },
+              {
+                "time": "7–12s",
+                "action": "Notes keep drifting in a slow wave; baby's arms relax."
+              },
+              {
+                "time": "12–15s",
+                "action": "The song ends with a gentle touch to baby's tummy; the frame resets."
+              }
+            ],
+            "visual_cues_and_overlays": [
+              "Floating pastel music notes",
+              "Banner showing '[Baby's name]' on the name beat",
+              "Small repeat icon: 'Same song, same time'"
+            ],
+            "style_and_loop_rules": "Warm flat-vector illustration with soft 2.5D shading; calming pastel palette (cream #FFF4E8, peach #F4A98A, honey #F2CF8C, rose #E8A0A8, sage #A9C4A2, cocoa line-work #6B4E45); ease-in-out curves on every movement; no sudden flashes, strobing, fast cuts or jarring motion; the final frame matches the first for a seamless loop. Notes rise and fade at a steady pace; the loop resets on the first note."
+          },
+          "app_animation_key": "song"
+        }
+      ]
+    },
+    {
+      "week_number": 4,
+      "week_title": "Week 4: First Floor Tummy Time & Early Smiles",
+      "developmental_stage_summary": "Around one month, many babies become more alert to faces and voices, and the first true social smiles may appear in the coming weeks. Head lifts during tummy time get a little longer, and eyes can follow a moving object both side to side and a little up and down.",
+      "why_this_week_matters": "Moving short tummy-time sessions to the floor now begins proper strength training for the neck and shoulders. Responding warmly to every early expression helps social smiling develop. Together these build the head control and social engagement that define Weeks 5–8.",
+      "exercises": [
+        {
+          "exercise_id": "w04_floor_tummy_minutes",
+          "step_order": 1,
+          "title": "First Floor Tummy Minutes",
+          "domain": "motor",
+          "duration_minutes": 4,
+          "materials_needed": [
+            "Firm play mat or blanket on the floor"
+          ],
+          "step_by_step_instructions": [
+            "Lay a blanket on a firm, flat floor away from pets and edges.",
+            "Place your baby on their tummy with forearms under the shoulders and elbows slightly in front.",
+            "Lie down on your tummy facing them, eyes at their level, and talk or sing.",
+            "Aim for 1–2 minutes, a few times a day. Several short sessions count.",
+            "Roll them gently onto their back for a rest whenever they've had enough."
+          ],
+          "purpose_and_benefits": "On a flat surface your baby works against full gravity. Lifting the head strengthens the neck extensors, shoulders and upper back, and bearing weight on the forearms starts shoulder stability for later pushing up, rolling and crawling. Looking around from this position also links head control with vision.",
+          "why_important_this_week": "In Week 4 your baby has built tolerance on your chest and is ready for short floor sessions. Starting now, while sessions are short and you're down at their level, builds the strength needed for steady head control around Weeks 8–12 and reduces flat spots from time spent on their back.",
+          "what_to_watch_for": "Good signs: head lifts, turning to the side, pushing through the forearms, looking at you. Fussing is common; try shorter sessions rather than skipping. Awake and supervised only. Never on a sofa or bed edge.",
+          "animation_spec": {
+            "scene_setup": "Floor-level side view of a baby on a cream mat on their tummy with forearms tucked under; parent lies facing the baby on the opposite side; soft honey light.",
+            "keyframe_sequence": [
+              {
+                "time": "0–3s",
+                "action": "Baby lies on the tummy with cheek resting on the mat; parent smiles at eye level."
+              },
+              {
+                "time": "3–7s",
+                "action": "Baby pushes slightly on the forearms and lifts the head to about 30°, looking at the parent."
+              },
+              {
+                "time": "7–12s",
+                "action": "Baby holds the lift briefly, turns the head to one side, then lowers slowly."
+              },
+              {
+                "time": "12–15s",
+                "action": "Baby rests; parent offers an encouraging smile; the frame resets."
+              }
+            ],
+            "visual_cues_and_overlays": [
+              "Angle arc showing the head lift (about 30°)",
+              "Glow on the neck, shoulders and upper back",
+              "Timer chip '1–2 min, a few times a day'"
+            ],
+            "style_and_loop_rules": "Warm flat-vector illustration with soft 2.5D shading; calming pastel palette (cream #FFF4E8, peach #F4A98A, honey #F2CF8C, rose #E8A0A8, sage #A9C4A2, cocoa line-work #6B4E45); ease-in-out curves on every movement; no sudden flashes, strobing, fast cuts or jarring motion; the final frame matches the first for a seamless loop. The lift takes 2 seconds and the lower 2 seconds, with soft easing; no bouncing."
+          },
+          "app_animation_key": "tummy"
+        },
+        {
+          "exercise_id": "w04_smile_invitation",
+          "step_order": 2,
+          "title": "Smile Invitation",
+          "domain": "social_emotional",
+          "duration_minutes": 3,
+          "materials_needed": [
+            "None"
+          ],
+          "step_by_step_instructions": [
+            "Wait for a moment when your baby is fed, rested and alert.",
+            "Hold them face-to-face about 20–30 cm away and say their name warmly.",
+            "Smile broadly and keep your face still and bright for a few seconds. Give them time.",
+            "If they smile or brighten, celebrate with a bigger smile and a happy voice.",
+            "If they don't, that's completely fine. Try again at another awake moment."
+          ],
+          "purpose_and_benefits": "Social smiling is your baby's first intentional social signal. Responding to it with delight strengthens the brain circuits for social reward, emotional connection and communication, and teaches your baby that their expressions affect the people they love.",
+          "why_important_this_week": "In Week 4 many babies are on the verge of their first social smiles, typically between 5 and 10 weeks. Offering lots of warm, patient face time now gives these smiles the best chance to appear and be reinforced.",
+          "what_to_watch_for": "Good signs: eyes brightening, mouth movements, wriggling, a first smile. There's a wide normal range for when smiling begins, so if you have concerns at your baby's check-up, ask your pediatrician.",
+          "animation_spec": {
+            "scene_setup": "Close front view of a parent and baby face-to-face; the parent's broad smile is mirrored by the baby's brightening eyes; peach background.",
+            "keyframe_sequence": [
+              {
+                "time": "0–3s",
+                "action": "Parent says the baby's name with a warm smile."
+              },
+              {
+                "time": "3–7s",
+                "action": "Pause; the baby's eyes brighten and the mouth begins to curve."
+              },
+              {
+                "time": "7–12s",
+                "action": "Baby breaks into a small smile; the parent's smile grows and small sparkles appear."
+              },
+              {
+                "time": "12–15s",
+                "action": "Both faces relax to a calm look; the frame resets."
+              }
+            ],
+            "visual_cues_and_overlays": [
+              "Sparkle stars when the baby smiles",
+              "Pause dots during the waiting beat",
+              "Note: 'Wait a few seconds. Smiles take time'"
+            ],
+            "style_and_loop_rules": "Warm flat-vector illustration with soft 2.5D shading; calming pastel palette (cream #FFF4E8, peach #F4A98A, honey #F2CF8C, rose #E8A0A8, sage #A9C4A2, cocoa line-work #6B4E45); ease-in-out curves on every movement; no sudden flashes, strobing, fast cuts or jarring motion; the final frame matches the first for a seamless loop. Smile transitions are slow and natural (about 1.5 seconds); sparkles fade fully before the loop."
+          },
+          "app_animation_key": "smile"
+        },
+        {
+          "exercise_id": "w04_vertical_tracking",
+          "step_order": 3,
+          "title": "Up-and-Down Tracking",
+          "domain": "sensory_vision",
+          "duration_minutes": 3,
+          "materials_needed": [
+            "Small bright or high-contrast toy"
+          ],
+          "step_by_step_instructions": [
+            "Lay your baby on their back or hold them semi-reclined.",
+            "Hold the toy 25–30 cm from their face at the centre until they focus on it.",
+            "Move it slowly upward a short distance, pause, then slowly down past the centre.",
+            "Add one slow side-to-side pass at the end.",
+            "Stop after 3–4 movements or when they look away."
+          ],
+          "purpose_and_benefits": "Vertical tracking uses different eye muscles than horizontal tracking. Practising both directions builds balanced eye control and helps coordinate eye and head movements, which later support reaching and looking around during tummy time.",
+          "why_important_this_week": "In Week 4 your baby can follow a target a little further and more smoothly than in Week 2. Adding vertical movement now rounds out eye-muscle practice ahead of the wide 180° tracking that becomes possible around Weeks 6–8.",
+          "what_to_watch_for": "Good signs: eyes following up and down, small head movements, sustained interest. Stop if they become fussy or look away. Brief practice is enough.",
+          "animation_spec": {
+            "scene_setup": "Front view of a baby on their back on a cream mat; parent's hand moves a rose-coloured rattle above the face.",
+            "keyframe_sequence": [
+              {
+                "time": "0–3s",
+                "action": "Toy held at centre; baby's eyes fix on it."
+              },
+              {
+                "time": "3–7s",
+                "action": "Toy rises slowly; baby's eyes and chin tilt slightly upward."
+              },
+              {
+                "time": "7–12s",
+                "action": "Toy glides down past centre; eyes follow downward."
+              },
+              {
+                "time": "12–15s",
+                "action": "Toy returns to centre, makes one slow side pass, and stops; the frame resets."
+              }
+            ],
+            "visual_cues_and_overlays": [
+              "Vertical dashed arrow showing the up-down path",
+              "Distance label '25–30 cm'",
+              "Eye-direction indicator following the toy"
+            ],
+            "style_and_loop_rules": "Warm flat-vector illustration with soft 2.5D shading; calming pastel palette (cream #FFF4E8, peach #F4A98A, honey #F2CF8C, rose #E8A0A8, sage #A9C4A2, cocoa line-work #6B4E45); ease-in-out curves on every movement; no sudden flashes, strobing, fast cuts or jarring motion; the final frame matches the first for a seamless loop. Toy speed stays constant and gentle; the loop resets at centre."
+          },
+          "app_animation_key": "tracking"
+        }
+      ]
+    },
+    {
+      "week_number": 5,
+      "week_title": "Week 5: Awakening Senses & Supported Floor Tummy Time",
+      "developmental_stage_summary": "Your baby is spending more time awake and alert, taking in faces, voices and light. Many babies start to look toward sounds, and the first social smiles often appear between now and Week 10. Fussiness can peak around Weeks 5–8, which is a normal phase.",
+      "why_this_week_matters": "As alert time grows, slightly longer and more varied practice becomes possible. Supported floor tummy time builds shoulder strength for forearm propping, sound searching links hearing with head turning, and copying facial movements strengthens the social circuits behind smiling and imitation.",
+      "exercises": [
+        {
+          "exercise_id": "w05_rolled_towel_tummy",
+          "step_order": 1,
+          "title": "Tummy Time with a Rolled Towel",
+          "domain": "motor",
+          "duration_minutes": 4,
+          "materials_needed": [
+            "Small hand towel rolled into a firm tube about 5 cm thick",
+            "Play mat"
+          ],
+          "step_by_step_instructions": [
+            "Place the rolled towel crosswise on the mat.",
+            "Lay your baby on their tummy with the towel under their upper chest, just below the armpits, and arms forward over it.",
+            "Get down at eye level and talk, sing or show a contrast card in front of them.",
+            "Stay for 2–4 minutes, or less if they protest.",
+            "Remove the towel and roll them onto their back for a rest."
+          ],
+          "purpose_and_benefits": "The towel lifts the chest slightly, so the head starts higher and shoulders are positioned over the elbows. This makes head lifting easier and teaches weight-bearing through the forearms, building neck extensors, shoulder stabilisers and upper back muscles in a more upright, comfortable position.",
+          "why_important_this_week": "In Week 5 many babies still find flat floor tummy time frustrating, and frustration shortens sessions. A towel roll gives just enough support to keep tummy time positive and productive while the muscles for forearm propping, expected around Weeks 9–12, develop.",
+          "what_to_watch_for": "Good signs: longer head lifts, looking around, forearms pressing into the mat. Watch that the towel stays under the chest, not the tummy or neck. Awake and supervised only; remove the towel when tummy time ends.",
+          "animation_spec": {
+            "scene_setup": "Floor-level side view of a baby on a cream mat with a pastel towel roll under the upper chest, arms forward; parent lying opposite holding a contrast card.",
+            "keyframe_sequence": [
+              {
+                "time": "0–3s",
+                "action": "Parent places the rolled towel; baby is positioned with the chest on the roll and arms forward."
+              },
+              {
+                "time": "3–7s",
+                "action": "Baby lifts the head to about 45° with less effort; eyes find the contrast card."
+              },
+              {
+                "time": "7–12s",
+                "action": "Baby holds the lift, turning the head slowly to look around."
+              },
+              {
+                "time": "12–15s",
+                "action": "Baby lowers the head gently; parent smiles; the frame resets."
+              }
+            ],
+            "visual_cues_and_overlays": [
+              "Callout 'Towel under chest, below armpits'",
+              "Glow on the shoulders and neck",
+              "Head-lift angle arc (about 45°)"
+            ],
+            "style_and_loop_rules": "Warm flat-vector illustration with soft 2.5D shading; calming pastel palette (cream #FFF4E8, peach #F4A98A, honey #F2CF8C, rose #E8A0A8, sage #A9C4A2, cocoa line-work #6B4E45); ease-in-out curves on every movement; no sudden flashes, strobing, fast cuts or jarring motion; the final frame matches the first for a seamless loop. The head lift eases in over 2 seconds; the towel and body stay steady throughout."
+          },
+          "app_animation_key": "tummy"
+        },
+        {
+          "exercise_id": "w05_rattle_sound_search",
+          "step_order": 2,
+          "title": "Rattle Sound Search",
+          "domain": "language_hearing",
+          "duration_minutes": 3,
+          "materials_needed": [
+            "Soft rattle"
+          ],
+          "step_by_step_instructions": [
+            "Lay your baby on their back during a calm, alert moment.",
+            "Out of their sight, gently shake the rattle about 30 cm to one side of their head.",
+            "Wait up to 5 seconds for them to still or turn toward the sound.",
+            "When they look, bring the rattle into view and smile: 'You found it!'",
+            "Repeat on the other side, then stop."
+          ],
+          "purpose_and_benefits": "Turning toward a sound (sound localisation) requires the brain to compare tiny differences in timing and loudness between the two ears, then coordinate the neck and eyes. This builds auditory processing and links hearing, vision and head control.",
+          "why_important_this_week": "In Week 5 your baby's head control is improving enough that they can begin to turn toward sounds rather than just startle. Practising now supports the more reliable sound localisation expected by Weeks 8–12.",
+          "what_to_watch_for": "Good signs: stilling, eyes searching, a slow head turn toward the rattle. Use gentle sounds only. If your baby never seems to react to sounds, mention it to your pediatrician.",
+          "animation_spec": {
+            "scene_setup": "Top-down view of a baby on their back; a rattle shakes softly off to one side; the baby's head turns toward it.",
+            "keyframe_sequence": [
+              {
+                "time": "0–3s",
+                "action": "Rattle shakes gently off-screen left; soft sound arcs appear."
+              },
+              {
+                "time": "3–7s",
+                "action": "Baby stills; eyes move left; head begins to turn."
+              },
+              {
+                "time": "7–12s",
+                "action": "Rattle comes into view; baby looks at it; parent's smiling face appears above."
+              },
+              {
+                "time": "12–15s",
+                "action": "Rattle withdraws; baby's head returns to centre; the frame resets."
+              }
+            ],
+            "visual_cues_and_overlays": [
+              "Expanding sound arcs from the rattle",
+              "Head-turn arrow",
+              "Note 'Wait up to 5 seconds'"
+            ],
+            "style_and_loop_rules": "Warm flat-vector illustration with soft 2.5D shading; calming pastel palette (cream #FFF4E8, peach #F4A98A, honey #F2CF8C, rose #E8A0A8, sage #A9C4A2, cocoa line-work #6B4E45); ease-in-out curves on every movement; no sudden flashes, strobing, fast cuts or jarring motion; the final frame matches the first for a seamless loop. Sound arcs fade fully; the head turn is slow and eased."
+          },
+          "app_animation_key": "sound"
+        },
+        {
+          "exercise_id": "w05_face_mimic_play",
+          "step_order": 3,
+          "title": "Face Mimic Play",
+          "domain": "social_emotional",
+          "duration_minutes": 3,
+          "materials_needed": [
+            "None"
+          ],
+          "step_by_step_instructions": [
+            "Hold your baby face-to-face about 25 cm away when they're calm and alert.",
+            "Slowly open your mouth wide, or gently stick out your tongue, and hold it for a few seconds.",
+            "Relax your face and wait 10–20 seconds. Babies are slow to respond.",
+            "If they move their mouth or tongue, copy them back with a smile."
+          ],
+          "purpose_and_benefits": "Watching and attempting to copy facial movements engages the brain networks that connect seeing an action with doing it. This supports early imitation, social attention and the back-and-forth emotional exchange that underpins communication and empathy.",
+          "why_important_this_week": "In Week 5 your baby is focusing on faces for longer and responding with more expressions. Slow, exaggerated expressions now give them clear models during the period when social smiling and imitation are emerging.",
+          "what_to_watch_for": "Good signs: intense watching, mouth movements, tongue movements, smiles. No response is normal too. Keep it playful and brief.",
+          "animation_spec": {
+            "scene_setup": "Close front view of a parent and baby face-to-face; the parent sticks out their tongue gently; soft rose background.",
+            "keyframe_sequence": [
+              {
+                "time": "0–3s",
+                "action": "Parent's face is neutral; baby watches."
+              },
+              {
+                "time": "3–7s",
+                "action": "Parent slowly opens the mouth into an 'O' and holds."
+              },
+              {
+                "time": "7–12s",
+                "action": "Parent relaxes and waits; the baby's mouth slowly opens into a small 'O'."
+              },
+              {
+                "time": "12–15s",
+                "action": "Parent smiles warmly in response; the frame resets."
+              }
+            ],
+            "visual_cues_and_overlays": [
+              "Mirror-arrow icon between the faces",
+              "Wait indicator '10–20 s'",
+              "Glow around the baby's mouth when it moves"
+            ],
+            "style_and_loop_rules": "Warm flat-vector illustration with soft 2.5D shading; calming pastel palette (cream #FFF4E8, peach #F4A98A, honey #F2CF8C, rose #E8A0A8, sage #A9C4A2, cocoa line-work #6B4E45); ease-in-out curves on every movement; no sudden flashes, strobing, fast cuts or jarring motion; the final frame matches the first for a seamless loop. Expressions change slowly with long holds; the loop resets on the neutral face."
+          },
+          "app_animation_key": "face"
+        }
+      ]
+    },
+    {
+      "week_number": 6,
+      "week_title": "Week 6: Midline Hands & Wide-Arc Tracking",
+      "developmental_stage_summary": "Many babies smile socially by now or soon, and coo with vowel sounds like 'ooh' and 'aah'. Arms are moving more smoothly, hands may meet near the chest by chance, and both eyes are learning to converge and track together.",
+      "why_this_week_matters": "Bringing the hands to the middle of the body (midline) is the foundation for two-handed play, hand-to-mouth self-soothing and later reaching. Wider visual tracking strengthens binocular coordination, and conversational cooing turns sounds into real exchanges.",
+      "exercises": [
+        {
+          "exercise_id": "w06_midline_hands_together",
+          "step_order": 1,
+          "title": "Hands Together at the Middle",
+          "domain": "motor",
+          "duration_minutes": 3,
+          "materials_needed": [
+            "Play mat"
+          ],
+          "step_by_step_instructions": [
+            "Lay your baby on their back, or hold them semi-reclined against your bent knees.",
+            "Gently bring both of their hands together at the middle of the chest.",
+            "Help them touch their palms, clap softly once, or hold your finger with both hands.",
+            "Let go and see if they keep their hands near the middle.",
+            "Repeat 4–5 times, then rest."
+          ],
+          "purpose_and_benefits": "Midline activities help integrate the two sides of the body and encourage the arms to move forward against gravity, activating chest and shoulder muscles. Seeing and feeling the hands together builds body awareness and prepares for bringing toys to the mouth and passing objects between hands.",
+          "why_important_this_week": "In Week 6 the startle and fencing reflexes are beginning to quieten, so arms can more easily come to the middle. Practising now supports the hands-together milestone expected around Weeks 10–16 and sets up the reaching of Weeks 14–24.",
+          "what_to_watch_for": "Good signs: watching their hands, hands staying together briefly, bringing hands to the mouth. Never pull their arms; guide them gently.",
+          "animation_spec": {
+            "scene_setup": "Top-down view of a baby on their back on a cream mat; parent's hands gently guide the baby's hands together at the chest.",
+            "keyframe_sequence": [
+              {
+                "time": "0–3s",
+                "action": "Baby's arms rest out to the sides."
+              },
+              {
+                "time": "3–7s",
+                "action": "Parent's hands guide the baby's hands slowly to the chest."
+              },
+              {
+                "time": "7–12s",
+                "action": "Palms meet; baby looks at their hands; a soft centre-line glow appears."
+              },
+              {
+                "time": "12–15s",
+                "action": "Parent lets go; the hands stay together a moment, then drift apart; the frame resets."
+              }
+            ],
+            "visual_cues_and_overlays": [
+              "Vertical dashed midline down the baby's chest",
+              "Soft glow where the palms meet",
+              "Label 'Hands to the middle'"
+            ],
+            "style_and_loop_rules": "Warm flat-vector illustration with soft 2.5D shading; calming pastel palette (cream #FFF4E8, peach #F4A98A, honey #F2CF8C, rose #E8A0A8, sage #A9C4A2, cocoa line-work #6B4E45); ease-in-out curves on every movement; no sudden flashes, strobing, fast cuts or jarring motion; the final frame matches the first for a seamless loop. Arm movements are gentle and slow; the loop returns to arms at the sides."
+          },
+          "app_animation_key": "touch"
+        },
+        {
+          "exercise_id": "w06_wide_arc_tracking",
+          "step_order": 2,
+          "title": "Wide-Arc Visual Tracking",
+          "domain": "sensory_vision",
+          "duration_minutes": 4,
+          "materials_needed": [
+            "Bright or high-contrast toy"
+          ],
+          "step_by_step_instructions": [
+            "Lay your baby on their back or hold them semi-reclined.",
+            "Hold the toy about 30 cm away at the centre until they focus.",
+            "Move it slowly in a wide arc toward one ear, so they turn their head to follow, then back across to the other side.",
+            "Pause at the middle and at each end.",
+            "Do 3–4 passes, then stop."
+          ],
+          "purpose_and_benefits": "Following a target across a wider arc trains smooth pursuit eye movements, combines eye and head movement, and strengthens binocular coordination (both eyes working together), which is essential for depth perception and accurate reaching later.",
+          "why_important_this_week": "In Week 6 both eyes are starting to converge and move together more reliably. Wider arcs now challenge this new coordination, building toward full 180° tracking around Weeks 7–8.",
+          "what_to_watch_for": "Good signs: smooth following past the midline, head turning with the eyes. If one eye often seems to turn in or out constantly, or tracking doesn't develop over the coming weeks, ask your pediatrician.",
+          "animation_spec": {
+            "scene_setup": "Front view of a baby on their back; a honey-coloured toy travels in a wide arc from ear to ear; the baby's head follows.",
+            "keyframe_sequence": [
+              {
+                "time": "0–3s",
+                "action": "Toy at centre; baby fixes on it."
+              },
+              {
+                "time": "3–7s",
+                "action": "Toy moves slowly toward the baby's left ear; eyes and head follow."
+              },
+              {
+                "time": "7–12s",
+                "action": "Toy sweeps back across the midline to the right; head turns smoothly."
+              },
+              {
+                "time": "12–15s",
+                "action": "Toy returns to centre and pauses; the frame resets."
+              }
+            ],
+            "visual_cues_and_overlays": [
+              "Wide dashed arc from ear to ear",
+              "Highlighted midline crossing point",
+              "Distance label '30 cm'"
+            ],
+            "style_and_loop_rules": "Warm flat-vector illustration with soft 2.5D shading; calming pastel palette (cream #FFF4E8, peach #F4A98A, honey #F2CF8C, rose #E8A0A8, sage #A9C4A2, cocoa line-work #6B4E45); ease-in-out curves on every movement; no sudden flashes, strobing, fast cuts or jarring motion; the final frame matches the first for a seamless loop. Toy speed stays steady (about 3 seconds per side); the loop restarts at centre."
+          },
+          "app_animation_key": "tracking"
+        },
+        {
+          "exercise_id": "w06_cooing_conversation",
+          "step_order": 3,
+          "title": "Cooing Conversation",
+          "domain": "language_hearing",
+          "duration_minutes": 4,
+          "materials_needed": [
+            "None"
+          ],
+          "step_by_step_instructions": [
+            "Hold your baby face-to-face during a happy, alert moment.",
+            "Say a long, soft vowel sound: 'Oooh' or 'Aaah'.",
+            "Wait at least 5 seconds with an expectant face.",
+            "When they coo, copy their sound back and add a smile.",
+            "Continue the 'conversation' for a few turns, then let them rest."
+          ],
+          "purpose_and_benefits": "Vowel cooing exercises the lips, tongue and breath control used later for speech. Exchanging coos builds conversational turn-taking, attention to mouth movements and the social reward of being understood. These are strong predictors of later language development.",
+          "why_important_this_week": "In Week 6 many babies begin making deliberate cooing sounds. Responding immediately and warmly now tells your baby their voice matters, and it encourages more vocal practice during the window when cooing is developing fastest (Weeks 6–14).",
+          "what_to_watch_for": "Good signs: coos, mouth shapes, wriggles of excitement, smiles. Pauses are part of the conversation, so don't rush to fill them.",
+          "animation_spec": {
+            "scene_setup": "Side-profile view of a parent and baby face-to-face, with alternating speech bubbles; soft peach and sage palette.",
+            "keyframe_sequence": [
+              {
+                "time": "0–3s",
+                "action": "Parent says 'Oooh' (peach bubble)."
+              },
+              {
+                "time": "3–7s",
+                "action": "Pause dots; baby watches the parent's mouth."
+              },
+              {
+                "time": "7–12s",
+                "action": "Baby coos 'aah' (small sage bubble); parent's face lights up."
+              },
+              {
+                "time": "12–15s",
+                "action": "Parent echoes 'aah'; the frame resets."
+              }
+            ],
+            "visual_cues_and_overlays": [
+              "Alternating speech bubbles",
+              "Pause indicator '5 s'",
+              "Label 'Your turn, my turn'"
+            ],
+            "style_and_loop_rules": "Warm flat-vector illustration with soft 2.5D shading; calming pastel palette (cream #FFF4E8, peach #F4A98A, honey #F2CF8C, rose #E8A0A8, sage #A9C4A2, cocoa line-work #6B4E45); ease-in-out curves on every movement; no sudden flashes, strobing, fast cuts or jarring motion; the final frame matches the first for a seamless loop. Bubbles grow and fade softly; the loop resets on the parent's first bubble."
+          },
+          "app_animation_key": "coo"
+        }
+      ]
+    },
+    {
+      "week_number": 7,
+      "week_title": "Week 7: 180° Tracking & Tummy-Time Toy Lures",
+      "developmental_stage_summary": "Your baby's vision is sharper, colours are becoming more distinct, and many babies can now follow a slowly moving object across most of their field of view. Neck strength allows longer head lifts during tummy time.",
+      "why_this_week_matters": "Combining tummy time with visual interest makes holding the head up purposeful, which builds endurance. Full-arc tracking consolidates eye coordination, and face-to-face singing deepens social engagement while fussiness may still be high.",
+      "exercises": [
+        {
+          "exercise_id": "w07_tummy_time_toy_lure",
+          "step_order": 1,
+          "title": "Tummy Time Toy Lure",
+          "domain": "motor",
+          "duration_minutes": 5,
+          "materials_needed": [
+            "Play mat",
+            "Colourful or high-contrast toy"
+          ],
+          "step_by_step_instructions": [
+            "Place your baby on their tummy with forearms under the shoulders (use the towel roll if they still need it).",
+            "Hold a toy in front of them at eye level, about 30 cm away.",
+            "Slowly raise the toy a few centimetres so they lift their head to follow it.",
+            "Move it slowly to one side to encourage a head turn, then to the other.",
+            "Keep sessions to 3–5 minutes in total; take breaks on their back as needed."
+          ],
+          "purpose_and_benefits": "Raising the visual target encourages a higher, longer head lift, strengthening the neck extensors and upper back; head turns in tummy time work the neck rotators and help balance strength on both sides. Visual interest helps babies tolerate longer sessions.",
+          "why_important_this_week": "In Week 7 head lifts are longer and vision is sharper, so a toy is now motivating enough to extend tummy time. Building endurance now leads to the forearm propping and steady head control expected around Weeks 9–12.",
+          "what_to_watch_for": "Good signs: lifting to 45° or more, following the toy, pushing through the forearms. Enough: face down on the mat, fussing, rubbing eyes. Awake and supervised only.",
+          "animation_spec": {
+            "scene_setup": "Floor-level side view of a baby in tummy time; the parent's hand holds a rose-coloured toy that rises slowly; baby lifts and follows.",
+            "keyframe_sequence": [
+              {
+                "time": "0–3s",
+                "action": "Toy appears at eye level; baby lifts the head to look."
+              },
+              {
+                "time": "3–7s",
+                "action": "Toy rises slightly; baby lifts higher, chest pushing up on the forearms."
+              },
+              {
+                "time": "7–12s",
+                "action": "Toy moves to the side; baby turns the head to follow while holding the lift."
+              },
+              {
+                "time": "12–15s",
+                "action": "Toy returns to centre and lowers; baby rests the head; the frame resets."
+              }
+            ],
+            "visual_cues_and_overlays": [
+              "Upward and sideways dashed arrows for the toy path",
+              "Glow on the neck and upper back",
+              "Head-lift angle indicator"
+            ],
+            "style_and_loop_rules": "Warm flat-vector illustration with soft 2.5D shading; calming pastel palette (cream #FFF4E8, peach #F4A98A, honey #F2CF8C, rose #E8A0A8, sage #A9C4A2, cocoa line-work #6B4E45); ease-in-out curves on every movement; no sudden flashes, strobing, fast cuts or jarring motion; the final frame matches the first for a seamless loop. Movements are slow and smooth; the baby's head always lowers gently, never drops."
+          },
+          "app_animation_key": "tummy"
+        },
+        {
+          "exercise_id": "w07_180_degree_tracking",
+          "step_order": 2,
+          "title": "Full 180° Tracking",
+          "domain": "sensory_vision",
+          "duration_minutes": 4,
+          "materials_needed": [
+            "Bright toy or your face"
+          ],
+          "step_by_step_instructions": [
+            "Lay your baby on their back with their head at the centre.",
+            "Hold the toy about 30 cm above their face until they focus.",
+            "Move it slowly all the way to one side, until it's level with their ear, so they turn their head fully.",
+            "Bring it slowly back across to the other side.",
+            "Do 2–3 full passes, then stop."
+          ],
+          "purpose_and_benefits": "Full 180° tracking requires smooth pursuit eye movements combined with full head rotation, plus crossing the visual midline. This strengthens visual-motor coordination, neck mobility on both sides and the integration of both halves of the visual field.",
+          "why_important_this_week": "In Week 7 many babies can follow a slowly moving object from side to side across the midline. Practising the full arc now consolidates a key 2-month visual milestone and supports even head turning, which also helps prevent flat spots.",
+          "what_to_watch_for": "Good signs: smooth following, full head turns in both directions. If your baby always turns their head to one side or struggles to turn the other way, mention it to your pediatrician.",
+          "animation_spec": {
+            "scene_setup": "Top-down view of a baby on their back; a semicircle path above the head; the toy travels the full 180°.",
+            "keyframe_sequence": [
+              {
+                "time": "0–3s",
+                "action": "Toy above the face; baby focuses."
+              },
+              {
+                "time": "3–7s",
+                "action": "Toy moves to the far left; baby's head turns fully to the left."
+              },
+              {
+                "time": "7–12s",
+                "action": "Toy sweeps across the full semicircle to the right; the head follows smoothly."
+              },
+              {
+                "time": "12–15s",
+                "action": "Toy returns to the top; the head returns to centre; the frame resets."
+              }
+            ],
+            "visual_cues_and_overlays": [
+              "Semicircular dashed path labelled '180°'",
+              "Head-rotation arrow",
+              "Midline marker"
+            ],
+            "style_and_loop_rules": "Warm flat-vector illustration with soft 2.5D shading; calming pastel palette (cream #FFF4E8, peach #F4A98A, honey #F2CF8C, rose #E8A0A8, sage #A9C4A2, cocoa line-work #6B4E45); ease-in-out curves on every movement; no sudden flashes, strobing, fast cuts or jarring motion; the final frame matches the first for a seamless loop. Toy speed is constant (about 4 seconds per half-arc); the loop ends at the top."
+          },
+          "app_animation_key": "tracking"
+        },
+        {
+          "exercise_id": "w07_face_to_face_singing",
+          "step_order": 3,
+          "title": "Face-to-Face Singing",
+          "domain": "social_emotional",
+          "duration_minutes": 4,
+          "materials_needed": [
+            "None"
+          ],
+          "step_by_step_instructions": [
+            "Sit with your baby on your lap, facing you, supported against your bent knees.",
+            "Sing a short song slowly with big facial expressions.",
+            "Pause at a predictable spot, such as before the last word, and wait with an expectant smile.",
+            "Finish the line with a gentle tickle or touch.",
+            "Repeat 2–3 times."
+          ],
+          "purpose_and_benefits": "Singing with pauses builds anticipation, an early form of prediction and memory. Face-to-face engagement strengthens joint attention and emotional attunement, and the rhythm and melody support language processing.",
+          "why_important_this_week": "In Week 7 your baby is smiling and watching faces more intently. Predictable song games now let them start to anticipate events, which supports the social games and laughter that typically emerge around Weeks 12–16.",
+          "what_to_watch_for": "Good signs: widening eyes before the pause ends, smiles, wriggling with excitement. If they seem overwhelmed, sing more softly and skip the tickle.",
+          "animation_spec": {
+            "scene_setup": "Front view of a parent seated with knees bent and the baby reclined against the thighs facing the parent; music notes float between them.",
+            "keyframe_sequence": [
+              {
+                "time": "0–3s",
+                "action": "Parent begins singing; notes float up."
+              },
+              {
+                "time": "3–7s",
+                "action": "Parent pauses with an expectant face; the baby's eyes widen."
+              },
+              {
+                "time": "7–12s",
+                "action": "Parent finishes the line with a gentle tummy touch; baby smiles."
+              },
+              {
+                "time": "12–15s",
+                "action": "Both relax; the frame resets."
+              }
+            ],
+            "visual_cues_and_overlays": [
+              "Floating notes",
+              "Anticipation 'pause' icon",
+              "Small heart when the baby smiles"
+            ],
+            "style_and_loop_rules": "Warm flat-vector illustration with soft 2.5D shading; calming pastel palette (cream #FFF4E8, peach #F4A98A, honey #F2CF8C, rose #E8A0A8, sage #A9C4A2, cocoa line-work #6B4E45); ease-in-out curves on every movement; no sudden flashes, strobing, fast cuts or jarring motion; the final frame matches the first for a seamless loop. Notes fade before reset; the tickle is a soft touch, not a sudden movement."
+          },
+          "app_animation_key": "song"
+        }
+      ]
+    },
+    {
+      "week_number": 8,
+      "week_title": "Week 8: Social Smiles & Steady Head Lifting",
+      "developmental_stage_summary": "Around two months, most babies smile at familiar faces, coo, and can lift their head to about 45° during tummy time. They are beginning to look at their hands and may bring them to their mouth. Many families notice a period of extra fussiness around now, which is a common and temporary phase.",
+      "why_this_week_matters": "Two months is a key consolidation point. Strengthening head lifts now prepares for forearm propping, practising sound localisation sharpens listening, and responsive smile exchanges establish social engagement as a two-way experience.",
+      "exercises": [
+        {
+          "exercise_id": "w08_head_lift_mirror",
+          "step_order": 1,
+          "title": "Tummy Time with a Mirror",
+          "domain": "motor",
+          "duration_minutes": 5,
+          "materials_needed": [
+            "Unbreakable baby mirror",
+            "Play mat",
+            "Rolled towel (optional)"
+          ],
+          "step_by_step_instructions": [
+            "Stand an unbreakable mirror upright on the mat in front of your baby.",
+            "Place them on their tummy with forearms under the shoulders, facing the mirror.",
+            "Tap the mirror and point: 'Who's that?'",
+            "Lie beside them so they can see both of you in the mirror.",
+            "Aim for up to 5 minutes in total, with rests."
+          ],
+          "purpose_and_benefits": "The mirror provides a captivating moving face, which motivates longer and higher head lifts. This builds strength and endurance in the neck and upper back and starts active forearm weight-bearing for shoulder stability.",
+          "why_important_this_week": "In Week 8 your baby can typically hold their head up to about 45° during tummy time. A mirror adds motivation at exactly the moment they're strong enough to enjoy the view, building toward steady 90° propping by Weeks 12–16.",
+          "what_to_watch_for": "Good signs: holding the head up, looking at the mirror, smiling at their reflection. Use only a mirror designed for babies. Awake and supervised only.",
+          "animation_spec": {
+            "scene_setup": "Floor-level side view of a baby on their tummy in front of a small unbreakable mirror; the baby's reflection smiles back.",
+            "keyframe_sequence": [
+              {
+                "time": "0–3s",
+                "action": "Mirror stands on the mat; baby lies on the tummy facing it."
+              },
+              {
+                "time": "3–7s",
+                "action": "Parent taps the mirror; baby lifts the head to about 45° and sees their reflection."
+              },
+              {
+                "time": "7–12s",
+                "action": "Baby holds the lift and smiles; the reflection smiles back."
+              },
+              {
+                "time": "12–15s",
+                "action": "Head lowers gently; the frame resets."
+              }
+            ],
+            "visual_cues_and_overlays": [
+              "Angle gauge reaching 45°",
+              "Sparkle on the mirror",
+              "Glow on the neck and shoulders"
+            ],
+            "style_and_loop_rules": "Warm flat-vector illustration with soft 2.5D shading; calming pastel palette (cream #FFF4E8, peach #F4A98A, honey #F2CF8C, rose #E8A0A8, sage #A9C4A2, cocoa line-work #6B4E45); ease-in-out curves on every movement; no sudden flashes, strobing, fast cuts or jarring motion; the final frame matches the first for a seamless loop. The reflection animates in sync with the baby; the lift lasts 4 seconds with smooth easing."
+          },
+          "app_animation_key": "mirror"
+        },
+        {
+          "exercise_id": "w08_sound_localization_sides",
+          "step_order": 2,
+          "title": "Left, Right, Where's the Sound?",
+          "domain": "language_hearing",
+          "duration_minutes": 3,
+          "materials_needed": [
+            "Soft rattle",
+            "Crinkly fabric or small bell"
+          ],
+          "step_by_step_instructions": [
+            "Sit your baby supported in your lap or lay them on their back.",
+            "Make a soft sound with the rattle on one side, out of sight, at ear level.",
+            "Wait for them to turn; then show the rattle and smile.",
+            "Switch to the other side with a different sound (crinkle or bell).",
+            "Do 2–3 rounds per side."
+          ],
+          "purpose_and_benefits": "Alternating sides and sound types sharpens auditory discrimination (telling sounds apart) and localisation, and strengthens the link between hearing and coordinated head and eye movement.",
+          "why_important_this_week": "In Week 8 head control is good enough for deliberate turning toward sounds. Varied sounds now refine listening skills at a time when your baby is also beginning to pay attention to differences between speech sounds.",
+          "what_to_watch_for": "Good signs: quicker turning, looking for the source, smiling when it appears. If your baby rarely responds to sounds, talk to your pediatrician about a hearing check.",
+          "animation_spec": {
+            "scene_setup": "Top-down view of a baby in a reclined seat; sounds come from alternate sides, shown with colour-coded sound arcs.",
+            "keyframe_sequence": [
+              {
+                "time": "0–3s",
+                "action": "Rattle sound appears on the left (peach arcs); baby stills."
+              },
+              {
+                "time": "3–7s",
+                "action": "Baby turns the head left; rattle appears; parent smiles."
+              },
+              {
+                "time": "7–12s",
+                "action": "Crinkle sound appears on the right (sage arcs); baby turns right."
+              },
+              {
+                "time": "12–15s",
+                "action": "Baby faces centre; the frame resets."
+              }
+            ],
+            "visual_cues_and_overlays": [
+              "Colour-coded sound arcs for each sound",
+              "Left and right turn arrows",
+              "Tip 'Ear level, out of sight'"
+            ],
+            "style_and_loop_rules": "Warm flat-vector illustration with soft 2.5D shading; calming pastel palette (cream #FFF4E8, peach #F4A98A, honey #F2CF8C, rose #E8A0A8, sage #A9C4A2, cocoa line-work #6B4E45); ease-in-out curves on every movement; no sudden flashes, strobing, fast cuts or jarring motion; the final frame matches the first for a seamless loop. Arcs expand and fade gently; head turns are smooth."
+          },
+          "app_animation_key": "sound"
+        },
+        {
+          "exercise_id": "w08_smile_conversation",
+          "step_order": 3,
+          "title": "Smile Conversation",
+          "domain": "social_emotional",
+          "duration_minutes": 4,
+          "materials_needed": [
+            "None"
+          ],
+          "step_by_step_instructions": [
+            "Hold your baby face-to-face when they're happy and alert.",
+            "Smile and talk softly about something simple: 'Look at you, you're smiling!'",
+            "When they smile, smile back and match their energy. When they look away, pause and wait.",
+            "Let them lead: respond to their smiles, coos and looks."
+          ],
+          "purpose_and_benefits": "Responding to your baby's social signals (smiles, looks, sounds), and pausing when they look away, teaches emotional attunement and self-regulation. These exchanges build neural pathways for social communication, trust and emotional resilience.",
+          "why_important_this_week": "In Week 8 social smiles are usually well established. Letting your baby lead now strengthens their sense that they can start and end interactions, an important foundation for confidence and communication.",
+          "what_to_watch_for": "Good signs: repeated smiles, coos, wriggles of delight. Looking away is a healthy break; wait for them to come back to you. If your baby isn't smiling at people by around 2–3 months, mention it at your next check-up.",
+          "animation_spec": {
+            "scene_setup": "Close-up of parent and baby faces with alternating smiles; small hearts appear and fade between them.",
+            "keyframe_sequence": [
+              {
+                "time": "0–3s",
+                "action": "Baby smiles first; a small heart appears."
+              },
+              {
+                "time": "3–7s",
+                "action": "Parent smiles back warmly; the heart grows."
+              },
+              {
+                "time": "7–12s",
+                "action": "Baby looks away briefly; the parent waits calmly with a soft face."
+              },
+              {
+                "time": "12–15s",
+                "action": "Baby looks back and smiles again; the frame resets."
+              }
+            ],
+            "visual_cues_and_overlays": [
+              "Hearts between the faces",
+              "Label 'Let baby lead'",
+              "Soft wait indicator during the look-away"
+            ],
+            "style_and_loop_rules": "Warm flat-vector illustration with soft 2.5D shading; calming pastel palette (cream #FFF4E8, peach #F4A98A, honey #F2CF8C, rose #E8A0A8, sage #A9C4A2, cocoa line-work #6B4E45); ease-in-out curves on every movement; no sudden flashes, strobing, fast cuts or jarring motion; the final frame matches the first for a seamless loop. Expressions transition gently; hearts fade fully before the loop."
+          },
+          "app_animation_key": "smile"
+        }
+      ]
+    },
+    {
+      "week_number": 9,
+      "week_title": "Week 9: Forearm Props & First Swipes",
+      "developmental_stage_summary": "Your baby's head control is strengthening quickly, and many babies can now push up onto their forearms briefly during tummy time. Arm movements are becoming less reflexive, and swipes at nearby objects begin, still imprecise but increasingly deliberate.",
+      "why_this_week_matters": "Forearm propping is the first true weight-bearing position and the platform for pushing up, pivoting and crawling. Swiping at toys is the beginning of eye–hand coordination, and open-hand touch helps the hands move from reflexive fists to exploring tools.",
+      "exercises": [
+        {
+          "exercise_id": "w09_forearm_prop",
+          "step_order": 1,
+          "title": "Forearm Prop Practice",
+          "domain": "motor",
+          "duration_minutes": 5,
+          "materials_needed": [
+            "Play mat",
+            "Rolled towel (optional)",
+            "Toy"
+          ],
+          "step_by_step_instructions": [
+            "Place your baby on their tummy and position their elbows directly under or slightly in front of their shoulders.",
+            "Place a toy just above eye level in front of them to encourage looking up.",
+            "If their elbows slide back, gently bring them forward again.",
+            "Encourage 30–60 seconds of propping at a time, resting between tries.",
+            "Total tummy time today can be built up toward 15–30 minutes across the day, in short sessions."
+          ],
+          "purpose_and_benefits": "With elbows under the shoulders, your baby bears weight through the forearms, activating the muscles that stabilise the shoulder blades and upper back. Lifting the chest also engages the back extensors. This stability is essential for reaching while on the tummy, pushing up on straight arms and, later, crawling.",
+          "why_important_this_week": "In Week 9 neck strength is usually enough to keep the head up, so the challenge shifts to the shoulders. Starting forearm propping now, while your baby is motivated by toys, prepares for straight-arm push-ups around Weeks 17–20.",
+          "what_to_watch_for": "Good signs: elbows staying under the shoulders, chest lifting slightly, head steady. Enough: face dropping, arms collapsing, fussing. Awake and supervised only.",
+          "animation_spec": {
+            "scene_setup": "Floor-level side view of a baby on a cream mat propped on the forearms with elbows under the shoulders; a toy just above eye level.",
+            "keyframe_sequence": [
+              {
+                "time": "0–3s",
+                "action": "Parent gently positions the elbows under the shoulders."
+              },
+              {
+                "time": "3–7s",
+                "action": "Baby pushes through the forearms, lifting the head and upper chest."
+              },
+              {
+                "time": "7–12s",
+                "action": "Baby holds the prop and looks up at the toy."
+              },
+              {
+                "time": "12–15s",
+                "action": "Baby lowers slowly to rest; the frame resets."
+              }
+            ],
+            "visual_cues_and_overlays": [
+              "Vertical alignment line from the shoulder to the elbow",
+              "Glow on the shoulder blades and upper back",
+              "Timer chip '30–60 s holds'"
+            ],
+            "style_and_loop_rules": "Warm flat-vector illustration with soft 2.5D shading; calming pastel palette (cream #FFF4E8, peach #F4A98A, honey #F2CF8C, rose #E8A0A8, sage #A9C4A2, cocoa line-work #6B4E45); ease-in-out curves on every movement; no sudden flashes, strobing, fast cuts or jarring motion; the final frame matches the first for a seamless loop. The push-up phase is slow (2 seconds) and the hold steady; no bouncing."
+          },
+          "app_animation_key": "tummy"
+        },
+        {
+          "exercise_id": "w09_batting_hanging_toy",
+          "step_order": 2,
+          "title": "Batting at a Hanging Toy",
+          "domain": "sensory_vision",
+          "duration_minutes": 5,
+          "materials_needed": [
+            "Baby play gym or a soft toy hung securely from a sturdy frame",
+            "Play mat"
+          ],
+          "step_by_step_instructions": [
+            "Lay your baby on their back under the play gym with toys hanging within reach of their hands, about 20–25 cm above the chest.",
+            "Gently tap a toy so it swings and catches their attention.",
+            "Wait and watch as they move their arms. Any contact counts.",
+            "Move the toy slightly closer if they're not reaching it.",
+            "Stay with them; never leave them alone under a gym with strings or ribbons."
+          ],
+          "purpose_and_benefits": "Batting connects what the eyes see with what the arms do (visual–motor integration). Every accidental hit teaches cause and effect, and repeated swipes gradually refine arm control, shoulder stability and depth perception, which are the building blocks of reaching and grasping.",
+          "why_important_this_week": "In Week 9 your baby's arms are moving more freely as early reflexes fade, and vision is sharp enough to judge nearby targets. Batting practice now leads to intentional reaching and grasping around Weeks 14–20.",
+          "what_to_watch_for": "Good signs: arm movements toward the toy, kicking with excitement, watching the toy swing. Make sure toys are securely attached, with no long strings or small parts.",
+          "animation_spec": {
+            "scene_setup": "Top-down 45-degree view of a baby on their back under a wooden play gym with a soft pastel star toy hanging above the chest.",
+            "keyframe_sequence": [
+              {
+                "time": "0–3s",
+                "action": "Toy swings gently; baby's eyes find it."
+              },
+              {
+                "time": "3–7s",
+                "action": "Baby's arms wave; one hand moves upward."
+              },
+              {
+                "time": "7–12s",
+                "action": "Hand bats the toy; it swings; baby's face brightens and legs kick."
+              },
+              {
+                "time": "12–15s",
+                "action": "Toy settles; arms relax; the frame resets."
+              }
+            ],
+            "visual_cues_and_overlays": [
+              "Swing arc for the toy",
+              "Dashed arrow from hand to toy",
+              "Distance label '20–25 cm above chest'"
+            ],
+            "style_and_loop_rules": "Warm flat-vector illustration with soft 2.5D shading; calming pastel palette (cream #FFF4E8, peach #F4A98A, honey #F2CF8C, rose #E8A0A8, sage #A9C4A2, cocoa line-work #6B4E45); ease-in-out curves on every movement; no sudden flashes, strobing, fast cuts or jarring motion; the final frame matches the first for a seamless loop. The toy swing is pendulum-smooth and slows naturally to rest at the loop point."
+          },
+          "app_animation_key": "touch"
+        },
+        {
+          "exercise_id": "w09_texture_open_hand",
+          "step_order": 3,
+          "title": "Open-Hand Texture Basket",
+          "domain": "sensory_vision",
+          "duration_minutes": 3,
+          "materials_needed": [
+            "3 clean, safe textures: soft fleece, smooth satin, a bumpy silicone teether"
+          ],
+          "step_by_step_instructions": [
+            "Hold your baby semi-reclined in your lap.",
+            "Open their hand by stroking the back of it, then place one texture flat in their palm.",
+            "Gently move their fingers over the surface and name it: 'soft', 'smooth', 'bumpy'.",
+            "Offer each texture to both hands.",
+            "Remove all items afterwards and keep them out of the cot."
+          ],
+          "purpose_and_benefits": "Placing textures in an open hand trains tactile discrimination and the sensory–motor loop between touch receptors and finger muscles. It encourages the hand to stay open, which is needed for later voluntary grasping and releasing, and pairing touch with words introduces early vocabulary.",
+          "why_important_this_week": "In Week 9 the grasp reflex is fading, so hands open more readily. Rich, varied touch now helps your baby discover their hands as tools just before purposeful grasping begins.",
+          "what_to_watch_for": "Good signs: fingers moving over the texture, grasping, bringing the hand toward the mouth. Ensure items are clean, too large to swallow and free of loose threads.",
+          "animation_spec": {
+            "scene_setup": "Close-up of a baby's open palm in the parent's hand; three pastel fabric swatches nearby; one rests in the palm.",
+            "keyframe_sequence": [
+              {
+                "time": "0–3s",
+                "action": "Parent strokes the back of the hand; fingers open."
+              },
+              {
+                "time": "3–7s",
+                "action": "Fleece swatch placed in the palm; fingers curl around it."
+              },
+              {
+                "time": "7–12s",
+                "action": "Swatch swapped for satin, then the bumpy teether; labels appear."
+              },
+              {
+                "time": "12–15s",
+                "action": "Hand relaxes; swatches move aside; the frame resets."
+              }
+            ],
+            "visual_cues_and_overlays": [
+              "Texture labels 'soft', 'smooth', 'bumpy'",
+              "Ripple rings on contact",
+              "Glow on the fingertips"
+            ],
+            "style_and_loop_rules": "Warm flat-vector illustration with soft 2.5D shading; calming pastel palette (cream #FFF4E8, peach #F4A98A, honey #F2CF8C, rose #E8A0A8, sage #A9C4A2, cocoa line-work #6B4E45); ease-in-out curves on every movement; no sudden flashes, strobing, fast cuts or jarring motion; the final frame matches the first for a seamless loop. Swaps are soft cross-fades; fingers move slowly and naturally."
+          },
+          "app_animation_key": "touch"
+        }
+      ]
+    },
+    {
+      "week_number": 10,
+      "week_title": "Week 10: Upright Looking & Mirror Faces",
+      "developmental_stage_summary": "Your baby's head is much steadier when held upright, and they're increasingly interested in looking around the room. Interest in faces is very strong, including their own reflection, and cooing is becoming more varied.",
+      "why_this_week_matters": "Supported upright time strengthens the trunk and neck in a new position and gives a new visual perspective. Mirror play builds social engagement and early self-awareness, and rhythmic songs with movement link sound, body and pattern.",
+      "exercises": [
+        {
+          "exercise_id": "w10_upright_look_around",
+          "step_order": 1,
+          "title": "Supported Upright Look-Around",
+          "domain": "motor",
+          "duration_minutes": 4,
+          "materials_needed": [
+            "None"
+          ],
+          "step_by_step_instructions": [
+            "Hold your baby upright facing outward, one arm under their bottom and the other across their chest.",
+            "Walk slowly around the room, pausing at interesting things such as a window, a plant or a picture.",
+            "Name what they're looking at.",
+            "Allow them to hold their head up on their own; support the head if it wobbles.",
+            "Stop after 3–4 minutes or if they tire."
+          ],
+          "purpose_and_benefits": "Holding the head steady while the body moves trains the neck and upper trunk muscles in an upright position and challenges the vestibular (balance) system. Looking at varied distances also exercises visual focus, and naming objects adds early language exposure.",
+          "why_important_this_week": "In Week 10 head control in upright positions is improving rapidly. Short supported upright time now complements tummy time and prepares for steady head control during supported sitting from Weeks 13–20.",
+          "what_to_watch_for": "Good signs: head held steady, eyes scanning, calm interest. Support the head if it bobs or drops; keep movements slow.",
+          "animation_spec": {
+            "scene_setup": "Side view of a parent walking slowly while holding a baby upright facing outward; a softly illustrated living room with a window and plant.",
+            "keyframe_sequence": [
+              {
+                "time": "0–3s",
+                "action": "Parent lifts the baby into an outward-facing hold."
+              },
+              {
+                "time": "3–7s",
+                "action": "Parent walks slowly toward the window; baby's head turns to look."
+              },
+              {
+                "time": "7–12s",
+                "action": "Pause at the plant; a label appears; baby holds the head steady."
+              },
+              {
+                "time": "12–15s",
+                "action": "Parent turns gently back; the frame resets."
+              }
+            ],
+            "visual_cues_and_overlays": [
+              "Dotted gaze line from the baby's eyes to objects",
+              "Head-steady indicator",
+              "Object labels 'window', 'plant'"
+            ],
+            "style_and_loop_rules": "Warm flat-vector illustration with soft 2.5D shading; calming pastel palette (cream #FFF4E8, peach #F4A98A, honey #F2CF8C, rose #E8A0A8, sage #A9C4A2, cocoa line-work #6B4E45); ease-in-out curves on every movement; no sudden flashes, strobing, fast cuts or jarring motion; the final frame matches the first for a seamless loop. Walking pace is slow; the camera pans gently with no fast movement."
+          },
+          "app_animation_key": "tracking"
+        },
+        {
+          "exercise_id": "w10_mirror_face_play",
+          "step_order": 2,
+          "title": "Mirror Face Play",
+          "domain": "social_emotional",
+          "duration_minutes": 4,
+          "materials_needed": [
+            "Unbreakable baby mirror or a wall mirror"
+          ],
+          "step_by_step_instructions": [
+            "Sit with your baby in your lap in front of a mirror, so both your faces are visible.",
+            "Point to their reflection: 'There's [name]!' Then point to yours: 'There's Mummy/Daddy!'",
+            "Make slow expressions (smile, surprise) and watch them in the mirror together.",
+            "Gently touch their nose, then point to the nose in the mirror."
+          ],
+          "purpose_and_benefits": "Mirror play combines face processing, social smiling and early body mapping. Watching faces move in sync with their own body lays groundwork for self-recognition (which develops much later), and shared attention on the mirror builds joint attention.",
+          "why_important_this_week": "In Week 10 your baby loves faces and is very responsive to expressions. Mirrors give them a new, endlessly moving face to study, which strengthens social engagement during a period of rapid social development.",
+          "what_to_watch_for": "Good signs: smiles at the reflection, intent staring, coos. Keep mirror play short and fun; if they turn away, give them a break.",
+          "animation_spec": {
+            "scene_setup": "Front view of a parent with a baby on the lap in front of a large mirror with a rounded frame; reflections visible.",
+            "keyframe_sequence": [
+              {
+                "time": "0–3s",
+                "action": "Parent and baby appear in the mirror; parent points at the baby's reflection."
+              },
+              {
+                "time": "3–7s",
+                "action": "Parent makes a surprised face; the reflection does the same; baby watches."
+              },
+              {
+                "time": "7–12s",
+                "action": "Parent touches the baby's nose; a highlight appears on the reflection's nose."
+              },
+              {
+                "time": "12–15s",
+                "action": "Baby smiles at their reflection; the frame resets."
+              }
+            ],
+            "visual_cues_and_overlays": [
+              "Pointing finger highlights",
+              "Sparkle on the mirror surface",
+              "Matching highlight on nose and reflection"
+            ],
+            "style_and_loop_rules": "Warm flat-vector illustration with soft 2.5D shading; calming pastel palette (cream #FFF4E8, peach #F4A98A, honey #F2CF8C, rose #E8A0A8, sage #A9C4A2, cocoa line-work #6B4E45); ease-in-out curves on every movement; no sudden flashes, strobing, fast cuts or jarring motion; the final frame matches the first for a seamless loop. Reflections are perfectly mirrored and synchronised; the loop resets on a neutral pose."
+          },
+          "app_animation_key": "mirror"
+        },
+        {
+          "exercise_id": "w10_foot_tap_rhythm_song",
+          "step_order": 3,
+          "title": "Foot-Tap Rhythm Song",
+          "domain": "language_hearing",
+          "duration_minutes": 4,
+          "materials_needed": [
+            "None"
+          ],
+          "step_by_step_instructions": [
+            "Lay your baby on their back facing you.",
+            "Sing a simple rhythmic rhyme slowly.",
+            "Gently tap the soles of their feet together, or pat each foot, on the beat.",
+            "Slow down and pause before the last line, then finish with a gentle foot squeeze.",
+            "Repeat once or twice."
+          ],
+          "purpose_and_benefits": "Pairing rhythm with touch helps the brain detect the beat and structure of language, an important pre-reading and speech skill. Feeling the beat on their feet also builds body awareness of the lower limbs, and anticipating the pause supports early memory.",
+          "why_important_this_week": "In Week 10 your baby is starting to anticipate repeated patterns and is becoming more aware of their legs and feet. Rhythm games now support both listening skills and the foot discovery that peaks around Weeks 21–24.",
+          "what_to_watch_for": "Good signs: kicking with excitement, smiling at the pause, watching your face. If they pull their feet away, switch to clapping your own hands to the beat.",
+          "animation_spec": {
+            "scene_setup": "Top-down 45-degree view of a baby on their back; the parent's hands gently tap the baby's soles together; music notes pulse in rhythm.",
+            "keyframe_sequence": [
+              {
+                "time": "0–3s",
+                "action": "Parent begins the rhyme; notes appear on the beat."
+              },
+              {
+                "time": "3–7s",
+                "action": "Soles tap together gently with each beat."
+              },
+              {
+                "time": "7–12s",
+                "action": "Parent pauses before the last line; baby's legs wiggle in anticipation."
+              },
+              {
+                "time": "12–15s",
+                "action": "Gentle foot squeeze finishes the line; the frame resets."
+              }
+            ],
+            "visual_cues_and_overlays": [
+              "Beat dots pulsing in time",
+              "Soft glow on the soles",
+              "Pause icon before the final line"
+            ],
+            "style_and_loop_rules": "Warm flat-vector illustration with soft 2.5D shading; calming pastel palette (cream #FFF4E8, peach #F4A98A, honey #F2CF8C, rose #E8A0A8, sage #A9C4A2, cocoa line-work #6B4E45); ease-in-out curves on every movement; no sudden flashes, strobing, fast cuts or jarring motion; the final frame matches the first for a seamless loop. Tempo is slow (about 60 beats per minute); taps are gentle with easing."
+          },
+          "app_animation_key": "song"
+        }
+      ]
+    },
+    {
+      "week_number": 11,
+      "week_title": "Week 11: Reaching in Tummy Time & Pitch Play",
+      "developmental_stage_summary": "Your baby is becoming more interactive: smiling readily, cooing in longer strings, and beginning to explore the range of their own voice. In tummy time, many babies can shift weight slightly while propped on the forearms.",
+      "why_this_week_matters": "Shifting weight onto one arm so the other can reach is the next step in tummy time. Exploring textures with the whole hand builds tactile skill, and playing with high and low sounds develops vocal control and the musical patterns of speech.",
+      "exercises": [
+        {
+          "exercise_id": "w11_tummy_reach_shift",
+          "step_order": 1,
+          "title": "Tummy-Time Weight Shift & Reach",
+          "domain": "motor",
+          "duration_minutes": 5,
+          "materials_needed": [
+            "Play mat",
+            "Toy"
+          ],
+          "step_by_step_instructions": [
+            "Place your baby in forearm-prop tummy time.",
+            "Hold a toy slightly to one side, just within reach.",
+            "Wait as they shift weight onto one forearm and try to reach with the other hand.",
+            "Let them touch or bat the toy, then offer it on the other side.",
+            "Keep the session to about 5 minutes with breaks."
+          ],
+          "purpose_and_benefits": "Shifting weight to one side while keeping the head up builds dynamic shoulder stability and trunk control. The free arm practises reaching in a weight-bearing position, the exact combination used later for pivoting, crawling and pulling to stand.",
+          "why_important_this_week": "In Week 11 forearm propping is more stable, so your baby can begin to take weight off one arm. Encouraging reach-and-shift now prepares for pivoting in a circle and reaching across the midline in Weeks 17–28.",
+          "what_to_watch_for": "Good signs: weight moving onto one forearm, a hand lifting toward the toy, head staying up. Keep the toy within reach so they experience success. Awake and supervised only.",
+          "animation_spec": {
+            "scene_setup": "Floor-level front three-quarter view of a baby propped on the forearms; a toy held to one side; the baby shifts and reaches.",
+            "keyframe_sequence": [
+              {
+                "time": "0–3s",
+                "action": "Baby props on both forearms; toy appears to the right."
+              },
+              {
+                "time": "3–7s",
+                "action": "Weight shifts onto the left forearm (left shoulder glows)."
+              },
+              {
+                "time": "7–12s",
+                "action": "Right hand lifts and touches the toy."
+              },
+              {
+                "time": "12–15s",
+                "action": "Hand returns; weight centres; the frame resets."
+              }
+            ],
+            "visual_cues_and_overlays": [
+              "Weight-shift arrow over the torso",
+              "Glow on the supporting shoulder",
+              "Dashed reach arrow"
+            ],
+            "style_and_loop_rules": "Warm flat-vector illustration with soft 2.5D shading; calming pastel palette (cream #FFF4E8, peach #F4A98A, honey #F2CF8C, rose #E8A0A8, sage #A9C4A2, cocoa line-work #6B4E45); ease-in-out curves on every movement; no sudden flashes, strobing, fast cuts or jarring motion; the final frame matches the first for a seamless loop. Weight shift is subtle and slow; the reach eases in and out."
+          },
+          "app_animation_key": "tummy"
+        },
+        {
+          "exercise_id": "w11_fabric_basket_explore",
+          "step_order": 2,
+          "title": "Fabric Basket Exploration",
+          "domain": "sensory_vision",
+          "duration_minutes": 4,
+          "materials_needed": [
+            "Small basket",
+            "3–4 clean fabric squares of different textures and colours (at least 30 cm wide)"
+          ],
+          "step_by_step_instructions": [
+            "Sit your baby supported in your lap or in a reclined position.",
+            "Hold up one fabric square at a time for them to look at.",
+            "Brush it over their open hands and let them grab and pull it.",
+            "Describe the colour and feel: 'Red and soft.'",
+            "Collect all the fabrics afterwards and keep them away from the cot."
+          ],
+          "purpose_and_benefits": "Grabbing and pulling soft fabric strengthens grip and wrist movements, while varied textures and colours develop tactile and visual discrimination. Pulling something toward themselves also introduces the idea of acting on objects.",
+          "why_important_this_week": "In Week 11 hands are opening more and your baby is starting to grab objects placed nearby. Large, soft fabrics are easy to grasp and safe to explore, giving early grasping practice before toys like rings and rattles in Weeks 13–16.",
+          "what_to_watch_for": "Good signs: grabbing, pulling, bringing fabric toward the mouth, focused attention. Supervise closely and never leave fabrics where they could cover the face during sleep.",
+          "animation_spec": {
+            "scene_setup": "Top-down view of a baby reclined on a cushion with a wicker basket of pastel fabrics; the baby's hand grabs a peach square.",
+            "keyframe_sequence": [
+              {
+                "time": "0–3s",
+                "action": "Parent lifts a peach fabric square from the basket."
+              },
+              {
+                "time": "3–7s",
+                "action": "Fabric brushes over the baby's hands; fingers grab it."
+              },
+              {
+                "time": "7–12s",
+                "action": "Baby pulls the fabric closer and looks at it; labels appear."
+              },
+              {
+                "time": "12–15s",
+                "action": "Parent folds the fabric back into the basket; the frame resets."
+              }
+            ],
+            "visual_cues_and_overlays": [
+              "Labels 'peach, soft'",
+              "Small grip highlight on the fingers",
+              "Safety tip 'Supervised play only'"
+            ],
+            "style_and_loop_rules": "Warm flat-vector illustration with soft 2.5D shading; calming pastel palette (cream #FFF4E8, peach #F4A98A, honey #F2CF8C, rose #E8A0A8, sage #A9C4A2, cocoa line-work #6B4E45); ease-in-out curves on every movement; no sudden flashes, strobing, fast cuts or jarring motion; the final frame matches the first for a seamless loop. Fabric motion is floaty and gentle; no fast pulls."
+          },
+          "app_animation_key": "touch"
+        },
+        {
+          "exercise_id": "w11_pitch_play",
+          "step_order": 3,
+          "title": "High and Low Pitch Play",
+          "domain": "language_hearing",
+          "duration_minutes": 4,
+          "materials_needed": [
+            "None"
+          ],
+          "step_by_step_instructions": [
+            "Hold your baby face-to-face.",
+            "Make a long sound that slides from low to high ('oooOOOH') and then high to low.",
+            "Pause and wait for them to respond with their own sound.",
+            "Copy any sound they make, and try sliding its pitch up or down."
+          ],
+          "purpose_and_benefits": "Varying pitch exaggerates the melody of speech, which helps babies separate words and recognise emotional tone. Imitating and varying sounds encourages vocal play, exercising the larynx, breath control and listening.",
+          "why_important_this_week": "In Week 11 your baby is experimenting with their voice and becoming more aware of how sounds change. Pitch play now supports the transition from simple coos to the varied vocal play and laughter of Weeks 12–16.",
+          "what_to_watch_for": "Good signs: watching your mouth, responding with sounds, smiles or squeals. If your baby makes very few sounds or doesn't seem to respond to voices, mention it to your pediatrician.",
+          "animation_spec": {
+            "scene_setup": "Side-profile view of a parent and baby face-to-face; a sound wave rises and falls between them in pastel gradients.",
+            "keyframe_sequence": [
+              {
+                "time": "0–3s",
+                "action": "Parent makes a rising 'ooOOH'; the wave climbs."
+              },
+              {
+                "time": "3–7s",
+                "action": "Parent's sound falls; the wave descends."
+              },
+              {
+                "time": "7–12s",
+                "action": "Pause; baby responds with a small rising sound (smaller wave)."
+              },
+              {
+                "time": "12–15s",
+                "action": "Parent echoes and smiles; the frame resets."
+              }
+            ],
+            "visual_cues_and_overlays": [
+              "Rising and falling sound-wave ribbon",
+              "Up and down pitch arrows",
+              "Pause indicator"
+            ],
+            "style_and_loop_rules": "Warm flat-vector illustration with soft 2.5D shading; calming pastel palette (cream #FFF4E8, peach #F4A98A, honey #F2CF8C, rose #E8A0A8, sage #A9C4A2, cocoa line-work #6B4E45); ease-in-out curves on every movement; no sudden flashes, strobing, fast cuts or jarring motion; the final frame matches the first for a seamless loop. Wave motion flows smoothly; no abrupt changes."
+          },
+          "app_animation_key": "coo"
+        }
+      ]
+    },
+    {
+      "week_number": 12,
+      "week_title": "Week 12: Steady Head Control, Two-Handed Batting & First Laughs",
+      "developmental_stage_summary": "Around three months, most babies can hold their head steady when supported upright and lift the head and chest in tummy time. Hands come together more often, toys are batted and grasped briefly, and the first laughs may appear.",
+      "why_this_week_matters": "Three months marks the end of the 'fourth trimester'. Consolidating head control, eye–hand coordination and playful social interaction now sets up rolling, reaching and two-handed play in the coming weeks.",
+      "exercises": [
+        {
+          "exercise_id": "w12_tummy_circle_toys",
+          "step_order": 1,
+          "title": "Tummy-Time Toy Circle",
+          "domain": "motor",
+          "duration_minutes": 6,
+          "materials_needed": [
+            "Play mat",
+            "3–4 toys"
+          ],
+          "step_by_step_instructions": [
+            "Place your baby on their tummy, propped on the forearms.",
+            "Arrange 3–4 toys in a semicircle in front of them at different angles.",
+            "Draw attention to one toy at a time by tapping or shaking it.",
+            "Let them turn their head and shift their weight to look at or reach for each toy.",
+            "Aim for about 5–6 minutes, with rests on their back as needed."
+          ],
+          "purpose_and_benefits": "Turning to different toys while propped builds strength and endurance in the neck, shoulders and back, and practises weight shifting in multiple directions. It also combines visual attention with body movement, which is essential for pivoting and rolling.",
+          "why_important_this_week": "In Week 12 your baby can typically hold their head steadily in tummy time. Adding direction changes now develops the rotation and weight-shifting control needed for rolling (from around Weeks 16–24) and pivoting (Weeks 25–28).",
+          "what_to_watch_for": "Good signs: head up for longer, turning to each toy, reaching. Awake and supervised only. If your baby still strongly prefers turning to one side or can't lift their head in tummy time by three months, ask your pediatrician.",
+          "animation_spec": {
+            "scene_setup": "Top-down view of a baby on their tummy on a mat with four pastel toys arranged in a semicircle; the parent's hand taps one toy at a time.",
+            "keyframe_sequence": [
+              {
+                "time": "0–3s",
+                "action": "Parent taps the left toy; baby turns the head left."
+              },
+              {
+                "time": "3–7s",
+                "action": "Parent taps the centre-right toy; baby turns and shifts weight."
+              },
+              {
+                "time": "7–12s",
+                "action": "Baby reaches toward the right toy with one hand."
+              },
+              {
+                "time": "12–15s",
+                "action": "Baby lowers to rest; toys stay in place; the frame resets."
+              }
+            ],
+            "visual_cues_and_overlays": [
+              "Semicircle guide showing the toy layout",
+              "Head-turn arrows",
+              "Weight-shift glow on the shoulders"
+            ],
+            "style_and_loop_rules": "Warm flat-vector illustration with soft 2.5D shading; calming pastel palette (cream #FFF4E8, peach #F4A98A, honey #F2CF8C, rose #E8A0A8, sage #A9C4A2, cocoa line-work #6B4E45); ease-in-out curves on every movement; no sudden flashes, strobing, fast cuts or jarring motion; the final frame matches the first for a seamless loop. Toy highlights pulse softly; body movements are slow and continuous."
+          },
+          "app_animation_key": "tummy"
+        },
+        {
+          "exercise_id": "w12_two_hand_bat_grasp",
+          "step_order": 2,
+          "title": "Two-Handed Batting & Grasp",
+          "domain": "sensory_vision",
+          "duration_minutes": 5,
+          "materials_needed": [
+            "Lightweight rattle or soft ring toy"
+          ],
+          "step_by_step_instructions": [
+            "Lay your baby on their back or sit them supported in a reclined position.",
+            "Hold a lightweight ring toy above their chest at the midline, within easy reach.",
+            "Wait for them to bat or reach with both hands.",
+            "If they grasp it, let them hold and explore it, including mouthing it, before gently taking it back.",
+            "Repeat a few times, sometimes offering it slightly to the left or right."
+          ],
+          "purpose_and_benefits": "Reaching with both hands at the midline uses bilateral coordination, eye–hand coordination and shoulder control. Brief grasping strengthens the hand muscles and turns reflexive gripping into intentional holding, and mouthing provides rich sensory information about objects.",
+          "why_important_this_week": "In Week 12 hands come together at the midline more often and batting is becoming more accurate. Offering toys at the midline now encourages the purposeful two-handed reaching and grasping typical of Weeks 13–20.",
+          "what_to_watch_for": "Good signs: both arms reaching, brief grasp, bringing the toy toward the mouth. Use toys that are clean, lightweight and too large to swallow.",
+          "animation_spec": {
+            "scene_setup": "Top-down 45-degree view of a baby on their back; the parent's hand holds a pastel ring toy at the midline; the baby's hands reach up together.",
+            "keyframe_sequence": [
+              {
+                "time": "0–3s",
+                "action": "Ring toy appears above the chest at the midline."
+              },
+              {
+                "time": "3–7s",
+                "action": "Both arms reach up; hands bat the ring."
+              },
+              {
+                "time": "7–12s",
+                "action": "Baby grasps the ring and brings it toward the mouth."
+              },
+              {
+                "time": "12–15s",
+                "action": "Parent gently takes the ring back; the frame resets."
+              }
+            ],
+            "visual_cues_and_overlays": [
+              "Midline dashed line",
+              "Dual reach arrows",
+              "Grasp glow on the hands"
+            ],
+            "style_and_loop_rules": "Warm flat-vector illustration with soft 2.5D shading; calming pastel palette (cream #FFF4E8, peach #F4A98A, honey #F2CF8C, rose #E8A0A8, sage #A9C4A2, cocoa line-work #6B4E45); ease-in-out curves on every movement; no sudden flashes, strobing, fast cuts or jarring motion; the final frame matches the first for a seamless loop. Reaching motion is slow and slightly wobbly to feel realistic; the loop resets with the toy above the chest."
+          },
+          "app_animation_key": "touch"
+        },
+        {
+          "exercise_id": "w12_peek_and_name_mirror",
+          "step_order": 3,
+          "title": "Mirror Peek-and-Name",
+          "domain": "social_emotional",
+          "duration_minutes": 4,
+          "materials_needed": [
+            "Unbreakable mirror",
+            "Soft cloth"
+          ],
+          "step_by_step_instructions": [
+            "Sit with your baby supported in front of the mirror.",
+            "Hold the cloth over the mirror briefly, then lift it: 'There's [name]!'",
+            "Smile and wait for a reaction; repeat slowly 3–4 times.",
+            "If they laugh, pause and laugh with them before the next round."
+          ],
+          "purpose_and_benefits": "This early hide-and-reveal game builds anticipation, attention and joy in shared play. Seeing their reflection reappear supports visual memory and introduces the idea that things can disappear and return, a precursor to object permanence.",
+          "why_important_this_week": "In Week 12 many babies are on the edge of their first laughs. Gentle surprise games with a predictable rhythm now help laughter emerge, and they prepare for peek-a-boo and hiding games in Weeks 25–32.",
+          "what_to_watch_for": "Good signs: wide eyes, smiles, giggles, kicking with excitement. Keep the reveal gentle and slow. If they startle, go slower and use a softer voice.",
+          "animation_spec": {
+            "scene_setup": "Front view of a parent and baby in front of a mirror; a soft cloth covers and uncovers the mirror.",
+            "keyframe_sequence": [
+              {
+                "time": "0–3s",
+                "action": "Cloth covers the mirror; baby looks curious."
+              },
+              {
+                "time": "3–7s",
+                "action": "Parent slowly lifts the cloth; the reflection appears."
+              },
+              {
+                "time": "7–12s",
+                "action": "Parent says the baby's name; baby smiles and laughs; sparkles appear."
+              },
+              {
+                "time": "12–15s",
+                "action": "Cloth slowly covers the mirror again; the frame resets."
+              }
+            ],
+            "visual_cues_and_overlays": [
+              "Reveal sparkle when the cloth lifts",
+              "Name label",
+              "Laughter wave icon"
+            ],
+            "style_and_loop_rules": "Warm flat-vector illustration with soft 2.5D shading; calming pastel palette (cream #FFF4E8, peach #F4A98A, honey #F2CF8C, rose #E8A0A8, sage #A9C4A2, cocoa line-work #6B4E45); ease-in-out curves on every movement; no sudden flashes, strobing, fast cuts or jarring motion; the final frame matches the first for a seamless loop. The cloth moves slowly (2 seconds); the reveal is gentle, not sudden."
+          },
+          "app_animation_key": "mirror"
+        }
+      ]
+    }
+  ]
+}
