@@ -46,7 +46,11 @@ fun ExerciseDetailScreen(
     val uri = LocalUriHandler.current
     val bounce = remember { Animatable(1f) }
     LaunchedEffect(done) {
-        if (done && !card.completed) { // celebrate only a fresh completion, not on opening a done card bounce.animateTo(1.06f, tween(140)); bounce.animateTo(1f, spring(dampingRatio = 0.4f)) }
+        // Celebrate only a fresh completion, not when opening an already-done card.
+        if (done && !card.completed) {
+            bounce.animateTo(1.06f, tween(140))
+            bounce.animateTo(1f, spring(dampingRatio = 0.4f))
+        }
     }
 
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(20.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
