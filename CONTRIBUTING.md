@@ -39,4 +39,5 @@ Graphify ingests `docs/` as well as code, so the contract graph also becomes par
   - Age, adjusted age and active week: `backend/app/domain/age.py`, mirrored for offline display only in `kmp-app/.../domain/AgeCalculator.kt`. The server value always wins.
   - Daily plan selection: `backend/app/domain/plan.py`
   - Premium gating: `backend/app/domain/access.py`
+- **Demo mode** (`kmp-app/.../data/mock/`) is a test double of the backend that runs on the phone. Its content is generated from the backend seed (`python tools/mock/gen_mock_content.py`, checked in CI). When a response shape changes, update `MockApiService.kt` in the same change. Never put product logic there that the backend doesn't have.
 - Evolve the API by adding: new optional fields or new endpoints. Never remove or retype a field the clients use. Check the graph before you edit.

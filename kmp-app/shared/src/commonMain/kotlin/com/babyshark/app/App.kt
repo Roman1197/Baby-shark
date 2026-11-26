@@ -3,6 +3,9 @@ package com.babyshark.app
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.statusBarsPadding
+import androidx.compose.ui.unit.dp
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.Person
@@ -93,7 +96,7 @@ fun App(graph: AppGraph) {
                             if (isDetail) TopAppBar(
                                 title = { Text(if (route is Route.Week) "Week ${route.number}" else "Activity") },
                                 navigationIcon = { IconButton(onClick = ::pop) { Icon(Icons.AutoMirrored.Filled.ArrowBack, "Back") } },
-                            )
+                            ) else if (graph.isDemo) DemoBanner()
                         },
                         bottomBar = {
                             if (!isDetail) NavigationBar {
@@ -134,5 +137,17 @@ fun App(graph: AppGraph) {
                 }
             }
         }
+    }
+}
+
+/** Shown in demo builds (API_BASE_URL = "mock"), so testers know data lives only on this phone. */
+@Composable
+private fun DemoBanner() {
+    Surface(color = MaterialTheme.colorScheme.secondaryContainer, modifier = Modifier.fillMaxWidth()) {
+        Text(
+            "Demo mode: no server. Data stays on this phone.",
+            style = MaterialTheme.typography.labelMedium,
+            modifier = Modifier.statusBarsPadding().padding(horizontal = 16.dp, vertical = 6.dp),
+        )
     }
 }

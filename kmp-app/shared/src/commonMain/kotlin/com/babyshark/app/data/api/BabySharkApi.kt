@@ -44,7 +44,7 @@ val AppJson = Json {
     encodeDefaults = true
 }
 
-class BabySharkApi(baseUrl: String, engineClient: HttpClient, private val tokens: TokenStore) {
+class BabySharkApi(baseUrl: String, engineClient: HttpClient, private val tokens: TokenStore) : ApiService {
 
     private val client = engineClient.config {
         install(ContentNegotiation) { json(AppJson) }
@@ -127,36 +127,36 @@ class BabySharkApi(baseUrl: String, engineClient: HttpClient, private val tokens
     }.getOrNull()
 
     // ---- auth
-    suspend fun register(email: String, password: String): TokenPair =
+    override suspend fun register(email: String, password: String): TokenPair =
         call { client.post("auth/register") { setBody(RegisterRequest(email, password)) } }
 
-    suspend fun login(email: String, password: String): TokenPair =
+    override suspend fun login(email: String, password: String): TokenPair =
         call { client.post("auth/login") { setBody(LoginRequest(email, password)) } }
 
     // ---- me
-    suspend fun babies(): List<Baby> = call { client.get("me/babies") }
-    suspend fun createBaby(body: BabyCreate): Baby = call { client.post("me/babies") { setBody(body) } }
-    suspend fun updateBaby(id: Long, body: BabyUpdate): Baby = call { client.patch("me/babies/$id") { setBody(body) } }
-    suspend fun subscription(): Subscription = call { client.get("me/subscription") }
-    suspend fun registerDevice(body: DeviceRegister): Unit = call { client.put("me/devices") { setBody(body) } }
+    override suspend fun babies(): List<Baby> = call { client.get("me/babies") }
+    override suspend fun createBaby(body: BabyCreate): Baby = call { client.post("me/babies") { setBody(body) } }
+    override suspend fun updateBaby(id: Long, body: BabyUpdate): Baby = call { client.patch("me/babies/$id") { setBody(body) } }
+    override suspend fun subscription(): Subscription = call { client.get("me/subscription") }
+    override suspend fun registerDevice(body: DeviceRegister): Unit = call { client.put("me/devices") { setBody(body) } }
 
     // ---- parent flow (raw JSON variants feed the offline cache)
-    suspend fun todayJson(babyId: Long): String = callText { client.get("babies/$babyId/today") }
-    suspend fun roadmapJson(babyId: Long): String = callText { client.get("babies/$babyId/roadmap") }
-    suspend fun weekJson(babyId: Long, week: Int): String =
+    override suspend fun todayJson(babyId: Long): String = callText { client.get("babies/$babyId/today") }
+    override suspend fun roadmapJson(babyId: Long): String = callText { client.get("babies/$babyId/roadmap") }
+    override suspend fun weekJson(babyId: Long, week: Int): String =
         callText { client.get("babies/$babyId/weeks/$week") }
 
-    suspend fun setExerciseDone(babyId: Long, exerciseId: Long, week: Int?, done: Boolean): CompletionOut = call {
+    override suspend fun setExerciseDone(babyId: Long, exerciseId: Long, week: Int?, done: Boolean): CompletionOut = call {
         val path = "babies/$babyId/exercises/$exerciseId/complete"
         if (done) client.post(path) { week?.let { parameter("week_number", it) } }
         else client.delete(path) { week?.let { parameter("week_number", it) } }
     }
 
-    suspend fun setStepDone(babyId: Long, stepId: Long, done: Boolean): StepCompletionOut = call {
+    override suspend fun setStepDone(babyId: Long, stepId: Long, done: Boolean): StepCompletionOut = call {
         val path = "babies/$babyId/steps/$stepId/complete"
         if (done) client.post(path) else client.delete(path)
     }
 
-    suspend fun setMilestone(babyId: Long, milestoneId: Long, status: MilestoneStatus): MilestoneStatusOut =
+    override suspend fun setMilestone(babyId: Long, milestoneId: Long, status: MilestoneStatus): MilestoneStatusOut =
         call { client.put("babies/$babyId/milestones/$milestoneId") { setBody(MilestoneStatusUpdate(status)) } }
 }

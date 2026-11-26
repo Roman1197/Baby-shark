@@ -7,7 +7,7 @@ on:
   workflow_dispatch:
     inputs:
       api_base_url:
-        description: "Backend URL baked into the APK (e.g. http://192.168.1.20:8000 or https://api.example.com)"
+        description: "Backend URL for the APK (e.g. http://192.168.1.20:8000). Leave empty for demo mode (no server)"
         required: false
         default: ""
 
@@ -18,6 +18,8 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
+      - name: Demo-mode content is in sync with the backend seed
+        run: python tools/mock/gen_mock_content.py --check
       - name: Contract graph is in sync with code
         run: |
           python tools/graph/build_contract_graph.py --check
@@ -76,7 +78,8 @@ jobs:
         env:
           # Address the phone uses to reach the backend. Set the repo variable API_BASE_URL
           # (Settings → Secrets and variables → Actions → Variables) or pass it when running manually.
-          API_BASE_URL: ${{ inputs.api_base_url || vars.API_BASE_URL || 'http://10.0.2.2:8000' }}
+          # Default "mock" = on-device demo backend, so the APK works with no server.
+          API_BASE_URL: ${{ inputs.api_base_url || vars.API_BASE_URL || 'mock' }}
         run: |
           echo "Building with API_BASE_URL=$API_BASE_URL"
           gradle :shared:testDebugUnitTest :androidApp:assembleDebug \
@@ -84,7 +87,7 @@ jobs:
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
-          name: babyshark-debug-apk-${{ github.run_number }}
+          name: babyshark-debug-apk-${{ github.run_number }}${{ (inputs.api_base_url || vars.API_BASE_URL || 'mock') == 'mock' && '-demo' || '' }}
           path: kmp-app/androidApp/build/outputs/apk/debug/*.apk
           retention-days: 14
           if-no-files-found: error

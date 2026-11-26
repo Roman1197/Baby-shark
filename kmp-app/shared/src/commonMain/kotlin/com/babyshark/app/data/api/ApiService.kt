@@ -1,0 +1,27 @@
+package com.babyshark.app.data.api
+
+import com.babyshark.app.data.dto.*
+
+/**
+ * Everything the app needs from the backend. [BabySharkApi] is the real HTTP client;
+ * [com.babyshark.app.data.mock.MockApiService] is the on-device demo backend.
+ * Read endpoints return raw JSON so [com.babyshark.app.data.repository.AppRepository] can cache it.
+ */
+interface ApiService {
+    suspend fun register(email: String, password: String): TokenPair
+    suspend fun login(email: String, password: String): TokenPair
+
+    suspend fun babies(): List<Baby>
+    suspend fun createBaby(body: BabyCreate): Baby
+    suspend fun updateBaby(id: Long, body: BabyUpdate): Baby
+    suspend fun subscription(): Subscription
+    suspend fun registerDevice(body: DeviceRegister)
+
+    suspend fun todayJson(babyId: Long): String
+    suspend fun roadmapJson(babyId: Long): String
+    suspend fun weekJson(babyId: Long, week: Int): String
+
+    suspend fun setExerciseDone(babyId: Long, exerciseId: Long, week: Int?, done: Boolean): CompletionOut
+    suspend fun setStepDone(babyId: Long, stepId: Long, done: Boolean): StepCompletionOut
+    suspend fun setMilestone(babyId: Long, milestoneId: Long, status: MilestoneStatus): MilestoneStatusOut
+}

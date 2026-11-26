@@ -10,7 +10,9 @@ Read `CONTRIBUTING.md` first. Its rules are non-negotiable. In short:
    ```bash
    (cd backend && pytest)
    python tools/graph/build_contract_graph.py --check && python tools/graph/build_contract_graph.py
+   python tools/mock/gen_mock_content.py   # if backend/app/seed_content.py changed
    ```
+   If you change an API response shape, update the demo backend too (`kmp-app/.../data/mock/MockApiService.kt`).
    Then refresh Graphify (`/graphify .` or `graphify update .`) and commit the graph outputs with the code.
 
 Scope is strictly infants in Weeks 0–52. Don't add toddler or older-child flows.

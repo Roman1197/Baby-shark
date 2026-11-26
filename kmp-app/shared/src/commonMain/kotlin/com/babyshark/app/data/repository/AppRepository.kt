@@ -3,7 +3,7 @@ package com.babyshark.app.data.repository
 import com.babyshark.app.cache.BabySharkDb
 import com.babyshark.app.data.api.ApiException
 import com.babyshark.app.data.api.AppJson
-import com.babyshark.app.data.api.BabySharkApi
+import com.babyshark.app.data.api.ApiService
 import com.babyshark.app.data.dto.*
 import com.babyshark.app.data.local.TokenStore
 import kotlinx.datetime.Clock
@@ -18,7 +18,7 @@ data class Loaded<T>(val data: T, val fromCache: Boolean, val savedAtMs: Long?)
  * - Writes made while offline are queued in `pending_action` and replayed on the next successful read.
  */
 class AppRepository(
-    private val api: BabySharkApi,
+    private val api: ApiService,
     private val db: BabySharkDb,
     val tokens: TokenStore,
 ) {
