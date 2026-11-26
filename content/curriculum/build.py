@@ -20,6 +20,8 @@ sys.path.insert(0, str(HERE))
 PARTS = {
     1: {"weeks": range(0, 13), "modules": ["weeks_00_04", "weeks_05_08", "weeks_09_12"]},
     2: {"weeks": range(13, 26), "modules": ["weeks_13_16", "weeks_17_20", "weeks_21_25"]},
+    3: {"weeks": range(26, 39), "modules": ["weeks_26_29", "weeks_30_34", "weeks_35_38"]},
+    4: {"weeks": range(39, 53), "modules": ["weeks_39_42", "weeks_43_47", "weeks_48_52"]},
 }
 
 DOMAINS = {"motor", "sensory_vision", "language_hearing", "social_emotional"}

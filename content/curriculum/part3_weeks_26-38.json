@@ -1,0 +1,1996 @@
+{
+  "metadata": {
+    "curriculum": "Baby Shark first-year development path",
+    "schema_version": "1.0",
+    "age_scope": "Infants, Week 0 to Week 52 after birth",
+    "safety_reminder": "These activities are educational play guidance for healthy infants. They do not replace advice from your pediatrician or another qualified health professional. Always supervise your baby, follow their cues and stop when they're tired or upset. Do tummy time only while your baby is awake and watched, and always put your baby to sleep on their back. If you have any concerns about your baby's development, health or movement, contact your pediatrician.",
+    "premature_note": "For babies born before 37 weeks, use adjusted (corrected) age to choose the week. The app calculates this automatically.",
+    "domain_mapping": {
+      "motor": "motor",
+      "sensory_vision": "sensory (vision, touch and other senses)",
+      "language_hearing": "language",
+      "social_emotional": "social"
+    },
+    "fields_note": "app_animation_key is an extra field. It maps each exercise to the app's built-in looping animation (exercises.animation_key), so content can ship before custom Lottie or Rive animations exist.",
+    "part": 3,
+    "weeks_covered": "26–38"
+  },
+  "weeks": [
+    {
+      "week_number": 26,
+      "week_title": "Week 26: Sitting Longer & Mirror Self-Touch",
+      "developmental_stage_summary": "Around six months, many babies can sit for short periods with their hands propped or lightly supported, and some begin to sit briefly without hands. Babies are curious about their reflection and their own body, and they may start showing stronger preferences for familiar people.",
+      "why_this_week_matters": "Longer sitting frees the hands for play and gives a new view of the world. Mirror games linking touch and reflection build body awareness, and gentle reaching in sitting trains the balance reactions that stop falls.",
+      "exercises": [
+        {
+          "exercise_id": "w26_sit_reach_forward",
+          "step_order": 1,
+          "title": "Sit-and-Reach Forward",
+          "domain": "motor",
+          "duration_minutes": 5,
+          "materials_needed": [
+            "Play mat",
+            "Cushions around baby",
+            "2–3 toys"
+          ],
+          "step_by_step_instructions": [
+            "Sit your baby in a wide 'V' sit with cushions around them.",
+            "Place a toy on the floor just in front of their feet.",
+            "Encourage them to lean forward, reach for it and sit back up.",
+            "Gradually place toys slightly further forward or to the side.",
+            "Stay within arm's reach and practise for a few minutes."
+          ],
+          "purpose_and_benefits": "Reaching forward and returning to upright trains the back and tummy muscles to work together, building dynamic balance and core control. It also strengthens protective reactions, where the hands reach out to catch a fall.",
+          "why_important_this_week": "In Week 26 many babies are moving from propped sitting toward independent sitting. Reaching and recovering now builds the balance needed for steady independent sitting, usually achieved between Weeks 26 and 36.",
+          "what_to_watch_for": "Good signs: reaching and returning to sitting, using the hands to catch themselves. Stay close. Cushions are for supervised play only, never for sleep.",
+          "animation_spec": {
+            "scene_setup": "Side view of a baby in a wide V sit on a cream mat with cushions around; a toy is in front; the baby leans forward and sits back up.",
+            "keyframe_sequence": [
+              {
+                "time": "0–3s",
+                "action": "Baby sits; a toy appears in front of the feet."
+              },
+              {
+                "time": "3–7s",
+                "action": "Baby leans forward and reaches; the core glows."
+              },
+              {
+                "time": "7–12s",
+                "action": "Baby grasps the toy and returns upright."
+              },
+              {
+                "time": "12–15s",
+                "action": "Baby holds the toy, balanced; the frame resets."
+              }
+            ],
+            "visual_cues_and_overlays": [
+              "Forward-lean arrow and return arrow",
+              "Core muscle glow",
+              "Label 'Stay within arm's reach'"
+            ],
+            "style_and_loop_rules": "Warm flat-vector illustration with soft 2.5D shading; calming pastel palette (cream #FFF4E8, peach #F4A98A, honey #F2CF8C, rose #E8A0A8, sage #A9C4A2, cocoa line-work #6B4E45); ease-in-out curves on every movement; no sudden flashes, strobing, fast cuts or jarring motion; the final frame matches the first for a seamless loop. Leaning is slow and controlled; there are no falls in the loop."
+          },
+          "app_animation_key": "touch"
+        },
+        {
+          "exercise_id": "w26_mirror_self_touch",
+          "step_order": 2,
+          "title": "Mirror Body-Part Game",
+          "domain": "social_emotional",
+          "duration_minutes": 4,
+          "materials_needed": [
+            "Unbreakable mirror"
+          ],
+          "step_by_step_instructions": [
+            "Sit with your baby in front of the mirror.",
+            "Touch their nose and say 'Nose!', then point to the nose in the mirror.",
+            "Repeat with their tummy, toes and ears.",
+            "Let them touch the mirror and their own body.",
+            "Celebrate any looks, pats or smiles."
+          ],
+          "purpose_and_benefits": "Linking a touch on their body with what they see in the mirror helps babies connect their physical body with their image. It builds body awareness, early vocabulary for body parts and social engagement.",
+          "why_important_this_week": "In Week 26 your baby is very interested in their reflection and in their own body. Body-part games now lay the groundwork for recognising body-part names later in the first year and into the second.",
+          "what_to_watch_for": "Good signs: patting the mirror, looking between you and the reflection, laughing. Recognising themselves fully comes much later; for now, it's about fun and connection.",
+          "animation_spec": {
+            "scene_setup": "Front view of a parent and baby before a large mirror; the parent touches the baby's nose; matching highlights appear on the baby and the reflection.",
+            "keyframe_sequence": [
+              {
+                "time": "0–3s",
+                "action": "Parent touches the baby's nose; label 'Nose!'"
+              },
+              {
+                "time": "3–7s",
+                "action": "Highlight appears on the nose in the mirror."
+              },
+              {
+                "time": "7–12s",
+                "action": "Parent touches the tummy; label 'Tummy!'; matching highlight."
+              },
+              {
+                "time": "12–15s",
+                "action": "Baby pats the mirror and smiles; the frame resets."
+              }
+            ],
+            "visual_cues_and_overlays": [
+              "Body-part labels",
+              "Matching highlights on the baby and the reflection",
+              "Mirror sparkle"
+            ],
+            "style_and_loop_rules": "Warm flat-vector illustration with soft 2.5D shading; calming pastel palette (cream #FFF4E8, peach #F4A98A, honey #F2CF8C, rose #E8A0A8, sage #A9C4A2, cocoa line-work #6B4E45); ease-in-out curves on every movement; no sudden flashes, strobing, fast cuts or jarring motion; the final frame matches the first for a seamless loop. Touches are gentle and labels fade softly."
+          },
+          "app_animation_key": "mirror"
+        },
+        {
+          "exercise_id": "w26_rhythm_clap_song",
+          "step_order": 3,
+          "title": "Clap-Along Song",
+          "domain": "language_hearing",
+          "duration_minutes": 4,
+          "materials_needed": [
+            "None"
+          ],
+          "step_by_step_instructions": [
+            "Sit facing your baby.",
+            "Sing a simple song and clap slowly to the beat.",
+            "Gently hold their hands and help them clap along.",
+            "Pause before the last word and see if they make a sound or move."
+          ],
+          "purpose_and_benefits": "Clapping to music links rhythm, sound and movement. It builds bilateral coordination, timing and listening, and anticipating the end of a familiar song supports memory and early language prediction.",
+          "why_important_this_week": "In Week 26 your baby enjoys music and can bring their hands together. Clap-along songs now prepare for independent clapping and gesture imitation around Weeks 33–36.",
+          "what_to_watch_for": "Good signs: watching your hands, moving to the music, babbling. Don't force clapping; let them lead.",
+          "animation_spec": {
+            "scene_setup": "Front view of a parent and baby facing each other; the parent gently guides the baby's hands to clap; notes float up.",
+            "keyframe_sequence": [
+              {
+                "time": "0–3s",
+                "action": "Parent sings and claps; notes appear."
+              },
+              {
+                "time": "3–7s",
+                "action": "Parent gently guides the baby's hands to clap."
+              },
+              {
+                "time": "7–12s",
+                "action": "Pause before the last word; baby squeals."
+              },
+              {
+                "time": "12–15s",
+                "action": "Both clap once more; the frame resets."
+              }
+            ],
+            "visual_cues_and_overlays": [
+              "Beat dots",
+              "Clap highlight",
+              "Pause indicator"
+            ],
+            "style_and_loop_rules": "Warm flat-vector illustration with soft 2.5D shading; calming pastel palette (cream #FFF4E8, peach #F4A98A, honey #F2CF8C, rose #E8A0A8, sage #A9C4A2, cocoa line-work #6B4E45); ease-in-out curves on every movement; no sudden flashes, strobing, fast cuts or jarring motion; the final frame matches the first for a seamless loop. The tempo is slow and claps are gentle."
+          },
+          "app_animation_key": "song"
+        }
+      ]
+    },
+    {
+      "week_number": 27,
+      "week_title": "Week 27: Pivoting for Toys & Half-Hidden Finds",
+      "developmental_stage_summary": "Your baby is likely pivoting on their tummy and may scoot backward before they can go forward. They are starting to search for a toy that's partly hidden, showing growing memory and understanding of objects. Babbling is longer and more varied.",
+      "why_this_week_matters": "Purposeful movement toward toys builds strength and problem-solving. Searching for partly hidden objects strengthens memory and object permanence, and longer babble chains prepare for word-like sounds.",
+      "exercises": [
+        {
+          "exercise_id": "w27_pivot_to_reach",
+          "step_order": 1,
+          "title": "Pivot-to-Reach Challenge",
+          "domain": "motor",
+          "duration_minutes": 5,
+          "materials_needed": [
+            "Play mat",
+            "2 favourite toys"
+          ],
+          "step_by_step_instructions": [
+            "Place your baby on their tummy.",
+            "Place one toy to their side and another slightly behind, just out of reach.",
+            "Encourage them to pivot toward the first toy, then the second.",
+            "Help with a gentle hip nudge only if they get stuck.",
+            "Keep the session to about 5 minutes."
+          ],
+          "purpose_and_benefits": "Pivoting to toys at wider angles requires stronger arm pushes and bigger weight shifts, building the shoulder strength and body control used for crawling.",
+          "why_important_this_week": "In Week 27 pivoting is becoming more confident. Increasing the challenge now builds strength for moving forward on the tummy or hands and knees, often starting around Weeks 33–40.",
+          "what_to_watch_for": "Good signs: turning further, persisting, grabbing toys. Awake and supervised only. Backward scooting is normal and is a sign of developing strength.",
+          "animation_spec": {
+            "scene_setup": "Top-down view of a baby on their tummy; toys to the side and behind; the baby pivots in a wide arc.",
+            "keyframe_sequence": [
+              {
+                "time": "0–3s",
+                "action": "Toys placed; baby looks to the side."
+              },
+              {
+                "time": "3–7s",
+                "action": "Baby pivots toward the side toy."
+              },
+              {
+                "time": "7–12s",
+                "action": "Baby continues pivoting toward the toy behind."
+              },
+              {
+                "time": "12–15s",
+                "action": "Baby grabs it; the frame resets."
+              }
+            ],
+            "visual_cues_and_overlays": [
+              "Wide pivot arc",
+              "Arm-push highlights",
+              "Toy markers"
+            ],
+            "style_and_loop_rules": "Warm flat-vector illustration with soft 2.5D shading; calming pastel palette (cream #FFF4E8, peach #F4A98A, honey #F2CF8C, rose #E8A0A8, sage #A9C4A2, cocoa line-work #6B4E45); ease-in-out curves on every movement; no sudden flashes, strobing, fast cuts or jarring motion; the final frame matches the first for a seamless loop. Pivoting is stepwise and slow."
+          },
+          "app_animation_key": "tummy"
+        },
+        {
+          "exercise_id": "w27_half_hidden_toy",
+          "step_order": 2,
+          "title": "Find the Half-Hidden Toy",
+          "domain": "sensory_vision",
+          "duration_minutes": 4,
+          "materials_needed": [
+            "Small cloth",
+            "Favourite toy"
+          ],
+          "step_by_step_instructions": [
+            "Sit your baby supported and show them a toy.",
+            "While they watch, cover the toy with a cloth, leaving part of it visible.",
+            "Ask, 'Where's the toy?' and wait.",
+            "Let them pull the cloth away to find it.",
+            "Celebrate: 'You found it!'"
+          ],
+          "purpose_and_benefits": "Searching for a partly hidden toy builds early object permanence, the understanding that objects still exist when covered. It also practises memory, attention and purposeful hand use.",
+          "why_important_this_week": "In Week 27 your baby is beginning to understand that a partly visible toy is still there. Practising now builds toward finding fully hidden toys around Weeks 29–32.",
+          "what_to_watch_for": "Good signs: pulling the cloth, looking pleased, repeating. If they lose interest, show more of the toy.",
+          "animation_spec": {
+            "scene_setup": "Front view of a baby seated with a toy partly under a pastel cloth; the baby pulls the cloth away.",
+            "keyframe_sequence": [
+              {
+                "time": "0–3s",
+                "action": "Toy shown; baby watches."
+              },
+              {
+                "time": "3–7s",
+                "action": "Cloth covers half the toy; label 'Where's the toy?'"
+              },
+              {
+                "time": "7–12s",
+                "action": "Baby pulls the cloth away; reveal sparkle."
+              },
+              {
+                "time": "12–15s",
+                "action": "Label 'You found it!'; the frame resets."
+              }
+            ],
+            "visual_cues_and_overlays": [
+              "Partly visible outline",
+              "Reveal sparkle",
+              "Labels"
+            ],
+            "style_and_loop_rules": "Warm flat-vector illustration with soft 2.5D shading; calming pastel palette (cream #FFF4E8, peach #F4A98A, honey #F2CF8C, rose #E8A0A8, sage #A9C4A2, cocoa line-work #6B4E45); ease-in-out curves on every movement; no sudden flashes, strobing, fast cuts or jarring motion; the final frame matches the first for a seamless loop. The cloth moves slowly."
+          },
+          "app_animation_key": "touch"
+        },
+        {
+          "exercise_id": "w27_babble_chains",
+          "step_order": 3,
+          "title": "Babble Chains",
+          "domain": "language_hearing",
+          "duration_minutes": 4,
+          "materials_needed": [
+            "None"
+          ],
+          "step_by_step_instructions": [
+            "Sit face-to-face.",
+            "Say longer babble chains slowly: 'ba-ba-ba-ba', 'da-da-da'.",
+            "Pause for your baby's turn.",
+            "Copy their babble, adding one new syllable."
+          ],
+          "purpose_and_benefits": "Longer syllable chains train breath control and rapid mouth movements. Responding and expanding encourages variety, which is linked to later vocabulary.",
+          "why_important_this_week": "In Week 27 babble is longer and more varied. Building on it now supports the move toward word-like sounds later in the year.",
+          "what_to_watch_for": "Good signs: long babbles, babbling back. If babbling seems to stop or regress, mention it to your pediatrician.",
+          "animation_spec": {
+            "scene_setup": "Side-profile view of a parent and baby with long syllable bubble chains.",
+            "keyframe_sequence": [
+              {
+                "time": "0–3s",
+                "action": "Parent says 'ba-ba-ba-ba'."
+              },
+              {
+                "time": "3–7s",
+                "action": "Pause."
+              },
+              {
+                "time": "7–12s",
+                "action": "Baby replies 'da-da-da'."
+              },
+              {
+                "time": "12–15s",
+                "action": "Parent echoes and adds 'ga'; the frame resets."
+              }
+            ],
+            "visual_cues_and_overlays": [
+              "Syllable bubble chains",
+              "Turn arrows",
+              "Pause indicator"
+            ],
+            "style_and_loop_rules": "Warm flat-vector illustration with soft 2.5D shading; calming pastel palette (cream #FFF4E8, peach #F4A98A, honey #F2CF8C, rose #E8A0A8, sage #A9C4A2, cocoa line-work #6B4E45); ease-in-out curves on every movement; no sudden flashes, strobing, fast cuts or jarring motion; the final frame matches the first for a seamless loop. Bubbles float gently."
+          },
+          "app_animation_key": "coo"
+        }
+      ]
+    },
+    {
+      "week_number": 28,
+      "week_title": "Week 28: Steady Sitting & Two-Handed Exploration",
+      "developmental_stage_summary": "Many babies now sit steadily for longer, sometimes without using their hands. They explore toys by turning, shaking, banging and passing them between hands. They may get upset when a familiar person leaves, which is a sign of attachment.",
+      "why_this_week_matters": "Steady sitting lets babies use both hands freely for exploring. Two-handed play builds coordination, and gentle goodbye routines help babies manage separation.",
+      "exercises": [
+        {
+          "exercise_id": "w28_side_reach_sitting",
+          "step_order": 1,
+          "title": "Sideways Reach in Sitting",
+          "domain": "motor",
+          "duration_minutes": 5,
+          "materials_needed": [
+            "Play mat",
+            "Toys",
+            "Cushions"
+          ],
+          "step_by_step_instructions": [
+            "Sit your baby on the mat with cushions around.",
+            "Place toys to their left and right, slightly out of reach.",
+            "Encourage them to reach to the side, then return to sitting.",
+            "Watch for them putting a hand out to catch themselves.",
+            "Stay close and practise for a few minutes."
+          ],
+          "purpose_and_benefits": "Reaching to the side challenges sideways balance and trunk rotation, and trains the sideways protective reaction, where a hand goes out to the side to stop a fall.",
+          "why_important_this_week": "In Week 28 forward balance is usually good, and sideways balance is developing. Practising now builds the stability needed to sit independently and move from sitting to crawling.",
+          "what_to_watch_for": "Good signs: reaching to the side, catching themselves with one hand, returning upright. Stay close and keep hard furniture edges out of the way.",
+          "animation_spec": {
+            "scene_setup": "Top-down view of a baby sitting with toys to each side; the baby reaches right with a supporting left hand.",
+            "keyframe_sequence": [
+              {
+                "time": "0–3s",
+                "action": "Toys placed to the sides."
+              },
+              {
+                "time": "3–7s",
+                "action": "Baby reaches right; left hand goes out for support."
+              },
+              {
+                "time": "7–12s",
+                "action": "Baby grabs the toy and returns upright."
+              },
+              {
+                "time": "12–15s",
+                "action": "Baby reaches left; the frame resets."
+              }
+            ],
+            "visual_cues_and_overlays": [
+              "Sideways reach arrows",
+              "Protective-hand highlight",
+              "Trunk rotation marker"
+            ],
+            "style_and_loop_rules": "Warm flat-vector illustration with soft 2.5D shading; calming pastel palette (cream #FFF4E8, peach #F4A98A, honey #F2CF8C, rose #E8A0A8, sage #A9C4A2, cocoa line-work #6B4E45); ease-in-out curves on every movement; no sudden flashes, strobing, fast cuts or jarring motion; the final frame matches the first for a seamless loop. Leaning is gentle and controlled."
+          },
+          "app_animation_key": "touch"
+        },
+        {
+          "exercise_id": "w28_explore_turn_shake",
+          "step_order": 2,
+          "title": "Turn, Shake, Explore",
+          "domain": "sensory_vision",
+          "duration_minutes": 5,
+          "materials_needed": [
+            "3 safe objects with different shapes (ball, block, ring)"
+          ],
+          "step_by_step_instructions": [
+            "Sit your baby and offer one object at a time.",
+            "Let them turn it over, shake it, bang it and pass it between hands.",
+            "Describe what they're doing: 'You're turning it!'",
+            "Offer the next object when they lose interest."
+          ],
+          "purpose_and_benefits": "Turning and manipulating objects builds wrist rotation, finger control and bilateral coordination. Exploring shapes and weights builds early understanding of object properties.",
+          "why_important_this_week": "In Week 28 your baby is actively exploring objects with both hands. Offering varied shapes now builds the skills needed for posting, stacking and container play in Weeks 37–44.",
+          "what_to_watch_for": "Good signs: turning objects, passing them between hands, focused exploration. Objects should be too large to swallow.",
+          "animation_spec": {
+            "scene_setup": "Front view of a baby sitting with a pastel ring; the baby turns and shakes it; then a block.",
+            "keyframe_sequence": [
+              {
+                "time": "0–3s",
+                "action": "Baby holds the ring."
+              },
+              {
+                "time": "3–7s",
+                "action": "Baby turns the ring over; wrist highlight."
+              },
+              {
+                "time": "7–12s",
+                "action": "Baby passes it to the other hand and shakes it."
+              },
+              {
+                "time": "12–15s",
+                "action": "Parent offers a block; the frame resets."
+              }
+            ],
+            "visual_cues_and_overlays": [
+              "Rotation arrows",
+              "Hand-transfer arrow",
+              "Labels 'turn', 'shake'"
+            ],
+            "style_and_loop_rules": "Warm flat-vector illustration with soft 2.5D shading; calming pastel palette (cream #FFF4E8, peach #F4A98A, honey #F2CF8C, rose #E8A0A8, sage #A9C4A2, cocoa line-work #6B4E45); ease-in-out curves on every movement; no sudden flashes, strobing, fast cuts or jarring motion; the final frame matches the first for a seamless loop. Movements are natural and slow."
+          },
+          "app_animation_key": "touch"
+        },
+        {
+          "exercise_id": "w28_goodbye_routine",
+          "step_order": 3,
+          "title": "Gentle Goodbye Routine",
+          "domain": "social_emotional",
+          "duration_minutes": 3,
+          "materials_needed": [
+            "None"
+          ],
+          "step_by_step_instructions": [
+            "When leaving the room, tell your baby calmly: 'I'm going to the kitchen. I'll be back.'",
+            "Wave and say 'Bye-bye!'",
+            "Return after a short time and say 'I'm back!' with a smile.",
+            "Repeat regularly so it becomes predictable."
+          ],
+          "purpose_and_benefits": "Predictable goodbyes and returns build trust, help your baby learn that you come back, and support emotional regulation during separation. Waving also introduces gestures.",
+          "why_important_this_week": "In Week 28 many babies begin to show separation anxiety. Gentle, consistent goodbye routines now help them cope with this normal stage, which often peaks around Weeks 36–52.",
+          "what_to_watch_for": "Good signs: calming when you return, beginning to watch for your wave. Some crying is normal. Avoid sneaking out, which can increase anxiety.",
+          "animation_spec": {
+            "scene_setup": "Side view of a parent at a doorway waving; the baby on a mat watches; then the parent returns smiling.",
+            "keyframe_sequence": [
+              {
+                "time": "0–3s",
+                "action": "Parent says 'I'll be back' and waves."
+              },
+              {
+                "time": "3–7s",
+                "action": "Parent steps out; the baby looks at the doorway."
+              },
+              {
+                "time": "7–12s",
+                "action": "Parent returns: 'I'm back!'"
+              },
+              {
+                "time": "12–15s",
+                "action": "Baby smiles; the frame resets."
+              }
+            ],
+            "visual_cues_and_overlays": [
+              "Wave highlight",
+              "Labels 'Bye-bye' and 'I'm back!'",
+              "Heart on return"
+            ],
+            "style_and_loop_rules": "Warm flat-vector illustration with soft 2.5D shading; calming pastel palette (cream #FFF4E8, peach #F4A98A, honey #F2CF8C, rose #E8A0A8, sage #A9C4A2, cocoa line-work #6B4E45); ease-in-out curves on every movement; no sudden flashes, strobing, fast cuts or jarring motion; the final frame matches the first for a seamless loop. Transitions are gentle and the absence is brief."
+          },
+          "app_animation_key": "smile"
+        }
+      ]
+    },
+    {
+      "week_number": 29,
+      "week_title": "Week 29: Independent Sitting & Fully Hidden Toys",
+      "developmental_stage_summary": "Many babies now sit without hand support for a minute or more and can twist to reach toys. They're beginning to search for toys that are completely hidden, a major step in memory and understanding. They may respond to 'no' and to familiar words.",
+      "why_this_week_matters": "Independent sitting frees the hands and lets babies explore from a stable base. Finding fully hidden objects shows that memory is maturing, and simple word routines build understanding.",
+      "exercises": [
+        {
+          "exercise_id": "w29_sit_reach_recover",
+          "step_order": 1,
+          "title": "Sit, Reach & Recover",
+          "domain": "motor",
+          "duration_minutes": 5,
+          "materials_needed": [
+            "Play mat",
+            "Toys"
+          ],
+          "step_by_step_instructions": [
+            "Sit your baby on the mat without support (stay close).",
+            "Place toys around them in different directions, including slightly behind.",
+            "Encourage them to twist and reach, then return to sitting.",
+            "Praise recovery after wobbles.",
+            "Practise for 5 minutes."
+          ],
+          "purpose_and_benefits": "Twisting and reaching while sitting builds trunk rotation, core strength and balance recovery, and teaches babies to shift weight safely. These skills are needed to move from sitting to crawling and back.",
+          "why_important_this_week": "In Week 29 independent sitting is often emerging. Reaching in different directions now strengthens the balance needed for transitions between sitting and crawling around Weeks 33–40.",
+          "what_to_watch_for": "Good signs: twisting, reaching and recovering without falling. Keep the area clear, and stay within reach.",
+          "animation_spec": {
+            "scene_setup": "Top-down view of a baby sitting with toys around in a circle, twisting to reach one behind.",
+            "keyframe_sequence": [
+              {
+                "time": "0–3s",
+                "action": "Baby sits; toys around."
+              },
+              {
+                "time": "3–7s",
+                "action": "Baby twists to reach a toy to the side."
+              },
+              {
+                "time": "7–12s",
+                "action": "Baby twists further toward a toy behind and grabs it."
+              },
+              {
+                "time": "12–15s",
+                "action": "Baby returns to centre; the frame resets."
+              }
+            ],
+            "visual_cues_and_overlays": [
+              "Rotation arrows",
+              "Core glow",
+              "Balance indicator"
+            ],
+            "style_and_loop_rules": "Warm flat-vector illustration with soft 2.5D shading; calming pastel palette (cream #FFF4E8, peach #F4A98A, honey #F2CF8C, rose #E8A0A8, sage #A9C4A2, cocoa line-work #6B4E45); ease-in-out curves on every movement; no sudden flashes, strobing, fast cuts or jarring motion; the final frame matches the first for a seamless loop. Twisting is slow and smooth."
+          },
+          "app_animation_key": "touch"
+        },
+        {
+          "exercise_id": "w29_fully_hidden_toy",
+          "step_order": 2,
+          "title": "Hide It All the Way",
+          "domain": "sensory_vision",
+          "duration_minutes": 4,
+          "materials_needed": [
+            "Small cloth",
+            "Toy"
+          ],
+          "step_by_step_instructions": [
+            "Sit with your baby and show them a favourite toy.",
+            "While they watch, cover the toy completely with the cloth.",
+            "Ask 'Where did it go?' and wait.",
+            "Let them lift the cloth; if they don't, lift a corner to help.",
+            "Celebrate and repeat."
+          ],
+          "purpose_and_benefits": "Searching for a fully hidden toy shows object permanence, the understanding that things exist even when out of sight. It strengthens working memory and attention.",
+          "why_important_this_week": "In Week 29 many babies begin to search for fully hidden objects. Practising now strengthens this cognitive milestone, which underpins problem-solving and understanding that people come back.",
+          "what_to_watch_for": "Good signs: lifting the cloth, looking for the toy, persistence. If they don't search yet, go back to half-hiding.",
+          "animation_spec": {
+            "scene_setup": "Front view of a baby sitting; a toy is fully covered by a pastel cloth; the baby lifts it.",
+            "keyframe_sequence": [
+              {
+                "time": "0–3s",
+                "action": "Toy shown."
+              },
+              {
+                "time": "3–7s",
+                "action": "Cloth covers the toy completely; label 'Where did it go?'"
+              },
+              {
+                "time": "7–12s",
+                "action": "Baby lifts the cloth; reveal sparkle."
+              },
+              {
+                "time": "12–15s",
+                "action": "Baby holds the toy; the frame resets."
+              }
+            ],
+            "visual_cues_and_overlays": [
+              "Hidden-outline hint",
+              "Reveal sparkle",
+              "Labels"
+            ],
+            "style_and_loop_rules": "Warm flat-vector illustration with soft 2.5D shading; calming pastel palette (cream #FFF4E8, peach #F4A98A, honey #F2CF8C, rose #E8A0A8, sage #A9C4A2, cocoa line-work #6B4E45); ease-in-out curves on every movement; no sudden flashes, strobing, fast cuts or jarring motion; the final frame matches the first for a seamless loop. The cloth lifts slowly."
+          },
+          "app_animation_key": "touch"
+        },
+        {
+          "exercise_id": "w29_word_routine_understanding",
+          "step_order": 3,
+          "title": "Everyday Word Routines",
+          "domain": "language_hearing",
+          "duration_minutes": 3,
+          "materials_needed": [
+            "None"
+          ],
+          "step_by_step_instructions": [
+            "Use the same short words for daily routines: 'bath', 'milk', 'up', 'night-night'.",
+            "Say the word clearly before each routine and show a related object or gesture.",
+            "Pause to see if they react, such as looking at the bath or lifting their arms for 'up'.",
+            "Praise their response."
+          ],
+          "purpose_and_benefits": "Consistent words paired with routines and objects help babies understand words before they can say them (receptive language). This builds memory and comprehension.",
+          "why_important_this_week": "In Week 29 many babies begin to recognise familiar words in context. Using consistent routine words now builds the understanding that later leads to first spoken words.",
+          "what_to_watch_for": "Good signs: looking at the right object, lifting arms for 'up', excitement for 'bath'. Understanding grows gradually.",
+          "animation_spec": {
+            "scene_setup": "Side view of a parent saying 'Up!' with open arms; the baby lifts their arms; the label 'Up' appears.",
+            "keyframe_sequence": [
+              {
+                "time": "0–3s",
+                "action": "Parent says 'Up!' with open arms."
+              },
+              {
+                "time": "3–7s",
+                "action": "Baby lifts their arms."
+              },
+              {
+                "time": "7–12s",
+                "action": "Parent picks them up gently."
+              },
+              {
+                "time": "12–15s",
+                "action": "Parent says 'Bath!' while showing a duck; the frame resets."
+              }
+            ],
+            "visual_cues_and_overlays": [
+              "Word labels",
+              "Gesture highlight",
+              "Object association arrow"
+            ],
+            "style_and_loop_rules": "Warm flat-vector illustration with soft 2.5D shading; calming pastel palette (cream #FFF4E8, peach #F4A98A, honey #F2CF8C, rose #E8A0A8, sage #A9C4A2, cocoa line-work #6B4E45); ease-in-out curves on every movement; no sudden flashes, strobing, fast cuts or jarring motion; the final frame matches the first for a seamless loop. Movements are gentle."
+          },
+          "app_animation_key": "coo"
+        }
+      ]
+    },
+    {
+      "week_number": 30,
+      "week_title": "Week 30: Getting onto Hands and Knees",
+      "developmental_stage_summary": "Some babies are beginning to push up onto their hands and knees, while others are still working on belly movement or pivoting. Both are normal. Babies are banging toys together and dropping them to see what happens.",
+      "why_this_week_matters": "Getting onto hands and knees is the starting position for crawling and builds strength through the shoulders, hips and core. Banging and dropping toys builds coordination and cause-and-effect thinking.",
+      "exercises": [
+        {
+          "exercise_id": "w30_hands_knees_position",
+          "step_order": 1,
+          "title": "Hands-and-Knees Position Practice",
+          "domain": "motor",
+          "duration_minutes": 4,
+          "materials_needed": [
+            "Play mat",
+            "Rolled towel or your leg for support"
+          ],
+          "step_by_step_instructions": [
+            "Place your baby on their tummy over a rolled towel or your leg, so their chest is supported and their knees are on the floor.",
+            "Place their hands flat on the floor under their shoulders.",
+            "Hold a toy in front to keep their head up.",
+            "Support at the hips if needed so their knees are under the hips.",
+            "Hold for 10–30 seconds, rest and repeat."
+          ],
+          "purpose_and_benefits": "The hands-and-knees (quadruped) position strengthens the shoulders, hips and core, and teaches weight-bearing through open hands and knees, which is the base position for crawling.",
+          "why_important_this_week": "In Week 30 many babies are close to getting onto hands and knees themselves. Supported practice now builds strength and familiarity with the position before crawling starts, often between Weeks 33 and 40.",
+          "what_to_watch_for": "Good signs: holding the position, open palms, looking up. Some babies skip crawling and bottom-shuffle; that's okay. Awake and supervised only.",
+          "animation_spec": {
+            "scene_setup": "Side view of a baby on hands and knees over a rolled towel, with the parent's hands at the hips; a toy in front.",
+            "keyframe_sequence": [
+              {
+                "time": "0–3s",
+                "action": "Baby positioned over the towel; hands under the shoulders."
+              },
+              {
+                "time": "3–7s",
+                "action": "Knees under the hips; baby lifts the head toward the toy."
+              },
+              {
+                "time": "7–12s",
+                "action": "Baby holds the position; the core and shoulders glow."
+              },
+              {
+                "time": "12–15s",
+                "action": "Baby lowers to the tummy; the frame resets."
+              }
+            ],
+            "visual_cues_and_overlays": [
+              "Alignment lines from hands to shoulders and knees to hips",
+              "Glow on the core and shoulders",
+              "Timer chip '10–30 s'"
+            ],
+            "style_and_loop_rules": "Warm flat-vector illustration with soft 2.5D shading; calming pastel palette (cream #FFF4E8, peach #F4A98A, honey #F2CF8C, rose #E8A0A8, sage #A9C4A2, cocoa line-work #6B4E45); ease-in-out curves on every movement; no sudden flashes, strobing, fast cuts or jarring motion; the final frame matches the first for a seamless loop. The position is held steadily; no rocking yet."
+          },
+          "app_animation_key": "tummy"
+        },
+        {
+          "exercise_id": "w30_drop_and_watch",
+          "step_order": 2,
+          "title": "Drop-and-Watch Game",
+          "domain": "sensory_vision",
+          "duration_minutes": 4,
+          "materials_needed": [
+            "Soft ball",
+            "Plastic cup",
+            "High chair tray or floor"
+          ],
+          "step_by_step_instructions": [
+            "Sit your baby in a high chair or supported on the floor.",
+            "Give them a soft ball and let them drop it.",
+            "Say 'Uh-oh! Down!' and point to where it fell.",
+            "Give it back and let them repeat.",
+            "Try dropping it into a cup."
+          ],
+          "purpose_and_benefits": "Dropping objects teaches releasing on purpose, cause and effect, and early understanding of gravity and where things go. Following the falling object builds visual tracking.",
+          "why_important_this_week": "In Week 30 babies love dropping things to see what happens. Turning this into a game now builds controlled release, needed for putting objects into containers (Weeks 37–40).",
+          "what_to_watch_for": "Good signs: dropping on purpose, looking down to watch, laughing. Use soft objects and expect repetition.",
+          "animation_spec": {
+            "scene_setup": "Front view of a baby in a high chair dropping a soft pastel ball; dotted motion lines; label 'Uh-oh!'",
+            "keyframe_sequence": [
+              {
+                "time": "0–3s",
+                "action": "Baby holds the ball over the tray edge."
+              },
+              {
+                "time": "3–7s",
+                "action": "Baby releases; the ball falls slowly with dotted lines."
+              },
+              {
+                "time": "7–12s",
+                "action": "Baby looks down; label 'Uh-oh! Down!'"
+              },
+              {
+                "time": "12–15s",
+                "action": "Parent returns the ball; the frame resets."
+              }
+            ],
+            "visual_cues_and_overlays": [
+              "Fall-path dotted line",
+              "Eye-follow indicator",
+              "Labels"
+            ],
+            "style_and_loop_rules": "Warm flat-vector illustration with soft 2.5D shading; calming pastel palette (cream #FFF4E8, peach #F4A98A, honey #F2CF8C, rose #E8A0A8, sage #A9C4A2, cocoa line-work #6B4E45); ease-in-out curves on every movement; no sudden flashes, strobing, fast cuts or jarring motion; the final frame matches the first for a seamless loop. The fall is slow with a soft landing."
+          },
+          "app_animation_key": "sound"
+        },
+        {
+          "exercise_id": "w30_name_and_point",
+          "step_order": 3,
+          "title": "Name-and-Point Play",
+          "domain": "language_hearing",
+          "duration_minutes": 4,
+          "materials_needed": [
+            "Familiar objects (cup, ball, teddy)"
+          ],
+          "step_by_step_instructions": [
+            "Place 2–3 familiar objects in front of your baby.",
+            "Point to one and name it: 'Ball!'",
+            "Hand it to them, repeating the name.",
+            "Ask 'Where's the ball?' and see if they look at it."
+          ],
+          "purpose_and_benefits": "Pointing and naming build joint attention and receptive vocabulary. Asking 'Where's…?' encourages babies to look at objects when named, an early sign of understanding words.",
+          "why_important_this_week": "In Week 30 your baby is beginning to link familiar words with objects. Naming and asking now strengthens word understanding before pointing themselves (Weeks 37–40).",
+          "what_to_watch_for": "Good signs: looking at the named object, reaching for it, babbling. Use the same names consistently.",
+          "animation_spec": {
+            "scene_setup": "Top-down view of a baby sitting with three pastel objects; the parent points to the ball; label 'Ball'.",
+            "keyframe_sequence": [
+              {
+                "time": "0–3s",
+                "action": "Objects in front."
+              },
+              {
+                "time": "3–7s",
+                "action": "Parent points to the ball; label 'Ball!'"
+              },
+              {
+                "time": "7–12s",
+                "action": "Parent asks 'Where's the ball?'; baby looks at it."
+              },
+              {
+                "time": "12–15s",
+                "action": "Baby reaches for the ball; the frame resets."
+              }
+            ],
+            "visual_cues_and_overlays": [
+              "Pointing highlight",
+              "Word labels",
+              "Gaze arrow"
+            ],
+            "style_and_loop_rules": "Warm flat-vector illustration with soft 2.5D shading; calming pastel palette (cream #FFF4E8, peach #F4A98A, honey #F2CF8C, rose #E8A0A8, sage #A9C4A2, cocoa line-work #6B4E45); ease-in-out curves on every movement; no sudden flashes, strobing, fast cuts or jarring motion; the final frame matches the first for a seamless loop. Movements are slow."
+          },
+          "app_animation_key": "tracking"
+        }
+      ]
+    },
+    {
+      "week_number": 31,
+      "week_title": "Week 31: Rocking on Hands and Knees & Bilateral Banging",
+      "developmental_stage_summary": "Many babies now rock back and forth on hands and knees, a sign that crawling may be coming. They bang two objects together deliberately and may imitate simple actions. Stranger wariness may be more noticeable.",
+      "why_this_week_matters": "Rocking builds the strength and balance needed to move forward. Banging two objects together builds coordination and timing, and gentle exposure to new people helps babies feel safe with others.",
+      "exercises": [
+        {
+          "exercise_id": "w31_hands_knees_rocking",
+          "step_order": 1,
+          "title": "Hands-and-Knees Rocking",
+          "domain": "motor",
+          "duration_minutes": 4,
+          "materials_needed": [
+            "Play mat",
+            "Toy"
+          ],
+          "step_by_step_instructions": [
+            "Help your baby onto hands and knees, or wait until they get there.",
+            "Place a toy just in front of them, slightly out of reach.",
+            "Encourage gentle rocking forward and back by placing your hands on their hips and moving very slightly.",
+            "Let them rock on their own if they can.",
+            "Keep it short, 1–2 minutes at a time."
+          ],
+          "purpose_and_benefits": "Rocking on hands and knees strengthens the shoulders, hips and core and trains the balance system for weight shifting. It prepares the body for alternating arm and leg movements in crawling.",
+          "why_important_this_week": "In Week 31 many babies rock on hands and knees before crawling. Encouraging rocking now helps build the strength and balance for crawling, often starting around Weeks 33–40.",
+          "what_to_watch_for": "Good signs: rocking forward and back, reaching for the toy. Some babies move straight to crawling or bottom-shuffling; that's okay. Awake and supervised only.",
+          "animation_spec": {
+            "scene_setup": "Side view of a baby on hands and knees rocking gently forward and back; the parent's hands hover at the hips.",
+            "keyframe_sequence": [
+              {
+                "time": "0–3s",
+                "action": "Baby on hands and knees."
+              },
+              {
+                "time": "3–7s",
+                "action": "Baby rocks forward; weight shifts onto the hands."
+              },
+              {
+                "time": "7–12s",
+                "action": "Baby rocks back; weight shifts onto the knees."
+              },
+              {
+                "time": "12–15s",
+                "action": "Baby stops and looks at the toy; the frame resets."
+              }
+            ],
+            "visual_cues_and_overlays": [
+              "Rocking arrows",
+              "Weight-shift highlight",
+              "Toy marker"
+            ],
+            "style_and_loop_rules": "Warm flat-vector illustration with soft 2.5D shading; calming pastel palette (cream #FFF4E8, peach #F4A98A, honey #F2CF8C, rose #E8A0A8, sage #A9C4A2, cocoa line-work #6B4E45); ease-in-out curves on every movement; no sudden flashes, strobing, fast cuts or jarring motion; the final frame matches the first for a seamless loop. Rocking is small and slow, with no exaggerated swinging."
+          },
+          "app_animation_key": "tummy"
+        },
+        {
+          "exercise_id": "w31_bang_blocks_together",
+          "step_order": 2,
+          "title": "Bang-Bang Blocks",
+          "domain": "sensory_vision",
+          "duration_minutes": 4,
+          "materials_needed": [
+            "Two wooden or plastic blocks"
+          ],
+          "step_by_step_instructions": [
+            "Sit your baby and give them a block in each hand.",
+            "Show them how to bang your blocks together slowly.",
+            "Encourage them to copy.",
+            "Try different rhythms (slow, fast) and see if they imitate."
+          ],
+          "purpose_and_benefits": "Banging two blocks together builds bilateral coordination, timing and imitation, and strengthens grip. Imitating rhythms supports attention and memory.",
+          "why_important_this_week": "In Week 31 babies are more deliberate in banging objects together. Practising and copying rhythms now prepares for clapping, stacking and imitation games in Weeks 33–44.",
+          "what_to_watch_for": "Good signs: banging on purpose, copying rhythm, smiling. Supervise to avoid pinched fingers.",
+          "animation_spec": {
+            "scene_setup": "Front view of a baby sitting and banging two pastel blocks together; sound arcs appear.",
+            "keyframe_sequence": [
+              {
+                "time": "0–3s",
+                "action": "Parent bangs blocks slowly."
+              },
+              {
+                "time": "3–7s",
+                "action": "Baby watches."
+              },
+              {
+                "time": "7–12s",
+                "action": "Baby bangs blocks together; sound arcs."
+              },
+              {
+                "time": "12–15s",
+                "action": "Parent claps; the frame resets."
+              }
+            ],
+            "visual_cues_and_overlays": [
+              "Sound arcs",
+              "Rhythm dots",
+              "Imitation arrow"
+            ],
+            "style_and_loop_rules": "Warm flat-vector illustration with soft 2.5D shading; calming pastel palette (cream #FFF4E8, peach #F4A98A, honey #F2CF8C, rose #E8A0A8, sage #A9C4A2, cocoa line-work #6B4E45); ease-in-out curves on every movement; no sudden flashes, strobing, fast cuts or jarring motion; the final frame matches the first for a seamless loop. Bangs are gentle and rhythmic."
+          },
+          "app_animation_key": "sound"
+        },
+        {
+          "exercise_id": "w31_new_face_warmup",
+          "step_order": 3,
+          "title": "Slow Warm-Up to New Faces",
+          "domain": "social_emotional",
+          "duration_minutes": 4,
+          "materials_needed": [
+            "None"
+          ],
+          "step_by_step_instructions": [
+            "When meeting someone new, hold your baby and greet the person warmly yourself first.",
+            "Let your baby watch you interact from your arms.",
+            "Ask the visitor to smile and talk softly without reaching for the baby straight away.",
+            "Let your baby choose when to engage."
+          ],
+          "purpose_and_benefits": "Seeing you relaxed with someone new helps your baby feel safe (social referencing). Letting them warm up at their own pace supports emotional regulation and trust.",
+          "why_important_this_week": "In Week 31 many babies become wary of strangers, a sign of healthy attachment. Gentle introductions now help them build confidence with new people.",
+          "what_to_watch_for": "Good signs: watching the visitor, relaxing, smiling. Clinging is normal. Never force interaction.",
+          "animation_spec": {
+            "scene_setup": "Side view of a parent holding a baby while talking to a smiling visitor; the baby watches, then smiles.",
+            "keyframe_sequence": [
+              {
+                "time": "0–3s",
+                "action": "Parent greets the visitor; the baby holds onto the parent."
+              },
+              {
+                "time": "3–7s",
+                "action": "Baby watches the parent's relaxed face."
+              },
+              {
+                "time": "7–12s",
+                "action": "Visitor smiles softly; the baby looks."
+              },
+              {
+                "time": "12–15s",
+                "action": "Baby smiles at the visitor; the frame resets."
+              }
+            ],
+            "visual_cues_and_overlays": [
+              "Gaze arrows",
+              "Calm wave between the parent and baby",
+              "Smile highlight"
+            ],
+            "style_and_loop_rules": "Warm flat-vector illustration with soft 2.5D shading; calming pastel palette (cream #FFF4E8, peach #F4A98A, honey #F2CF8C, rose #E8A0A8, sage #A9C4A2, cocoa line-work #6B4E45); ease-in-out curves on every movement; no sudden flashes, strobing, fast cuts or jarring motion; the final frame matches the first for a seamless loop. Transitions are gentle."
+          },
+          "app_animation_key": "smile"
+        }
+      ]
+    },
+    {
+      "week_number": 32,
+      "week_title": "Week 32: First Forward Movement & Name Response",
+      "developmental_stage_summary": "Some babies begin moving forward by belly crawling, commando crawling or crawling on hands and knees. Others are still rocking or pivoting. Most babies respond to their name and to familiar words, and may understand simple routines.",
+      "why_this_week_matters": "Moving forward gives babies independence and new opportunities to explore. Responding to their name is a key communication milestone, and simple games build listening and attention.",
+      "exercises": [
+        {
+          "exercise_id": "w32_belly_crawl_toy_chase",
+          "step_order": 1,
+          "title": "Belly-Crawl Toy Chase",
+          "domain": "motor",
+          "duration_minutes": 5,
+          "materials_needed": [
+            "Play mat",
+            "Favourite toy"
+          ],
+          "step_by_step_instructions": [
+            "Place your baby on their tummy.",
+            "Place a toy slightly out of reach in front of them.",
+            "Encourage them to move toward it, belly crawling or pushing with the legs.",
+            "Place your hands behind their feet so they can push against them.",
+            "Let them reach the toy and celebrate."
+          ],
+          "purpose_and_benefits": "Belly crawling (commando crawling) uses alternating arm and leg movements, building coordination, shoulder strength and hip mobility. It also builds motivation and problem-solving for moving toward a goal.",
+          "why_important_this_week": "In Week 32 many babies start moving forward. Encouraging forward movement now builds the coordination and strength for hands-and-knees crawling around Weeks 33–40.",
+          "what_to_watch_for": "Good signs: pulling with the arms, pushing with the legs, moving forward. Awake and supervised only. Make sure the floor is clear and safe.",
+          "animation_spec": {
+            "scene_setup": "Floor-level side view of a baby belly crawling toward a toy, with the parent's hands behind the feet.",
+            "keyframe_sequence": [
+              {
+                "time": "0–3s",
+                "action": "Toy appears ahead."
+              },
+              {
+                "time": "3–7s",
+                "action": "Baby pulls forward with the arms."
+              },
+              {
+                "time": "7–12s",
+                "action": "Baby pushes against the parent's hands with the feet."
+              },
+              {
+                "time": "12–15s",
+                "action": "Baby reaches the toy; the frame resets."
+              }
+            ],
+            "visual_cues_and_overlays": [
+              "Forward-motion arrow",
+              "Arm and leg highlights",
+              "Foot-push marker"
+            ],
+            "style_and_loop_rules": "Warm flat-vector illustration with soft 2.5D shading; calming pastel palette (cream #FFF4E8, peach #F4A98A, honey #F2CF8C, rose #E8A0A8, sage #A9C4A2, cocoa line-work #6B4E45); ease-in-out curves on every movement; no sudden flashes, strobing, fast cuts or jarring motion; the final frame matches the first for a seamless loop. Movement is slow and alternating."
+          },
+          "app_animation_key": "tummy"
+        },
+        {
+          "exercise_id": "w32_responsive_name_game",
+          "step_order": 2,
+          "title": "Responsive Name Game",
+          "domain": "language_hearing",
+          "duration_minutes": 3,
+          "materials_needed": [
+            "None"
+          ],
+          "step_by_step_instructions": [
+            "While your baby is playing, call their name from a different spot in the room.",
+            "When they turn, wave and say 'Hi!'",
+            "Try from further away or from another room doorway.",
+            "Always reward their response with a smile."
+          ],
+          "purpose_and_benefits": "Responding to their name across distances builds auditory attention and social connection. It's an important communication milestone.",
+          "why_important_this_week": "In Week 32 most babies respond to their name. Practising from different distances now strengthens this skill and helps you notice if there are any hearing concerns.",
+          "what_to_watch_for": "Good signs: turning to their name consistently. If your baby rarely responds to their name by 9 months, talk to your pediatrician.",
+          "animation_spec": {
+            "scene_setup": "Top-down view of a baby on a mat; the parent calls from a doorway; the baby turns; label 'Hi!'",
+            "keyframe_sequence": [
+              {
+                "time": "0–3s",
+                "action": "Baby plays; parent at the doorway."
+              },
+              {
+                "time": "3–7s",
+                "action": "Parent calls the name; a name label appears."
+              },
+              {
+                "time": "7–12s",
+                "action": "Baby turns and smiles; parent waves."
+              },
+              {
+                "time": "12–15s",
+                "action": "Baby returns to play; the frame resets."
+              }
+            ],
+            "visual_cues_and_overlays": [
+              "Name label",
+              "Head-turn arrow",
+              "Wave highlight"
+            ],
+            "style_and_loop_rules": "Warm flat-vector illustration with soft 2.5D shading; calming pastel palette (cream #FFF4E8, peach #F4A98A, honey #F2CF8C, rose #E8A0A8, sage #A9C4A2, cocoa line-work #6B4E45); ease-in-out curves on every movement; no sudden flashes, strobing, fast cuts or jarring motion; the final frame matches the first for a seamless loop. The turn is natural."
+          },
+          "app_animation_key": "sound"
+        },
+        {
+          "exercise_id": "w32_object_permanence_cups",
+          "step_order": 3,
+          "title": "Which Cup? Hiding Game",
+          "domain": "sensory_vision",
+          "duration_minutes": 4,
+          "materials_needed": [
+            "2 plastic cups",
+            "Small toy (too big to swallow)"
+          ],
+          "step_by_step_instructions": [
+            "Show your baby a toy, then hide it under one of two cups while they watch.",
+            "Ask 'Where's the toy?'",
+            "Let them lift a cup to find it.",
+            "If they choose the wrong one, show them where it is and try again."
+          ],
+          "purpose_and_benefits": "Choosing the right cup requires remembering where the toy went, which builds working memory and object permanence. Lifting cups also builds hand control.",
+          "why_important_this_week": "In Week 32 memory is improving rapidly. Simple hiding games now strengthen these skills, which are the foundation of problem-solving and learning.",
+          "what_to_watch_for": "Good signs: watching where the toy goes, lifting the right cup. Mistakes are part of learning.",
+          "animation_spec": {
+            "scene_setup": "Top-down view of a baby sitting with two pastel cups; a toy is hidden under one; the baby lifts it.",
+            "keyframe_sequence": [
+              {
+                "time": "0–3s",
+                "action": "Toy shown."
+              },
+              {
+                "time": "3–7s",
+                "action": "Toy hidden under the left cup."
+              },
+              {
+                "time": "7–12s",
+                "action": "Baby lifts the left cup; reveal sparkle."
+              },
+              {
+                "time": "12–15s",
+                "action": "Baby grabs the toy; the frame resets."
+              }
+            ],
+            "visual_cues_and_overlays": [
+              "Hiding arrow",
+              "Memory highlight",
+              "Reveal sparkle"
+            ],
+            "style_and_loop_rules": "Warm flat-vector illustration with soft 2.5D shading; calming pastel palette (cream #FFF4E8, peach #F4A98A, honey #F2CF8C, rose #E8A0A8, sage #A9C4A2, cocoa line-work #6B4E45); ease-in-out curves on every movement; no sudden flashes, strobing, fast cuts or jarring motion; the final frame matches the first for a seamless loop. Cups move slowly, with no shell-game shuffling."
+          },
+          "app_animation_key": "touch"
+        }
+      ]
+    },
+    {
+      "week_number": 33,
+      "week_title": "Week 33: Crawling Over Soft Obstacles & Raking Grasp",
+      "developmental_stage_summary": "Many babies are now crawling, whether on the belly or on hands and knees, or getting close. They use a raking grasp, sweeping small objects toward them with their fingers. Babies are imitating gestures like waving.",
+      "why_this_week_matters": "Crawling over low, soft obstacles builds strength, balance and body awareness. Raking small objects develops the finger skills that lead to the pincer grasp, and imitating gestures builds communication.",
+      "exercises": [
+        {
+          "exercise_id": "w33_soft_obstacle_crawl",
+          "step_order": 1,
+          "title": "Crawl Over Cushions",
+          "domain": "motor",
+          "duration_minutes": 5,
+          "materials_needed": [
+            "Low, soft cushions or folded blankets",
+            "Toy"
+          ],
+          "step_by_step_instructions": [
+            "Place a low cushion or folded blanket in front of your baby.",
+            "Put a toy on the other side.",
+            "Encourage them to crawl over the cushion to reach it.",
+            "Stay close to support if they tip.",
+            "Add a second cushion if they enjoy it."
+          ],
+          "purpose_and_benefits": "Crawling over uneven surfaces challenges balance, strength and coordination. It improves body awareness and planning, and strengthens the shoulders and hips.",
+          "why_important_this_week": "In Week 33 many babies are crawling and ready for small challenges. Soft obstacles now build the strength and balance needed for climbing and pulling to stand (Weeks 37–40).",
+          "what_to_watch_for": "Good signs: crawling over the cushion, problem-solving, persistence. Keep cushions low and soft, and stay close.",
+          "animation_spec": {
+            "scene_setup": "Side view of a baby crawling over a low pastel cushion toward a toy.",
+            "keyframe_sequence": [
+              {
+                "time": "0–3s",
+                "action": "Baby crawls toward the cushion."
+              },
+              {
+                "time": "3–7s",
+                "action": "Baby places hands on the cushion and lifts a knee."
+              },
+              {
+                "time": "7–12s",
+                "action": "Baby crawls over and down the other side."
+              },
+              {
+                "time": "12–15s",
+                "action": "Baby reaches the toy; the frame resets."
+              }
+            ],
+            "visual_cues_and_overlays": [
+              "Path arrow over the cushion",
+              "Balance highlight",
+              "Label 'Low and soft'"
+            ],
+            "style_and_loop_rules": "Warm flat-vector illustration with soft 2.5D shading; calming pastel palette (cream #FFF4E8, peach #F4A98A, honey #F2CF8C, rose #E8A0A8, sage #A9C4A2, cocoa line-work #6B4E45); ease-in-out curves on every movement; no sudden flashes, strobing, fast cuts or jarring motion; the final frame matches the first for a seamless loop. Crawling is slow and steady."
+          },
+          "app_animation_key": "tummy"
+        },
+        {
+          "exercise_id": "w33_raking_grasp_puffs",
+          "step_order": 2,
+          "title": "Raking Grasp Practice",
+          "domain": "sensory_vision",
+          "duration_minutes": 4,
+          "materials_needed": [
+            "Large dissolvable baby puffs (only if your baby has started solids)",
+            "High chair tray"
+          ],
+          "step_by_step_instructions": [
+            "Seat your baby upright in a high chair with the tray.",
+            "Place 2–3 large dissolvable puffs on the tray.",
+            "Let them rake the puffs toward themselves with their fingers.",
+            "Watch closely while they pick them up and eat them."
+          ],
+          "purpose_and_benefits": "Raking uses all the fingers to sweep objects, strengthening the hand and preparing for the inferior pincer grasp (thumb and side of the finger). Dissolvable puffs make practice safe and motivating.",
+          "why_important_this_week": "In Week 33 the raking grasp is common. Practising now leads to the inferior pincer grasp around Weeks 36–40 and the neat pincer around Weeks 41–44.",
+          "what_to_watch_for": "Good signs: raking puffs, picking them up, bringing them to the mouth. Only use foods that dissolve easily, always with your baby sitting upright and supervised. If you haven't started solids, use a large, safe toy instead.",
+          "animation_spec": {
+            "scene_setup": "Top-down view of a high chair tray with large puffs; the baby's fingers rake them inward.",
+            "keyframe_sequence": [
+              {
+                "time": "0–3s",
+                "action": "Puffs on the tray."
+              },
+              {
+                "time": "3–7s",
+                "action": "Baby's fingers sweep the puffs inward."
+              },
+              {
+                "time": "7–12s",
+                "action": "Baby grabs a puff with the whole hand."
+              },
+              {
+                "time": "12–15s",
+                "action": "Baby brings it to the mouth; the frame resets."
+              }
+            ],
+            "visual_cues_and_overlays": [
+              "Raking arrows",
+              "Finger highlight",
+              "Safety badge 'Upright & supervised'"
+            ],
+            "style_and_loop_rules": "Warm flat-vector illustration with soft 2.5D shading; calming pastel palette (cream #FFF4E8, peach #F4A98A, honey #F2CF8C, rose #E8A0A8, sage #A9C4A2, cocoa line-work #6B4E45); ease-in-out curves on every movement; no sudden flashes, strobing, fast cuts or jarring motion; the final frame matches the first for a seamless loop. Finger motions are slow and natural."
+          },
+          "app_animation_key": "touch"
+        },
+        {
+          "exercise_id": "w33_wave_imitation",
+          "step_order": 3,
+          "title": "Wave Hello & Bye-Bye",
+          "domain": "social_emotional",
+          "duration_minutes": 3,
+          "materials_needed": [
+            "None"
+          ],
+          "step_by_step_instructions": [
+            "When greeting or leaving, wave and say 'Hi!' or 'Bye-bye!'",
+            "Encourage your baby to wave by gently moving their hand.",
+            "Celebrate any attempt.",
+            "Use waving with family members, pets and toys."
+          ],
+          "purpose_and_benefits": "Waving is one of the first gestures babies learn. It builds imitation, social communication and the link between gestures and words.",
+          "why_important_this_week": "In Week 33 many babies start imitating gestures. Practising waving now builds the gesture communication that comes before words.",
+          "what_to_watch_for": "Good signs: watching your wave, trying to wave back. If your baby doesn't use any gestures by 12 months, mention it to your pediatrician.",
+          "animation_spec": {
+            "scene_setup": "Front view of a parent waving; the baby copies a small wave; labels 'Hi!' and 'Bye-bye!'",
+            "keyframe_sequence": [
+              {
+                "time": "0–3s",
+                "action": "Parent waves; label 'Hi!'"
+              },
+              {
+                "time": "3–7s",
+                "action": "Baby watches."
+              },
+              {
+                "time": "7–12s",
+                "action": "Baby lifts a hand and waves."
+              },
+              {
+                "time": "12–15s",
+                "action": "Parent claps; the frame resets."
+              }
+            ],
+            "visual_cues_and_overlays": [
+              "Wave arcs",
+              "Labels",
+              "Imitation arrow"
+            ],
+            "style_and_loop_rules": "Warm flat-vector illustration with soft 2.5D shading; calming pastel palette (cream #FFF4E8, peach #F4A98A, honey #F2CF8C, rose #E8A0A8, sage #A9C4A2, cocoa line-work #6B4E45); ease-in-out curves on every movement; no sudden flashes, strobing, fast cuts or jarring motion; the final frame matches the first for a seamless loop. Waves are gentle."
+          },
+          "app_animation_key": "smile"
+        }
+      ]
+    },
+    {
+      "week_number": 34,
+      "week_title": "Week 34: Crawling Confidence & Clapping",
+      "developmental_stage_summary": "Your baby may be crawling more confidently and exploring further. They are learning to move between sitting and crawling. Gestures such as clapping and waving are emerging, and babbling sounds more like conversation.",
+      "why_this_week_matters": "Moving between positions builds strength and coordination. Clapping and gesture games build imitation, communication and fun, and conversational babble shows growing language skills.",
+      "exercises": [
+        {
+          "exercise_id": "w34_sit_to_crawl_transition",
+          "step_order": 1,
+          "title": "Sit-to-Crawl Transitions",
+          "domain": "motor",
+          "duration_minutes": 5,
+          "materials_needed": [
+            "Play mat",
+            "Toys"
+          ],
+          "step_by_step_instructions": [
+            "Sit your baby on the mat.",
+            "Place a toy slightly to the side and in front, out of reach.",
+            "Encourage them to lean onto their hands and move into crawling to reach it.",
+            "Then help them back into sitting by bending their knees to the side.",
+            "Repeat a few times."
+          ],
+          "purpose_and_benefits": "Moving between sitting and crawling builds trunk rotation, hip mobility, balance and motor planning. These transitions make babies more independent explorers.",
+          "why_important_this_week": "In Week 34 many babies are learning to transition. Practising now builds the coordination needed for pulling to stand and cruising (Weeks 37–44).",
+          "what_to_watch_for": "Good signs: moving smoothly into crawling, returning to sitting. Stay close and keep the floor clear.",
+          "animation_spec": {
+            "scene_setup": "Side view of a baby sitting, leaning onto hands to the side and moving into crawling toward a toy.",
+            "keyframe_sequence": [
+              {
+                "time": "0–3s",
+                "action": "Baby sits; toy to the side."
+              },
+              {
+                "time": "3–7s",
+                "action": "Baby leans onto hands and rotates."
+              },
+              {
+                "time": "7–12s",
+                "action": "Baby moves onto hands and knees and crawls."
+              },
+              {
+                "time": "12–15s",
+                "action": "Baby reaches the toy; the frame resets."
+              }
+            ],
+            "visual_cues_and_overlays": [
+              "Rotation arrow",
+              "Transition path",
+              "Balance highlight"
+            ],
+            "style_and_loop_rules": "Warm flat-vector illustration with soft 2.5D shading; calming pastel palette (cream #FFF4E8, peach #F4A98A, honey #F2CF8C, rose #E8A0A8, sage #A9C4A2, cocoa line-work #6B4E45); ease-in-out curves on every movement; no sudden flashes, strobing, fast cuts or jarring motion; the final frame matches the first for a seamless loop. The transition is slow and controlled."
+          },
+          "app_animation_key": "tummy"
+        },
+        {
+          "exercise_id": "w34_clap_game",
+          "step_order": 2,
+          "title": "Clap Hands Game",
+          "domain": "social_emotional",
+          "duration_minutes": 3,
+          "materials_needed": [
+            "None"
+          ],
+          "step_by_step_instructions": [
+            "Sit facing your baby and clap slowly while singing.",
+            "Pause and see if they clap.",
+            "Help them clap by gently guiding their hands.",
+            "Celebrate their clapping."
+          ],
+          "purpose_and_benefits": "Clapping builds imitation, bilateral coordination and social engagement, and it's a joyful way to celebrate.",
+          "why_important_this_week": "In Week 34 babies are imitating gestures more. Clapping games now strengthen imitation and coordination, which help with communication and play.",
+          "what_to_watch_for": "Good signs: clapping or trying to, smiling. Keep it light and fun.",
+          "animation_spec": {
+            "scene_setup": "Front view of a parent and baby clapping together; notes and sparkles appear.",
+            "keyframe_sequence": [
+              {
+                "time": "0–3s",
+                "action": "Parent claps and sings."
+              },
+              {
+                "time": "3–7s",
+                "action": "Pause; baby watches."
+              },
+              {
+                "time": "7–12s",
+                "action": "Baby claps; sparkles appear."
+              },
+              {
+                "time": "12–15s",
+                "action": "Both smile; the frame resets."
+              }
+            ],
+            "visual_cues_and_overlays": [
+              "Clap highlights",
+              "Notes",
+              "Sparkles"
+            ],
+            "style_and_loop_rules": "Warm flat-vector illustration with soft 2.5D shading; calming pastel palette (cream #FFF4E8, peach #F4A98A, honey #F2CF8C, rose #E8A0A8, sage #A9C4A2, cocoa line-work #6B4E45); ease-in-out curves on every movement; no sudden flashes, strobing, fast cuts or jarring motion; the final frame matches the first for a seamless loop. Claps are gentle."
+          },
+          "app_animation_key": "song"
+        },
+        {
+          "exercise_id": "w34_babble_conversation",
+          "step_order": 3,
+          "title": "Babble Conversations",
+          "domain": "language_hearing",
+          "duration_minutes": 4,
+          "materials_needed": [
+            "None"
+          ],
+          "step_by_step_instructions": [
+            "Respond to your baby's babbling as if it's real conversation.",
+            "Use expressive faces and gestures: 'Really? Tell me more!'",
+            "Pause and wait for their reply.",
+            "Keep the back-and-forth going for several turns."
+          ],
+          "purpose_and_benefits": "Responding to babble as conversation teaches turn-taking, intonation and the social purpose of language. It boosts babbling frequency and variety.",
+          "why_important_this_week": "In Week 34 babble sounds more conversational, with rises and falls. Engaging in 'conversations' now encourages babies to keep practising, supporting first words around Weeks 40–52.",
+          "what_to_watch_for": "Good signs: babbling back, looking at your face, gesturing. Pauses are important.",
+          "animation_spec": {
+            "scene_setup": "Side-profile view of a parent and baby with alternating speech bubbles in conversational rhythm.",
+            "keyframe_sequence": [
+              {
+                "time": "0–3s",
+                "action": "Baby babbles; bubble appears."
+              },
+              {
+                "time": "3–7s",
+                "action": "Parent responds with an expressive face."
+              },
+              {
+                "time": "7–12s",
+                "action": "Pause; baby replies."
+              },
+              {
+                "time": "12–15s",
+                "action": "Parent smiles; the frame resets."
+              }
+            ],
+            "visual_cues_and_overlays": [
+              "Speech bubbles",
+              "Turn indicators",
+              "Intonation lines"
+            ],
+            "style_and_loop_rules": "Warm flat-vector illustration with soft 2.5D shading; calming pastel palette (cream #FFF4E8, peach #F4A98A, honey #F2CF8C, rose #E8A0A8, sage #A9C4A2, cocoa line-work #6B4E45); ease-in-out curves on every movement; no sudden flashes, strobing, fast cuts or jarring motion; the final frame matches the first for a seamless loop. Bubbles fade gently."
+          },
+          "app_animation_key": "coo"
+        }
+      ]
+    },
+    {
+      "week_number": 35,
+      "week_title": "Week 35: Crawling Paths & Poking with One Finger",
+      "developmental_stage_summary": "Your baby may now crawl confidently and enjoy exploring. They are starting to isolate the index finger to poke and point at things. They understand more words and can follow simple routines.",
+      "why_this_week_matters": "Crawling paths build coordination and confidence. Poking with one finger develops finger isolation for the pincer grasp and pointing, and understanding words grows quickly through daily routines.",
+      "exercises": [
+        {
+          "exercise_id": "w35_crawling_tunnel",
+          "step_order": 1,
+          "title": "Crawl-Through Tunnel",
+          "domain": "motor",
+          "duration_minutes": 5,
+          "materials_needed": [
+            "Large cardboard box with both ends open, or a play tunnel",
+            "Toy"
+          ],
+          "step_by_step_instructions": [
+            "Set up a short tunnel with a box or play tunnel.",
+            "Place a toy at the other end.",
+            "Encourage your baby to crawl through, and peek in from the other end.",
+            "Celebrate when they come out."
+          ],
+          "purpose_and_benefits": "Crawling through a tunnel builds coordination, body awareness and spatial understanding (in, through, out). It's also a fun way to build confidence.",
+          "why_important_this_week": "In Week 35 crawling is often confident enough for new challenges. Tunnels now build spatial awareness and motor planning, useful for climbing and exploring.",
+          "what_to_watch_for": "Good signs: crawling through, peeking, laughing. Some babies are unsure at first; keep it short and fun.",
+          "animation_spec": {
+            "scene_setup": "Side view of a baby crawling through a pastel tunnel toward the parent's smiling face at the other end.",
+            "keyframe_sequence": [
+              {
+                "time": "0–3s",
+                "action": "Baby at the tunnel entrance."
+              },
+              {
+                "time": "3–7s",
+                "action": "Baby crawls inside; the tunnel glows softly."
+              },
+              {
+                "time": "7–12s",
+                "action": "Baby sees the parent's face at the end."
+              },
+              {
+                "time": "12–15s",
+                "action": "Baby crawls out; the frame resets."
+              }
+            ],
+            "visual_cues_and_overlays": [
+              "Path arrow through the tunnel",
+              "Peek highlight",
+              "Label 'Through!'"
+            ],
+            "style_and_loop_rules": "Warm flat-vector illustration with soft 2.5D shading; calming pastel palette (cream #FFF4E8, peach #F4A98A, honey #F2CF8C, rose #E8A0A8, sage #A9C4A2, cocoa line-work #6B4E45); ease-in-out curves on every movement; no sudden flashes, strobing, fast cuts or jarring motion; the final frame matches the first for a seamless loop. Crawling is slow."
+          },
+          "app_animation_key": "tummy"
+        },
+        {
+          "exercise_id": "w35_finger_poke_play",
+          "step_order": 2,
+          "title": "One-Finger Poke Play",
+          "domain": "sensory_vision",
+          "duration_minutes": 4,
+          "materials_needed": [
+            "Muffin tin with soft balls",
+            "Or holes cut in a cardboard box"
+          ],
+          "step_by_step_instructions": [
+            "Show your baby how to poke a soft ball in a muffin tin cup with one finger.",
+            "Let them copy.",
+            "Encourage them to poke the holes in a cardboard box or the buttons on a toy.",
+            "Praise their pokes."
+          ],
+          "purpose_and_benefits": "Poking with one finger builds index finger isolation, which is essential for the pincer grasp, pointing and later skills like pressing buttons.",
+          "why_important_this_week": "In Week 35 many babies start isolating their index finger. Poking games now prepare for the neat pincer grasp (Weeks 41–44) and pointing to communicate (Weeks 37–40).",
+          "what_to_watch_for": "Good signs: using one finger, poking repeatedly, curiosity. Supervise closely around small objects.",
+          "animation_spec": {
+            "scene_setup": "Top-down view of a baby poking soft balls in a muffin tin with one finger.",
+            "keyframe_sequence": [
+              {
+                "time": "0–3s",
+                "action": "Parent pokes a ball."
+              },
+              {
+                "time": "3–7s",
+                "action": "Baby extends the index finger."
+              },
+              {
+                "time": "7–12s",
+                "action": "Baby pokes a ball; it wiggles."
+              },
+              {
+                "time": "12–15s",
+                "action": "Baby pokes another; the frame resets."
+              }
+            ],
+            "visual_cues_and_overlays": [
+              "Finger highlight",
+              "Poke ripple",
+              "Label 'Poke!'"
+            ],
+            "style_and_loop_rules": "Warm flat-vector illustration with soft 2.5D shading; calming pastel palette (cream #FFF4E8, peach #F4A98A, honey #F2CF8C, rose #E8A0A8, sage #A9C4A2, cocoa line-work #6B4E45); ease-in-out curves on every movement; no sudden flashes, strobing, fast cuts or jarring motion; the final frame matches the first for a seamless loop. Movements are gentle."
+          },
+          "app_animation_key": "touch"
+        },
+        {
+          "exercise_id": "w35_routine_words",
+          "step_order": 3,
+          "title": "Daily Routine Narration",
+          "domain": "language_hearing",
+          "duration_minutes": 4,
+          "materials_needed": [
+            "None"
+          ],
+          "step_by_step_instructions": [
+            "During routines (dressing, bath, meals), narrate in short sentences: 'Arm in! Shirt on!'",
+            "Pause and give your baby a chance to respond.",
+            "Repeat key words like 'shoe', 'sock' and 'cup'."
+          ],
+          "purpose_and_benefits": "Narrating routines exposes babies to lots of words in context, building receptive vocabulary. Repetition helps them learn words linked to actions and objects.",
+          "why_important_this_week": "In Week 35 your baby's understanding of words is growing fast. Narrating routines now gives them many chances to learn words they'll later say.",
+          "what_to_watch_for": "Good signs: looking at objects you name, cooperating with routines. Keep it natural and relaxed.",
+          "animation_spec": {
+            "scene_setup": "Side view of a parent dressing a baby; word labels for 'arm', 'shirt' and 'sock' appear.",
+            "keyframe_sequence": [
+              {
+                "time": "0–3s",
+                "action": "Parent says 'Arm in!'"
+              },
+              {
+                "time": "3–7s",
+                "action": "Baby's arm goes into the sleeve."
+              },
+              {
+                "time": "7–12s",
+                "action": "Parent says 'Sock!' and shows it."
+              },
+              {
+                "time": "12–15s",
+                "action": "Baby looks at the sock; the frame resets."
+              }
+            ],
+            "visual_cues_and_overlays": [
+              "Word labels",
+              "Object highlight",
+              "Action arrows"
+            ],
+            "style_and_loop_rules": "Warm flat-vector illustration with soft 2.5D shading; calming pastel palette (cream #FFF4E8, peach #F4A98A, honey #F2CF8C, rose #E8A0A8, sage #A9C4A2, cocoa line-work #6B4E45); ease-in-out curves on every movement; no sudden flashes, strobing, fast cuts or jarring motion; the final frame matches the first for a seamless loop. Labels fade gently."
+          },
+          "app_animation_key": "coo"
+        }
+      ]
+    },
+    {
+      "week_number": 36,
+      "week_title": "Week 36: Crawling Transitions & Inferior Pincer Grasp",
+      "developmental_stage_summary": "Around nine months, many babies crawl, sit without help, move between sitting and crawling, and may pull up to stand. They pick up small objects between the thumb and the side of the index finger. They may look to you for reassurance in new situations.",
+      "why_this_week_matters": "Nine months is a key checkpoint for movement, fine motor skills and communication. Practising transitions, the pincer grasp and gestures now builds the foundations for standing, self-feeding and first words.",
+      "exercises": [
+        {
+          "exercise_id": "w36_crawl_to_kneel",
+          "step_order": 1,
+          "title": "Crawl-to-Kneel Reach",
+          "domain": "motor",
+          "duration_minutes": 5,
+          "materials_needed": [
+            "Low couch or ottoman",
+            "Toys"
+          ],
+          "step_by_step_instructions": [
+            "Place a toy on a low couch or ottoman.",
+            "Encourage your baby to crawl over and reach up for it.",
+            "Support them as they move into tall kneeling with hands on the couch.",
+            "Let them play in kneeling for a moment, then lower back down."
+          ],
+          "purpose_and_benefits": "Moving into tall kneeling builds hip and core strength and balance, and it's the step before pulling to stand. Reaching up encourages upright posture.",
+          "why_important_this_week": "In Week 36 many babies are getting ready to pull to stand. Kneeling practice now builds strength and balance for pulling to stand (Weeks 37–40).",
+          "what_to_watch_for": "Good signs: kneeling at the couch, reaching up, balancing. Make sure furniture is stable and anchored, with no sharp corners.",
+          "animation_spec": {
+            "scene_setup": "Side view of a baby crawling to a low ottoman and rising into tall kneeling with hands on top.",
+            "keyframe_sequence": [
+              {
+                "time": "0–3s",
+                "action": "Baby crawls to the ottoman."
+              },
+              {
+                "time": "3–7s",
+                "action": "Baby places hands on top."
+              },
+              {
+                "time": "7–12s",
+                "action": "Baby rises into tall kneeling; the hips glow."
+              },
+              {
+                "time": "12–15s",
+                "action": "Baby reaches the toy; the frame resets."
+              }
+            ],
+            "visual_cues_and_overlays": [
+              "Rising arrow",
+              "Hip and core highlight",
+              "Badge 'Stable furniture'"
+            ],
+            "style_and_loop_rules": "Warm flat-vector illustration with soft 2.5D shading; calming pastel palette (cream #FFF4E8, peach #F4A98A, honey #F2CF8C, rose #E8A0A8, sage #A9C4A2, cocoa line-work #6B4E45); ease-in-out curves on every movement; no sudden flashes, strobing, fast cuts or jarring motion; the final frame matches the first for a seamless loop. The rise is slow."
+          },
+          "app_animation_key": "legs"
+        },
+        {
+          "exercise_id": "w36_inferior_pincer",
+          "step_order": 2,
+          "title": "Thumb-and-Finger Pick-Up",
+          "domain": "sensory_vision",
+          "duration_minutes": 4,
+          "materials_needed": [
+            "Large dissolvable baby puffs or soft cooked peas, cut appropriately (only if eating solids)",
+            "High chair tray"
+          ],
+          "step_by_step_instructions": [
+            "Seat your baby upright in a high chair.",
+            "Place a few puffs on the tray, spread apart.",
+            "Let them pick them up using thumb and finger.",
+            "Watch closely while they eat."
+          ],
+          "purpose_and_benefits": "Picking up small items between the thumb and the side of the index finger (inferior pincer grasp) builds fine motor control, hand strength and eye–hand coordination. It's also an important self-feeding skill.",
+          "why_important_this_week": "In Week 36 many babies use an inferior pincer grasp. Practising now leads to the neat pincer (fingertips) around Weeks 41–44 and supports independent eating.",
+          "what_to_watch_for": "Good signs: using thumb and finger, picking up small pieces. Only offer age-appropriate, dissolvable or soft foods, with your baby upright and supervised.",
+          "animation_spec": {
+            "scene_setup": "Close top-down view of a baby's fingers picking up a puff between the thumb and index finger.",
+            "keyframe_sequence": [
+              {
+                "time": "0–3s",
+                "action": "Puffs on the tray."
+              },
+              {
+                "time": "3–7s",
+                "action": "Thumb and finger approach a puff."
+              },
+              {
+                "time": "7–12s",
+                "action": "Baby picks up the puff."
+              },
+              {
+                "time": "12–15s",
+                "action": "Baby brings it to the mouth; the frame resets."
+              }
+            ],
+            "visual_cues_and_overlays": [
+              "Finger and thumb highlight",
+              "Grasp indicator",
+              "Safety badge"
+            ],
+            "style_and_loop_rules": "Warm flat-vector illustration with soft 2.5D shading; calming pastel palette (cream #FFF4E8, peach #F4A98A, honey #F2CF8C, rose #E8A0A8, sage #A9C4A2, cocoa line-work #6B4E45); ease-in-out curves on every movement; no sudden flashes, strobing, fast cuts or jarring motion; the final frame matches the first for a seamless loop. Finger movement is slow."
+          },
+          "app_animation_key": "touch"
+        },
+        {
+          "exercise_id": "w36_social_referencing",
+          "step_order": 3,
+          "title": "Check-In Look Game",
+          "domain": "social_emotional",
+          "duration_minutes": 3,
+          "materials_needed": [
+            "New toy or object"
+          ],
+          "step_by_step_instructions": [
+            "Introduce a new toy.",
+            "When your baby looks at you, smile and say 'It's okay! Look!'",
+            "Model playing with the toy calmly.",
+            "Let them explore at their own pace."
+          ],
+          "purpose_and_benefits": "Looking to a parent for reassurance (social referencing) shows babies are using your emotions to understand situations. Responding calmly helps them feel safe to explore.",
+          "why_important_this_week": "In Week 36 babies increasingly look to parents in new situations. Encouraging confident exploration now supports emotional security.",
+          "what_to_watch_for": "Good signs: looking at you, then exploring. If they're nervous, give them time.",
+          "animation_spec": {
+            "scene_setup": "Front view of a baby looking from a new toy to the parent, who smiles reassuringly.",
+            "keyframe_sequence": [
+              {
+                "time": "0–3s",
+                "action": "Baby sees the new toy."
+              },
+              {
+                "time": "3–7s",
+                "action": "Baby looks at the parent."
+              },
+              {
+                "time": "7–12s",
+                "action": "Parent smiles and says 'It's okay!'"
+              },
+              {
+                "time": "12–15s",
+                "action": "Baby reaches for the toy; the frame resets."
+              }
+            ],
+            "visual_cues_and_overlays": [
+              "Gaze arrows",
+              "Reassurance label",
+              "Heart"
+            ],
+            "style_and_loop_rules": "Warm flat-vector illustration with soft 2.5D shading; calming pastel palette (cream #FFF4E8, peach #F4A98A, honey #F2CF8C, rose #E8A0A8, sage #A9C4A2, cocoa line-work #6B4E45); ease-in-out curves on every movement; no sudden flashes, strobing, fast cuts or jarring motion; the final frame matches the first for a seamless loop. Transitions are gentle."
+          },
+          "app_animation_key": "face"
+        }
+      ]
+    },
+    {
+      "week_number": 37,
+      "week_title": "Week 37: Pulling to Stand & Into the Bowl",
+      "developmental_stage_summary": "Many babies now pull themselves up to stand at furniture, and some may stand holding on. They put objects into containers and take them out. They point at things they want and understand simple instructions with gestures.",
+      "why_this_week_matters": "Pulling to stand builds leg strength and balance for walking. Container play develops release, understanding of 'in' and 'out', and problem-solving, and pointing is a powerful communication tool.",
+      "exercises": [
+        {
+          "exercise_id": "w37_pull_to_stand",
+          "step_order": 1,
+          "title": "Pull to Stand at the Couch",
+          "domain": "motor",
+          "duration_minutes": 5,
+          "materials_needed": [
+            "Low, stable couch or ottoman",
+            "Toys on top"
+          ],
+          "step_by_step_instructions": [
+            "Place toys on a low, stable couch.",
+            "Encourage your baby to kneel and then pull up to stand.",
+            "Support at the hips if needed.",
+            "Let them stand and play, then help them lower back down by bending their knees."
+          ],
+          "purpose_and_benefits": "Pulling to stand builds leg, hip and core strength, balance and coordination, and gives babies a new perspective. Learning to lower themselves safely is just as important.",
+          "why_important_this_week": "In Week 37 many babies start pulling to stand. Practising now builds strength and confidence for cruising (Weeks 41–44) and standing alone (Weeks 45–48).",
+          "what_to_watch_for": "Good signs: pulling up, standing with support, lowering safely. Anchor furniture and remove anything they could pull down. Barefoot is best indoors.",
+          "animation_spec": {
+            "scene_setup": "Side view of a baby pulling up to stand at a low couch; the parent's hands hover at the hips.",
+            "keyframe_sequence": [
+              {
+                "time": "0–3s",
+                "action": "Baby kneels at the couch."
+              },
+              {
+                "time": "3–7s",
+                "action": "Baby pulls up, leading with one leg."
+              },
+              {
+                "time": "7–12s",
+                "action": "Baby stands holding the couch; the legs glow."
+              },
+              {
+                "time": "12–15s",
+                "action": "Baby bends the knees and lowers down; the frame resets."
+              }
+            ],
+            "visual_cues_and_overlays": [
+              "Rising arrow",
+              "Leg muscle highlight",
+              "Badge 'Anchor furniture'"
+            ],
+            "style_and_loop_rules": "Warm flat-vector illustration with soft 2.5D shading; calming pastel palette (cream #FFF4E8, peach #F4A98A, honey #F2CF8C, rose #E8A0A8, sage #A9C4A2, cocoa line-work #6B4E45); ease-in-out curves on every movement; no sudden flashes, strobing, fast cuts or jarring motion; the final frame matches the first for a seamless loop. Rising and lowering are slow."
+          },
+          "app_animation_key": "legs"
+        },
+        {
+          "exercise_id": "w37_blocks_in_bowl",
+          "step_order": 2,
+          "title": "In-the-Bowl, Out-the-Bowl",
+          "domain": "sensory_vision",
+          "duration_minutes": 5,
+          "materials_needed": [
+            "Wide bowl",
+            "4–5 large blocks"
+          ],
+          "step_by_step_instructions": [
+            "Show your baby how to drop a block into the bowl: 'In!'",
+            "Let them copy.",
+            "Tip the bowl to dump them out: 'Out!'",
+            "Repeat and let them lead."
+          ],
+          "purpose_and_benefits": "Putting objects in and taking them out develops controlled release, eye–hand coordination and understanding of space and containment. Hearing 'in' and 'out' builds early concept words.",
+          "why_important_this_week": "In Week 37 babies love container play. Practising now builds the fine motor and cognitive skills for stacking, posting shapes and problem-solving (Weeks 41–48).",
+          "what_to_watch_for": "Good signs: dropping blocks in, dumping out, repeating. Use blocks too large to swallow.",
+          "animation_spec": {
+            "scene_setup": "Top-down view of a baby dropping pastel blocks into a wide bowl, then tipping it.",
+            "keyframe_sequence": [
+              {
+                "time": "0–3s",
+                "action": "Parent drops a block in; label 'In!'"
+              },
+              {
+                "time": "3–7s",
+                "action": "Baby drops a block in."
+              },
+              {
+                "time": "7–12s",
+                "action": "Baby tips the bowl; blocks tumble softly; label 'Out!'"
+              },
+              {
+                "time": "12–15s",
+                "action": "Blocks rest; the frame resets."
+              }
+            ],
+            "visual_cues_and_overlays": [
+              "'In' and 'Out' labels",
+              "Drop arrow",
+              "Gentle tumble"
+            ],
+            "style_and_loop_rules": "Warm flat-vector illustration with soft 2.5D shading; calming pastel palette (cream #FFF4E8, peach #F4A98A, honey #F2CF8C, rose #E8A0A8, sage #A9C4A2, cocoa line-work #6B4E45); ease-in-out curves on every movement; no sudden flashes, strobing, fast cuts or jarring motion; the final frame matches the first for a seamless loop. Blocks move slowly."
+          },
+          "app_animation_key": "touch"
+        },
+        {
+          "exercise_id": "w37_point_and_name",
+          "step_order": 3,
+          "title": "Point-and-Name Together",
+          "domain": "language_hearing",
+          "duration_minutes": 4,
+          "materials_needed": [
+            "Picture book or objects around the room"
+          ],
+          "step_by_step_instructions": [
+            "Point at an object and name it: 'Dog!'",
+            "Encourage your baby to point by holding out your index finger.",
+            "When they point, name what they're pointing at.",
+            "Follow their pointing; it's their way of starting conversations."
+          ],
+          "purpose_and_benefits": "Pointing is a key communication milestone: it means 'look at that'. Naming what your baby points at teaches words exactly when they're interested, which strongly supports vocabulary.",
+          "why_important_this_week": "In Week 37 many babies begin pointing. Responding to their points now builds joint attention and vocabulary, leading to first words.",
+          "what_to_watch_for": "Good signs: pointing, looking between you and the object, babbling. If your baby doesn't point or use gestures by 12 months, mention it to your pediatrician.",
+          "animation_spec": {
+            "scene_setup": "Front view of a baby pointing at a picture of a dog in a book; the parent names it.",
+            "keyframe_sequence": [
+              {
+                "time": "0–3s",
+                "action": "Parent points at the dog; label 'Dog!'"
+              },
+              {
+                "time": "3–7s",
+                "action": "Baby points too."
+              },
+              {
+                "time": "7–12s",
+                "action": "Parent says 'Yes, dog!'"
+              },
+              {
+                "time": "12–15s",
+                "action": "Baby points at another picture; the frame resets."
+              }
+            ],
+            "visual_cues_and_overlays": [
+              "Pointing highlights",
+              "Word labels",
+              "Gaze arrows"
+            ],
+            "style_and_loop_rules": "Warm flat-vector illustration with soft 2.5D shading; calming pastel palette (cream #FFF4E8, peach #F4A98A, honey #F2CF8C, rose #E8A0A8, sage #A9C4A2, cocoa line-work #6B4E45); ease-in-out curves on every movement; no sudden flashes, strobing, fast cuts or jarring motion; the final frame matches the first for a seamless loop. Movements are slow."
+          },
+          "app_animation_key": "tracking"
+        }
+      ]
+    },
+    {
+      "week_number": 38,
+      "week_title": "Week 38: Crawling Obstacle Courses & Wave Bye-Bye",
+      "developmental_stage_summary": "Your baby may be crawling quickly, pulling to stand and exploring everywhere. They may climb onto low objects. They wave, clap and may start to shake their head for 'no'. Understanding of words keeps growing.",
+      "why_this_week_matters": "Obstacle courses build strength, balance and problem-solving. Gesture games build communication skills, and safe exploration supports curiosity and confidence.",
+      "exercises": [
+        {
+          "exercise_id": "w38_obstacle_course",
+          "step_order": 1,
+          "title": "Mini Obstacle Course",
+          "domain": "motor",
+          "duration_minutes": 6,
+          "materials_needed": [
+            "Cushions",
+            "Tunnel or box",
+            "Low ottoman",
+            "Toys"
+          ],
+          "step_by_step_instructions": [
+            "Set up a simple course: crawl over a cushion, through a tunnel and up to an ottoman.",
+            "Place toys along the way.",
+            "Encourage your baby to go through it, cheering them on.",
+            "Stay close and change the layout to keep it interesting."
+          ],
+          "purpose_and_benefits": "Obstacle courses build strength, coordination, balance, motor planning and problem-solving. They also build confidence and spatial awareness.",
+          "why_important_this_week": "In Week 38 crawling and pulling to stand are getting stronger. Obstacle courses now build the strength and planning needed for cruising and walking.",
+          "what_to_watch_for": "Good signs: crawling over, through and up; persistence; fun. Keep it low and soft, and stay close.",
+          "animation_spec": {
+            "scene_setup": "Top-down view of a pastel obstacle course; the baby crawls over a cushion, through a tunnel and to an ottoman.",
+            "keyframe_sequence": [
+              {
+                "time": "0–3s",
+                "action": "Baby crawls over the cushion."
+              },
+              {
+                "time": "3–7s",
+                "action": "Baby crawls through the tunnel."
+              },
+              {
+                "time": "7–12s",
+                "action": "Baby pulls up at the ottoman."
+              },
+              {
+                "time": "12–15s",
+                "action": "Baby grabs the toy; the frame resets."
+              }
+            ],
+            "visual_cues_and_overlays": [
+              "Course path arrows",
+              "Stage highlights",
+              "Cheer labels"
+            ],
+            "style_and_loop_rules": "Warm flat-vector illustration with soft 2.5D shading; calming pastel palette (cream #FFF4E8, peach #F4A98A, honey #F2CF8C, rose #E8A0A8, sage #A9C4A2, cocoa line-work #6B4E45); ease-in-out curves on every movement; no sudden flashes, strobing, fast cuts or jarring motion; the final frame matches the first for a seamless loop. Movement is slow and smooth."
+          },
+          "app_animation_key": "tummy"
+        },
+        {
+          "exercise_id": "w38_gesture_songs",
+          "step_order": 2,
+          "title": "Gesture Songs",
+          "domain": "social_emotional",
+          "duration_minutes": 4,
+          "materials_needed": [
+            "None"
+          ],
+          "step_by_step_instructions": [
+            "Sing songs with simple gestures, like waving, clapping or 'so big' with arms raised.",
+            "Model the gestures slowly.",
+            "Pause and see if your baby does them.",
+            "Celebrate their gestures."
+          ],
+          "purpose_and_benefits": "Gesture songs build imitation, memory and communication. Gestures help babies express themselves before they can talk.",
+          "why_important_this_week": "In Week 38 babies are imitating more gestures. Gesture songs now strengthen communication and social connection.",
+          "what_to_watch_for": "Good signs: imitating gestures, smiling, anticipating. Keep it fun.",
+          "animation_spec": {
+            "scene_setup": "Front view of a parent raising their arms for 'so big'; the baby copies.",
+            "keyframe_sequence": [
+              {
+                "time": "0–3s",
+                "action": "Parent sings and raises their arms."
+              },
+              {
+                "time": "3–7s",
+                "action": "Pause."
+              },
+              {
+                "time": "7–12s",
+                "action": "Baby raises their arms."
+              },
+              {
+                "time": "12–15s",
+                "action": "Both clap; the frame resets."
+              }
+            ],
+            "visual_cues_and_overlays": [
+              "Gesture arrows",
+              "Notes",
+              "Sparkles"
+            ],
+            "style_and_loop_rules": "Warm flat-vector illustration with soft 2.5D shading; calming pastel palette (cream #FFF4E8, peach #F4A98A, honey #F2CF8C, rose #E8A0A8, sage #A9C4A2, cocoa line-work #6B4E45); ease-in-out curves on every movement; no sudden flashes, strobing, fast cuts or jarring motion; the final frame matches the first for a seamless loop. Gestures are slow."
+          },
+          "app_animation_key": "song"
+        },
+        {
+          "exercise_id": "w38_safe_explore_zone",
+          "step_order": 3,
+          "title": "Safe Explore Zone",
+          "domain": "sensory_vision",
+          "duration_minutes": 5,
+          "materials_needed": [
+            "Baby-proofed area",
+            "Variety of safe household items (wooden spoon, cups, scarves)"
+          ],
+          "step_by_step_instructions": [
+            "Set up a safe, baby-proofed area.",
+            "Put out a few safe household items.",
+            "Let your baby explore freely while you watch.",
+            "Describe what they're doing: 'You found the spoon!'"
+          ],
+          "purpose_and_benefits": "Free exploration builds curiosity, problem-solving and sensory processing. Household items offer varied textures, shapes and sounds.",
+          "why_important_this_week": "In Week 38 babies are curious and mobile. A safe explore zone now lets them build independence and learn through play.",
+          "what_to_watch_for": "Good signs: exploring, choosing items, focused attention. Check for small objects, cords and sharp edges.",
+          "animation_spec": {
+            "scene_setup": "Top-down view of a baby exploring a mat with a wooden spoon, cups and a scarf.",
+            "keyframe_sequence": [
+              {
+                "time": "0–3s",
+                "action": "Baby crawls to the items."
+              },
+              {
+                "time": "3–7s",
+                "action": "Baby picks up the spoon."
+              },
+              {
+                "time": "7–12s",
+                "action": "Baby bangs the cup; sound arcs."
+              },
+              {
+                "time": "12–15s",
+                "action": "Baby pulls the scarf; the frame resets."
+              }
+            ],
+            "visual_cues_and_overlays": [
+              "Exploration highlights",
+              "Sound arcs",
+              "Safety badge"
+            ],
+            "style_and_loop_rules": "Warm flat-vector illustration with soft 2.5D shading; calming pastel palette (cream #FFF4E8, peach #F4A98A, honey #F2CF8C, rose #E8A0A8, sage #A9C4A2, cocoa line-work #6B4E45); ease-in-out curves on every movement; no sudden flashes, strobing, fast cuts or jarring motion; the final frame matches the first for a seamless loop. Movements are slow."
+          },
+          "app_animation_key": "touch"
+        }
+      ]
+    }
+  ]
+}

@@ -6,7 +6,10 @@ Week-by-week content for Weeks 0–52, generated as JSON for the seed script and
 |---|---|---|
 | `part1_weeks_00-12.json` | 0–12 | ✓ 39 exercises |
 | `part2_weeks_13-25.json` | 13–25 | ✓ 39 exercises |
-| Parts 3–4 | 26–52 | To do |
+| `part3_weeks_26-38.json` | 26–38 | ✓ 39 exercises (leaner animation specs) |
+| `part4_weeks_39-52.json` | 39–52 | ✓ 42 exercises (Weeks 43–52 have leaner animation specs) |
+
+The whole year: 53 weeks (0–52), 159 exercises.
 
 **Edit the Python sources, not the JSON:**
 - `weeks_*.py`: one module per block of weeks, each exercise written with `ex()` from `_helpers.py`.
