@@ -11,10 +11,12 @@ android {
         applicationId = "com.babyshark.android"
         minSdk = 26
         targetSdk = 35
-        versionCode = 1
         versionName = "0.1.0"
-        // 10.0.2.2 = host machine from the Android emulator
-        buildConfigField("String", "API_BASE_URL", "\"http://10.0.2.2:8000\"")
+        // Override with -PapiBaseUrl=https://api.example.com (CI sets it for phone builds).
+        // Default 10.0.2.2 = host machine from the Android emulator.
+        val apiBaseUrl = providers.gradleProperty("apiBaseUrl").orNull?.takeIf { it.isNotBlank() } ?: "http://10.0.2.2:8000"
+        buildConfigField("String", "API_BASE_URL", "\"$apiBaseUrl\"")
+        versionCode = providers.gradleProperty("versionCode").orNull?.toIntOrNull() ?: 1
     }
     buildFeatures {
         compose = true

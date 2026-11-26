@@ -79,6 +79,13 @@ gradle wrapper --gradle-version 8.10.2
 ./gradlew :androidApp:installDebug     # emulator reaches the API at http://10.0.2.2:8000
 ```
 
+**Android on your own phone (APK from CI):**
+
+1. Make the backend reachable from the phone. Use either a deployed URL (`https://…`) or, on the same Wi-Fi, your computer's LAN IP with `uvicorn app.main:app --host 0.0.0.0 --port 8000`, which gives `http://<LAN-IP>:8000`.
+2. On GitHub, open **Actions → ci → Run workflow**, enter that URL in `api_base_url`, and run it. To set it permanently, add a repo variable `API_BASE_URL` instead.
+3. When the run finishes, download the **babyshark-debug-apk-N** artifact (a zip), unzip it, copy the `.apk` to the phone, and open it. Allow "install unknown apps" when asked.
+4. Each CI run signs with a fresh debug key. If an install fails with "app not installed", uninstall the previous version first.
+
 **iOS:** follow [`kmp-app/iosApp/README.md`](../kmp-app/iosApp/README.md) to create the Xcode shell, then run on a simulator. It reaches the API at `http://localhost:8000`.
 
 ## 5. Graphify and the contract graph
