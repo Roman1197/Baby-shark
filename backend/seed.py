@@ -1,0 +1,122 @@
+"""Idempotent seed. Safe to run repeatedly.
+
+    python seed.py            # content + dev admin + demo parent
+    python seed.py --no-demo  # content + admin only
+
+* Weeks 0–4: published, with step-by-step paths, assigned exercises and milestones.
+* Weeks 5–52: draft placeholders (stage title + one check-in step) so the whole
+  roadmap can be navigated in the admin portal and shows as 'coming soon' in the app.
+"""
+
+from __future__ import annotations
+
+import argparse
+import asyncio
+from datetime import date, timedelta
+
+from sqlalchemy import delete, select
+
+from app.config import get_settings
+from app.db import SessionLocal
+from app.domain.age import MAX_WEEK
+from app.models import Baby, DevelopmentWeek, Exercise, Milestone, User, WeekExercise, WeekStep
+from app.security import hash_password
+from app.seed_content import EXERCISES, MILESTONES, WEEKS, placeholder_title
+
+
+async def _upsert_exercises(session) -> dict[str, int]:
+    ids: dict[str, int] = {}
+    for key, data in EXERCISES.items():
+        ex = await session.scalar(select(Exercise).where(Exercise.title == data["title"]))
+        if ex is None:
+            ex = Exercise(**data)
+            session.add(ex)
+        else:
+            for k, v in data.items():
+                setattr(ex, k, v)
+        await session.flush()
+        ids[key] = ex.id
+    return ids
+
+
+async def _upsert_week(session, n: int, data: dict, published: bool) -> DevelopmentWeek:
+    week = await session.scalar(select(DevelopmentWeek).where(DevelopmentWeek.week_number == n))
+    if week is None:
+        week = DevelopmentWeek(week_number=n)
+        session.add(week)
+    for k in ("title", "summary", "parent_guidance", "leap_or_stage_note"):
+        setattr(week, k, data[k])
+    week.is_published = published
+    await session.flush()
+    return week
+
+
+async def seed_content(session) -> None:
+    ex_ids = await _upsert_exercises(session)
+
+    for n in range(0, MAX_WEEK + 1):
+        if n in WEEKS:
+            data = WEEKS[n]
+            week = await _upsert_week(session, n, data, published=True)
+            # Seeded weeks own their steps and assignments, so rebuild them.
+            await session.execute(delete(WeekStep).where(WeekStep.week_id == week.id))
+            await session.execute(delete(WeekExercise).where(WeekExercise.week_id == week.id))
+            await session.flush()
+            for order, (stype, title, desc, ex_key) in enumerate(data["steps"], start=1):
+                session.add(WeekStep(week_id=week.id, step_order=order, title=title, description=desc,
+                                     step_type=stype, exercise_id=ex_ids[ex_key] if ex_key else None))
+            for order, ex_key in enumerate(data["exercises"]):
+                session.add(WeekExercise(week_id=week.id, exercise_id=ex_ids[ex_key], sort_order=order))
+        else:
+            existing = await session.scalar(select(DevelopmentWeek).where(DevelopmentWeek.week_number == n))
+            if existing is not None:
+                continue  # never overwrite a placeholder an admin has started editing
+            week = await _upsert_week(session, n, dict(
+                title=placeholder_title(n),
+                summary="Content for this week is being prepared by our specialists.",
+                parent_guidance="",
+                leap_or_stage_note="",
+            ), published=False)
+            session.add(WeekStep(week_id=week.id, step_order=1, title="Weekly check-in",
+                                 description="How did this week feel? Note one thing your baby enjoyed.",
+                                 step_type="check_in"))
+
+    for m in MILESTONES:
+        row = await session.scalar(select(Milestone).where(Milestone.title == m["title"]))
+        if row is None:
+            session.add(Milestone(**m))
+        else:
+            for k, v in m.items():
+                setattr(row, k, v)
+
+
+async def seed_users(session, demo: bool) -> None:
+    s = get_settings()
+    admin = await session.scalar(select(User).where(User.email == s.seed_admin_email))
+    if admin is None:
+        session.add(User(email=s.seed_admin_email, password_hash=hash_password(s.seed_admin_password), role="admin"))
+
+    if demo:
+        email = "parent@babyshark.local"
+        parent = await session.scalar(select(User).where(User.email == email))
+        if parent is None:
+            parent = User(email=email, password_hash=hash_password("parent12345"), role="parent")
+            session.add(parent)
+            await session.flush()
+            # Born 17 days ago, so the baby is in Week 2 and sees seeded content immediately.
+            session.add(Baby(user_id=parent.id, name="Noa", birth_date=date.today() - timedelta(days=17),
+                             preferred_minutes=10, primary_goal="daily_play"))
+
+
+async def main(demo: bool) -> None:
+    async with SessionLocal() as session:
+        await seed_content(session)
+        await seed_users(session, demo)
+        await session.commit()
+    print(f"Seeded weeks 0–{MAX_WEEK} ({len(WEEKS)} rich), {len(EXERCISES)} exercises, {len(MILESTONES)} milestones.")
+
+
+if __name__ == "__main__":
+    p = argparse.ArgumentParser()
+    p.add_argument("--no-demo", action="store_true")
+    asyncio.run(main(demo=not p.parse_args().no_demo))

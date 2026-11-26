@@ -1,0 +1,117 @@
+{
+  "_doc": "Cross-layer contract manifest. Each feature links API endpoints to backend schemas, tables, domain rules and client types/screens. build_contract_graph.py --check fails if code and manifest drift apart.",
+  "domain_rules": {
+    "rule:age": {"file": "backend/app/domain/age.py", "mirror": "kmp-app/shared/src/commonMain/kotlin/com/babyshark/app/domain/AgeCalculator.kt", "summary": "Chronological/adjusted age, active week clamped 0..52"},
+    "rule:plan": {"file": "backend/app/domain/plan.py", "summary": "Pick 2-3 daily exercises within time budget, rotate by day, domain variety"},
+    "rule:access": {"file": "backend/app/domain/access.py", "summary": "Premium gating: trial/active and not expired, or free preview"},
+    "rule:progress": {"file": "backend/app/domain/progress.py", "summary": "Week status past/current/upcoming, step done rules, domain breakdown"}
+  },
+  "features": [
+    {
+      "id": "auth",
+      "endpoints": ["POST /auth/register", "POST /auth/login", "POST /auth/refresh"],
+      "schemas": ["RegisterRequest", "LoginRequest", "RefreshRequest", "TokenPair"],
+      "tables": ["users"],
+      "ts_types": ["TokenPair"],
+      "kt_dtos": ["RegisterRequest", "LoginRequest", "RefreshRequest", "TokenPair"],
+      "screens": ["LoginPage", "OnboardingFlow"]
+    },
+    {
+      "id": "baby-profile",
+      "endpoints": ["GET /me/babies", "POST /me/babies", "PATCH /me/babies/{baby_id}"],
+      "schemas": ["BabyCreate", "BabyUpdate", "BabyOut", "BabyAge", "AgeWeekDay"],
+      "tables": ["babies"],
+      "rules": ["rule:age"],
+      "kt_dtos": ["BabyCreate", "BabyUpdate", "Baby", "BabyAge", "AgeWeekDay"],
+      "screens": ["OnboardingFlow", "ProfileScreen"]
+    },
+    {
+      "id": "subscription",
+      "endpoints": ["GET /me/subscription", "POST /webhooks/revenuecat"],
+      "schemas": ["SubscriptionOut"],
+      "tables": ["subscription_states"],
+      "rules": ["rule:access"],
+      "kt_dtos": ["Subscription"],
+      "screens": ["PaywallScreen", "ProfileScreen"]
+    },
+    {
+      "id": "devices",
+      "endpoints": ["PUT /me/devices"],
+      "schemas": ["DeviceRegister"],
+      "tables": ["device_tokens", "notification_log"],
+      "kt_dtos": ["DeviceRegister"],
+      "screens": ["ProfileScreen"]
+    },
+    {
+      "id": "today",
+      "endpoints": ["GET /babies/{baby_id}/today"],
+      "schemas": ["TodayResponse", "ExerciseCard"],
+      "tables": ["development_weeks", "week_exercises", "exercises", "baby_exercise_completions"],
+      "rules": ["rule:age", "rule:plan", "rule:access"],
+      "kt_dtos": ["TodayResponse", "ExerciseCard"],
+      "screens": ["TodayScreen", "ExerciseDetailScreen"]
+    },
+    {
+      "id": "roadmap",
+      "endpoints": ["GET /babies/{baby_id}/roadmap", "GET /babies/{baby_id}/weeks/{week_number}"],
+      "schemas": ["RoadmapResponse", "WeekSummary", "WeekDetailResponse", "StepProgress", "MilestoneItem"],
+      "tables": ["development_weeks", "week_steps", "week_exercises", "milestones", "baby_exercise_completions", "baby_step_completions", "baby_milestone_statuses"],
+      "rules": ["rule:age", "rule:progress", "rule:access"],
+      "kt_dtos": ["RoadmapResponse", "WeekSummary", "WeekDetailResponse", "StepProgress", "MilestoneItem"],
+      "screens": ["ProgressScreen", "WeekDetailScreen"]
+    },
+    {
+      "id": "completions",
+      "endpoints": [
+        "POST /babies/{baby_id}/exercises/{exercise_id}/complete",
+        "DELETE /babies/{baby_id}/exercises/{exercise_id}/complete",
+        "POST /babies/{baby_id}/steps/{step_id}/complete",
+        "DELETE /babies/{baby_id}/steps/{step_id}/complete",
+        "PUT /babies/{baby_id}/milestones/{milestone_id}"
+      ],
+      "schemas": ["CompletionOut", "StepCompletionOut", "MilestoneStatusUpdate", "MilestoneStatusOut"],
+      "tables": ["baby_exercise_completions", "baby_step_completions", "baby_milestone_statuses"],
+      "rules": ["rule:access"],
+      "kt_dtos": ["CompletionOut", "StepCompletionOut", "MilestoneStatusUpdate", "MilestoneStatusOut"],
+      "screens": ["TodayScreen", "ExerciseDetailScreen", "WeekDetailScreen", "ProgressScreen"]
+    },
+    {
+      "id": "admin-weeks",
+      "endpoints": [
+        "GET /admin/weeks", "GET /admin/weeks/{week_number}", "PUT /admin/weeks/{week_number}",
+        "PUT /admin/weeks/{week_number}/steps", "PUT /admin/weeks/{week_number}/exercises"
+      ],
+      "schemas": ["AdminWeekListItem", "AdminWeekDetail", "AdminWeekUpdate", "AdminStepOut", "AdminStepIn", "AdminStepsReplace", "AdminWeekExerciseOut", "AdminWeekExercisesReplace"],
+      "tables": ["development_weeks", "week_steps", "week_exercises"],
+      "ts_types": ["AdminWeekListItem", "AdminWeekDetail", "AdminWeekUpdate", "AdminStep", "AdminStepIn", "AdminWeekExercise"],
+      "screens": ["WeeksPage", "WeekPage", "WeekEditor", "StepsEditor", "WeekExercisesEditor"]
+    },
+    {
+      "id": "admin-library",
+      "endpoints": [
+        "GET /admin/exercises", "POST /admin/exercises", "PATCH /admin/exercises/{exercise_id}", "DELETE /admin/exercises/{exercise_id}",
+        "GET /admin/milestones", "POST /admin/milestones", "PATCH /admin/milestones/{milestone_id}",
+        "POST /admin/media/upload-url"
+      ],
+      "schemas": ["ExerciseCreate", "ExerciseUpdate", "ExerciseOut", "MilestoneCreate", "MilestoneUpdate", "MilestoneOut", "UploadUrlRequest", "UploadUrlResponse"],
+      "tables": ["exercises", "milestones"],
+      "ts_types": ["Exercise", "ExerciseInput", "Milestone", "MilestoneInput", "UploadUrlResponse"],
+      "screens": ["ExercisesPage", "ExerciseForm", "MilestonesPage", "MilestoneForm"]
+    },
+    {
+      "id": "admin-metrics",
+      "endpoints": ["GET /admin/metrics"],
+      "schemas": ["AdminMetrics", "WeekBucket"],
+      "tables": ["users", "babies", "development_weeks", "baby_exercise_completions"],
+      "rules": ["rule:age"],
+      "ts_types": ["AdminMetrics"],
+      "screens": ["DashboardPage"]
+    },
+    {
+      "id": "meta",
+      "endpoints": ["GET /health"],
+      "schemas": [],
+      "tables": []
+    }
+  ]
+}

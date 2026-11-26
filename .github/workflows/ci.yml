@@ -1,0 +1,69 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  contracts:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: Contract graph is in sync with code
+        run: |
+          python tools/graph/build_contract_graph.py --check
+          python tools/graph/build_contract_graph.py
+          git diff --exit-code docs/architecture || (echo "Run tools/graph/build_contract_graph.py and commit docs/architecture" && exit 1)
+
+  backend:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_USER: babyshark
+          POSTGRES_PASSWORD: babyshark
+          POSTGRES_DB: babyshark_test
+        ports: ["5432:5432"]
+        options: --health-cmd "pg_isready -U babyshark" --health-interval 5s --health-retries 10
+    defaults:
+      run: { working-directory: backend }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -r requirements-dev.txt
+      - run: ruff check .
+      - name: Migrations apply cleanly
+        env: { BS_DATABASE_URL: "postgresql+asyncpg://babyshark:babyshark@localhost:5432/babyshark_test" }
+        run: alembic upgrade head && alembic downgrade base
+      - name: Tests (domain + API smoke)
+        env: { BS_TEST_DATABASE_URL: "postgresql+asyncpg://babyshark:babyshark@localhost:5432/babyshark_test" }
+        run: pytest -q
+
+  admin-web:
+    runs-on: ubuntu-latest
+    defaults:
+      run: { working-directory: admin-web }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: "20" }
+      - run: npm install
+      - run: npm run typecheck
+      - run: npm run build
+
+  kmp:
+    runs-on: ubuntu-latest
+    defaults:
+      run: { working-directory: kmp-app }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: "17" }
+      - uses: gradle/actions/setup-gradle@v4
+        with: { gradle-version: "8.10.2" }
+      - run: gradle :shared:testDebugUnitTest :androidApp:assembleDebug

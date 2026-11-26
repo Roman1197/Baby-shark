@@ -1,0 +1,162 @@
+package com.babyshark.app.data.api
+
+import com.babyshark.app.data.dto.*
+import com.babyshark.app.data.local.TokenStore
+import io.ktor.client.HttpClient
+import io.ktor.client.call.body
+import io.ktor.client.plugins.HttpTimeout
+import io.ktor.client.plugins.auth.Auth
+import io.ktor.client.plugins.auth.providers.BearerTokens
+import io.ktor.client.plugins.auth.providers.bearer
+import io.ktor.client.plugins.contentnegotiation.ContentNegotiation
+import io.ktor.client.plugins.defaultRequest
+import io.ktor.client.request.delete
+import io.ktor.client.request.get
+import io.ktor.client.request.parameter
+import io.ktor.client.request.patch
+import io.ktor.client.request.post
+import io.ktor.client.request.put
+import io.ktor.client.request.setBody
+import io.ktor.client.statement.HttpResponse
+import io.ktor.client.statement.bodyAsText
+import io.ktor.http.ContentType
+import io.ktor.http.contentType
+import io.ktor.http.isSuccess
+import io.ktor.serialization.kotlinx.json.json
+import kotlinx.coroutines.CancellationException
+import kotlinx.serialization.json.Json
+import kotlinx.serialization.json.JsonArray
+import kotlinx.serialization.json.JsonPrimitive
+import kotlinx.serialization.json.jsonObject
+import kotlinx.serialization.json.jsonPrimitive
+
+/** Typed failures so screens can show calm, specific messages. */
+sealed class ApiException(message: String) : Exception(message) {
+    class Offline : ApiException("You're offline. Showing what we saved earlier.")
+    class Unauthorized : ApiException("Please sign in again.")
+    class PaymentRequired(msg: String) : ApiException(msg)
+    class Http(val code: Int, msg: String) : ApiException(msg)
+}
+
+val AppJson = Json {
+    ignoreUnknownKeys = true
+    explicitNulls = false
+    encodeDefaults = true
+}
+
+class BabySharkApi(baseUrl: String, engineClient: HttpClient, private val tokens: TokenStore) {
+
+    private val client = engineClient.config {
+        install(ContentNegotiation) { json(AppJson) }
+        install(HttpTimeout) {
+            requestTimeoutMillis = 15_000
+            connectTimeoutMillis = 10_000
+        }
+        install(Auth) {
+            bearer {
+                loadTokens {
+                    val a = tokens.accessToken() ?: return@loadTokens null
+                    BearerTokens(a, tokens.refreshToken() ?: "")
+                }
+                refreshTokens {
+                    val rt = tokens.refreshToken() ?: return@refreshTokens null
+                    val res = this.client.post("auth/refresh") {
+                        markAsRefreshTokenRequest()
+                        contentType(ContentType.Application.Json)
+                        setBody(RefreshRequest(rt))
+                    }
+                    if (!res.status.isSuccess()) {
+                        tokens.clear()
+                        return@refreshTokens null
+                    }
+                    val pair = res.body<TokenPair>()
+                    tokens.saveTokens(pair.accessToken, pair.refreshToken)
+                    BearerTokens(pair.accessToken, pair.refreshToken)
+                }
+                sendWithoutRequest { req -> !req.url.encodedPath.startsWith("/auth/") }
+            }
+        }
+        defaultRequest {
+            url(baseUrl.trimEnd('/') + "/")
+            contentType(ContentType.Application.Json)
+        }
+        expectSuccess = false
+    }
+
+    private suspend inline fun <reified T> call(block: () -> HttpResponse): T {
+        val res = try {
+            block()
+        } catch (e: CancellationException) {
+            throw e
+        } catch (e: Exception) {
+            // Ktor engines throw different IO exceptions per platform, so treat them all as offline.
+            throw ApiException.Offline()
+        }
+        if (res.status.isSuccess()) return if (T::class == Unit::class) Unit as T else res.body()
+        throw errorFor(res)
+    }
+
+    /** Like [call] but returns the raw body, used for responses stored in the offline cache. */
+    private suspend inline fun callText(block: () -> HttpResponse): String {
+        val res = try {
+            block()
+        } catch (e: CancellationException) {
+            throw e
+        } catch (e: Exception) {
+            throw ApiException.Offline()
+        }
+        if (res.status.isSuccess()) return res.bodyAsText()
+        throw errorFor(res)
+    }
+
+    private suspend fun errorFor(res: HttpResponse): ApiException {
+        val detail = parseDetail(res.bodyAsText())
+        return when (res.status.value) {
+            401 -> ApiException.Unauthorized()
+            402 -> ApiException.PaymentRequired(detail ?: "Part of the full plan")
+            else -> ApiException.Http(res.status.value, detail ?: "Something went wrong (${res.status.value})")
+        }
+    }
+
+    private fun parseDetail(text: String): String? = runCatching {
+        when (val d = AppJson.parseToJsonElement(text).jsonObject["detail"]) {
+            is JsonPrimitive -> d.content
+            is JsonArray -> d.joinToString("; ") { it.jsonObject["msg"]?.jsonPrimitive?.content ?: "" }
+            else -> null
+        }
+    }.getOrNull()
+
+    // ---- auth
+    suspend fun register(email: String, password: String): TokenPair =
+        call { client.post("auth/register") { setBody(RegisterRequest(email, password)) } }
+
+    suspend fun login(email: String, password: String): TokenPair =
+        call { client.post("auth/login") { setBody(LoginRequest(email, password)) } }
+
+    // ---- me
+    suspend fun babies(): List<Baby> = call { client.get("me/babies") }
+    suspend fun createBaby(body: BabyCreate): Baby = call { client.post("me/babies") { setBody(body) } }
+    suspend fun updateBaby(id: Long, body: BabyUpdate): Baby = call { client.patch("me/babies/$id") { setBody(body) } }
+    suspend fun subscription(): Subscription = call { client.get("me/subscription") }
+    suspend fun registerDevice(body: DeviceRegister): Unit = call { client.put("me/devices") { setBody(body) } }
+
+    // ---- parent flow (raw JSON variants feed the offline cache)
+    suspend fun todayJson(babyId: Long): String = callText { client.get("babies/$babyId/today") }
+    suspend fun roadmapJson(babyId: Long): String = callText { client.get("babies/$babyId/roadmap") }
+    suspend fun weekJson(babyId: Long, week: Int): String =
+        callText { client.get("babies/$babyId/weeks/$week") }
+
+    suspend fun setExerciseDone(babyId: Long, exerciseId: Long, week: Int?, done: Boolean): CompletionOut = call {
+        val path = "babies/$babyId/exercises/$exerciseId/complete"
+        if (done) client.post(path) { week?.let { parameter("week_number", it) } }
+        else client.delete(path) { week?.let { parameter("week_number", it) } }
+    }
+
+    suspend fun setStepDone(babyId: Long, stepId: Long, done: Boolean): StepCompletionOut = call {
+        val path = "babies/$babyId/steps/$stepId/complete"
+        if (done) client.post(path) else client.delete(path)
+    }
+
+    suspend fun setMilestone(babyId: Long, milestoneId: Long, status: MilestoneStatus): MilestoneStatusOut =
+        call { client.put("babies/$babyId/milestones/$milestoneId") { setBody(MilestoneStatusUpdate(status)) } }
+}

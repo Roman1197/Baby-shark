@@ -1,0 +1,106 @@
+# Run and verify
+
+Prerequisites: Docker, Python 3.12+, Node 20+, JDK 17, Android Studio (for Android) and Xcode 15+ (for iOS).
+
+## 1. PostgreSQL (and optional MinIO for media)
+
+```bash
+docker compose up -d postgres          # add `minio` to test media uploads
+docker compose ps                      # wait for postgres to be healthy
+```
+
+To use media uploads locally, create the `babyshark-media` bucket in the MinIO console at http://localhost:9001 (user and password: `minioadmin`).
+
+## 2. Backend (FastAPI)
+
+```bash
+cd backend
+python -m venv .venv && source .venv/bin/activate
+pip install -r requirements-dev.txt
+cp .env.example .env                   # then set BS_JWT_SECRET
+
+alembic upgrade head                   # create the schema
+python seed.py                         # Weeks 0–52, exercises, milestones, admin + demo parent
+uvicorn app.main:app --reload --port 8000
+```
+
+- OpenAPI docs: http://localhost:8000/docs
+- Dev admin: `admin@babyshark.local` / `admin12345`
+- Demo parent: `parent@babyshark.local` / `parent12345`. Their baby "Noa" is in Week 2.
+
+**Worker** (weekly stage and trial-reminder pushes; logs instead of sending in dev):
+
+```bash
+python -m app.worker --once            # single pass; or omit --once to loop hourly
+```
+
+**Tests:**
+
+```bash
+pytest                                                     # domain + seed tests (no DB needed)
+createdb -h localhost -U babyshark babyshark_test          # once
+BS_TEST_DATABASE_URL=postgresql+asyncpg://babyshark:babyshark@localhost:5432/babyshark_test pytest
+```
+
+**Quick API check:**
+
+```bash
+TOKEN=$(curl -s localhost:8000/auth/login -H 'content-type: application/json' \
+  -d '{"email":"parent@babyshark.local","password":"parent12345"}' | python -c 'import sys,json;print(json.load(sys.stdin)["access_token"])')
+curl -s localhost:8000/me/babies -H "Authorization: Bearer $TOKEN"
+curl -s localhost:8000/babies/1/today -H "Authorization: Bearer $TOKEN"
+```
+
+## 3. Admin portal (Next.js)
+
+```bash
+cd admin-web
+cp .env.example .env.local             # NEXT_PUBLIC_API_BASE_URL=http://localhost:8000
+npm install
+npm run dev                            # http://localhost:3000
+npm run typecheck && npm run build     # verification
+```
+
+Sign in with the dev admin, then go to **Weeks 0–52**, open a week, and edit the metadata, steps (add, reorder, remove) and assigned exercises.
+
+## 4. Mobile app (Kotlin Multiplatform)
+
+The repo doesn't include the Gradle wrapper binary. Generate it once with a local Gradle 8.9+ install:
+
+```bash
+cd kmp-app
+gradle wrapper --gradle-version 8.10.2
+./gradlew :shared:allTests             # AgeCalculator tests (same cases as the backend)
+```
+
+**Android:** open `kmp-app/` in Android Studio and run `androidApp`. Alternatively:
+
+```bash
+./gradlew :androidApp:installDebug     # emulator reaches the API at http://10.0.2.2:8000
+```
+
+**iOS:** follow [`kmp-app/iosApp/README.md`](../kmp-app/iosApp/README.md) to create the Xcode shell, then run on a simulator. It reaches the API at `http://localhost:8000`.
+
+## 5. Graphify and the contract graph
+
+```bash
+# Contract graph (no dependencies)
+python tools/graph/build_contract_graph.py --check   # fails on drift between code and tools/graph/contracts.json
+python tools/graph/build_contract_graph.py           # regenerates docs/architecture/
+
+# Graphify code graph (whole repo, including docs/architecture)
+uv tool install graphifyy        # or: pipx install graphifyy
+graphify install                 # registers the /graphify skill with your AI assistant
+# then, in your assistant:  /graphify .
+# results: graphify-out/graph.json, GRAPH_REPORT.md, graph.html. Commit them.
+```
+
+Once a graph exists, ask it before you edit, for example `graphify query "what depends on week_steps?"`. Run it again after each change set (see `CONTRIBUTING.md`).
+
+## Checklist for "it works end-to-end"
+
+1. `GET /health` returns `{"status":"ok"}`.
+2. Admin portal: Week 2 shows 4 steps and 4 assigned exercises. Reordering steps and saving keeps their ids.
+3. Mobile, new parent: complete onboarding with a birth date about 2 weeks ago. The paywall names the baby and their week, and closing it opens Today with 2–3 cards.
+4. Tick a card while offline (airplane mode). A "will sync" message appears. Reconnect and pull Progress, and the tick is on the server.
+5. Progress shows 53 weeks (0–52), with the current week highlighted and Weeks 5+ marked "Coming soon".

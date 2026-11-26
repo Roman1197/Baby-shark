@@ -1,0 +1,108 @@
+"""Admin portal API. Every route requires the ``admin`` role."""
+
+from typing import Annotated
+
+from fastapi import APIRouter, Depends, Path, Query, status
+
+from app.deps import SessionDep, require_admin
+from app.schemas.admin import (
+    AdminMetrics,
+    AdminStepsReplace,
+    AdminWeekDetail,
+    AdminWeekExercisesReplace,
+    AdminWeekListItem,
+    AdminWeekUpdate,
+    ExerciseCreate,
+    ExerciseOut,
+    ExerciseUpdate,
+    MilestoneCreate,
+    MilestoneOut,
+    MilestoneUpdate,
+    UploadUrlRequest,
+    UploadUrlResponse,
+)
+from app.schemas.common import Domain, WeekNumber
+from app.services import admin_service as svc
+
+router = APIRouter(prefix="/admin", tags=["admin"], dependencies=[Depends(require_admin)])
+WeekPath = Annotated[WeekNumber, Path()]
+
+
+# ---------- weeks
+@router.get("/weeks", response_model=list[AdminWeekListItem])
+async def list_weeks(session: SessionDep) -> list[AdminWeekListItem]:
+    return await svc.list_weeks(session)
+
+
+@router.get("/weeks/{week_number}", response_model=AdminWeekDetail)
+async def get_week(week_number: WeekPath, session: SessionDep) -> AdminWeekDetail:
+    return await svc.get_week(session, week_number)
+
+
+@router.put("/weeks/{week_number}", response_model=AdminWeekDetail)
+async def update_week(week_number: WeekPath, body: AdminWeekUpdate, session: SessionDep) -> AdminWeekDetail:
+    return await svc.update_week(session, week_number, body)
+
+
+@router.put("/weeks/{week_number}/steps", response_model=AdminWeekDetail)
+async def replace_steps(week_number: WeekPath, body: AdminStepsReplace, session: SessionDep) -> AdminWeekDetail:
+    return await svc.replace_steps(session, week_number, body)
+
+
+@router.put("/weeks/{week_number}/exercises", response_model=AdminWeekDetail)
+async def replace_week_exercises(
+    week_number: WeekPath, body: AdminWeekExercisesReplace, session: SessionDep
+) -> AdminWeekDetail:
+    return await svc.replace_week_exercises(session, week_number, body)
+
+
+# ---------- exercises
+@router.get("/exercises", response_model=list[ExerciseOut])
+async def list_exercises(
+    session: SessionDep, domain: Domain | None = None, q: Annotated[str | None, Query(max_length=80)] = None
+):
+    return await svc.list_exercises(session, domain, q)
+
+
+@router.post("/exercises", response_model=ExerciseOut, status_code=status.HTTP_201_CREATED)
+async def create_exercise(body: ExerciseCreate, session: SessionDep):
+    return await svc.create_exercise(session, body)
+
+
+@router.patch("/exercises/{exercise_id}", response_model=ExerciseOut)
+async def update_exercise(exercise_id: int, body: ExerciseUpdate, session: SessionDep):
+    return await svc.update_exercise(session, exercise_id, body)
+
+
+@router.delete("/exercises/{exercise_id}", status_code=status.HTTP_204_NO_CONTENT)
+async def delete_exercise(exercise_id: int, session: SessionDep) -> None:
+    await svc.delete_exercise(session, exercise_id)
+
+
+# ---------- milestones
+@router.get("/milestones", response_model=list[MilestoneOut])
+async def list_milestones(session: SessionDep):
+    return await svc.list_milestones(session)
+
+
+@router.post("/milestones", response_model=MilestoneOut, status_code=status.HTTP_201_CREATED)
+async def create_milestone(body: MilestoneCreate, session: SessionDep):
+    return await svc.create_milestone(session, body)
+
+
+@router.patch("/milestones/{milestone_id}", response_model=MilestoneOut)
+async def update_milestone(milestone_id: int, body: MilestoneUpdate, session: SessionDep):
+    return await svc.update_milestone(session, milestone_id, body)
+
+
+# ---------- media & metrics
+@router.post("/media/upload-url", response_model=UploadUrlResponse)
+async def media_upload_url(body: UploadUrlRequest) -> UploadUrlResponse:
+    from app.services.media_service import create_upload_url  # lazy: boto3 only needed here
+
+    return create_upload_url(body)
+
+
+@router.get("/metrics", response_model=AdminMetrics)
+async def metrics(session: SessionDep) -> AdminMetrics:
+    return await svc.metrics(session)

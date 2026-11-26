@@ -1,0 +1,18 @@
+from typing import Annotated, Literal
+
+from pydantic import BaseModel, ConfigDict, Field
+
+Domain = Literal["motor", "sensory", "language", "social"]
+StepType = Literal["activity", "check_in", "milestone_focus"]
+MilestoneStatusValue = Literal["not_yet", "in_progress", "achieved"]
+SubscriptionStatusValue = Literal["none", "trial", "active", "expired", "cancelled"]
+WeekNumber = Annotated[int, Field(ge=0, le=52)]
+PreferredMinutes = Literal[5, 10, 15]
+
+
+class ApiModel(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+
+
+class ErrorBody(BaseModel):
+    detail: str

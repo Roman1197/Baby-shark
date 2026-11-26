@@ -1,0 +1,126 @@
+// Mirrors backend/app/schemas/admin.py and auth.py. Update both together (contract-first).
+
+export type Domain = "motor" | "sensory" | "language" | "social";
+export type StepType = "activity" | "check_in" | "milestone_focus";
+export type WeekStatusValue = "draft" | "published";
+
+export const DOMAINS: Domain[] = ["motor", "sensory", "language", "social"];
+export const STEP_TYPES: StepType[] = ["activity", "check_in", "milestone_focus"];
+export const DOMAIN_LABEL: Record<Domain, string> = {
+  motor: "Motor",
+  sensory: "Sensory & Vision",
+  language: "Language & Hearing",
+  social: "Social-Emotional",
+};
+export const STEP_TYPE_LABEL: Record<StepType, string> = {
+  activity: "Activity",
+  check_in: "Check-in",
+  milestone_focus: "Milestone focus",
+};
+export const MIN_WEEK = 0;
+export const MAX_WEEK = 52;
+
+export interface TokenPair {
+  access_token: string;
+  refresh_token: string;
+  token_type: "bearer";
+  role: "parent" | "admin";
+}
+
+export interface AdminWeekListItem {
+  week_number: number;
+  title: string;
+  is_published: boolean;
+  steps_count: number;
+  exercises_count: number;
+  updated_at: string | null;
+}
+
+export interface AdminStep {
+  id: number;
+  step_order: number;
+  title: string;
+  description: string;
+  step_type: StepType;
+  exercise_id: number | null;
+}
+
+/** Step being edited. id is absent for new steps. */
+export interface AdminStepIn {
+  id?: number | null;
+  title: string;
+  description: string;
+  step_type: StepType;
+  exercise_id: number | null;
+}
+
+export interface AdminWeekExercise {
+  exercise_id: number;
+  sort_order: number;
+  title: string;
+  domain: Domain;
+  duration_minutes: number;
+  is_free_preview: boolean;
+}
+
+export interface AdminWeekDetail {
+  week_number: number;
+  title: string;
+  summary: string;
+  parent_guidance: string;
+  leap_or_stage_note: string;
+  status: WeekStatusValue;
+  updated_at: string | null;
+  steps: AdminStep[];
+  exercises: AdminWeekExercise[];
+  milestone_ids_in_range: number[];
+}
+
+export interface AdminWeekUpdate {
+  title: string;
+  summary: string;
+  parent_guidance: string;
+  leap_or_stage_note: string;
+  status: WeekStatusValue;
+}
+
+export interface Exercise {
+  id: number;
+  title: string;
+  short_summary: string;
+  instructions_json: string[];
+  what_to_watch_for: string;
+  duration_minutes: number;
+  domain: Domain;
+  materials: string[];
+  media_url: string | null;
+  is_free_preview: boolean;
+}
+export type ExerciseInput = Omit<Exercise, "id">;
+
+export interface Milestone {
+  id: number;
+  title: string;
+  description: string;
+  domain: Domain;
+  typical_week_start: number;
+  typical_week_end: number;
+  supportive_note: string;
+}
+export type MilestoneInput = Omit<Milestone, "id">;
+
+export interface UploadUrlResponse {
+  upload_url: string;
+  public_url: string;
+  key: string;
+  expires_in: number;
+}
+
+export interface AdminMetrics {
+  registered_parents: number;
+  babies_total: number;
+  infants_by_week_bucket: { label: string; count: number }[];
+  published_weeks: number;
+  total_weeks: number;
+  completed_exercises: number;
+}

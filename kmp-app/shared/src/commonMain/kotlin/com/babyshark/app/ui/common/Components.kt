@@ -1,0 +1,130 @@
+package com.babyshark.app.ui.common
+
+import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.CheckCircle
+import androidx.compose.material.icons.filled.CloudOff
+import androidx.compose.material.icons.filled.Lock
+import androidx.compose.material.icons.outlined.Info
+import androidx.compose.material.icons.outlined.RadioButtonUnchecked
+import androidx.compose.material3.*
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.dp
+import com.babyshark.app.data.dto.Domain
+import com.babyshark.app.data.dto.ExerciseCard
+import com.babyshark.app.ui.theme.domainColor
+
+@Composable
+fun LoadingView(label: String = "Loading…") {
+    Column(Modifier.fillMaxSize(), verticalArrangement = Arrangement.Center, horizontalAlignment = Alignment.CenterHorizontally) {
+        CircularProgressIndicator()
+        Spacer(Modifier.height(12.dp))
+        Text(label, color = MaterialTheme.colorScheme.onSurfaceVariant)
+    }
+}
+
+@Composable
+fun ErrorView(message: String, onRetry: () -> Unit, onSignIn: (() -> Unit)? = null) {
+    Column(
+        Modifier.fillMaxSize().padding(32.dp),
+        verticalArrangement = Arrangement.Center,
+        horizontalAlignment = Alignment.CenterHorizontally,
+    ) {
+        Text(message, textAlign = TextAlign.Center, style = MaterialTheme.typography.bodyLarge)
+        Spacer(Modifier.height(16.dp))
+        if (onSignIn != null) Button(onClick = onSignIn) { Text("Sign in") }
+        else Button(onClick = onRetry) { Text("Try again") }
+    }
+}
+
+@Composable
+fun EmptyView(title: String, body: String) {
+    Card(colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant)) {
+        Column(Modifier.fillMaxWidth().padding(20.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+            Text(title, style = MaterialTheme.typography.titleMedium, textAlign = TextAlign.Center)
+            Spacer(Modifier.height(6.dp))
+            Text(body, textAlign = TextAlign.Center, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        }
+    }
+}
+
+@Composable
+fun OfflineBanner(visible: Boolean) {
+    if (!visible) return
+    Row(
+        Modifier.fillMaxWidth().background(Color(0xFFFFF4E0), RoundedCornerShape(12.dp)).padding(12.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Icon(Icons.Filled.CloudOff, contentDescription = null, tint = Color(0xFF8A5A00))
+        Spacer(Modifier.width(8.dp))
+        Text("Offline: showing your saved plan. Changes will sync later.", color = Color(0xFF8A5A00),
+            style = MaterialTheme.typography.bodySmall)
+    }
+}
+
+@Composable
+fun DisclaimerCard(text: String) {
+    Row(Modifier.fillMaxWidth().padding(vertical = 8.dp), verticalAlignment = Alignment.Top) {
+        Icon(Icons.Outlined.Info, contentDescription = null, tint = MaterialTheme.colorScheme.onSurfaceVariant,
+            modifier = Modifier.size(18.dp))
+        Spacer(Modifier.width(8.dp))
+        Text(text, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+    }
+}
+
+@Composable
+fun DomainChip(domain: Domain) {
+    val c = domainColor(domain)
+    Row(
+        Modifier.background(c.copy(alpha = 0.15f), RoundedCornerShape(50)).padding(horizontal = 10.dp, vertical = 4.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Box(Modifier.size(8.dp).background(c, CircleShape))
+        Spacer(Modifier.width(6.dp))
+        Text(domain.label, style = MaterialTheme.typography.labelSmall)
+    }
+}
+
+@Composable
+fun ExerciseCardView(card: ExerciseCard, onOpen: () -> Unit, onToggleDone: () -> Unit) {
+    Card(Modifier.fillMaxWidth().clickable(onClick = onOpen), elevation = CardDefaults.cardElevation(1.dp)) {
+        Row(Modifier.padding(16.dp), verticalAlignment = Alignment.CenterVertically) {
+            Column(Modifier.weight(1f)) {
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    DomainChip(card.domain)
+                    Spacer(Modifier.width(8.dp))
+                    Text("${card.durationMinutes} min", style = MaterialTheme.typography.labelMedium,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant)
+                }
+                Spacer(Modifier.height(8.dp))
+                Text(card.title, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
+                Text(card.shortSummary, style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant)
+            }
+            Spacer(Modifier.width(12.dp))
+            when {
+                card.locked -> Icon(Icons.Filled.Lock, contentDescription = "Part of the full plan",
+                    tint = MaterialTheme.colorScheme.onSurfaceVariant)
+                else -> IconButton(onClick = onToggleDone) {
+                    if (card.completed) Icon(Icons.Filled.CheckCircle, "Completed", tint = MaterialTheme.colorScheme.primary)
+                    else Icon(Icons.Outlined.RadioButtonUnchecked, "Mark as completed")
+                }
+            }
+        }
+    }
+}
+
+@Composable
+fun SectionTitle(text: String) {
+    Text(text, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold,
+        modifier = Modifier.padding(top = 8.dp, bottom = 4.dp))
+}

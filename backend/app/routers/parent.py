@@ -1,0 +1,70 @@
+"""Parent 0–12 month flow (mobile app)."""
+
+from typing import Annotated
+
+from fastapi import APIRouter, Path, Query
+
+from app.deps import OwnedBaby, SessionDep
+from app.schemas.common import WeekNumber
+from app.schemas.parent import (
+    CompletionOut,
+    MilestoneStatusOut,
+    MilestoneStatusUpdate,
+    RoadmapResponse,
+    StepCompletionOut,
+    TodayResponse,
+    WeekDetailResponse,
+)
+from app.services import parent_flow_service as svc
+
+router = APIRouter(prefix="/babies/{baby_id}", tags=["parent"])
+
+WeekQuery = Annotated[int | None, Query(ge=0, le=52, description="Defaults to the baby's active week")]
+
+
+@router.get("/today", response_model=TodayResponse)
+async def today(baby: OwnedBaby, session: SessionDep) -> TodayResponse:
+    return await svc.today(session, baby)
+
+
+@router.get("/roadmap", response_model=RoadmapResponse)
+async def roadmap(baby: OwnedBaby, session: SessionDep) -> RoadmapResponse:
+    return await svc.roadmap(session, baby)
+
+
+@router.get("/weeks/{week_number}", response_model=WeekDetailResponse)
+async def week_detail(
+    baby: OwnedBaby, session: SessionDep, week_number: Annotated[WeekNumber, Path()]
+) -> WeekDetailResponse:
+    return await svc.week_detail(session, baby, week_number)
+
+
+@router.post("/exercises/{exercise_id}/complete", response_model=CompletionOut)
+async def complete_exercise(
+    exercise_id: int, baby: OwnedBaby, session: SessionDep, week_number: WeekQuery = None
+) -> CompletionOut:
+    return await svc.set_exercise_completion(session, baby, exercise_id, week_number, done=True)
+
+
+@router.delete("/exercises/{exercise_id}/complete", response_model=CompletionOut)
+async def uncomplete_exercise(
+    exercise_id: int, baby: OwnedBaby, session: SessionDep, week_number: WeekQuery = None
+) -> CompletionOut:
+    return await svc.set_exercise_completion(session, baby, exercise_id, week_number, done=False)
+
+
+@router.post("/steps/{step_id}/complete", response_model=StepCompletionOut)
+async def complete_step(step_id: int, baby: OwnedBaby, session: SessionDep) -> StepCompletionOut:
+    return await svc.set_step_completion(session, baby, step_id, done=True)
+
+
+@router.delete("/steps/{step_id}/complete", response_model=StepCompletionOut)
+async def uncomplete_step(step_id: int, baby: OwnedBaby, session: SessionDep) -> StepCompletionOut:
+    return await svc.set_step_completion(session, baby, step_id, done=False)
+
+
+@router.put("/milestones/{milestone_id}", response_model=MilestoneStatusOut)
+async def set_milestone(
+    milestone_id: int, body: MilestoneStatusUpdate, baby: OwnedBaby, session: SessionDep
+) -> MilestoneStatusOut:
+    return await svc.set_milestone_status(session, baby, milestone_id, body.status)

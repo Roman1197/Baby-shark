@@ -1,0 +1,48 @@
+# API contract (v0.1)
+
+The live OpenAPI schema is at `GET /docs` and `GET /openapi.json` on the backend. This page summarises the contract and the rules behind it. For the cross-layer wiring (endpoint → schema → table → client type → screen), see [`CONTRACT_GRAPH.md`](CONTRACT_GRAPH.md).
+
+## Conventions
+
+- JSON with snake_case fields. Dates are ISO `YYYY-MM-DD` and timestamps are ISO 8601 UTC.
+- Auth: `Authorization: Bearer <access_token>`. Access tokens last 30 minutes and refresh tokens 30 days.
+- Errors: `{"detail": "<human message>"}`. Validation errors (422) return a list under `detail`.
+- `401` means re-authenticate, `402` means premium content, and `404` covers both "doesn't exist" and "not yours".
+- **Evolution:** additive only. Add optional fields or new endpoints, and never rename or retype a field. Clients ignore unknown fields.
+
+## Week scope
+
+`week_number` is always an integer in `0..52` (53 weeks: Week 0 through Week 52). The API rejects anything outside that range.
+
+## Endpoints
+
+| Area | Method and path | Notes |
+|---|---|---|
+| Auth | `POST /auth/register`, `POST /auth/login`, `POST /auth/refresh` | Returns `TokenPair` with `role` |
+| Profile | `GET /me/babies`, `POST /me/babies`, `PATCH /me/babies/{baby_id}` | `BabyOut.age` is computed server-side |
+| Profile (added) | `GET /me/subscription`, `PUT /me/devices` | Premium status and push token registration |
+| Parent | `GET /babies/{id}/today` | 2–3 cards; locked cards have null detail fields |
+| Parent | `GET /babies/{id}/roadmap` | All 53 weeks, progress, domain breakdown, milestones |
+| Parent | `GET /babies/{id}/weeks/{n}` | 404 if the week isn't published |
+| Parent | `POST`/`DELETE /babies/{id}/exercises/{ex}/complete?week_number=` | Idempotent; the week defaults to the active week |
+| Parent (added) | `POST`/`DELETE /babies/{id}/steps/{step}/complete` | For `check_in` and `milestone_focus` steps |
+| Parent | `PUT /babies/{id}/milestones/{m}` | `{"status": "not_yet" \| "in_progress" \| "achieved"}` |
+| Admin | `GET /admin/weeks`, `GET`/`PUT /admin/weeks/{n}` | `GET` lists all 53 weeks; missing rows are created as drafts |
+| Admin | `PUT /admin/weeks/{n}/steps` | Replaces the ordered list. Send `id` to keep a step and its parent progress |
+| Admin (added) | `PUT /admin/weeks/{n}/exercises` | Ordered exercise ids feeding the Today plan |
+| Admin | `GET`/`POST /admin/exercises`, `PATCH`/`DELETE /admin/exercises/{id}` | |
+| Admin | `GET`/`POST /admin/milestones`, `PATCH /admin/milestones/{id}` | `typical_week_start <= typical_week_end`, both in `0..52` |
+| Admin | `POST /admin/media/upload-url` | Presigned PUT to S3-compatible storage |
+| Admin (added) | `GET /admin/metrics` | Overview dashboard |
+| Webhook (added) | `POST /webhooks/revenuecat` | Requires a shared-secret `Authorization` header |
+
+"Added" marks additive endpoints beyond the original spec. Each one is needed by a spec'd feature (step check-offs, week exercise assignment, gating, push and metrics).
+
+## Business rules (single source of truth)
+
+| Rule | Where | Summary |
+|---|---|---|
+| Age and active week | `backend/app/domain/age.py` | Chronological age from `birth_date`. For premature babies, adjusted age comes from `expected_due_date` (or `gestational_weeks_at_birth`). The active week is the driving age clamped to `0..52`. `curriculum_complete` is set after Week 52. |
+| Daily plan | `backend/app/domain/plan.py` | Exercises assigned to the week (plus step-linked ones), rotated by day, one per domain first, total within the budget (5, 10 or 15 min), and always at least 2 when available. |
+| Access | `backend/app/domain/access.py` | Premium means status `trial` or `active` (`cancelled` keeps access until `expires_at`). Free-preview exercises are always visible. |
+| Progress | `backend/app/domain/progress.py` | Week status is past, current or upcoming. An activity step is done when its linked exercise was completed for that week or the step was ticked. |

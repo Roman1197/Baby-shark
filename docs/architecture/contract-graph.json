@@ -1,0 +1,1963 @@
+{
+  "directed": true,
+  "multigraph": false,
+  "graph": {
+    "name": "babyshark-contract-graph",
+    "scope": "infant weeks 0..52"
+  },
+  "nodes": [
+    {
+      "id": "client:admin-web",
+      "kind": "client",
+      "label": "admin-web",
+      "file": "admin-web/src/lib/api.ts"
+    },
+    {
+      "id": "client:kmp-app",
+      "kind": "client",
+      "label": "kmp-app",
+      "file": "kmp-app/shared/src/commonMain/kotlin/com/babyshark/app/data/api/BabySharkApi.kt"
+    },
+    {
+      "id": "endpoint:DELETE /admin/exercises/{exercise_id}",
+      "kind": "endpoint",
+      "label": "DELETE /admin/exercises/{exercise_id}",
+      "file": "backend/app/routers/admin.py"
+    },
+    {
+      "id": "endpoint:DELETE /babies/{baby_id}/exercises/{exercise_id}/complete",
+      "kind": "endpoint",
+      "label": "DELETE /babies/{baby_id}/exercises/{exercise_id}/complete",
+      "file": "backend/app/routers/parent.py"
+    },
+    {
+      "id": "endpoint:DELETE /babies/{baby_id}/steps/{step_id}/complete",
+      "kind": "endpoint",
+      "label": "DELETE /babies/{baby_id}/steps/{step_id}/complete",
+      "file": "backend/app/routers/parent.py"
+    },
+    {
+      "id": "endpoint:GET /admin/exercises",
+      "kind": "endpoint",
+      "label": "GET /admin/exercises",
+      "file": "backend/app/routers/admin.py"
+    },
+    {
+      "id": "endpoint:GET /admin/metrics",
+      "kind": "endpoint",
+      "label": "GET /admin/metrics",
+      "file": "backend/app/routers/admin.py"
+    },
+    {
+      "id": "endpoint:GET /admin/milestones",
+      "kind": "endpoint",
+      "label": "GET /admin/milestones",
+      "file": "backend/app/routers/admin.py"
+    },
+    {
+      "id": "endpoint:GET /admin/weeks",
+      "kind": "endpoint",
+      "label": "GET /admin/weeks",
+      "file": "backend/app/routers/admin.py"
+    },
+    {
+      "id": "endpoint:GET /admin/weeks/{week_number}",
+      "kind": "endpoint",
+      "label": "GET /admin/weeks/{week_number}",
+      "file": "backend/app/routers/admin.py"
+    },
+    {
+      "id": "endpoint:GET /babies/{baby_id}/roadmap",
+      "kind": "endpoint",
+      "label": "GET /babies/{baby_id}/roadmap",
+      "file": "backend/app/routers/parent.py"
+    },
+    {
+      "id": "endpoint:GET /babies/{baby_id}/today",
+      "kind": "endpoint",
+      "label": "GET /babies/{baby_id}/today",
+      "file": "backend/app/routers/parent.py"
+    },
+    {
+      "id": "endpoint:GET /babies/{baby_id}/weeks/{week_number}",
+      "kind": "endpoint",
+      "label": "GET /babies/{baby_id}/weeks/{week_number}",
+      "file": "backend/app/routers/parent.py"
+    },
+    {
+      "id": "endpoint:GET /health",
+      "kind": "endpoint",
+      "label": "GET /health",
+      "file": "backend/app/main.py"
+    },
+    {
+      "id": "endpoint:GET /me/babies",
+      "kind": "endpoint",
+      "label": "GET /me/babies",
+      "file": "backend/app/routers/me.py"
+    },
+    {
+      "id": "endpoint:GET /me/subscription",
+      "kind": "endpoint",
+      "label": "GET /me/subscription",
+      "file": "backend/app/routers/me.py"
+    },
+    {
+      "id": "endpoint:PATCH /admin/exercises/{exercise_id}",
+      "kind": "endpoint",
+      "label": "PATCH /admin/exercises/{exercise_id}",
+      "file": "backend/app/routers/admin.py"
+    },
+    {
+      "id": "endpoint:PATCH /admin/milestones/{milestone_id}",
+      "kind": "endpoint",
+      "label": "PATCH /admin/milestones/{milestone_id}",
+      "file": "backend/app/routers/admin.py"
+    },
+    {
+      "id": "endpoint:PATCH /me/babies/{baby_id}",
+      "kind": "endpoint",
+      "label": "PATCH /me/babies/{baby_id}",
+      "file": "backend/app/routers/me.py"
+    },
+    {
+      "id": "endpoint:POST /admin/exercises",
+      "kind": "endpoint",
+      "label": "POST /admin/exercises",
+      "file": "backend/app/routers/admin.py"
+    },
+    {
+      "id": "endpoint:POST /admin/media/upload-url",
+      "kind": "endpoint",
+      "label": "POST /admin/media/upload-url",
+      "file": "backend/app/routers/admin.py"
+    },
+    {
+      "id": "endpoint:POST /admin/milestones",
+      "kind": "endpoint",
+      "label": "POST /admin/milestones",
+      "file": "backend/app/routers/admin.py"
+    },
+    {
+      "id": "endpoint:POST /auth/login",
+      "kind": "endpoint",
+      "label": "POST /auth/login",
+      "file": "backend/app/routers/auth.py"
+    },
+    {
+      "id": "endpoint:POST /auth/refresh",
+      "kind": "endpoint",
+      "label": "POST /auth/refresh",
+      "file": "backend/app/routers/auth.py"
+    },
+    {
+      "id": "endpoint:POST /auth/register",
+      "kind": "endpoint",
+      "label": "POST /auth/register",
+      "file": "backend/app/routers/auth.py"
+    },
+    {
+      "id": "endpoint:POST /babies/{baby_id}/exercises/{exercise_id}/complete",
+      "kind": "endpoint",
+      "label": "POST /babies/{baby_id}/exercises/{exercise_id}/complete",
+      "file": "backend/app/routers/parent.py"
+    },
+    {
+      "id": "endpoint:POST /babies/{baby_id}/steps/{step_id}/complete",
+      "kind": "endpoint",
+      "label": "POST /babies/{baby_id}/steps/{step_id}/complete",
+      "file": "backend/app/routers/parent.py"
+    },
+    {
+      "id": "endpoint:POST /me/babies",
+      "kind": "endpoint",
+      "label": "POST /me/babies",
+      "file": "backend/app/routers/me.py"
+    },
+    {
+      "id": "endpoint:POST /webhooks/revenuecat",
+      "kind": "endpoint",
+      "label": "POST /webhooks/revenuecat",
+      "file": "backend/app/routers/webhooks.py"
+    },
+    {
+      "id": "endpoint:PUT /admin/weeks/{week_number}",
+      "kind": "endpoint",
+      "label": "PUT /admin/weeks/{week_number}",
+      "file": "backend/app/routers/admin.py"
+    },
+    {
+      "id": "endpoint:PUT /admin/weeks/{week_number}/exercises",
+      "kind": "endpoint",
+      "label": "PUT /admin/weeks/{week_number}/exercises",
+      "file": "backend/app/routers/admin.py"
+    },
+    {
+      "id": "endpoint:PUT /admin/weeks/{week_number}/steps",
+      "kind": "endpoint",
+      "label": "PUT /admin/weeks/{week_number}/steps",
+      "file": "backend/app/routers/admin.py"
+    },
+    {
+      "id": "endpoint:PUT /babies/{baby_id}/milestones/{milestone_id}",
+      "kind": "endpoint",
+      "label": "PUT /babies/{baby_id}/milestones/{milestone_id}",
+      "file": "backend/app/routers/parent.py"
+    },
+    {
+      "id": "endpoint:PUT /me/devices",
+      "kind": "endpoint",
+      "label": "PUT /me/devices",
+      "file": "backend/app/routers/me.py"
+    },
+    {
+      "id": "feature:admin-library",
+      "kind": "feature",
+      "label": "admin-library",
+      "file": null
+    },
+    {
+      "id": "feature:admin-metrics",
+      "kind": "feature",
+      "label": "admin-metrics",
+      "file": null
+    },
+    {
+      "id": "feature:admin-weeks",
+      "kind": "feature",
+      "label": "admin-weeks",
+      "file": null
+    },
+    {
+      "id": "feature:auth",
+      "kind": "feature",
+      "label": "auth",
+      "file": null
+    },
+    {
+      "id": "feature:baby-profile",
+      "kind": "feature",
+      "label": "baby-profile",
+      "file": null
+    },
+    {
+      "id": "feature:completions",
+      "kind": "feature",
+      "label": "completions",
+      "file": null
+    },
+    {
+      "id": "feature:devices",
+      "kind": "feature",
+      "label": "devices",
+      "file": null
+    },
+    {
+      "id": "feature:meta",
+      "kind": "feature",
+      "label": "meta",
+      "file": null
+    },
+    {
+      "id": "feature:roadmap",
+      "kind": "feature",
+      "label": "roadmap",
+      "file": null
+    },
+    {
+      "id": "feature:subscription",
+      "kind": "feature",
+      "label": "subscription",
+      "file": null
+    },
+    {
+      "id": "feature:today",
+      "kind": "feature",
+      "label": "today",
+      "file": null
+    },
+    {
+      "id": "kt_dto:AgeWeekDay",
+      "kind": "kt_dto",
+      "label": "AgeWeekDay",
+      "file": "kmp-app/shared/src/commonMain/kotlin/com/babyshark/app/data/dto/Dtos.kt"
+    },
+    {
+      "id": "kt_dto:Baby",
+      "kind": "kt_dto",
+      "label": "Baby",
+      "file": "kmp-app/shared/src/commonMain/kotlin/com/babyshark/app/data/dto/Dtos.kt"
+    },
+    {
+      "id": "kt_dto:BabyAge",
+      "kind": "kt_dto",
+      "label": "BabyAge",
+      "file": "kmp-app/shared/src/commonMain/kotlin/com/babyshark/app/data/dto/Dtos.kt"
+    },
+    {
+      "id": "kt_dto:BabyCreate",
+      "kind": "kt_dto",
+      "label": "BabyCreate",
+      "file": "kmp-app/shared/src/commonMain/kotlin/com/babyshark/app/data/dto/Dtos.kt"
+    },
+    {
+      "id": "kt_dto:BabyUpdate",
+      "kind": "kt_dto",
+      "label": "BabyUpdate",
+      "file": "kmp-app/shared/src/commonMain/kotlin/com/babyshark/app/data/dto/Dtos.kt"
+    },
+    {
+      "id": "kt_dto:CompletionOut",
+      "kind": "kt_dto",
+      "label": "CompletionOut",
+      "file": "kmp-app/shared/src/commonMain/kotlin/com/babyshark/app/data/dto/Dtos.kt"
+    },
+    {
+      "id": "kt_dto:DeviceRegister",
+      "kind": "kt_dto",
+      "label": "DeviceRegister",
+      "file": "kmp-app/shared/src/commonMain/kotlin/com/babyshark/app/data/dto/Dtos.kt"
+    },
+    {
+      "id": "kt_dto:ExerciseCard",
+      "kind": "kt_dto",
+      "label": "ExerciseCard",
+      "file": "kmp-app/shared/src/commonMain/kotlin/com/babyshark/app/data/dto/Dtos.kt"
+    },
+    {
+      "id": "kt_dto:LoginRequest",
+      "kind": "kt_dto",
+      "label": "LoginRequest",
+      "file": "kmp-app/shared/src/commonMain/kotlin/com/babyshark/app/data/dto/Dtos.kt"
+    },
+    {
+      "id": "kt_dto:MilestoneItem",
+      "kind": "kt_dto",
+      "label": "MilestoneItem",
+      "file": "kmp-app/shared/src/commonMain/kotlin/com/babyshark/app/data/dto/Dtos.kt"
+    },
+    {
+      "id": "kt_dto:MilestoneStatusOut",
+      "kind": "kt_dto",
+      "label": "MilestoneStatusOut",
+      "file": "kmp-app/shared/src/commonMain/kotlin/com/babyshark/app/data/dto/Dtos.kt"
+    },
+    {
+      "id": "kt_dto:MilestoneStatusUpdate",
+      "kind": "kt_dto",
+      "label": "MilestoneStatusUpdate",
+      "file": "kmp-app/shared/src/commonMain/kotlin/com/babyshark/app/data/dto/Dtos.kt"
+    },
+    {
+      "id": "kt_dto:RefreshRequest",
+      "kind": "kt_dto",
+      "label": "RefreshRequest",
+      "file": "kmp-app/shared/src/commonMain/kotlin/com/babyshark/app/data/dto/Dtos.kt"
+    },
+    {
+      "id": "kt_dto:RegisterRequest",
+      "kind": "kt_dto",
+      "label": "RegisterRequest",
+      "file": "kmp-app/shared/src/commonMain/kotlin/com/babyshark/app/data/dto/Dtos.kt"
+    },
+    {
+      "id": "kt_dto:RoadmapResponse",
+      "kind": "kt_dto",
+      "label": "RoadmapResponse",
+      "file": "kmp-app/shared/src/commonMain/kotlin/com/babyshark/app/data/dto/Dtos.kt"
+    },
+    {
+      "id": "kt_dto:StepCompletionOut",
+      "kind": "kt_dto",
+      "label": "StepCompletionOut",
+      "file": "kmp-app/shared/src/commonMain/kotlin/com/babyshark/app/data/dto/Dtos.kt"
+    },
+    {
+      "id": "kt_dto:StepProgress",
+      "kind": "kt_dto",
+      "label": "StepProgress",
+      "file": "kmp-app/shared/src/commonMain/kotlin/com/babyshark/app/data/dto/Dtos.kt"
+    },
+    {
+      "id": "kt_dto:Subscription",
+      "kind": "kt_dto",
+      "label": "Subscription",
+      "file": "kmp-app/shared/src/commonMain/kotlin/com/babyshark/app/data/dto/Dtos.kt"
+    },
+    {
+      "id": "kt_dto:TodayResponse",
+      "kind": "kt_dto",
+      "label": "TodayResponse",
+      "file": "kmp-app/shared/src/commonMain/kotlin/com/babyshark/app/data/dto/Dtos.kt"
+    },
+    {
+      "id": "kt_dto:TokenPair",
+      "kind": "kt_dto",
+      "label": "TokenPair",
+      "file": "kmp-app/shared/src/commonMain/kotlin/com/babyshark/app/data/dto/Dtos.kt"
+    },
+    {
+      "id": "kt_dto:WeekDetailResponse",
+      "kind": "kt_dto",
+      "label": "WeekDetailResponse",
+      "file": "kmp-app/shared/src/commonMain/kotlin/com/babyshark/app/data/dto/Dtos.kt"
+    },
+    {
+      "id": "kt_dto:WeekSummary",
+      "kind": "kt_dto",
+      "label": "WeekSummary",
+      "file": "kmp-app/shared/src/commonMain/kotlin/com/babyshark/app/data/dto/Dtos.kt"
+    },
+    {
+      "id": "mirror:rule:age",
+      "kind": "domain_rule_mirror",
+      "label": "rule:age (client mirror)",
+      "file": "kmp-app/shared/src/commonMain/kotlin/com/babyshark/app/domain/AgeCalculator.kt"
+    },
+    {
+      "id": "rule:access",
+      "kind": "domain_rule",
+      "label": "Premium gating: trial/active and not expired, or free preview",
+      "file": "backend/app/domain/access.py"
+    },
+    {
+      "id": "rule:age",
+      "kind": "domain_rule",
+      "label": "Chronological/adjusted age, active week clamped 0..52",
+      "file": "backend/app/domain/age.py"
+    },
+    {
+      "id": "rule:plan",
+      "kind": "domain_rule",
+      "label": "Pick 2-3 daily exercises within time budget, rotate by day, domain variety",
+      "file": "backend/app/domain/plan.py"
+    },
+    {
+      "id": "rule:progress",
+      "kind": "domain_rule",
+      "label": "Week status past/current/upcoming, step done rules, domain breakdown",
+      "file": "backend/app/domain/progress.py"
+    },
+    {
+      "id": "schema:AdminMetrics",
+      "kind": "schema",
+      "label": "AdminMetrics",
+      "file": "backend/app/schemas/admin.py"
+    },
+    {
+      "id": "schema:AdminStepIn",
+      "kind": "schema",
+      "label": "AdminStepIn",
+      "file": "backend/app/schemas/admin.py"
+    },
+    {
+      "id": "schema:AdminStepOut",
+      "kind": "schema",
+      "label": "AdminStepOut",
+      "file": "backend/app/schemas/admin.py"
+    },
+    {
+      "id": "schema:AdminStepsReplace",
+      "kind": "schema",
+      "label": "AdminStepsReplace",
+      "file": "backend/app/schemas/admin.py"
+    },
+    {
+      "id": "schema:AdminWeekDetail",
+      "kind": "schema",
+      "label": "AdminWeekDetail",
+      "file": "backend/app/schemas/admin.py"
+    },
+    {
+      "id": "schema:AdminWeekExerciseOut",
+      "kind": "schema",
+      "label": "AdminWeekExerciseOut",
+      "file": "backend/app/schemas/admin.py"
+    },
+    {
+      "id": "schema:AdminWeekExercisesReplace",
+      "kind": "schema",
+      "label": "AdminWeekExercisesReplace",
+      "file": "backend/app/schemas/admin.py"
+    },
+    {
+      "id": "schema:AdminWeekListItem",
+      "kind": "schema",
+      "label": "AdminWeekListItem",
+      "file": "backend/app/schemas/admin.py"
+    },
+    {
+      "id": "schema:AdminWeekUpdate",
+      "kind": "schema",
+      "label": "AdminWeekUpdate",
+      "file": "backend/app/schemas/admin.py"
+    },
+    {
+      "id": "schema:AgeWeekDay",
+      "kind": "schema",
+      "label": "AgeWeekDay",
+      "file": "backend/app/schemas/baby.py"
+    },
+    {
+      "id": "schema:BabyAge",
+      "kind": "schema",
+      "label": "BabyAge",
+      "file": "backend/app/schemas/baby.py"
+    },
+    {
+      "id": "schema:BabyCreate",
+      "kind": "schema",
+      "label": "BabyCreate",
+      "file": "backend/app/schemas/baby.py"
+    },
+    {
+      "id": "schema:BabyOut",
+      "kind": "schema",
+      "label": "BabyOut",
+      "file": "backend/app/schemas/baby.py"
+    },
+    {
+      "id": "schema:BabyUpdate",
+      "kind": "schema",
+      "label": "BabyUpdate",
+      "file": "backend/app/schemas/baby.py"
+    },
+    {
+      "id": "schema:CompletionOut",
+      "kind": "schema",
+      "label": "CompletionOut",
+      "file": "backend/app/schemas/parent.py"
+    },
+    {
+      "id": "schema:DeviceRegister",
+      "kind": "schema",
+      "label": "DeviceRegister",
+      "file": "backend/app/schemas/baby.py"
+    },
+    {
+      "id": "schema:ExerciseCard",
+      "kind": "schema",
+      "label": "ExerciseCard",
+      "file": "backend/app/schemas/parent.py"
+    },
+    {
+      "id": "schema:ExerciseCreate",
+      "kind": "schema",
+      "label": "ExerciseCreate",
+      "file": "backend/app/schemas/admin.py"
+    },
+    {
+      "id": "schema:ExerciseOut",
+      "kind": "schema",
+      "label": "ExerciseOut",
+      "file": "backend/app/schemas/admin.py"
+    },
+    {
+      "id": "schema:ExerciseUpdate",
+      "kind": "schema",
+      "label": "ExerciseUpdate",
+      "file": "backend/app/schemas/admin.py"
+    },
+    {
+      "id": "schema:LoginRequest",
+      "kind": "schema",
+      "label": "LoginRequest",
+      "file": "backend/app/schemas/auth.py"
+    },
+    {
+      "id": "schema:MilestoneCreate",
+      "kind": "schema",
+      "label": "MilestoneCreate",
+      "file": "backend/app/schemas/admin.py"
+    },
+    {
+      "id": "schema:MilestoneItem",
+      "kind": "schema",
+      "label": "MilestoneItem",
+      "file": "backend/app/schemas/parent.py"
+    },
+    {
+      "id": "schema:MilestoneOut",
+      "kind": "schema",
+      "label": "MilestoneOut",
+      "file": "backend/app/schemas/admin.py"
+    },
+    {
+      "id": "schema:MilestoneStatusOut",
+      "kind": "schema",
+      "label": "MilestoneStatusOut",
+      "file": "backend/app/schemas/parent.py"
+    },
+    {
+      "id": "schema:MilestoneStatusUpdate",
+      "kind": "schema",
+      "label": "MilestoneStatusUpdate",
+      "file": "backend/app/schemas/parent.py"
+    },
+    {
+      "id": "schema:MilestoneUpdate",
+      "kind": "schema",
+      "label": "MilestoneUpdate",
+      "file": "backend/app/schemas/admin.py"
+    },
+    {
+      "id": "schema:RefreshRequest",
+      "kind": "schema",
+      "label": "RefreshRequest",
+      "file": "backend/app/schemas/auth.py"
+    },
+    {
+      "id": "schema:RegisterRequest",
+      "kind": "schema",
+      "label": "RegisterRequest",
+      "file": "backend/app/schemas/auth.py"
+    },
+    {
+      "id": "schema:RoadmapResponse",
+      "kind": "schema",
+      "label": "RoadmapResponse",
+      "file": "backend/app/schemas/parent.py"
+    },
+    {
+      "id": "schema:StepCompletionOut",
+      "kind": "schema",
+      "label": "StepCompletionOut",
+      "file": "backend/app/schemas/parent.py"
+    },
+    {
+      "id": "schema:StepProgress",
+      "kind": "schema",
+      "label": "StepProgress",
+      "file": "backend/app/schemas/parent.py"
+    },
+    {
+      "id": "schema:SubscriptionOut",
+      "kind": "schema",
+      "label": "SubscriptionOut",
+      "file": "backend/app/schemas/baby.py"
+    },
+    {
+      "id": "schema:TodayResponse",
+      "kind": "schema",
+      "label": "TodayResponse",
+      "file": "backend/app/schemas/parent.py"
+    },
+    {
+      "id": "schema:TokenPair",
+      "kind": "schema",
+      "label": "TokenPair",
+      "file": "backend/app/schemas/auth.py"
+    },
+    {
+      "id": "schema:UploadUrlRequest",
+      "kind": "schema",
+      "label": "UploadUrlRequest",
+      "file": "backend/app/schemas/admin.py"
+    },
+    {
+      "id": "schema:UploadUrlResponse",
+      "kind": "schema",
+      "label": "UploadUrlResponse",
+      "file": "backend/app/schemas/admin.py"
+    },
+    {
+      "id": "schema:WeekBucket",
+      "kind": "schema",
+      "label": "WeekBucket",
+      "file": "backend/app/schemas/admin.py"
+    },
+    {
+      "id": "schema:WeekDetailResponse",
+      "kind": "schema",
+      "label": "WeekDetailResponse",
+      "file": "backend/app/schemas/parent.py"
+    },
+    {
+      "id": "schema:WeekSummary",
+      "kind": "schema",
+      "label": "WeekSummary",
+      "file": "backend/app/schemas/parent.py"
+    },
+    {
+      "id": "screen:DashboardPage",
+      "kind": "screen",
+      "label": "DashboardPage",
+      "file": "admin-web/src/app/(admin)/dashboard/page.tsx"
+    },
+    {
+      "id": "screen:ExerciseDetailScreen",
+      "kind": "screen",
+      "label": "ExerciseDetailScreen",
+      "file": "kmp-app/shared/src/commonMain/kotlin/com/babyshark/app/ui/today/ExerciseDetailScreen.kt"
+    },
+    {
+      "id": "screen:ExerciseForm",
+      "kind": "screen",
+      "label": "ExerciseForm",
+      "file": "admin-web/src/features/exercises/ExerciseForm.tsx"
+    },
+    {
+      "id": "screen:ExercisesPage",
+      "kind": "screen",
+      "label": "ExercisesPage",
+      "file": "admin-web/src/app/(admin)/exercises/page.tsx"
+    },
+    {
+      "id": "screen:LoginPage",
+      "kind": "screen",
+      "label": "LoginPage",
+      "file": "admin-web/src/app/login/page.tsx"
+    },
+    {
+      "id": "screen:MilestoneForm",
+      "kind": "screen",
+      "label": "MilestoneForm",
+      "file": "admin-web/src/features/milestones/MilestoneForm.tsx"
+    },
+    {
+      "id": "screen:MilestonesPage",
+      "kind": "screen",
+      "label": "MilestonesPage",
+      "file": "admin-web/src/app/(admin)/milestones/page.tsx"
+    },
+    {
+      "id": "screen:OnboardingFlow",
+      "kind": "screen",
+      "label": "OnboardingFlow",
+      "file": "kmp-app/shared/src/commonMain/kotlin/com/babyshark/app/ui/onboarding/OnboardingScreens.kt"
+    },
+    {
+      "id": "screen:PaywallScreen",
+      "kind": "screen",
+      "label": "PaywallScreen",
+      "file": "kmp-app/shared/src/commonMain/kotlin/com/babyshark/app/ui/onboarding/PaywallScreen.kt"
+    },
+    {
+      "id": "screen:ProfileScreen",
+      "kind": "screen",
+      "label": "ProfileScreen",
+      "file": "kmp-app/shared/src/commonMain/kotlin/com/babyshark/app/ui/profile/ProfileScreen.kt"
+    },
+    {
+      "id": "screen:ProgressScreen",
+      "kind": "screen",
+      "label": "ProgressScreen",
+      "file": "kmp-app/shared/src/commonMain/kotlin/com/babyshark/app/ui/progress/ProgressScreen.kt"
+    },
+    {
+      "id": "screen:StepsEditor",
+      "kind": "screen",
+      "label": "StepsEditor",
+      "file": "admin-web/src/features/weeks/StepsEditor.tsx"
+    },
+    {
+      "id": "screen:TodayScreen",
+      "kind": "screen",
+      "label": "TodayScreen",
+      "file": "kmp-app/shared/src/commonMain/kotlin/com/babyshark/app/ui/today/TodayScreen.kt"
+    },
+    {
+      "id": "screen:WeekDetailScreen",
+      "kind": "screen",
+      "label": "WeekDetailScreen",
+      "file": "kmp-app/shared/src/commonMain/kotlin/com/babyshark/app/ui/progress/WeekDetailScreen.kt"
+    },
+    {
+      "id": "screen:WeekEditor",
+      "kind": "screen",
+      "label": "WeekEditor",
+      "file": "admin-web/src/features/weeks/WeekEditor.tsx"
+    },
+    {
+      "id": "screen:WeekExercisesEditor",
+      "kind": "screen",
+      "label": "WeekExercisesEditor",
+      "file": "admin-web/src/features/weeks/WeekExercisesEditor.tsx"
+    },
+    {
+      "id": "screen:WeekPage",
+      "kind": "screen",
+      "label": "WeekPage",
+      "file": "admin-web/src/app/(admin)/weeks/[week]/page.tsx"
+    },
+    {
+      "id": "screen:WeeksPage",
+      "kind": "screen",
+      "label": "WeeksPage",
+      "file": "admin-web/src/app/(admin)/weeks/page.tsx"
+    },
+    {
+      "id": "table:babies",
+      "kind": "table",
+      "label": "babies",
+      "file": "backend/app/models.py"
+    },
+    {
+      "id": "table:baby_exercise_completions",
+      "kind": "table",
+      "label": "baby_exercise_completions",
+      "file": "backend/app/models.py"
+    },
+    {
+      "id": "table:baby_milestone_statuses",
+      "kind": "table",
+      "label": "baby_milestone_statuses",
+      "file": "backend/app/models.py"
+    },
+    {
+      "id": "table:baby_step_completions",
+      "kind": "table",
+      "label": "baby_step_completions",
+      "file": "backend/app/models.py"
+    },
+    {
+      "id": "table:development_weeks",
+      "kind": "table",
+      "label": "development_weeks",
+      "file": "backend/app/models.py"
+    },
+    {
+      "id": "table:device_tokens",
+      "kind": "table",
+      "label": "device_tokens",
+      "file": "backend/app/models.py"
+    },
+    {
+      "id": "table:exercises",
+      "kind": "table",
+      "label": "exercises",
+      "file": "backend/app/models.py"
+    },
+    {
+      "id": "table:milestones",
+      "kind": "table",
+      "label": "milestones",
+      "file": "backend/app/models.py"
+    },
+    {
+      "id": "table:notification_log",
+      "kind": "table",
+      "label": "notification_log",
+      "file": "backend/app/models.py"
+    },
+    {
+      "id": "table:subscription_states",
+      "kind": "table",
+      "label": "subscription_states",
+      "file": "backend/app/models.py"
+    },
+    {
+      "id": "table:users",
+      "kind": "table",
+      "label": "users",
+      "file": "backend/app/models.py"
+    },
+    {
+      "id": "table:week_exercises",
+      "kind": "table",
+      "label": "week_exercises",
+      "file": "backend/app/models.py"
+    },
+    {
+      "id": "table:week_steps",
+      "kind": "table",
+      "label": "week_steps",
+      "file": "backend/app/models.py"
+    },
+    {
+      "id": "ts_type:AdminMetrics",
+      "kind": "ts_type",
+      "label": "AdminMetrics",
+      "file": "admin-web/src/lib/types.ts"
+    },
+    {
+      "id": "ts_type:AdminStep",
+      "kind": "ts_type",
+      "label": "AdminStep",
+      "file": "admin-web/src/lib/types.ts"
+    },
+    {
+      "id": "ts_type:AdminStepIn",
+      "kind": "ts_type",
+      "label": "AdminStepIn",
+      "file": "admin-web/src/lib/types.ts"
+    },
+    {
+      "id": "ts_type:AdminWeekDetail",
+      "kind": "ts_type",
+      "label": "AdminWeekDetail",
+      "file": "admin-web/src/lib/types.ts"
+    },
+    {
+      "id": "ts_type:AdminWeekExercise",
+      "kind": "ts_type",
+      "label": "AdminWeekExercise",
+      "file": "admin-web/src/lib/types.ts"
+    },
+    {
+      "id": "ts_type:AdminWeekListItem",
+      "kind": "ts_type",
+      "label": "AdminWeekListItem",
+      "file": "admin-web/src/lib/types.ts"
+    },
+    {
+      "id": "ts_type:AdminWeekUpdate",
+      "kind": "ts_type",
+      "label": "AdminWeekUpdate",
+      "file": "admin-web/src/lib/types.ts"
+    },
+    {
+      "id": "ts_type:Exercise",
+      "kind": "ts_type",
+      "label": "Exercise",
+      "file": "admin-web/src/lib/types.ts"
+    },
+    {
+      "id": "ts_type:ExerciseInput",
+      "kind": "ts_type",
+      "label": "ExerciseInput",
+      "file": "admin-web/src/lib/types.ts"
+    },
+    {
+      "id": "ts_type:Milestone",
+      "kind": "ts_type",
+      "label": "Milestone",
+      "file": "admin-web/src/lib/types.ts"
+    },
+    {
+      "id": "ts_type:MilestoneInput",
+      "kind": "ts_type",
+      "label": "MilestoneInput",
+      "file": "admin-web/src/lib/types.ts"
+    },
+    {
+      "id": "ts_type:TokenPair",
+      "kind": "ts_type",
+      "label": "TokenPair",
+      "file": "admin-web/src/lib/types.ts"
+    },
+    {
+      "id": "ts_type:UploadUrlResponse",
+      "kind": "ts_type",
+      "label": "UploadUrlResponse",
+      "file": "admin-web/src/lib/types.ts"
+    }
+  ],
+  "links": [
+    {
+      "source": "mirror:rule:age",
+      "target": "rule:age",
+      "relation": "mirrors"
+    },
+    {
+      "source": "feature:auth",
+      "target": "endpoint:POST /auth/register",
+      "relation": "exposes"
+    },
+    {
+      "source": "feature:auth",
+      "target": "endpoint:POST /auth/login",
+      "relation": "exposes"
+    },
+    {
+      "source": "feature:auth",
+      "target": "endpoint:POST /auth/refresh",
+      "relation": "exposes"
+    },
+    {
+      "source": "feature:auth",
+      "target": "schema:RegisterRequest",
+      "relation": "uses_schema"
+    },
+    {
+      "source": "feature:auth",
+      "target": "schema:LoginRequest",
+      "relation": "uses_schema"
+    },
+    {
+      "source": "feature:auth",
+      "target": "schema:RefreshRequest",
+      "relation": "uses_schema"
+    },
+    {
+      "source": "feature:auth",
+      "target": "schema:TokenPair",
+      "relation": "uses_schema"
+    },
+    {
+      "source": "feature:auth",
+      "target": "table:users",
+      "relation": "reads_writes"
+    },
+    {
+      "source": "feature:auth",
+      "target": "ts_type:TokenPair",
+      "relation": "admin_type"
+    },
+    {
+      "source": "feature:auth",
+      "target": "kt_dto:RegisterRequest",
+      "relation": "mobile_dto"
+    },
+    {
+      "source": "feature:auth",
+      "target": "kt_dto:LoginRequest",
+      "relation": "mobile_dto"
+    },
+    {
+      "source": "feature:auth",
+      "target": "kt_dto:RefreshRequest",
+      "relation": "mobile_dto"
+    },
+    {
+      "source": "feature:auth",
+      "target": "kt_dto:TokenPair",
+      "relation": "mobile_dto"
+    },
+    {
+      "source": "feature:auth",
+      "target": "screen:LoginPage",
+      "relation": "shown_in"
+    },
+    {
+      "source": "feature:auth",
+      "target": "screen:OnboardingFlow",
+      "relation": "shown_in"
+    },
+    {
+      "source": "feature:baby-profile",
+      "target": "endpoint:GET /me/babies",
+      "relation": "exposes"
+    },
+    {
+      "source": "feature:baby-profile",
+      "target": "endpoint:POST /me/babies",
+      "relation": "exposes"
+    },
+    {
+      "source": "feature:baby-profile",
+      "target": "endpoint:PATCH /me/babies/{baby_id}",
+      "relation": "exposes"
+    },
+    {
+      "source": "feature:baby-profile",
+      "target": "schema:BabyCreate",
+      "relation": "uses_schema"
+    },
+    {
+      "source": "feature:baby-profile",
+      "target": "schema:BabyUpdate",
+      "relation": "uses_schema"
+    },
+    {
+      "source": "feature:baby-profile",
+      "target": "schema:BabyOut",
+      "relation": "uses_schema"
+    },
+    {
+      "source": "feature:baby-profile",
+      "target": "schema:BabyAge",
+      "relation": "uses_schema"
+    },
+    {
+      "source": "feature:baby-profile",
+      "target": "schema:AgeWeekDay",
+      "relation": "uses_schema"
+    },
+    {
+      "source": "feature:baby-profile",
+      "target": "table:babies",
+      "relation": "reads_writes"
+    },
+    {
+      "source": "feature:baby-profile",
+      "target": "kt_dto:BabyCreate",
+      "relation": "mobile_dto"
+    },
+    {
+      "source": "feature:baby-profile",
+      "target": "kt_dto:BabyUpdate",
+      "relation": "mobile_dto"
+    },
+    {
+      "source": "feature:baby-profile",
+      "target": "kt_dto:Baby",
+      "relation": "mobile_dto"
+    },
+    {
+      "source": "feature:baby-profile",
+      "target": "kt_dto:BabyAge",
+      "relation": "mobile_dto"
+    },
+    {
+      "source": "feature:baby-profile",
+      "target": "kt_dto:AgeWeekDay",
+      "relation": "mobile_dto"
+    },
+    {
+      "source": "feature:baby-profile",
+      "target": "screen:OnboardingFlow",
+      "relation": "shown_in"
+    },
+    {
+      "source": "feature:baby-profile",
+      "target": "screen:ProfileScreen",
+      "relation": "shown_in"
+    },
+    {
+      "source": "feature:baby-profile",
+      "target": "rule:age",
+      "relation": "applies_rule"
+    },
+    {
+      "source": "feature:subscription",
+      "target": "endpoint:GET /me/subscription",
+      "relation": "exposes"
+    },
+    {
+      "source": "feature:subscription",
+      "target": "endpoint:POST /webhooks/revenuecat",
+      "relation": "exposes"
+    },
+    {
+      "source": "feature:subscription",
+      "target": "schema:SubscriptionOut",
+      "relation": "uses_schema"
+    },
+    {
+      "source": "feature:subscription",
+      "target": "table:subscription_states",
+      "relation": "reads_writes"
+    },
+    {
+      "source": "feature:subscription",
+      "target": "kt_dto:Subscription",
+      "relation": "mobile_dto"
+    },
+    {
+      "source": "feature:subscription",
+      "target": "screen:PaywallScreen",
+      "relation": "shown_in"
+    },
+    {
+      "source": "feature:subscription",
+      "target": "screen:ProfileScreen",
+      "relation": "shown_in"
+    },
+    {
+      "source": "feature:subscription",
+      "target": "rule:access",
+      "relation": "applies_rule"
+    },
+    {
+      "source": "feature:devices",
+      "target": "endpoint:PUT /me/devices",
+      "relation": "exposes"
+    },
+    {
+      "source": "feature:devices",
+      "target": "schema:DeviceRegister",
+      "relation": "uses_schema"
+    },
+    {
+      "source": "feature:devices",
+      "target": "table:device_tokens",
+      "relation": "reads_writes"
+    },
+    {
+      "source": "feature:devices",
+      "target": "table:notification_log",
+      "relation": "reads_writes"
+    },
+    {
+      "source": "feature:devices",
+      "target": "kt_dto:DeviceRegister",
+      "relation": "mobile_dto"
+    },
+    {
+      "source": "feature:devices",
+      "target": "screen:ProfileScreen",
+      "relation": "shown_in"
+    },
+    {
+      "source": "feature:today",
+      "target": "endpoint:GET /babies/{baby_id}/today",
+      "relation": "exposes"
+    },
+    {
+      "source": "feature:today",
+      "target": "schema:TodayResponse",
+      "relation": "uses_schema"
+    },
+    {
+      "source": "feature:today",
+      "target": "schema:ExerciseCard",
+      "relation": "uses_schema"
+    },
+    {
+      "source": "feature:today",
+      "target": "table:development_weeks",
+      "relation": "reads_writes"
+    },
+    {
+      "source": "feature:today",
+      "target": "table:week_exercises",
+      "relation": "reads_writes"
+    },
+    {
+      "source": "feature:today",
+      "target": "table:exercises",
+      "relation": "reads_writes"
+    },
+    {
+      "source": "feature:today",
+      "target": "table:baby_exercise_completions",
+      "relation": "reads_writes"
+    },
+    {
+      "source": "feature:today",
+      "target": "kt_dto:TodayResponse",
+      "relation": "mobile_dto"
+    },
+    {
+      "source": "feature:today",
+      "target": "kt_dto:ExerciseCard",
+      "relation": "mobile_dto"
+    },
+    {
+      "source": "feature:today",
+      "target": "screen:TodayScreen",
+      "relation": "shown_in"
+    },
+    {
+      "source": "feature:today",
+      "target": "screen:ExerciseDetailScreen",
+      "relation": "shown_in"
+    },
+    {
+      "source": "feature:today",
+      "target": "rule:age",
+      "relation": "applies_rule"
+    },
+    {
+      "source": "feature:today",
+      "target": "rule:plan",
+      "relation": "applies_rule"
+    },
+    {
+      "source": "feature:today",
+      "target": "rule:access",
+      "relation": "applies_rule"
+    },
+    {
+      "source": "feature:roadmap",
+      "target": "endpoint:GET /babies/{baby_id}/roadmap",
+      "relation": "exposes"
+    },
+    {
+      "source": "feature:roadmap",
+      "target": "endpoint:GET /babies/{baby_id}/weeks/{week_number}",
+      "relation": "exposes"
+    },
+    {
+      "source": "feature:roadmap",
+      "target": "schema:RoadmapResponse",
+      "relation": "uses_schema"
+    },
+    {
+      "source": "feature:roadmap",
+      "target": "schema:WeekSummary",
+      "relation": "uses_schema"
+    },
+    {
+      "source": "feature:roadmap",
+      "target": "schema:WeekDetailResponse",
+      "relation": "uses_schema"
+    },
+    {
+      "source": "feature:roadmap",
+      "target": "schema:StepProgress",
+      "relation": "uses_schema"
+    },
+    {
+      "source": "feature:roadmap",
+      "target": "schema:MilestoneItem",
+      "relation": "uses_schema"
+    },
+    {
+      "source": "feature:roadmap",
+      "target": "table:development_weeks",
+      "relation": "reads_writes"
+    },
+    {
+      "source": "feature:roadmap",
+      "target": "table:week_steps",
+      "relation": "reads_writes"
+    },
+    {
+      "source": "feature:roadmap",
+      "target": "table:week_exercises",
+      "relation": "reads_writes"
+    },
+    {
+      "source": "feature:roadmap",
+      "target": "table:milestones",
+      "relation": "reads_writes"
+    },
+    {
+      "source": "feature:roadmap",
+      "target": "table:baby_exercise_completions",
+      "relation": "reads_writes"
+    },
+    {
+      "source": "feature:roadmap",
+      "target": "table:baby_step_completions",
+      "relation": "reads_writes"
+    },
+    {
+      "source": "feature:roadmap",
+      "target": "table:baby_milestone_statuses",
+      "relation": "reads_writes"
+    },
+    {
+      "source": "feature:roadmap",
+      "target": "kt_dto:RoadmapResponse",
+      "relation": "mobile_dto"
+    },
+    {
+      "source": "feature:roadmap",
+      "target": "kt_dto:WeekSummary",
+      "relation": "mobile_dto"
+    },
+    {
+      "source": "feature:roadmap",
+      "target": "kt_dto:WeekDetailResponse",
+      "relation": "mobile_dto"
+    },
+    {
+      "source": "feature:roadmap",
+      "target": "kt_dto:StepProgress",
+      "relation": "mobile_dto"
+    },
+    {
+      "source": "feature:roadmap",
+      "target": "kt_dto:MilestoneItem",
+      "relation": "mobile_dto"
+    },
+    {
+      "source": "feature:roadmap",
+      "target": "screen:ProgressScreen",
+      "relation": "shown_in"
+    },
+    {
+      "source": "feature:roadmap",
+      "target": "screen:WeekDetailScreen",
+      "relation": "shown_in"
+    },
+    {
+      "source": "feature:roadmap",
+      "target": "rule:age",
+      "relation": "applies_rule"
+    },
+    {
+      "source": "feature:roadmap",
+      "target": "rule:progress",
+      "relation": "applies_rule"
+    },
+    {
+      "source": "feature:roadmap",
+      "target": "rule:access",
+      "relation": "applies_rule"
+    },
+    {
+      "source": "feature:completions",
+      "target": "endpoint:POST /babies/{baby_id}/exercises/{exercise_id}/complete",
+      "relation": "exposes"
+    },
+    {
+      "source": "feature:completions",
+      "target": "endpoint:DELETE /babies/{baby_id}/exercises/{exercise_id}/complete",
+      "relation": "exposes"
+    },
+    {
+      "source": "feature:completions",
+      "target": "endpoint:POST /babies/{baby_id}/steps/{step_id}/complete",
+      "relation": "exposes"
+    },
+    {
+      "source": "feature:completions",
+      "target": "endpoint:DELETE /babies/{baby_id}/steps/{step_id}/complete",
+      "relation": "exposes"
+    },
+    {
+      "source": "feature:completions",
+      "target": "endpoint:PUT /babies/{baby_id}/milestones/{milestone_id}",
+      "relation": "exposes"
+    },
+    {
+      "source": "feature:completions",
+      "target": "schema:CompletionOut",
+      "relation": "uses_schema"
+    },
+    {
+      "source": "feature:completions",
+      "target": "schema:StepCompletionOut",
+      "relation": "uses_schema"
+    },
+    {
+      "source": "feature:completions",
+      "target": "schema:MilestoneStatusUpdate",
+      "relation": "uses_schema"
+    },
+    {
+      "source": "feature:completions",
+      "target": "schema:MilestoneStatusOut",
+      "relation": "uses_schema"
+    },
+    {
+      "source": "feature:completions",
+      "target": "table:baby_exercise_completions",
+      "relation": "reads_writes"
+    },
+    {
+      "source": "feature:completions",
+      "target": "table:baby_step_completions",
+      "relation": "reads_writes"
+    },
+    {
+      "source": "feature:completions",
+      "target": "table:baby_milestone_statuses",
+      "relation": "reads_writes"
+    },
+    {
+      "source": "feature:completions",
+      "target": "kt_dto:CompletionOut",
+      "relation": "mobile_dto"
+    },
+    {
+      "source": "feature:completions",
+      "target": "kt_dto:StepCompletionOut",
+      "relation": "mobile_dto"
+    },
+    {
+      "source": "feature:completions",
+      "target": "kt_dto:MilestoneStatusUpdate",
+      "relation": "mobile_dto"
+    },
+    {
+      "source": "feature:completions",
+      "target": "kt_dto:MilestoneStatusOut",
+      "relation": "mobile_dto"
+    },
+    {
+      "source": "feature:completions",
+      "target": "screen:TodayScreen",
+      "relation": "shown_in"
+    },
+    {
+      "source": "feature:completions",
+      "target": "screen:ExerciseDetailScreen",
+      "relation": "shown_in"
+    },
+    {
+      "source": "feature:completions",
+      "target": "screen:WeekDetailScreen",
+      "relation": "shown_in"
+    },
+    {
+      "source": "feature:completions",
+      "target": "screen:ProgressScreen",
+      "relation": "shown_in"
+    },
+    {
+      "source": "feature:completions",
+      "target": "rule:access",
+      "relation": "applies_rule"
+    },
+    {
+      "source": "feature:admin-weeks",
+      "target": "endpoint:GET /admin/weeks",
+      "relation": "exposes"
+    },
+    {
+      "source": "feature:admin-weeks",
+      "target": "endpoint:GET /admin/weeks/{week_number}",
+      "relation": "exposes"
+    },
+    {
+      "source": "feature:admin-weeks",
+      "target": "endpoint:PUT /admin/weeks/{week_number}",
+      "relation": "exposes"
+    },
+    {
+      "source": "feature:admin-weeks",
+      "target": "endpoint:PUT /admin/weeks/{week_number}/steps",
+      "relation": "exposes"
+    },
+    {
+      "source": "feature:admin-weeks",
+      "target": "endpoint:PUT /admin/weeks/{week_number}/exercises",
+      "relation": "exposes"
+    },
+    {
+      "source": "feature:admin-weeks",
+      "target": "schema:AdminWeekListItem",
+      "relation": "uses_schema"
+    },
+    {
+      "source": "feature:admin-weeks",
+      "target": "schema:AdminWeekDetail",
+      "relation": "uses_schema"
+    },
+    {
+      "source": "feature:admin-weeks",
+      "target": "schema:AdminWeekUpdate",
+      "relation": "uses_schema"
+    },
+    {
+      "source": "feature:admin-weeks",
+      "target": "schema:AdminStepOut",
+      "relation": "uses_schema"
+    },
+    {
+      "source": "feature:admin-weeks",
+      "target": "schema:AdminStepIn",
+      "relation": "uses_schema"
+    },
+    {
+      "source": "feature:admin-weeks",
+      "target": "schema:AdminStepsReplace",
+      "relation": "uses_schema"
+    },
+    {
+      "source": "feature:admin-weeks",
+      "target": "schema:AdminWeekExerciseOut",
+      "relation": "uses_schema"
+    },
+    {
+      "source": "feature:admin-weeks",
+      "target": "schema:AdminWeekExercisesReplace",
+      "relation": "uses_schema"
+    },
+    {
+      "source": "feature:admin-weeks",
+      "target": "table:development_weeks",
+      "relation": "reads_writes"
+    },
+    {
+      "source": "feature:admin-weeks",
+      "target": "table:week_steps",
+      "relation": "reads_writes"
+    },
+    {
+      "source": "feature:admin-weeks",
+      "target": "table:week_exercises",
+      "relation": "reads_writes"
+    },
+    {
+      "source": "feature:admin-weeks",
+      "target": "ts_type:AdminWeekListItem",
+      "relation": "admin_type"
+    },
+    {
+      "source": "feature:admin-weeks",
+      "target": "ts_type:AdminWeekDetail",
+      "relation": "admin_type"
+    },
+    {
+      "source": "feature:admin-weeks",
+      "target": "ts_type:AdminWeekUpdate",
+      "relation": "admin_type"
+    },
+    {
+      "source": "feature:admin-weeks",
+      "target": "ts_type:AdminStep",
+      "relation": "admin_type"
+    },
+    {
+      "source": "feature:admin-weeks",
+      "target": "ts_type:AdminStepIn",
+      "relation": "admin_type"
+    },
+    {
+      "source": "feature:admin-weeks",
+      "target": "ts_type:AdminWeekExercise",
+      "relation": "admin_type"
+    },
+    {
+      "source": "feature:admin-weeks",
+      "target": "screen:WeeksPage",
+      "relation": "shown_in"
+    },
+    {
+      "source": "feature:admin-weeks",
+      "target": "screen:WeekPage",
+      "relation": "shown_in"
+    },
+    {
+      "source": "feature:admin-weeks",
+      "target": "screen:WeekEditor",
+      "relation": "shown_in"
+    },
+    {
+      "source": "feature:admin-weeks",
+      "target": "screen:StepsEditor",
+      "relation": "shown_in"
+    },
+    {
+      "source": "feature:admin-weeks",
+      "target": "screen:WeekExercisesEditor",
+      "relation": "shown_in"
+    },
+    {
+      "source": "feature:admin-library",
+      "target": "endpoint:GET /admin/exercises",
+      "relation": "exposes"
+    },
+    {
+      "source": "feature:admin-library",
+      "target": "endpoint:POST /admin/exercises",
+      "relation": "exposes"
+    },
+    {
+      "source": "feature:admin-library",
+      "target": "endpoint:PATCH /admin/exercises/{exercise_id}",
+      "relation": "exposes"
+    },
+    {
+      "source": "feature:admin-library",
+      "target": "endpoint:DELETE /admin/exercises/{exercise_id}",
+      "relation": "exposes"
+    },
+    {
+      "source": "feature:admin-library",
+      "target": "endpoint:GET /admin/milestones",
+      "relation": "exposes"
+    },
+    {
+      "source": "feature:admin-library",
+      "target": "endpoint:POST /admin/milestones",
+      "relation": "exposes"
+    },
+    {
+      "source": "feature:admin-library",
+      "target": "endpoint:PATCH /admin/milestones/{milestone_id}",
+      "relation": "exposes"
+    },
+    {
+      "source": "feature:admin-library",
+      "target": "endpoint:POST /admin/media/upload-url",
+      "relation": "exposes"
+    },
+    {
+      "source": "feature:admin-library",
+      "target": "schema:ExerciseCreate",
+      "relation": "uses_schema"
+    },
+    {
+      "source": "feature:admin-library",
+      "target": "schema:ExerciseUpdate",
+      "relation": "uses_schema"
+    },
+    {
+      "source": "feature:admin-library",
+      "target": "schema:ExerciseOut",
+      "relation": "uses_schema"
+    },
+    {
+      "source": "feature:admin-library",
+      "target": "schema:MilestoneCreate",
+      "relation": "uses_schema"
+    },
+    {
+      "source": "feature:admin-library",
+      "target": "schema:MilestoneUpdate",
+      "relation": "uses_schema"
+    },
+    {
+      "source": "feature:admin-library",
+      "target": "schema:MilestoneOut",
+      "relation": "uses_schema"
+    },
+    {
+      "source": "feature:admin-library",
+      "target": "schema:UploadUrlRequest",
+      "relation": "uses_schema"
+    },
+    {
+      "source": "feature:admin-library",
+      "target": "schema:UploadUrlResponse",
+      "relation": "uses_schema"
+    },
+    {
+      "source": "feature:admin-library",
+      "target": "table:exercises",
+      "relation": "reads_writes"
+    },
+    {
+      "source": "feature:admin-library",
+      "target": "table:milestones",
+      "relation": "reads_writes"
+    },
+    {
+      "source": "feature:admin-library",
+      "target": "ts_type:Exercise",
+      "relation": "admin_type"
+    },
+    {
+      "source": "feature:admin-library",
+      "target": "ts_type:ExerciseInput",
+      "relation": "admin_type"
+    },
+    {
+      "source": "feature:admin-library",
+      "target": "ts_type:Milestone",
+      "relation": "admin_type"
+    },
+    {
+      "source": "feature:admin-library",
+      "target": "ts_type:MilestoneInput",
+      "relation": "admin_type"
+    },
+    {
+      "source": "feature:admin-library",
+      "target": "ts_type:UploadUrlResponse",
+      "relation": "admin_type"
+    },
+    {
+      "source": "feature:admin-library",
+      "target": "screen:ExercisesPage",
+      "relation": "shown_in"
+    },
+    {
+      "source": "feature:admin-library",
+      "target": "screen:ExerciseForm",
+      "relation": "shown_in"
+    },
+    {
+      "source": "feature:admin-library",
+      "target": "screen:MilestonesPage",
+      "relation": "shown_in"
+    },
+    {
+      "source": "feature:admin-library",
+      "target": "screen:MilestoneForm",
+      "relation": "shown_in"
+    },
+    {
+      "source": "feature:admin-metrics",
+      "target": "endpoint:GET /admin/metrics",
+      "relation": "exposes"
+    },
+    {
+      "source": "feature:admin-metrics",
+      "target": "schema:AdminMetrics",
+      "relation": "uses_schema"
+    },
+    {
+      "source": "feature:admin-metrics",
+      "target": "schema:WeekBucket",
+      "relation": "uses_schema"
+    },
+    {
+      "source": "feature:admin-metrics",
+      "target": "table:users",
+      "relation": "reads_writes"
+    },
+    {
+      "source": "feature:admin-metrics",
+      "target": "table:babies",
+      "relation": "reads_writes"
+    },
+    {
+      "source": "feature:admin-metrics",
+      "target": "table:development_weeks",
+      "relation": "reads_writes"
+    },
+    {
+      "source": "feature:admin-metrics",
+      "target": "table:baby_exercise_completions",
+      "relation": "reads_writes"
+    },
+    {
+      "source": "feature:admin-metrics",
+      "target": "ts_type:AdminMetrics",
+      "relation": "admin_type"
+    },
+    {
+      "source": "feature:admin-metrics",
+      "target": "screen:DashboardPage",
+      "relation": "shown_in"
+    },
+    {
+      "source": "feature:admin-metrics",
+      "target": "rule:age",
+      "relation": "applies_rule"
+    },
+    {
+      "source": "feature:meta",
+      "target": "endpoint:GET /health",
+      "relation": "exposes"
+    },
+    {
+      "source": "client:admin-web",
+      "target": "endpoint:POST /auth/login",
+      "relation": "calls"
+    },
+    {
+      "source": "client:admin-web",
+      "target": "endpoint:GET /admin/weeks",
+      "relation": "calls"
+    },
+    {
+      "source": "client:admin-web",
+      "target": "endpoint:GET /admin/weeks/{week_number}",
+      "relation": "calls"
+    },
+    {
+      "source": "client:admin-web",
+      "target": "endpoint:PUT /admin/weeks/{week_number}",
+      "relation": "calls"
+    },
+    {
+      "source": "client:admin-web",
+      "target": "endpoint:PUT /admin/weeks/{week_number}/steps",
+      "relation": "calls"
+    },
+    {
+      "source": "client:admin-web",
+      "target": "endpoint:PUT /admin/weeks/{week_number}/exercises",
+      "relation": "calls"
+    },
+    {
+      "source": "client:admin-web",
+      "target": "endpoint:GET /admin/exercises",
+      "relation": "calls"
+    },
+    {
+      "source": "client:admin-web",
+      "target": "endpoint:POST /admin/exercises",
+      "relation": "calls"
+    },
+    {
+      "source": "client:admin-web",
+      "target": "endpoint:PATCH /admin/exercises/{exercise_id}",
+      "relation": "calls"
+    },
+    {
+      "source": "client:admin-web",
+      "target": "endpoint:DELETE /admin/exercises/{exercise_id}",
+      "relation": "calls"
+    },
+    {
+      "source": "client:admin-web",
+      "target": "endpoint:GET /admin/milestones",
+      "relation": "calls"
+    },
+    {
+      "source": "client:admin-web",
+      "target": "endpoint:POST /admin/milestones",
+      "relation": "calls"
+    },
+    {
+      "source": "client:admin-web",
+      "target": "endpoint:PATCH /admin/milestones/{milestone_id}",
+      "relation": "calls"
+    },
+    {
+      "source": "client:admin-web",
+      "target": "endpoint:POST /admin/media/upload-url",
+      "relation": "calls"
+    },
+    {
+      "source": "client:admin-web",
+      "target": "endpoint:GET /admin/metrics",
+      "relation": "calls"
+    },
+    {
+      "source": "client:admin-web",
+      "target": "endpoint:POST /auth/refresh",
+      "relation": "calls"
+    },
+    {
+      "source": "client:kmp-app",
+      "target": "endpoint:POST /auth/refresh",
+      "relation": "calls"
+    },
+    {
+      "source": "client:kmp-app",
+      "target": "endpoint:POST /auth/register",
+      "relation": "calls"
+    },
+    {
+      "source": "client:kmp-app",
+      "target": "endpoint:POST /auth/login",
+      "relation": "calls"
+    },
+    {
+      "source": "client:kmp-app",
+      "target": "endpoint:GET /me/babies",
+      "relation": "calls"
+    },
+    {
+      "source": "client:kmp-app",
+      "target": "endpoint:POST /me/babies",
+      "relation": "calls"
+    },
+    {
+      "source": "client:kmp-app",
+      "target": "endpoint:PATCH /me/babies/{baby_id}",
+      "relation": "calls"
+    },
+    {
+      "source": "client:kmp-app",
+      "target": "endpoint:GET /me/subscription",
+      "relation": "calls"
+    },
+    {
+      "source": "client:kmp-app",
+      "target": "endpoint:PUT /me/devices",
+      "relation": "calls"
+    },
+    {
+      "source": "client:kmp-app",
+      "target": "endpoint:GET /babies/{baby_id}/today",
+      "relation": "calls"
+    },
+    {
+      "source": "client:kmp-app",
+      "target": "endpoint:GET /babies/{baby_id}/roadmap",
+      "relation": "calls"
+    },
+    {
+      "source": "client:kmp-app",
+      "target": "endpoint:GET /babies/{baby_id}/weeks/{week_number}",
+      "relation": "calls"
+    },
+    {
+      "source": "client:kmp-app",
+      "target": "endpoint:PUT /babies/{baby_id}/milestones/{milestone_id}",
+      "relation": "calls"
+    },
+    {
+      "source": "client:kmp-app",
+      "target": "endpoint:POST /babies/{baby_id}/exercises/{exercise_id}/complete",
+      "relation": "calls"
+    },
+    {
+      "source": "client:kmp-app",
+      "target": "endpoint:DELETE /babies/{baby_id}/exercises/{exercise_id}/complete",
+      "relation": "calls"
+    },
+    {
+      "source": "client:kmp-app",
+      "target": "endpoint:POST /babies/{baby_id}/steps/{step_id}/complete",
+      "relation": "calls"
+    },
+    {
+      "source": "client:kmp-app",
+      "target": "endpoint:DELETE /babies/{baby_id}/steps/{step_id}/complete",
+      "relation": "calls"
+    }
+  ]
+}

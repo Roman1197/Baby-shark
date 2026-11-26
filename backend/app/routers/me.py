@@ -1,0 +1,42 @@
+from fastapi import APIRouter, status
+from sqlalchemy import select
+
+from app.deps import CurrentUser, OwnedBaby, SessionDep
+from app.models import DeviceToken
+from app.schemas.baby import BabyCreate, BabyOut, BabyUpdate, DeviceRegister, SubscriptionOut
+from app.services import baby_service, subscription_service
+
+router = APIRouter(prefix="/me", tags=["me"])
+
+
+@router.get("/babies", response_model=list[BabyOut])
+async def list_babies(user: CurrentUser, session: SessionDep) -> list[BabyOut]:
+    return [baby_service.to_baby_out(b) for b in await baby_service.list_babies(session, user)]
+
+
+@router.post("/babies", response_model=BabyOut, status_code=status.HTTP_201_CREATED)
+async def create_baby(body: BabyCreate, user: CurrentUser, session: SessionDep) -> BabyOut:
+    return baby_service.to_baby_out(await baby_service.create_baby(session, user, body))
+
+
+@router.patch("/babies/{baby_id}", response_model=BabyOut)
+async def update_baby(body: BabyUpdate, baby: OwnedBaby, session: SessionDep) -> BabyOut:
+    return baby_service.to_baby_out(await baby_service.update_baby(session, baby, body))
+
+
+@router.get("/subscription", response_model=SubscriptionOut)
+async def my_subscription(user: CurrentUser, session: SessionDep) -> SubscriptionOut:
+    return await subscription_service.subscription_out(session, user.id)
+
+
+@router.put("/devices", status_code=status.HTTP_204_NO_CONTENT)
+async def register_device(body: DeviceRegister, user: CurrentUser, session: SessionDep) -> None:
+    dev = await session.scalar(select(DeviceToken).where(DeviceToken.token == body.token))
+    if dev is None:
+        dev = DeviceToken(token=body.token)
+        session.add(dev)
+    dev.user_id = user.id
+    dev.platform = body.platform
+    dev.weekly_updates = body.weekly_updates
+    dev.daily_reminder = body.daily_reminder
+    await session.commit()

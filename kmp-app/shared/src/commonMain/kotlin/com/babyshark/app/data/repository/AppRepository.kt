@@ -1,0 +1,125 @@
+package com.babyshark.app.data.repository
+
+import com.babyshark.app.cache.BabySharkDb
+import com.babyshark.app.data.api.ApiException
+import com.babyshark.app.data.api.AppJson
+import com.babyshark.app.data.api.BabySharkApi
+import com.babyshark.app.data.dto.*
+import com.babyshark.app.data.local.TokenStore
+import kotlinx.datetime.Clock
+import kotlinx.serialization.KSerializer
+
+/** Data that may have come from the offline cache. */
+data class Loaded<T>(val data: T, val fromCache: Boolean, val savedAtMs: Long?)
+
+/**
+ * The single gateway the UI uses for data.
+ * - Reads go network first, then fall back to the cache. Every successful read is cached.
+ * - Writes made while offline are queued in `pending_action` and replayed on the next successful read.
+ */
+class AppRepository(
+    private val api: BabySharkApi,
+    private val db: BabySharkDb,
+    val tokens: TokenStore,
+) {
+    private val q get() = db.cacheQueries
+    private fun now() = Clock.System.now().toEpochMilliseconds()
+
+    // ---------------------------------------------------------------- session
+    suspend fun isSignedIn() = tokens.accessToken() != null
+    suspend fun activeBabyId() = tokens.babyId()
+
+    suspend fun register(email: String, password: String) = api.register(email, password).also { save(it) }
+    suspend fun login(email: String, password: String) = api.login(email, password).also { save(it) }
+    private suspend fun save(p: TokenPair) = tokens.saveTokens(p.accessToken, p.refreshToken)
+
+    suspend fun signOut() {
+        tokens.clear()
+        q.clearResponses()
+        q.clearActions()
+    }
+
+    // ---------------------------------------------------------------- babies
+    suspend fun createBaby(body: BabyCreate): Baby = api.createBaby(body).also { tokens.saveBabyId(it.id) }
+
+    suspend fun babies(): Loaded<List<Baby>> = cached("babies", kotlinx.serialization.builtins.ListSerializer(Baby.serializer())) {
+        AppJson.encodeToString(kotlinx.serialization.builtins.ListSerializer(Baby.serializer()), api.babies())
+    }
+
+    suspend fun updateBaby(id: Long, body: BabyUpdate): Baby = api.updateBaby(id, body)
+    suspend fun subscription(): Subscription = api.subscription()
+
+    /** After login: choose the stored baby, or the first one on the account. */
+    suspend fun ensureActiveBaby(): Long? {
+        tokens.babyId()?.let { return it }
+        val first = api.babies().firstOrNull() ?: return null
+        tokens.saveBabyId(first.id)
+        return first.id
+    }
+
+    // ---------------------------------------------------------------- parent flow reads
+    suspend fun today(babyId: Long) = cached("today:$babyId", TodayResponse.serializer()) { api.todayJson(babyId) }
+    suspend fun roadmap(babyId: Long) = cached("roadmap:$babyId", RoadmapResponse.serializer()) { api.roadmapJson(babyId) }
+    suspend fun week(babyId: Long, week: Int) =
+        cached("week:$babyId:$week", WeekDetailResponse.serializer()) { api.weekJson(babyId, week) }
+
+    private suspend fun <T> cached(key: String, serializer: KSerializer<T>, fetch: suspend () -> String): Loaded<T> {
+        return try {
+            flushPending()
+            val json = fetch()
+            q.putResponse(key, json, now())
+            Loaded(AppJson.decodeFromString(serializer, json), fromCache = false, savedAtMs = null)
+        } catch (e: ApiException.Offline) {
+            val row = q.getResponse(key).executeAsOneOrNull() ?: throw e
+            Loaded(AppJson.decodeFromString(serializer, row.json), fromCache = true, savedAtMs = row.saved_at_epoch_ms)
+        }
+    }
+
+    // ---------------------------------------------------------------- writes (with offline queue)
+    /** Returns true if it was sent now, false if it was queued for later. */
+    suspend fun setExerciseDone(babyId: Long, exerciseId: Long, week: Int?, done: Boolean): Boolean =
+        sendOrQueue(if (done) "exercise_complete" else "exercise_uncomplete", babyId, exerciseId, week, null) {
+            api.setExerciseDone(babyId, exerciseId, week, done)
+        }
+
+    suspend fun setStepDone(babyId: Long, stepId: Long, done: Boolean): Boolean =
+        sendOrQueue(if (done) "step_complete" else "step_uncomplete", babyId, stepId, null, null) {
+            api.setStepDone(babyId, stepId, done)
+        }
+
+    suspend fun setMilestone(babyId: Long, milestoneId: Long, status: MilestoneStatus): Boolean =
+        sendOrQueue("milestone_status", babyId, milestoneId, null, status.wire) {
+            api.setMilestone(babyId, milestoneId, status)
+        }
+
+    private suspend fun sendOrQueue(
+        kind: String, babyId: Long, target: Long, week: Int?, value: String?, send: suspend () -> Unit,
+    ): Boolean = try {
+        send()
+        true
+    } catch (e: ApiException.Offline) {
+        q.enqueue(kind, babyId, target, week?.toLong(), value, now())
+        false
+    }
+
+    private suspend fun flushPending() {
+        for (a in q.pendingActions().executeAsList()) {
+            try {
+                val week = a.week_number?.toInt()
+                when (a.kind) {
+                    "exercise_complete" -> api.setExerciseDone(a.baby_id, a.target_id, week, true)
+                    "exercise_uncomplete" -> api.setExerciseDone(a.baby_id, a.target_id, week, false)
+                    "step_complete" -> api.setStepDone(a.baby_id, a.target_id, true)
+                    "step_uncomplete" -> api.setStepDone(a.baby_id, a.target_id, false)
+                    "milestone_status" -> MilestoneStatus.entries.firstOrNull { it.wire == a.action_value }
+                        ?.let { api.setMilestone(a.baby_id, a.target_id, it) }
+                }
+                q.deleteAction(a.id)
+            } catch (e: ApiException.Offline) {
+                return // still offline, so keep the queue
+            } catch (e: ApiException) {
+                q.deleteAction(a.id) // rejected by the server (e.g. 404 or 402), so drop it
+            }
+        }
+    }
+}

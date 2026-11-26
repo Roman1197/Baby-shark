@@ -1,0 +1,138 @@
+package com.babyshark.app
+
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.padding
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.ArrowBack
+import androidx.compose.material.icons.filled.Person
+import androidx.compose.material.icons.filled.Route
+import androidx.compose.material.icons.filled.WbSunny
+import androidx.compose.material3.*
+import androidx.compose.runtime.*
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.lifecycle.viewmodel.compose.viewModel
+import com.babyshark.app.data.dto.ExerciseCard
+import com.babyshark.app.ui.common.LoadingView
+import com.babyshark.app.ui.onboarding.OnboardingFlow
+import com.babyshark.app.ui.onboarding.OnboardingViewModel
+import com.babyshark.app.ui.onboarding.PaywallScreen
+import com.babyshark.app.ui.onboarding.PaywallViewModel
+import com.babyshark.app.ui.profile.ProfileScreen
+import com.babyshark.app.ui.profile.ProfileViewModel
+import com.babyshark.app.ui.progress.ProgressScreen
+import com.babyshark.app.ui.progress.ProgressViewModel
+import com.babyshark.app.ui.progress.WeekDetailScreen
+import com.babyshark.app.ui.progress.WeekDetailViewModel
+import com.babyshark.app.ui.theme.BabySharkTheme
+import com.babyshark.app.ui.today.ExerciseDetailScreen
+import com.babyshark.app.ui.today.TodayScreen
+import com.babyshark.app.ui.today.TodayViewModel
+
+enum class Tab(val label: String, val icon: ImageVector) {
+    TODAY("Today", Icons.Filled.WbSunny),
+    PROGRESS("Progress", Icons.Filled.Route),
+    PROFILE("Profile", Icons.Filled.Person),
+}
+
+/** A tiny back stack, so no extra navigation library is needed. Screens are pushed on top of the tabs. */
+sealed interface Route {
+    data object Splash : Route
+    data object Onboarding : Route
+    data class Paywall(val babyName: String, val week: Int) : Route
+    data object Main : Route
+    data class Exercise(val card: ExerciseCard, val week: Int) : Route
+    data class Week(val number: Int) : Route
+}
+
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+fun App(graph: AppGraph) {
+    val repo = graph.repository
+    val stack = remember { mutableStateListOf<Route>(Route.Splash) }
+    var tab by remember { mutableStateOf(Tab.TODAY) }
+    var babyId by remember { mutableStateOf<Long?>(null) }
+    var refreshKey by remember { mutableStateOf(0) } // bumps when returning to tabs, so the data reloads
+    val snackbar = remember { SnackbarHostState() }
+
+    fun resetTo(r: Route) { stack.clear(); stack.add(r) }
+    fun push(r: Route) { stack.add(r) }
+    fun pop() { if (stack.size > 1) { stack.removeAt(stack.lastIndex); refreshKey++ } }
+    val toOnboarding = { babyId = null; resetTo(Route.Onboarding) }
+
+    LaunchedEffect(Unit) {
+        val id = if (repo.isSignedIn()) runCatching { repo.ensureActiveBaby() }.getOrElse { repo.activeBabyId() } else null
+        babyId = id
+        resetTo(if (id != null) Route.Main else Route.Onboarding)
+    }
+
+    BabySharkTheme {
+        Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
+            when (val route = stack.last()) {
+                Route.Splash -> LoadingView("")
+                Route.Onboarding -> OnboardingFlow(viewModel { OnboardingViewModel(repo) }) { name, week ->
+                    babyId = null // re-read below
+                    resetTo(Route.Paywall(name, week))
+                }
+                is Route.Paywall -> PaywallScreen(viewModel(key = "paywall") { PaywallViewModel(graph.billing) }, route.babyName, route.week) {
+                    if (stack.size > 1) pop() else resetTo(Route.Main)
+                }
+                else -> {
+                    // Main + pushed detail screens share one Scaffold (with a back arrow on detail screens).
+                    val id = babyId
+                    if (id == null) {
+                        LaunchedEffect(Unit) { babyId = repo.activeBabyId() ?: run { toOnboarding(); null } }
+                        LoadingView()
+                        return@Surface
+                    }
+                    val isDetail = route !is Route.Main
+                    Scaffold(
+                        snackbarHost = { SnackbarHost(snackbar) },
+                        topBar = {
+                            if (isDetail) TopAppBar(
+                                title = { Text(if (route is Route.Week) "Week ${route.number}" else "Activity") },
+                                navigationIcon = { IconButton(onClick = ::pop) { Icon(Icons.AutoMirrored.Filled.ArrowBack, "Back") } },
+                            )
+                        },
+                        bottomBar = {
+                            if (!isDetail) NavigationBar {
+                                Tab.entries.forEach { t ->
+                                    NavigationBarItem(selected = tab == t, onClick = { tab = t }, icon = { Icon(t.icon, null) }, label = { Text(t.label) })
+                                }
+                            }
+                        },
+                    ) { padding ->
+                        Box(Modifier.padding(padding)) {
+                            val openExercise = { c: ExerciseCard, w: Int -> push(Route.Exercise(c, w)) }
+                            val unlock = { name: String, w: Int -> push(Route.Paywall(name, w)) }
+                            when (route) {
+                                is Route.Exercise -> ExerciseDetailScreen(route.card, route.week, id, repo, snackbar)
+                                is Route.Week -> WeekDetailScreen(
+                                    viewModel(key = "week-$id-${route.number}") { WeekDetailViewModel(repo, id, route.number) },
+                                    snackbar, openExercise, onUnlock = { unlock("Your baby", route.number) },
+                                )
+                                else -> when (tab) {
+                                    Tab.TODAY -> {
+                                        val vm = viewModel(key = "today-$id") { TodayViewModel(repo, id) }
+                                        LaunchedEffect(refreshKey) { if (refreshKey > 0) vm.refresh() }
+                                        TodayScreen(vm, snackbar, openExercise, unlock, onSignIn = toOnboarding)
+                                    }
+                                    Tab.PROGRESS -> {
+                                        val vm = viewModel(key = "progress-$id") { ProgressViewModel(repo, id) }
+                                        LaunchedEffect(refreshKey) { if (refreshKey > 0) vm.refresh() }
+                                        ProgressScreen(vm, snackbar, onOpenWeek = { push(Route.Week(it)) }, onSignIn = toOnboarding)
+                                    }
+                                    Tab.PROFILE -> ProfileScreen(
+                                        viewModel(key = "profile-$id") { ProfileViewModel(repo, graph.billing, id) }, snackbar,
+                                        onUpgrade = { unlock("Your baby", 0) }, onSignedOut = toOnboarding,
+                                    )
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

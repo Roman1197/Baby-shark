@@ -1,0 +1,38 @@
+-- Offline cache of API responses (stored as JSON) plus a queue of actions made while offline.
+
+CREATE TABLE cached_response (
+    cache_key TEXT NOT NULL PRIMARY KEY,
+    json TEXT NOT NULL,
+    saved_at_epoch_ms INTEGER NOT NULL
+);
+
+CREATE TABLE pending_action (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    kind TEXT NOT NULL,          -- exercise_complete | exercise_uncomplete | step_complete | step_uncomplete | milestone_status
+    baby_id INTEGER NOT NULL,
+    target_id INTEGER NOT NULL,  -- exercise_id, step_id or milestone_id
+    week_number INTEGER,
+    action_value TEXT,           -- milestone status
+    created_at_epoch_ms INTEGER NOT NULL
+);
+
+getResponse:
+SELECT * FROM cached_response WHERE cache_key = ?;
+
+putResponse:
+INSERT OR REPLACE INTO cached_response(cache_key, json, saved_at_epoch_ms) VALUES (?, ?, ?);
+
+clearResponses:
+DELETE FROM cached_response;
+
+enqueue:
+INSERT INTO pending_action(kind, baby_id, target_id, week_number, action_value, created_at_epoch_ms) VALUES (?, ?, ?, ?, ?, ?);
+
+pendingActions:
+SELECT * FROM pending_action ORDER BY id;
+
+deleteAction:
+DELETE FROM pending_action WHERE id = ?;
+
+clearActions:
+DELETE FROM pending_action;

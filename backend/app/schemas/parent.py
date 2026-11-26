@@ -1,0 +1,127 @@
+"""Response contracts for the parent 0–12 month flow (mobile app)."""
+
+from datetime import datetime
+from typing import Literal
+
+from pydantic import BaseModel
+
+from app.schemas.baby import BabyAge
+from app.schemas.common import Domain, MilestoneStatusValue, StepType
+
+MEDICAL_DISCLAIMER = (
+    "These activities support everyday play and development. They don't replace advice from your "
+    "pediatrician. If something about your baby worries you, please check in with them."
+)
+
+
+class ExerciseCard(BaseModel):
+    id: int
+    title: str
+    short_summary: str
+    duration_minutes: int
+    domain: Domain
+    is_free_preview: bool
+    locked: bool
+    completed: bool
+    # Detail fields are null when locked.
+    instructions: list[str] | None
+    what_to_watch_for: str | None
+    materials: list[str] | None
+    media_url: str | None
+
+
+class TodayResponse(BaseModel):
+    baby_id: int
+    baby_name: str
+    age: BabyAge
+    week_number: int
+    week_title: str | None
+    leap_or_stage_note: str | None
+    week_published: bool
+    budget_label: str
+    exercises: list[ExerciseCard]
+    has_premium: bool
+    medical_disclaimer: str = MEDICAL_DISCLAIMER
+
+
+class StepProgress(BaseModel):
+    id: int
+    step_order: int
+    title: str
+    description: str
+    step_type: StepType
+    exercise_id: int | None
+    done: bool
+
+
+class MilestoneItem(BaseModel):
+    id: int
+    title: str
+    description: str
+    domain: Domain
+    typical_week_start: int
+    typical_week_end: int
+    supportive_note: str
+    status: MilestoneStatusValue
+    related_weeks: list[int]
+
+
+class WeekSummary(BaseModel):
+    week_number: int
+    title: str
+    status: Literal["past", "current", "upcoming"]
+    is_published: bool
+    steps_done: int
+    steps_total: int
+    exercises_done: int
+    exercises_total: int
+
+
+class RoadmapResponse(BaseModel):
+    baby_id: int
+    active_week: int
+    weeks: list[WeekSummary]
+    weeks_with_activity: int
+    total_exercises_completed: int
+    domain_breakdown: dict[str, int]
+    milestones: list[MilestoneItem]
+
+
+class WeekDetailResponse(BaseModel):
+    week_number: int
+    title: str
+    summary: str
+    parent_guidance: str
+    leap_or_stage_note: str
+    is_published: bool
+    status: Literal["past", "current", "upcoming"]
+    steps: list[StepProgress]
+    exercises: list[ExerciseCard]
+    milestones: list[MilestoneItem]
+    steps_done: int
+    steps_total: int
+    exercises_done: int
+    exercises_total: int
+    medical_disclaimer: str = MEDICAL_DISCLAIMER
+
+
+class CompletionOut(BaseModel):
+    exercise_id: int
+    week_number: int
+    completed: bool
+    completed_at: datetime | None
+
+
+class StepCompletionOut(BaseModel):
+    step_id: int
+    done: bool
+
+
+class MilestoneStatusUpdate(BaseModel):
+    status: MilestoneStatusValue
+
+
+class MilestoneStatusOut(BaseModel):
+    milestone_id: int
+    status: MilestoneStatusValue
+    updated_at: datetime | None

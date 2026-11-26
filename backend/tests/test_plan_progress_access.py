@@ -1,0 +1,83 @@
+from datetime import datetime, timedelta, timezone
+
+from app.domain.access import can_view_exercise, has_premium
+from app.domain.plan import Candidate, normalize_budget, select_daily_exercises
+from app.domain.progress import StepInfo, domain_breakdown, is_step_done, week_status
+
+C = [
+    Candidate(1, 3, "motor", 0),
+    Candidate(2, 3, "sensory", 1),
+    Candidate(3, 3, "language", 2),
+    Candidate(4, 2, "motor", 3),
+]
+
+
+def test_selects_two_to_three_cards_within_budget():
+    for day in range(7):
+        picks = select_daily_exercises(C, budget_minutes=10, day_in_week=day)
+        assert 2 <= len(picks) <= 3
+        assert sum(p.duration_minutes for p in picks) <= 10
+
+
+def test_prefers_domain_variety():
+    picks = select_daily_exercises(C, budget_minutes=10, day_in_week=0)
+    assert len({p.domain for p in picks}) == 3
+
+
+def test_rotates_by_day():
+    first = [p.exercise_id for p in select_daily_exercises(C, budget_minutes=5, day_in_week=0)]
+    second = [p.exercise_id for p in select_daily_exercises(C, budget_minutes=5, day_in_week=1)]
+    assert first != second
+
+
+def test_tight_budget_still_returns_two():
+    picks = select_daily_exercises(C, budget_minutes=5, day_in_week=0)
+    assert len(picks) == 2
+
+
+def test_deterministic():
+    a = select_daily_exercises(C, budget_minutes=10, day_in_week=3)
+    b = select_daily_exercises(list(reversed(C)), budget_minutes=10, day_in_week=3)
+    assert a == b
+
+
+def test_empty_and_single():
+    assert select_daily_exercises([], budget_minutes=10, day_in_week=0) == []
+    assert len(select_daily_exercises(C[:1], budget_minutes=10, day_in_week=0)) == 1
+
+
+def test_normalize_budget():
+    assert normalize_budget(None) == 10
+    assert normalize_budget(15) == 15
+    assert normalize_budget(4) == 5
+
+
+def test_week_status():
+    assert week_status(1, 3) == "past"
+    assert week_status(3, 3) == "current"
+    assert week_status(4, 3) == "upcoming"
+
+
+def test_step_done_rules():
+    activity = StepInfo(10, "activity", 5)
+    check_in = StepInfo(11, "check_in", None)
+    assert is_step_done(activity, week_number=2, completed_step_ids=set(), completed_exercises_by_week={(2, 5)})
+    # completing the same exercise in another week doesn't tick this week's step
+    assert not is_step_done(activity, week_number=2, completed_step_ids=set(), completed_exercises_by_week={(3, 5)})
+    assert not is_step_done(check_in, week_number=2, completed_step_ids=set(), completed_exercises_by_week={(2, 5)})
+    assert is_step_done(check_in, week_number=2, completed_step_ids={11}, completed_exercises_by_week=set())
+
+
+def test_domain_breakdown_has_all_domains():
+    assert domain_breakdown(["motor", "motor", "social"]) == {"motor": 2, "sensory": 0, "language": 0, "social": 1}
+
+
+def test_premium_rules():
+    now = datetime(2026, 11, 26, tzinfo=timezone.utc)
+    assert has_premium("active", None, now)
+    assert has_premium("trial", now + timedelta(days=1), now)
+    assert not has_premium("trial", now - timedelta(seconds=1), now)
+    assert not has_premium("expired", None, now)
+    assert not has_premium(None, None, now)
+    assert can_view_exercise(is_free_preview=True, premium=False)
+    assert not can_view_exercise(is_free_preview=False, premium=False)
