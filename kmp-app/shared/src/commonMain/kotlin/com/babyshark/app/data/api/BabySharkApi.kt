@@ -73,7 +73,7 @@ class BabySharkApi(baseUrl: String, engineClient: HttpClient, private val tokens
                     tokens.saveTokens(pair.accessToken, pair.refreshToken)
                     BearerTokens(pair.accessToken, pair.refreshToken)
                 }
-                sendWithoutRequest { req -> !req.url.encodedPath.startsWith("/auth/") }
+                sendWithoutRequest { req -> "/auth/" !in req.url.buildString() }
             }
         }
         defaultRequest {
