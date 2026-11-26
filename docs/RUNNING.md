@@ -25,8 +25,8 @@ uvicorn app.main:app --reload --port 8000
 ```
 
 - OpenAPI docs: http://localhost:8000/docs
-- Dev admin: `admin@babyshark.local` / `admin12345`
-- Demo parent: `parent@babyshark.local` / `parent12345`. Their baby "Noa" is in Week 2.
+- Dev admin: `admin@example.com` / `admin12345`
+- Demo parent: `parent@example.com` / `parent12345`. Their baby "Noa" is in Week 2.
 
 **Worker** (weekly stage and trial-reminder pushes; logs instead of sending in dev):
 
@@ -46,7 +46,7 @@ BS_TEST_DATABASE_URL=postgresql+asyncpg://babyshark:babyshark@localhost:5432/bab
 
 ```bash
 TOKEN=$(curl -s localhost:8000/auth/login -H 'content-type: application/json' \
-  -d '{"email":"parent@babyshark.local","password":"parent12345"}' | python -c 'import sys,json;print(json.load(sys.stdin)["access_token"])')
+  -d '{"email":"parent@example.com","password":"parent12345"}' | python -c 'import sys,json;print(json.load(sys.stdin)["access_token"])')
 curl -s localhost:8000/me/babies -H "Authorization: Bearer $TOKEN"
 curl -s localhost:8000/babies/1/today -H "Authorization: Bearer $TOKEN"
 ```

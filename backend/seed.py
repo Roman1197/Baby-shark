@@ -97,7 +97,7 @@ async def seed_users(session, demo: bool) -> None:
         session.add(User(email=s.seed_admin_email, password_hash=hash_password(s.seed_admin_password), role="admin"))
 
     if demo:
-        email = "parent@babyshark.local"
+        email = "parent@example.com"
         parent = await session.scalar(select(User).where(User.email == email))
         if parent is None:
             parent = User(email=email, password_hash=hash_password("parent12345"), role="parent")

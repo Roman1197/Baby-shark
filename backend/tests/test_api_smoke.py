@@ -75,7 +75,7 @@ def test_parent_flow(client):
 
 
 def test_admin_guard_and_steps(client):
-    r = client("POST", "/auth/login", json={"email": "admin@babyshark.local", "password": "admin12345"})
+    r = client("POST", "/auth/login", json={"email": "admin@example.com", "password": "admin12345"})
     token = r.json()["access_token"]
     assert client("GET", "/admin/weeks").status_code == 401
 

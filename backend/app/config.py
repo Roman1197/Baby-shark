@@ -29,7 +29,7 @@ class Settings(BaseSettings):
     revenuecat_webhook_secret: str = "change-me"
 
     # Seed admin (dev only)
-    seed_admin_email: str = "admin@babyshark.local"
+    seed_admin_email: str = "admin@example.com"
     seed_admin_password: str = "admin12345"
 
 
