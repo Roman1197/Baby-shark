@@ -32,7 +32,9 @@ def client():
             await seed_users(s, demo=False)
             await s.commit()
 
-    asyncio.run(setup())
+    # One event loop for the whole module: the async engine's pooled connections are bound to it.
+    loop = asyncio.new_event_loop()
+    loop.run_until_complete(setup())
     transport = httpx.ASGITransport(app=app)
 
     def call(method, url, token=None, **kw):
@@ -40,9 +42,11 @@ def client():
             async with httpx.AsyncClient(transport=transport, base_url="http://t") as c:
                 headers = {"Authorization": f"Bearer {token}"} if token else {}
                 return await c.request(method, url, headers=headers, **kw)
-        return asyncio.run(go())
+        return loop.run_until_complete(go())
 
-    return call
+    yield call
+    loop.run_until_complete(engine.dispose())
+    loop.close()
 
 
 def test_parent_flow(client):
