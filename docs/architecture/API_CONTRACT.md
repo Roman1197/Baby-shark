@@ -21,7 +21,11 @@ The live OpenAPI schema is at `GET /docs` and `GET /openapi.json` on the backend
 |---|---|---|
 | Auth | `POST /auth/register`, `POST /auth/login`, `POST /auth/refresh` | Returns `TokenPair` with `role` |
 | Profile | `GET /me/babies`, `POST /me/babies`, `PATCH /me/babies/{baby_id}` | `BabyOut.age` is computed server-side |
-| Profile (added) | `GET /me/subscription`, `PUT /me/devices` | Premium status and push token registration |
+| Profile (added) | `GET /me/subscription`, `PUT /me/devices` | Premium status. `PUT /me/devices` is the older token registration; it also feeds `device_push_tokens` |
+| Push | `POST /notifications/devices/register` | `{platform: android\|ios, fcm_token, device_id?, locale}`. Idempotent upsert; a new token for the same `device_id` retires the old one |
+| Push | `POST /notifications/devices/unregister` | `{fcm_token}` → 204. Call before sign-out |
+| Push | `GET`/`PATCH /notifications/preferences` | `weekly_stage_enabled`, `daily_exercises_enabled`, `quiet_hours_start`/`_end` (`"HH:MM"`), `timezone` (IANA). Defaults: on, on, 21:30–08:30, UTC |
+| Admin | `POST /admin/notifications/test-send` | Sends one push now (default: to yourself). `route` `today\|roadmap\|week_detail` (+ `baby_id`, `week_number` 0..52). Returns the delivery row |
 | Parent | `GET /babies/{id}/today` | 2–3 cards; locked cards have null detail fields |
 | Parent | `GET /babies/{id}/roadmap` | All 53 weeks, progress, domain breakdown, milestones |
 | Parent | `GET /babies/{id}/weeks/{n}` | 404 if the week isn't published |
@@ -47,4 +51,5 @@ The live OpenAPI schema is at `GET /docs` and `GET /openapi.json` on the backend
 | Daily plan | `backend/app/domain/plan.py` | Exercises assigned to the week (plus step-linked ones), rotated by day, one per domain first, total within the budget (5, 10 or 15 min), and always at least 2 when available. |
 | Access | `backend/app/domain/access.py` | Premium means status `trial` or `active` (`cancelled` keeps access until `expires_at`). Free-preview exercises are always visible. |
 | Language | `backend/app/i18n/` | Supported locales, `Accept-Language` resolution, CLDR plural rules and per-field English fallback. Server text (age labels, budget, disclaimer, push) lives in `messages.py`; the app gets the same text from the generated `GeneratedMessages.kt`. |
+| Push notifications | `backend/app/domain/notifications.py` | Events `baby_week_advanced` (dedup `baby_week_advanced:{baby}:week_{n}`), `daily_plan_ready` (once per local day, from 09:00, not on a week's first day when weekly is on), `trial_ending_soon`. Preferences first (`skipped_disabled`, final), then quiet hours in the parent's time zone (`skipped_quiet_hours`, sent on a later pass). FCM `data` = string values `route`, `baby_id`, `week_number` (0..52), `event_type`, `event_id`; parsed by `PushDeepLinkParser.kt`. Tokens rejected with `UNREGISTERED`/`NOT_FOUND` are deactivated. |
 | Progress | `backend/app/domain/progress.py` | Week status is past, current or upcoming. An activity step is done when its linked exercise was completed for that week or the step was ticked. |

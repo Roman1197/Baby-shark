@@ -127,6 +127,54 @@ python tools/i18n/translate_curriculum.py --check                           # va
 
 Overlays go to `content/curriculum/i18n/<locale>/`. They're machine drafts: have a native speaker and a qualified specialist review them before parents see them.
 
+## 7. Push notifications (Firebase Cloud Messaging)
+
+Without Firebase everything still runs: the worker logs notifications instead of sending them, and the app builds with push off.
+
+**One-time setup**
+
+1. Create a project at [console.firebase.google.com](https://console.firebase.google.com).
+2. **Android:** add an Android app with package `com.babyshark.android` and download `google-services.json`.
+   - Local builds: put it in `kmp-app/androidApp/` (it's git-ignored).
+   - CI builds: paste its contents into a repo secret named `GOOGLE_SERVICES_JSON` (Settings → Secrets and variables → Actions).
+3. **iOS:** add an iOS app, upload your APNs auth key (.p8) under Project settings → Cloud Messaging, then follow step 5 of [`kmp-app/iosApp/README.md`](../kmp-app/iosApp/README.md).
+4. **Backend:** Project settings → Service accounts → Generate new private key. Give the backend and worker the JSON through **one** of:
+   ```bash
+   export FIREBASE_CREDENTIALS_PATH=/secure/path/firebase-service-account.json
+   export FIREBASE_CREDENTIALS_JSON="$(cat firebase-service-account.json)"
+   ```
+   Never commit the key.
+5. Run the migration and the worker:
+   ```bash
+   cd backend && alembic upgrade head
+   python -m app.worker            # every 60 minutes; or --once from cron
+   ```
+
+**Verify end to end**
+
+1. Build a push-enabled APK (point it at your backend, not `mock`), install it, sign in and allow notifications.
+2. Check the device registered:
+   ```sql
+   SELECT platform, is_active, locale, last_seen_at FROM device_push_tokens ORDER BY id DESC LIMIT 5;
+   ```
+3. Send a test push as admin (find the parent's `user_id` and `baby_id` in the database):
+   ```bash
+   ADMIN=$(curl -s localhost:8000/auth/login -H 'content-type: application/json' \
+     -d '{"email":"admin@example.com","password":"admin12345"}' | jq -r .access_token)
+   curl -s localhost:8000/admin/notifications/test-send -H "Authorization: Bearer $ADMIN" \
+     -H 'content-type: application/json' \
+     -d '{"user_id": 2, "route": "week_detail", "baby_id": 1, "week_number": 2}' | jq
+   ```
+   The response shows `"status": "sent"` and an `fcm_message_id`.
+4. Tap the notification with the app **closed** (cold launch), then again with it **in the background** (warm launch). Both open Week 2's detail screen. `"route": "today"` opens Today and `"roadmap"` opens Progress.
+5. Profile → Notifications: change quiet hours and toggles; `GET /notifications/preferences` reflects them, with your phone's time zone.
+6. Worker events: run `python -m app.worker --once` and check
+   ```sql
+   SELECT dedup_key, status, error_code, sent_at FROM notification_deliveries ORDER BY id DESC LIMIT 10;
+   ```
+   A baby's `baby_week_advanced:{id}:week_{n}` row appears once. Running again doesn't send it twice. During quiet hours it shows `skipped_quiet_hours`, then `sent` after they end.
+7. Uninstall the app and send another test push: the response shows `tokens_deactivated: 1` and the token's `is_active` turns false.
+
 ## Checklist for "it works end-to-end"
 
 1. `GET /health` returns `{"status":"ok"}`.

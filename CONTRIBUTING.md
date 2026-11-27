@@ -39,6 +39,7 @@ Graphify ingests `docs/` as well as code, so the contract graph also becomes par
   - Age, adjusted age and active week: `backend/app/domain/age.py`, mirrored for offline display only in `kmp-app/.../domain/AgeCalculator.kt`. The server value always wins.
   - Daily plan selection: `backend/app/domain/plan.py`
   - Premium gating: `backend/app/domain/access.py`
+  - Push notifications (events, dedup keys, quiet hours, deep-link data): `backend/app/domain/notifications.py`. The app parses the same payload in `kmp-app/.../push/PushDeepLinkParser.kt`; keep both in step, with `week_number` always in `0..52`.
 - **Demo mode** (`kmp-app/.../data/mock/`) is a test double of the backend that runs on the phone. Its content is generated from the backend seed (`python tools/mock/gen_mock_content.py`, checked in CI). When a response shape changes, update `MockApiService.kt` in the same change. Never put product logic there that the backend doesn't have.
 - **Languages** (en, he, ar, ru, es, de, fr, it, nl; he and ar are right-to-left):
   - Locale rules and server text live in `backend/app/i18n/`. Regenerate the app copy with `python tools/mock/gen_mock_content.py` (CI checks it) and keep `PluralsTest.kt` in step with `PLURAL_CASES` in `backend/tests/test_i18n.py`.
