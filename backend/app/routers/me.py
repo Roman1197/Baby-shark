@@ -4,7 +4,8 @@ from sqlalchemy import select
 from app.deps import CurrentUser, Locale, OwnedBaby, SessionDep
 from app.models import DeviceToken
 from app.schemas.baby import BabyCreate, BabyOut, BabyUpdate, DeviceRegister, SubscriptionOut
-from app.services import baby_service, subscription_service
+from app.schemas.notifications import PushDeviceRegister
+from app.services import baby_service, push_service, subscription_service
 
 router = APIRouter(prefix="/me", tags=["me"])
 
@@ -41,3 +42,7 @@ async def register_device(body: DeviceRegister, user: CurrentUser, session: Sess
     dev.daily_reminder = body.daily_reminder
     dev.locale = body.locale
     await session.commit()
+    # Older app versions only call this endpoint: keep the push engine's token table in step.
+    await push_service.register_device(
+        session, user, PushDeviceRegister(platform=body.platform, fcm_token=body.token, locale=body.locale)
+    )

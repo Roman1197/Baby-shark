@@ -21,6 +21,10 @@
     "rule:i18n": {
       "file": "backend/app/i18n/__init__.py",
       "summary": "Locale resolution (?lang / Accept-Language), CLDR plural rules, translation fallback to English"
+    },
+    "rule:notifications": {
+      "file": "backend/app/domain/notifications.py",
+      "summary": "Push events, dedup keys, preferences then quiet hours (parent's time zone), FCM data contract with week_number 0..52"
     }
   },
   "features": [
@@ -127,6 +131,67 @@
       ],
       "screens": [
         "ProfileScreen"
+      ]
+    },
+    {
+      "id": "push-notifications",
+      "endpoints": [
+        "POST /notifications/devices/register",
+        "POST /notifications/devices/unregister",
+        "GET /notifications/preferences",
+        "PATCH /notifications/preferences",
+        "POST /admin/notifications/test-send"
+      ],
+      "schemas": [
+        "PushDeviceRegister",
+        "PushDeviceUnregister",
+        "PushDeviceOut",
+        "NotificationPreferencesOut",
+        "NotificationPreferencesUpdate",
+        "AdminTestSendRequest",
+        "AdminTestSendOut",
+        "NotificationDeliveryOut"
+      ],
+      "tables": [
+        "device_push_tokens",
+        "notification_preferences",
+        "notification_deliveries"
+      ],
+      "rules": [
+        "rule:notifications",
+        "rule:age",
+        "rule:i18n"
+      ],
+      "events": [
+        {
+          "id": "baby_week_advanced",
+          "emitted_by": "backend/app/worker.py",
+          "route": "week_detail"
+        },
+        {
+          "id": "daily_plan_ready",
+          "emitted_by": "backend/app/worker.py",
+          "route": "today"
+        },
+        {
+          "id": "trial_ending_soon",
+          "emitted_by": "backend/app/worker.py",
+          "route": "today"
+        },
+        {
+          "id": "admin_test",
+          "emitted_by": "backend/app/routers/admin.py"
+        }
+      ],
+      "components": [
+        {
+          "id": "PushDeliveryEngine",
+          "file": "backend/app/services/push_service.py"
+        },
+        {
+          "id": "FirebasePushSender",
+          "file": "backend/app/services/fcm.py"
+        }
       ]
     },
     {

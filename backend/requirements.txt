@@ -8,3 +8,5 @@ asyncpg>=0.29
 alembic>=1.13
 pyjwt>=2.9
 boto3>=1.35
+firebase-admin>=6.5,<8
+tzdata>=2024.1

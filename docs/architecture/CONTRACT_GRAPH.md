@@ -13,6 +13,7 @@ Before changing a node, find it here (or with `graphify query`) and update every
 | `rule:access` | `backend/app/domain/access.py` | Premium gating: trial/active and not expired, or free preview |
 | `rule:age` | `backend/app/domain/age.py` | Chronological/adjusted age, active week clamped 0..52 |
 | `rule:i18n` | `backend/app/i18n/__init__.py` | Locale resolution (?lang / Accept-Language), CLDR plural rules, translation fallback to English |
+| `rule:notifications` | `backend/app/domain/notifications.py` | Push events, dedup keys, preferences then quiet hours (parent's time zone), FCM data contract with week_number 0..52 |
 | `rule:plan` | `backend/app/domain/plan.py` | Pick 2-3 daily exercises within time budget, rotate by day, domain variety |
 | `rule:progress` | `backend/app/domain/progress.py` | Week status past/current/upcoming, step done rules, domain breakdown |
 
@@ -262,6 +263,50 @@ flowchart LR
   endpoint_GET__health --> feature_meta
 ```
 
+### push-notifications
+
+- **endpoint**: `POST /notifications/devices/register`, `POST /notifications/devices/unregister`, `GET /notifications/preferences`, `PATCH /notifications/preferences`, `POST /admin/notifications/test-send`
+- **schema**: `PushDeviceRegister`, `PushDeviceUnregister`, `PushDeviceOut`, `NotificationPreferencesOut`, `NotificationPreferencesUpdate`, `AdminTestSendRequest`, `AdminTestSendOut`, `NotificationDeliveryOut`
+- **table**: `device_push_tokens`, `notification_preferences`, `notification_deliveries`
+- **domain_rule**: `Push events, dedup keys, preferences then quiet hours (parent's time zone), FCM data contract with week_number 0..52`, `Chronological/adjusted age, active week clamped 0..52`, `Locale resolution (?lang / Accept-Language), CLDR plural rules, translation fallback to English`
+- **event**: `baby_week_advanced`, `daily_plan_ready`, `trial_ending_soon`, `admin_test`
+- **component**: `PushDeliveryEngine`, `FirebasePushSender`
+
+```mermaid
+flowchart LR
+  feature_push_notifications(["push-notifications"])
+  endpoint_POST__notifications_devices_register["POST /notifications/devices/register"]
+  endpoint_POST__notifications_devices_register --> feature_push_notifications
+  endpoint_POST__notifications_devices_unregister["POST /notifications/devices/unregister"]
+  endpoint_POST__notifications_devices_unregister --> feature_push_notifications
+  endpoint_GET__notifications_preferences["GET /notifications/preferences"]
+  endpoint_GET__notifications_preferences --> feature_push_notifications
+  endpoint_PATCH__notifications_preferences["PATCH /notifications/preferences"]
+  endpoint_PATCH__notifications_preferences --> feature_push_notifications
+  endpoint_POST__admin_notifications_test_send["POST /admin/notifications/test-send"]
+  endpoint_POST__admin_notifications_test_send --> feature_push_notifications
+  table_device_push_tokens[("device_push_tokens")]
+  feature_push_notifications --> table_device_push_tokens
+  table_notification_preferences[("notification_preferences")]
+  feature_push_notifications --> table_notification_preferences
+  table_notification_deliveries[("notification_deliveries")]
+  feature_push_notifications --> table_notification_deliveries
+  event_baby_week_advanced>"baby_week_advanced"]
+  feature_push_notifications --> event_baby_week_advanced
+  event_daily_plan_ready>"daily_plan_ready"]
+  feature_push_notifications --> event_daily_plan_ready
+  event_trial_ending_soon>"trial_ending_soon"]
+  feature_push_notifications --> event_trial_ending_soon
+  event_admin_test>"admin_test"]
+  feature_push_notifications --> event_admin_test
+  rule_notifications{"Push events, dedup keys, preferences then quiet hours (parent's time zone), FCM data contract with week_number 0..52"}
+  feature_push_notifications --> rule_notifications
+  rule_age{"Chronological/adjusted age, active week clamped 0..52"}
+  feature_push_notifications --> rule_age
+  rule_i18n{"Locale resolution (?lang / Accept-Language), CLDR plural rules, translation fallback to English"}
+  feature_push_notifications --> rule_i18n
+```
+
 ### roadmap
 
 - **endpoint**: `GET /babies/{baby_id}/roadmap`, `GET /babies/{baby_id}/weeks/{week_number}`
@@ -373,13 +418,16 @@ flowchart LR
 | Kind | Count |
 |---|---|
 | client | 2 |
-| domain_rule | 5 |
+| component | 2 |
+| deep_link_route | 2 |
+| domain_rule | 6 |
 | domain_rule_mirror | 1 |
-| endpoint | 35 |
-| feature | 11 |
+| endpoint | 40 |
+| event | 4 |
+| feature | 12 |
 | kt_dto | 22 |
-| schema | 44 |
+| schema | 52 |
 | screen | 18 |
-| table | 13 |
+| table | 16 |
 | ts_type | 13 |
-| links | 217 |
+| links | 245 |

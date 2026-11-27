@@ -1,5 +1,6 @@
 from functools import lru_cache
 
+from pydantic import AliasChoices, Field
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
@@ -27,6 +28,15 @@ class Settings(BaseSettings):
 
     # RevenueCat webhook shared secret (Authorization header value)
     revenuecat_webhook_secret: str = "change-me"
+
+    # Firebase Cloud Messaging (HTTP v1). Either the service-account JSON itself, or a path to it.
+    # Without them, push notifications are logged instead of sent.
+    firebase_credentials_json: str | None = Field(
+        None, validation_alias=AliasChoices("FIREBASE_CREDENTIALS_JSON", "BS_FIREBASE_CREDENTIALS_JSON")
+    )
+    firebase_credentials_path: str | None = Field(
+        None, validation_alias=AliasChoices("FIREBASE_CREDENTIALS_PATH", "BS_FIREBASE_CREDENTIALS_PATH")
+    )
 
     # Seed admin (dev only)
     seed_admin_email: str = "admin@example.com"

@@ -7,7 +7,7 @@ steps), ``device_tokens`` and ``notification_log`` (push delivery and idempotenc
 
 from __future__ import annotations
 
-from datetime import date, datetime
+from datetime import date, datetime, time
 from typing import Any
 
 from sqlalchemy import (
@@ -20,6 +20,7 @@ from sqlalchemy import (
     Integer,
     String,
     Text,
+    Time,
     UniqueConstraint,
     func,
 )
@@ -251,3 +252,70 @@ class NotificationLog(Base):
     dedupe_key: Mapped[str] = mapped_column(String(120))
     payload: Mapped[dict[str, Any]] = mapped_column(JSON, default=dict)
     sent_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
+
+
+# ---------------------------------------------------------------- push notifications (FCM)
+PUSH_PLATFORMS = ("android", "ios")
+DELIVERY_STATUSES = ("pending", "sent", "failed", "skipped_quiet_hours", "skipped_disabled")
+
+
+class DevicePushToken(Base):
+    """One FCM registration token per app install. Deactivated (not deleted) when FCM rejects it."""
+
+    __tablename__ = "device_push_tokens"
+    __table_args__ = (
+        UniqueConstraint("fcm_token", name="uq_device_push_token"),
+        CheckConstraint("platform IN ('android','ios')", name="ck_push_platform"),
+    )
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    user_id: Mapped[int] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"), index=True)
+    platform: Mapped[str] = mapped_column(String(10))
+    fcm_token: Mapped[str] = mapped_column(String(512))
+    device_id: Mapped[str | None] = mapped_column(String(128))
+    locale: Mapped[str] = mapped_column(String(8), default="en")  # language of the notification text
+    is_active: Mapped[bool] = mapped_column(Boolean, default=True)
+    last_seen_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
+    updated_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), server_default=func.now(), onupdate=func.now()
+    )
+
+
+class NotificationPreference(Base):
+    """Per-parent push settings. A missing row means the defaults below."""
+
+    __tablename__ = "notification_preferences"
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    user_id: Mapped[int] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"), unique=True)
+    weekly_stage_enabled: Mapped[bool] = mapped_column(Boolean, default=True)
+    daily_exercises_enabled: Mapped[bool] = mapped_column(Boolean, default=True)
+    quiet_hours_start: Mapped[time] = mapped_column(Time, default=time(21, 30))
+    quiet_hours_end: Mapped[time] = mapped_column(Time, default=time(8, 30))
+    timezone: Mapped[str] = mapped_column(String(64), default="UTC")
+
+
+class NotificationDelivery(Base):
+    """One row per notification event (dedup_key is unique), so each event is delivered at most once."""
+
+    __tablename__ = "notification_deliveries"
+    __table_args__ = (
+        UniqueConstraint("dedup_key", name="uq_notification_delivery_dedup"),
+        CheckConstraint(
+            "status IN ('pending','sent','failed','skipped_quiet_hours','skipped_disabled')",
+            name="ck_delivery_status",
+        ),
+    )
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    dedup_key: Mapped[str] = mapped_column(String(160))
+    event_type: Mapped[str] = mapped_column(String(40), index=True)
+    user_id: Mapped[int] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"), index=True)
+    baby_id: Mapped[int | None] = mapped_column(ForeignKey("babies.id", ondelete="CASCADE"))
+    payload_json: Mapped[dict[str, Any]] = mapped_column(JSON, default=dict)
+    status: Mapped[str] = mapped_column(String(24), default="pending")
+    fcm_message_id: Mapped[str | None] = mapped_column(String(255))
+    error_code: Mapped[str | None] = mapped_column(String(64))
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
+    sent_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))

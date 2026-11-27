@@ -19,6 +19,18 @@
       "file": "kmp-app/shared/src/commonMain/kotlin/com/babyshark/app/data/api/BabySharkApi.kt"
     },
     {
+      "id": "component:FirebasePushSender",
+      "kind": "component",
+      "label": "FirebasePushSender",
+      "file": "backend/app/services/fcm.py"
+    },
+    {
+      "id": "component:PushDeliveryEngine",
+      "kind": "component",
+      "label": "PushDeliveryEngine",
+      "file": "backend/app/services/push_service.py"
+    },
+    {
       "id": "endpoint:DELETE /admin/exercises/{exercise_id}",
       "kind": "endpoint",
       "label": "DELETE /admin/exercises/{exercise_id}",
@@ -103,6 +115,12 @@
       "file": "backend/app/routers/me.py"
     },
     {
+      "id": "endpoint:GET /notifications/preferences",
+      "kind": "endpoint",
+      "label": "GET /notifications/preferences",
+      "file": "backend/app/routers/notifications.py"
+    },
+    {
       "id": "endpoint:PATCH /admin/exercises/{exercise_id}",
       "kind": "endpoint",
       "label": "PATCH /admin/exercises/{exercise_id}",
@@ -121,6 +139,12 @@
       "file": "backend/app/routers/me.py"
     },
     {
+      "id": "endpoint:PATCH /notifications/preferences",
+      "kind": "endpoint",
+      "label": "PATCH /notifications/preferences",
+      "file": "backend/app/routers/notifications.py"
+    },
+    {
       "id": "endpoint:POST /admin/exercises",
       "kind": "endpoint",
       "label": "POST /admin/exercises",
@@ -136,6 +160,12 @@
       "id": "endpoint:POST /admin/milestones",
       "kind": "endpoint",
       "label": "POST /admin/milestones",
+      "file": "backend/app/routers/admin.py"
+    },
+    {
+      "id": "endpoint:POST /admin/notifications/test-send",
+      "kind": "endpoint",
+      "label": "POST /admin/notifications/test-send",
       "file": "backend/app/routers/admin.py"
     },
     {
@@ -173,6 +203,18 @@
       "kind": "endpoint",
       "label": "POST /me/babies",
       "file": "backend/app/routers/me.py"
+    },
+    {
+      "id": "endpoint:POST /notifications/devices/register",
+      "kind": "endpoint",
+      "label": "POST /notifications/devices/register",
+      "file": "backend/app/routers/notifications.py"
+    },
+    {
+      "id": "endpoint:POST /notifications/devices/unregister",
+      "kind": "endpoint",
+      "label": "POST /notifications/devices/unregister",
+      "file": "backend/app/routers/notifications.py"
     },
     {
       "id": "endpoint:POST /webhooks/revenuecat",
@@ -229,6 +271,30 @@
       "file": "backend/app/routers/me.py"
     },
     {
+      "id": "event:admin_test",
+      "kind": "event",
+      "label": "admin_test",
+      "file": "backend/app/routers/admin.py"
+    },
+    {
+      "id": "event:baby_week_advanced",
+      "kind": "event",
+      "label": "baby_week_advanced",
+      "file": "backend/app/worker.py"
+    },
+    {
+      "id": "event:daily_plan_ready",
+      "kind": "event",
+      "label": "daily_plan_ready",
+      "file": "backend/app/worker.py"
+    },
+    {
+      "id": "event:trial_ending_soon",
+      "kind": "event",
+      "label": "trial_ending_soon",
+      "file": "backend/app/worker.py"
+    },
+    {
       "id": "feature:admin-library",
       "kind": "feature",
       "label": "admin-library",
@@ -274,6 +340,12 @@
       "id": "feature:meta",
       "kind": "feature",
       "label": "meta",
+      "file": null
+    },
+    {
+      "id": "feature:push-notifications",
+      "kind": "feature",
+      "label": "push-notifications",
       "file": null
     },
     {
@@ -433,6 +505,18 @@
       "file": "kmp-app/shared/src/commonMain/kotlin/com/babyshark/app/domain/AgeCalculator.kt"
     },
     {
+      "id": "route:today",
+      "kind": "deep_link_route",
+      "label": "today",
+      "file": null
+    },
+    {
+      "id": "route:week_detail",
+      "kind": "deep_link_route",
+      "label": "week_detail",
+      "file": null
+    },
+    {
       "id": "rule:access",
       "kind": "domain_rule",
       "label": "Premium gating: trial/active and not expired, or free preview",
@@ -449,6 +533,12 @@
       "kind": "domain_rule",
       "label": "Locale resolution (?lang / Accept-Language), CLDR plural rules, translation fallback to English",
       "file": "backend/app/i18n/__init__.py"
+    },
+    {
+      "id": "rule:notifications",
+      "kind": "domain_rule",
+      "label": "Push events, dedup keys, preferences then quiet hours (parent's time zone), FCM data contract with week_number 0..52",
+      "file": "backend/app/domain/notifications.py"
     },
     {
       "id": "rule:plan",
@@ -485,6 +575,18 @@
       "kind": "schema",
       "label": "AdminStepsReplace",
       "file": "backend/app/schemas/admin.py"
+    },
+    {
+      "id": "schema:AdminTestSendOut",
+      "kind": "schema",
+      "label": "AdminTestSendOut",
+      "file": "backend/app/schemas/notifications.py"
+    },
+    {
+      "id": "schema:AdminTestSendRequest",
+      "kind": "schema",
+      "label": "AdminTestSendRequest",
+      "file": "backend/app/schemas/notifications.py"
     },
     {
       "id": "schema:AdminWeekDetail",
@@ -635,6 +737,42 @@
       "kind": "schema",
       "label": "MilestoneUpdate",
       "file": "backend/app/schemas/admin.py"
+    },
+    {
+      "id": "schema:NotificationDeliveryOut",
+      "kind": "schema",
+      "label": "NotificationDeliveryOut",
+      "file": "backend/app/schemas/notifications.py"
+    },
+    {
+      "id": "schema:NotificationPreferencesOut",
+      "kind": "schema",
+      "label": "NotificationPreferencesOut",
+      "file": "backend/app/schemas/notifications.py"
+    },
+    {
+      "id": "schema:NotificationPreferencesUpdate",
+      "kind": "schema",
+      "label": "NotificationPreferencesUpdate",
+      "file": "backend/app/schemas/notifications.py"
+    },
+    {
+      "id": "schema:PushDeviceOut",
+      "kind": "schema",
+      "label": "PushDeviceOut",
+      "file": "backend/app/schemas/notifications.py"
+    },
+    {
+      "id": "schema:PushDeviceRegister",
+      "kind": "schema",
+      "label": "PushDeviceRegister",
+      "file": "backend/app/schemas/notifications.py"
+    },
+    {
+      "id": "schema:PushDeviceUnregister",
+      "kind": "schema",
+      "label": "PushDeviceUnregister",
+      "file": "backend/app/schemas/notifications.py"
     },
     {
       "id": "schema:RefreshRequest",
@@ -865,6 +1003,12 @@
       "file": "backend/app/models.py"
     },
     {
+      "id": "table:device_push_tokens",
+      "kind": "table",
+      "label": "device_push_tokens",
+      "file": "backend/app/models.py"
+    },
+    {
       "id": "table:device_tokens",
       "kind": "table",
       "label": "device_tokens",
@@ -883,9 +1027,21 @@
       "file": "backend/app/models.py"
     },
     {
+      "id": "table:notification_deliveries",
+      "kind": "table",
+      "label": "notification_deliveries",
+      "file": "backend/app/models.py"
+    },
+    {
       "id": "table:notification_log",
       "kind": "table",
       "label": "notification_log",
+      "file": "backend/app/models.py"
+    },
+    {
+      "id": "table:notification_preferences",
+      "kind": "table",
+      "label": "notification_preferences",
       "file": "backend/app/models.py"
     },
     {
@@ -1231,6 +1387,146 @@
       "source": "feature:devices",
       "target": "screen:ProfileScreen",
       "relation": "shown_in"
+    },
+    {
+      "source": "feature:push-notifications",
+      "target": "endpoint:POST /notifications/devices/register",
+      "relation": "exposes"
+    },
+    {
+      "source": "feature:push-notifications",
+      "target": "endpoint:POST /notifications/devices/unregister",
+      "relation": "exposes"
+    },
+    {
+      "source": "feature:push-notifications",
+      "target": "endpoint:GET /notifications/preferences",
+      "relation": "exposes"
+    },
+    {
+      "source": "feature:push-notifications",
+      "target": "endpoint:PATCH /notifications/preferences",
+      "relation": "exposes"
+    },
+    {
+      "source": "feature:push-notifications",
+      "target": "endpoint:POST /admin/notifications/test-send",
+      "relation": "exposes"
+    },
+    {
+      "source": "feature:push-notifications",
+      "target": "schema:PushDeviceRegister",
+      "relation": "uses_schema"
+    },
+    {
+      "source": "feature:push-notifications",
+      "target": "schema:PushDeviceUnregister",
+      "relation": "uses_schema"
+    },
+    {
+      "source": "feature:push-notifications",
+      "target": "schema:PushDeviceOut",
+      "relation": "uses_schema"
+    },
+    {
+      "source": "feature:push-notifications",
+      "target": "schema:NotificationPreferencesOut",
+      "relation": "uses_schema"
+    },
+    {
+      "source": "feature:push-notifications",
+      "target": "schema:NotificationPreferencesUpdate",
+      "relation": "uses_schema"
+    },
+    {
+      "source": "feature:push-notifications",
+      "target": "schema:AdminTestSendRequest",
+      "relation": "uses_schema"
+    },
+    {
+      "source": "feature:push-notifications",
+      "target": "schema:AdminTestSendOut",
+      "relation": "uses_schema"
+    },
+    {
+      "source": "feature:push-notifications",
+      "target": "schema:NotificationDeliveryOut",
+      "relation": "uses_schema"
+    },
+    {
+      "source": "feature:push-notifications",
+      "target": "table:device_push_tokens",
+      "relation": "reads_writes"
+    },
+    {
+      "source": "feature:push-notifications",
+      "target": "table:notification_preferences",
+      "relation": "reads_writes"
+    },
+    {
+      "source": "feature:push-notifications",
+      "target": "table:notification_deliveries",
+      "relation": "reads_writes"
+    },
+    {
+      "source": "feature:push-notifications",
+      "target": "event:baby_week_advanced",
+      "relation": "emits"
+    },
+    {
+      "source": "event:baby_week_advanced",
+      "target": "route:week_detail",
+      "relation": "opens"
+    },
+    {
+      "source": "feature:push-notifications",
+      "target": "event:daily_plan_ready",
+      "relation": "emits"
+    },
+    {
+      "source": "event:daily_plan_ready",
+      "target": "route:today",
+      "relation": "opens"
+    },
+    {
+      "source": "feature:push-notifications",
+      "target": "event:trial_ending_soon",
+      "relation": "emits"
+    },
+    {
+      "source": "event:trial_ending_soon",
+      "target": "route:today",
+      "relation": "opens"
+    },
+    {
+      "source": "feature:push-notifications",
+      "target": "event:admin_test",
+      "relation": "emits"
+    },
+    {
+      "source": "feature:push-notifications",
+      "target": "component:PushDeliveryEngine",
+      "relation": "implemented_by"
+    },
+    {
+      "source": "feature:push-notifications",
+      "target": "component:FirebasePushSender",
+      "relation": "implemented_by"
+    },
+    {
+      "source": "feature:push-notifications",
+      "target": "rule:notifications",
+      "relation": "applies_rule"
+    },
+    {
+      "source": "feature:push-notifications",
+      "target": "rule:age",
+      "relation": "applies_rule"
+    },
+    {
+      "source": "feature:push-notifications",
+      "target": "rule:i18n",
+      "relation": "applies_rule"
     },
     {
       "source": "feature:today",

@@ -1,3 +1,4 @@
+from functools import lru_cache
 from typing import Annotated
 
 from fastapi import Depends, Header, HTTPException, Query, status
@@ -61,3 +62,11 @@ def get_locale(
 
 
 Locale = Annotated[str, Depends(get_locale)]
+
+
+@lru_cache
+def push_sender():
+    """The process-wide PushSender (FCM when configured). Tests override this dependency."""
+    from app.services.notifications import get_push_sender
+
+    return get_push_sender()

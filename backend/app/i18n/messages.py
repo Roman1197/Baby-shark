@@ -25,6 +25,8 @@ MESSAGES: dict[str, dict] = {
         "push_week_body": "{title}: a few gentle new activities are ready.",
         "push_trial_title": "Your free trial ends soon",
         "push_trial_body": "No pressure. You can keep the full plan or continue with the free activities.",
+        "push_daily_title": "Today's activities for {name} are ready",
+        "push_daily_body": "{n} gentle minutes of play, whenever it suits you both.",
     },
     "he": {
         "disclaimer": "הפעילויות האלה תומכות במשחק ובהתפתחות היומיומיים. הן אינן מחליפות ייעוץ של רופא/ת הילדים. "
@@ -42,6 +44,8 @@ MESSAGES: dict[str, dict] = {
         "push_week_body": "{title}: מחכות לכם כמה פעילויות עדינות חדשות.",
         "push_trial_title": "תקופת הניסיון שלכם מסתיימת בקרוב",
         "push_trial_body": "בלי לחץ. אפשר להמשיך עם התוכנית המלאה או עם הפעילויות החינמיות.",
+        "push_daily_title": "הפעילויות של היום עבור {name} מוכנות",
+        "push_daily_body": "{n} דקות של משחק עדין, מתי שנוח לכם.",
     },
     "ar": {
         "disclaimer": "تدعم هذه الأنشطة اللعب والنمو اليومي، لكنها لا تُغني عن استشارة طبيب الأطفال. "
@@ -59,6 +63,8 @@ MESSAGES: dict[str, dict] = {
         "push_week_body": "{title}: بعض الأنشطة اللطيفة الجديدة جاهزة.",
         "push_trial_title": "تنتهي فترتك التجريبية المجانية قريبًا",
         "push_trial_body": "لا داعي للعجلة. يمكنك متابعة الخطة الكاملة أو الاستمرار بالأنشطة المجانية.",
+        "push_daily_title": "أنشطة اليوم لـ{name} جاهزة",
+        "push_daily_body": "{n} دقائق من اللعب اللطيف، في الوقت الذي يناسبكما.",
     },
     "ru": {
         "disclaimer": "Эти занятия поддерживают повседневную игру и развитие, но не заменяют консультацию педиатра. "
@@ -76,6 +82,8 @@ MESSAGES: dict[str, dict] = {
         "push_week_body": "{title}: вас ждут несколько новых мягких занятий.",
         "push_trial_title": "Пробный период скоро закончится",
         "push_trial_body": "Без спешки: можно продолжить с полным планом или с бесплатными занятиями.",
+        "push_daily_title": "Занятия на сегодня для {name} готовы",
+        "push_daily_body": "{n} минут спокойной игры — когда вам обоим удобно.",
     },
     "es": {
         "disclaimer": "Estas actividades apoyan el juego y el desarrollo diarios. No sustituyen el consejo de tu pediatra. "
@@ -93,6 +101,8 @@ MESSAGES: dict[str, dict] = {
         "push_week_body": "{title}: hay nuevas actividades suaves esperándote.",
         "push_trial_title": "Tu prueba gratuita termina pronto",
         "push_trial_body": "Sin presión: puedes mantener el plan completo o seguir con las actividades gratuitas.",
+        "push_daily_title": "Las actividades de hoy para {name} están listas",
+        "push_daily_body": "{n} minutos de juego tranquilo, cuando os venga bien.",
     },
     "de": {
         "disclaimer": "Diese Aktivitäten unterstützen das tägliche Spielen und die Entwicklung. Sie ersetzen nicht den Rat deiner Kinderärztin oder deines Kinderarztes. "
@@ -110,6 +120,8 @@ MESSAGES: dict[str, dict] = {
         "push_week_body": "{title}: Ein paar neue, sanfte Aktivitäten warten auf euch.",
         "push_trial_title": "Deine kostenlose Testphase endet bald",
         "push_trial_body": "Kein Druck: Du kannst den vollständigen Plan behalten oder mit den kostenlosen Aktivitäten weitermachen.",
+        "push_daily_title": "Die heutigen Aktivitäten für {name} sind bereit",
+        "push_daily_body": "{n} Minuten sanftes Spielen, wann es euch passt.",
     },
     "fr": {
         "disclaimer": "Ces activités accompagnent le jeu et le développement au quotidien. Elles ne remplacent pas l'avis de votre pédiatre. "
@@ -127,6 +139,8 @@ MESSAGES: dict[str, dict] = {
         "push_week_body": "{title} : quelques nouvelles activités douces vous attendent.",
         "push_trial_title": "Votre essai gratuit se termine bientôt",
         "push_trial_body": "Aucune pression : vous pouvez garder le programme complet ou continuer avec les activités gratuites.",
+        "push_daily_title": "Les activités du jour pour {name} sont prêtes",
+        "push_daily_body": "{n} minutes de jeu tout en douceur, quand ça vous convient.",
     },
     "it": {
         "disclaimer": "Queste attività sostengono il gioco e lo sviluppo quotidiani. Non sostituiscono il parere del pediatra. "
@@ -144,6 +158,8 @@ MESSAGES: dict[str, dict] = {
         "push_week_body": "{title}: ti aspettano alcune nuove attività delicate.",
         "push_trial_title": "La tua prova gratuita sta per finire",
         "push_trial_body": "Nessuna fretta: puoi mantenere il piano completo o continuare con le attività gratuite.",
+        "push_daily_title": "Le attività di oggi per {name} sono pronte",
+        "push_daily_body": "{n} minuti di gioco delicato, quando va bene a entrambi.",
     },
     "nl": {
         "disclaimer": "Deze activiteiten ondersteunen dagelijks spel en ontwikkeling. Ze vervangen het advies van je kinderarts of het consultatiebureau niet. "
@@ -161,6 +177,8 @@ MESSAGES: dict[str, dict] = {
         "push_week_body": "{title}: er staan een paar nieuwe, rustige activiteiten klaar.",
         "push_trial_title": "Je gratis proefperiode loopt bijna af",
         "push_trial_body": "Geen haast: je kunt het volledige plan houden of doorgaan met de gratis activiteiten.",
+        "push_daily_title": "De activiteiten van vandaag voor {name} staan klaar",
+        "push_daily_body": "{n} minuten rustig spelen, wanneer het jullie uitkomt.",
     },
 }
 

@@ -151,6 +151,19 @@ def build() -> tuple[dict, list[str]]:
                     errors.append(f"feature '{feat['id']}': {kind} '{item}' not found in code")
                     continue
                 link(fid, node(f"{kind}:{item}", kind, item, found[item]), relation)
+        # Event flows (e.g. a push notification event) and the deep-link route each one opens.
+        for ev in feat.get("events", []):
+            if not (ROOT / ev["emitted_by"]).exists():
+                errors.append(f"feature '{feat['id']}': event {ev['id']} emitter {ev['emitted_by']} missing")
+            e = node(f"event:{ev['id']}", "event", ev["id"], ev["emitted_by"])
+            link(fid, e, "emits")
+            if ev.get("route"):
+                link(e, node(f"route:{ev['route']}", "deep_link_route", ev["route"], None), "opens")
+        # Client components that aren't DTOs or screens (push bridges, parsers, coordinators).
+        for c in feat.get("components", []):
+            if not (ROOT / c["file"]).exists():
+                errors.append(f"feature '{feat['id']}': component {c['id']} file {c['file']} missing")
+            link(fid, node(f"component:{c['id']}", "component", c["id"], c["file"]), "implemented_by")
         for r in feat.get("rules", []):
             if r not in rules:
                 errors.append(f"feature '{feat['id']}': unknown rule {r}")
@@ -216,7 +229,7 @@ def render_md(graph: dict) -> str:
         for l in links:
             t = nodes[l["target"]]
             groups.setdefault(t["kind"], []).append(f"`{t['label']}`")
-        for kind in ("endpoint", "schema", "table", "domain_rule", "ts_type", "kt_dto", "screen"):
+        for kind in ("endpoint", "schema", "table", "domain_rule", "event", "ts_type", "kt_dto", "screen", "component"):
             if kind in groups:
                 lines.append(f"- **{kind}**: {', '.join(groups[kind])}")
         lines.append("")
@@ -227,8 +240,9 @@ def render_md(graph: dict) -> str:
         lines.append(f'  {safe(fid)}(["{nodes[fid]["label"]}"])')
         for l in links:
             t = nodes[l["target"]]
-            if t["kind"] in ("endpoint", "table", "screen", "domain_rule"):
-                shape = {"endpoint": '["{}"]', "table": '[("{}")]', "screen": '[/"{}"/]', "domain_rule": '{{"{}"}}'}[t["kind"]]
+            if t["kind"] in ("endpoint", "table", "screen", "domain_rule", "event"):
+                shape = {"endpoint": '["{}"]', "table": '[("{}")]', "screen": '[/"{}"/]', "domain_rule": '{{"{}"}}',
+                         "event": '>"{}"]'}[t["kind"]]
                 lines.append(f"  {safe(t['id'])}{shape.format(t['label'])}")
                 if t["kind"] == "endpoint":
                     lines.append(f"  {safe(t['id'])} --> {safe(fid)}")

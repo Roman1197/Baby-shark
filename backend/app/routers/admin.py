@@ -4,7 +4,7 @@ from typing import Annotated
 
 from fastapi import APIRouter, Depends, Path, Query, status
 
-from app.deps import SessionDep, require_admin
+from app.deps import AdminUser, SessionDep, push_sender, require_admin
 from app.schemas.admin import (
     AdminMetrics,
     AdminStepsReplace,
@@ -25,7 +25,10 @@ from app.schemas.admin import (
     WeekTranslation,
 )
 from app.schemas.common import Domain, LocaleCode, WeekNumber
+from app.schemas.notifications import AdminTestSendOut, AdminTestSendRequest, NotificationDeliveryOut
 from app.services import admin_service as svc
+from app.services import push_service
+from app.services.notifications import PushSender
 
 router = APIRouter(prefix="/admin", tags=["admin"], dependencies=[Depends(require_admin)])
 WeekPath = Annotated[WeekNumber, Path()]
@@ -126,3 +129,16 @@ async def media_upload_url(body: UploadUrlRequest) -> UploadUrlResponse:
 @router.get("/metrics", response_model=AdminMetrics)
 async def metrics(session: SessionDep) -> AdminMetrics:
     return await svc.metrics(session)
+
+
+@router.post("/notifications/test-send", response_model=AdminTestSendOut)
+async def notifications_test_send(
+    body: AdminTestSendRequest, admin: AdminUser, session: SessionDep,
+    sender: Annotated[PushSender, Depends(push_sender)],
+) -> AdminTestSendOut:
+    """Send one push now to a user's active devices (default: yourself), to check FCM and deep links."""
+    out = await push_service.admin_test_send(session, sender, admin, body)
+    return AdminTestSendOut(
+        delivery=NotificationDeliveryOut.model_validate(out.delivery),
+        tokens_attempted=out.tokens_attempted, tokens_deactivated=out.tokens_deactivated,
+    )

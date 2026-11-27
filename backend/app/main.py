@@ -2,7 +2,7 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
 from app.config import get_settings
-from app.routers import admin, auth, me, parent, webhooks
+from app.routers import admin, auth, me, notifications, parent, webhooks
 
 app = FastAPI(
     title="Baby Shark API: First-Year Development (Weeks 0–52)",
@@ -20,6 +20,7 @@ app.add_middleware(
 
 app.include_router(auth.router)
 app.include_router(me.router)
+app.include_router(notifications.router)
 app.include_router(parent.router)
 app.include_router(admin.router)
 app.include_router(webhooks.router)
