@@ -40,6 +40,7 @@ The live OpenAPI schema is at `GET /docs` and `GET /openapi.json` on the backend
 | Admin | `POST /admin/media/upload-url` | Presigned PUT to S3-compatible storage |
 | Admin (added) | `GET /admin/metrics` | Overview dashboard |
 | Webhook (added) | `POST /webhooks/revenuecat` | Requires a shared-secret `Authorization` header |
+| Billing | `POST /me/subscription/sync` | After a store purchase or restore: reads the customer from RevenueCat (`BS_REVENUECAT_SECRET_KEY`) and returns `SubscriptionOut`. `SubscriptionOut.app_user_id` is the RevenueCat app user id. Setup: [`MONETIZATION.md`](../MONETIZATION.md) |
 
 "Added" marks additive endpoints beyond the original spec. Each one is needed by a spec'd feature (step check-offs, week exercise assignment, gating, push and metrics).
 
