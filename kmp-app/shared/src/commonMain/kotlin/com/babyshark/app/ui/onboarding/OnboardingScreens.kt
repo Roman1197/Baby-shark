@@ -21,6 +21,7 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.unit.dp
 import com.babyshark.app.domain.AgeCalculator
+import com.babyshark.app.i18n.LocalStrings
 import kotlinx.datetime.Instant
 import kotlinx.datetime.LocalDate
 import kotlinx.datetime.TimeZone
@@ -30,6 +31,7 @@ import kotlinx.datetime.toLocalDateTime
 @Composable
 fun OnboardingFlow(vm: OnboardingViewModel, onFinished: (babyName: String, week: Int) -> Unit) {
     val s by vm.state.collectAsState()
+    val t = LocalStrings.current
     LaunchedEffect(Unit) {
         vm.effects.collect { e -> if (e is OnboardingEffect.Finished) onFinished(e.babyName, e.week) }
     }
@@ -38,7 +40,7 @@ fun OnboardingFlow(vm: OnboardingViewModel, onFinished: (babyName: String, week:
         // Top bar: back arrow and step progress
         Row(verticalAlignment = Alignment.CenterVertically) {
             if (s.step.ordinal > 0 && s.step != OnboardingStep.ASSEMBLY) {
-                IconButton(onClick = vm::back) { Icon(Icons.AutoMirrored.Filled.ArrowBack, "Back") }
+                IconButton(onClick = vm::back) { Icon(Icons.AutoMirrored.Filled.ArrowBack, t.back) }
             } else Spacer(Modifier.size(48.dp))
             LinearProgressIndicator(
                 progress = { (s.step.ordinal + 1f) / OnboardingStep.entries.size },
@@ -53,11 +55,11 @@ fun OnboardingFlow(vm: OnboardingViewModel, onFinished: (babyName: String, week:
                     when (step) {
                         OnboardingStep.WELCOME -> Welcome()
                         OnboardingStep.BABY -> BabyProfile(s, vm)
-                        OnboardingStep.GOAL -> Choice("What would help you most right now?", GOALS, s.goal) { k -> vm.edit { copy(goal = k) } }
-                        OnboardingStep.CHALLENGE -> Choice("What feels hardest at the moment?", CHALLENGES, s.challenge) { k -> vm.edit { copy(challenge = k) } }
+                        OnboardingStep.GOAL -> Choice(t.qGoal, GOAL_KEYS.map { Option(it, t.goal(it)) }, s.goal) { k -> vm.edit { copy(goal = k) } }
+                        OnboardingStep.CHALLENGE -> Choice(t.qChallenge, CHALLENGE_KEYS.map { Option(it, t.challenge(it)) }, s.challenge) { k -> vm.edit { copy(challenge = k) } }
                         OnboardingStep.TIME -> Choice(
-                            "How much time feels realistic each day?",
-                            TIME_BUDGETS.map { Option(it.first.toString(), it.second) },
+                            t.qTime,
+                            TIME_BUDGETS.map { Option(it.toString(), t.budget(it)) },
                             s.minutes.toString(),
                         ) { k -> vm.edit { copy(minutes = k.toInt()) } }
                         OnboardingStep.TRUST -> Trust()
@@ -70,7 +72,7 @@ fun OnboardingFlow(vm: OnboardingViewModel, onFinished: (babyName: String, week:
 
         if (s.step != OnboardingStep.ASSEMBLY) {
             Button(onClick = vm::next, enabled = s.canContinue, modifier = Modifier.fillMaxWidth().height(52.dp)) {
-                Text(if (s.step == OnboardingStep.WELCOME) "Let's begin" else "Continue")
+                Text(if (s.step == OnboardingStep.WELCOME) t.letsBegin else t.continueLabel)
             }
         }
     }
@@ -84,13 +86,11 @@ private fun Heading(title: String, subtitle: String? = null) {
 
 @Composable
 private fun Welcome() {
+    val t = LocalStrings.current
     Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
         com.babyshark.app.ui.common.AppLogo(size = 140.dp, filledWeeks = 52)
     }
-    Heading(
-        "Calm, simple play for your baby's first year",
-        "5–10 minutes a day of age-matched activities, week by week from birth to 12 months. No pressure, no guilt.",
-    )
+    Heading(t.welcomeTitle, t.welcomeBody)
 }
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -98,34 +98,36 @@ private fun Welcome() {
 private fun BabyProfile(s: OnboardingState, vm: OnboardingViewModel) {
     var pickBirth by remember { mutableStateOf(false) }
     var pickDue by remember { mutableStateOf(false) }
+    val t = LocalStrings.current
 
-    Heading("Tell us about your baby")
+    Heading(t.babyTitle)
     OutlinedTextField(
         value = s.babyName, onValueChange = { v -> vm.edit { copy(babyName = v.take(80)) } },
-        label = { Text("Baby's name") }, singleLine = true, modifier = Modifier.fillMaxWidth(),
+        label = { Text(t.babyName) }, singleLine = true, modifier = Modifier.fillMaxWidth(),
     )
-    DateField("Birth date", s.birthDate) { pickBirth = true }
+    DateField(t.birthDate, s.birthDate) { pickBirth = true }
     Row(verticalAlignment = Alignment.CenterVertically) {
         Switch(checked = s.isPremature, onCheckedChange = { v -> vm.edit { copy(isPremature = v) } })
         Spacer(Modifier.width(12.dp))
-        Text("My baby was born early (premature)")
+        Text(t.prematureToggle)
     }
-    if (s.isPremature) DateField("Original due date", s.dueDate) { pickDue = true }
+    if (s.isPremature) DateField(t.dueDate, s.dueDate) { pickDue = true }
 
     when (val p = s.agePreview) {
         is AgeCalculator.Result.Ok -> Card(colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.primaryContainer)) {
             Column(Modifier.padding(16.dp)) {
-                Text("${s.babyName.ifBlank { "Your baby" }} is ${p.age.chronological.label} old",
-                    fontWeight = FontWeight.SemiBold)
-                p.age.adjusted?.let { Text("Adjusted age: ${it.label}") }
+                val c = p.age.chronological
+                Text(t.f(t.babyIsOld, "name" to s.babyName.ifBlank { t.yourBaby.replaceFirstChar { it.uppercase() } },
+                    "age" to t.weekDay(c.weeks, c.days)), fontWeight = FontWeight.SemiBold)
+                p.age.adjusted?.let { Text(t.f(t.adjustedAge, "age" to t.weekDay(it.weeks, it.days))) }
                 Text(
-                    if (p.age.curriculumComplete) "This app covers the first 12 months (Weeks 0–52)."
-                    else "We'll start with Week ${p.age.activeWeek} activities.",
+                    if (p.age.curriculumComplete) t.coversFirstYear
+                    else t.f(t.startWithWeek, "n" to p.age.activeWeek),
                     color = MaterialTheme.colorScheme.onPrimaryContainer,
                 )
             }
         }
-        is AgeCalculator.Result.Invalid -> Text(p.reason, color = MaterialTheme.colorScheme.error)
+        is AgeCalculator.Result.Invalid -> Text(t.ageProblem(p.reason), color = MaterialTheme.colorScheme.error)
         null -> Unit
     }
 
@@ -138,7 +140,7 @@ private fun DateField(label: String, value: LocalDate?, onClick: () -> Unit) {
     OutlinedCard(Modifier.fillMaxWidth().clickable(onClick = onClick)) {
         Column(Modifier.padding(16.dp)) {
             Text(label, style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
-            Text(value?.toString() ?: "Choose a date", style = MaterialTheme.typography.bodyLarge)
+            Text(value?.toString() ?: LocalStrings.current.chooseDate, style = MaterialTheme.typography.bodyLarge)
         }
     }
 }
@@ -155,9 +157,9 @@ fun DatePickerSheet(initial: LocalDate?, onDismiss: () -> Unit, onPicked: (Local
                     onPicked(Instant.fromEpochMilliseconds(it).toLocalDateTime(TimeZone.UTC).date)
                 }
                 onDismiss()
-            }) { Text("OK") }
+            }) { Text(LocalStrings.current.ok) }
         },
-        dismissButton = { TextButton(onClick = onDismiss) { Text("Cancel") } },
+        dismissButton = { TextButton(onClick = onDismiss) { Text(LocalStrings.current.cancel) } },
     ) { DatePicker(state = state) }
 }
 
@@ -182,14 +184,11 @@ private fun Choice(title: String, options: List<Option>, selected: String?, onSe
 
 @Composable
 private fun Trust() {
-    Heading("Why short, age-matched play works")
+    val t = LocalStrings.current
+    Heading(t.trustTitle)
     Card {
         Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-            listOf(
-                "• Babies learn through brief, repeated, loving interactions. A few minutes is enough.",
-                "• Each week's activities match what babies are typically ready for at that age.",
-                "• Everything is gentle and follows your baby's cues. Stopping early is always okay.",
-            ).forEachIndexed { i, line -> com.babyshark.app.ui.animation.Appear(i) { Text(line) } }
+            listOf(t.trust1, t.trust2, t.trust3).map { "• $it" }.forEachIndexed { i, line -> com.babyshark.app.ui.animation.Appear(i) { Text(line) } }
             // Parent feedback: show only real quotes collected with consent (e.g. served from the backend).
             // Don't ship invented testimonials.
             PARENT_QUOTES.firstOrNull()?.let { q ->
@@ -199,33 +198,35 @@ private fun Trust() {
         }
     }
     Text(
-        "This app supports play and development. It doesn't replace your pediatrician.",
+        t.trustDisclaimer,
         style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant,
     )
 }
 
 @Composable
 private fun Account(s: OnboardingState, vm: OnboardingViewModel) {
-    Heading(if (s.hasAccount) "Welcome back" else "Save ${s.babyName.ifBlank { "your baby" }}'s plan",
-        "So your progress is safe and syncs across devices.")
+    val t = LocalStrings.current
+    Heading(if (s.hasAccount) t.welcomeBack else t.f(t.savePlan, "name" to s.babyName.ifBlank { t.yourBaby }),
+        t.accountSubtitle)
     OutlinedTextField(
-        value = s.email, onValueChange = { v -> vm.edit { copy(email = v) } }, label = { Text("Email") },
+        value = s.email, onValueChange = { v -> vm.edit { copy(email = v) } }, label = { Text(t.email) },
         singleLine = true, keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Email), modifier = Modifier.fillMaxWidth(),
     )
     OutlinedTextField(
-        value = s.password, onValueChange = { v -> vm.edit { copy(password = v) } }, label = { Text("Password (8+ characters)") },
+        value = s.password, onValueChange = { v -> vm.edit { copy(password = v) } }, label = { Text(t.password8) },
         singleLine = true, visualTransformation = PasswordVisualTransformation(),
         keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password), modifier = Modifier.fillMaxWidth(),
     )
     TextButton(onClick = { vm.edit { copy(hasAccount = !hasAccount) } }) {
-        Text(if (s.hasAccount) "New here? Create an account" else "I already have an account")
+        Text(if (s.hasAccount) t.newHereCreate else t.haveAccount)
     }
 }
 
 @Composable
 private fun Assembly(s: OnboardingState, vm: OnboardingViewModel) {
-    Heading("Building ${s.babyName.ifBlank { "your baby" }}'s first-year plan")
-    ASSEMBLY_STEPS.forEachIndexed { i, label ->
+    val t = LocalStrings.current
+    Heading(t.f(t.buildingPlan, "name" to s.babyName.ifBlank { t.yourBaby }))
+    t.assemblySteps.forEachIndexed { i, label ->
         Row(verticalAlignment = Alignment.CenterVertically) {
             when {
                 i < s.assemblyProgress -> Icon(Icons.Filled.CheckCircle, null, tint = MaterialTheme.colorScheme.primary)
@@ -239,11 +240,13 @@ private fun Assembly(s: OnboardingState, vm: OnboardingViewModel) {
     s.error?.let {
         Text(it, color = MaterialTheme.colorScheme.error)
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            Button(onClick = vm::retryAssembly) { Text("Try again") }
-            OutlinedButton(onClick = vm::back) { Text("Edit details") }
+            Button(onClick = vm::retryAssembly) { Text(t.tryAgain) }
+            OutlinedButton(onClick = vm::back) { Text(t.editDetails) }
         }
     }
 }
+
+private data class Option(val key: String, val label: String)
 
 data class ParentQuote(val text: String, val attribution: String)
 

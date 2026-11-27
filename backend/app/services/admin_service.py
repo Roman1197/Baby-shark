@@ -32,7 +32,11 @@ from app.schemas.admin import (
     MilestoneCreate,
     MilestoneUpdate,
     WeekBucket,
+    ExerciseTranslation,
+    MilestoneTranslation,
+    WeekTranslation,
 )
+from app.i18n import DEFAULT, SUPPORTED
 from app.services.baby_service import today_utc
 
 WEEK_BUCKETS = [(0, 4), (5, 8), (9, 13), (14, 26), (27, 39), (40, 52)]
@@ -94,6 +98,7 @@ async def _detail(session: AsyncSession, week: DevelopmentWeek) -> AdminWeekDeta
             for we in week.week_exercises
         ],
         milestone_ids_in_range=milestone_ids,
+        translations=week.translations or {},
     )
 
 
@@ -298,3 +303,65 @@ async def metrics(session: AsyncSession) -> AdminMetrics:
         total_weeks=MAX_WEEK + 1,
         completed_exercises=completions,
     )
+
+
+# ---------------------------------------------------------------- translations
+def _check_locale(locale: str) -> None:
+    if locale == DEFAULT or locale not in SUPPORTED:
+        raise HTTPException(
+            status.HTTP_422_UNPROCESSABLE_ENTITY,
+            f"Locale must be one of {[c for c in SUPPORTED if c != DEFAULT]} (English lives in the main fields)",
+        )
+
+
+def _merge(existing: dict | None, locale: str, values: dict) -> dict:
+    """Return a NEW dict (so SQLAlchemy sees the JSON change). Empty strings and lists remove a field."""
+    out = {k: dict(v) for k, v in (existing or {}).items()}
+    cur = out.get(locale, {})
+    for k, v in values.items():
+        if v is None:
+            continue
+        if v in ("", []):
+            cur.pop(k, None)
+        else:
+            cur[k] = v
+    if cur:
+        out[locale] = cur
+    else:
+        out.pop(locale, None)
+    return out
+
+
+async def translate_exercise(session: AsyncSession, exercise_id: int, locale: str, data: ExerciseTranslation) -> Exercise:
+    _check_locale(locale)
+    ex = await session.get(Exercise, exercise_id)
+    if ex is None:
+        raise HTTPException(status.HTTP_404_NOT_FOUND, "Exercise not found")
+    ex.translations = _merge(ex.translations, locale, data.model_dump())
+    await session.commit()
+    await session.refresh(ex)
+    return ex
+
+
+async def translate_milestone(session: AsyncSession, milestone_id: int, locale: str, data: MilestoneTranslation) -> Milestone:
+    _check_locale(locale)
+    m = await session.get(Milestone, milestone_id)
+    if m is None:
+        raise HTTPException(status.HTTP_404_NOT_FOUND, "Milestone not found")
+    m.translations = _merge(m.translations, locale, data.model_dump())
+    await session.commit()
+    await session.refresh(m)
+    return m
+
+
+async def translate_week(session: AsyncSession, week_number: int, locale: str, data: WeekTranslation) -> AdminWeekDetail:
+    _check_locale(locale)
+    week = await _load_week(session, week_number, create=True)
+    week.translations = _merge(week.translations, locale, data.model_dump(exclude={"steps"}))
+    steps = {s.id: s for s in week.steps}
+    if unknown := set(data.steps) - steps.keys():
+        raise HTTPException(status.HTTP_422_UNPROCESSABLE_ENTITY, f"Steps {sorted(unknown)} don't belong to week {week_number}")
+    for step_id, st in data.steps.items():
+        steps[step_id].translations = _merge(steps[step_id].translations, locale, st.model_dump())
+    await session.commit()
+    return await _detail(session, await _load_week(session, week_number))

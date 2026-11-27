@@ -19,6 +19,9 @@ import com.babyshark.app.data.dto.BabyUpdate
 import com.babyshark.app.data.dto.Subscription
 import com.babyshark.app.data.repository.AppRepository
 import com.babyshark.app.domain.AgeCalculator
+import com.babyshark.app.i18n.AppLanguage
+import com.babyshark.app.i18n.I18n
+import com.babyshark.app.i18n.LocalStrings
 import com.babyshark.app.ui.common.*
 import com.babyshark.app.ui.onboarding.DatePickerSheet
 import com.babyshark.app.ui.onboarding.TIME_BUDGETS
@@ -93,7 +96,7 @@ class ProfileViewModel(private val repo: AppRepository, private val billing: Bil
                 name = f.name.trim(), birthDate = f.birthDate.toString(), isPremature = f.isPremature,
                 expectedDueDate = if (f.isPremature) f.dueDate?.toString() else null, preferredMinutes = f.minutes,
             ))
-            _messages.send("Profile saved")
+            _messages.send(I18n.strings.profileSaved)
             refresh()
         } catch (e: Exception) {
             if (e is kotlinx.coroutines.CancellationException) throw e
@@ -103,7 +106,7 @@ class ProfileViewModel(private val repo: AppRepository, private val billing: Bil
 
     fun restore() = viewModelScope.launch {
         when (val r = billing.restore()) {
-            PurchaseResult.Success -> { _messages.send("Purchases restored"); refresh() }
+            PurchaseResult.Success -> { _messages.send(I18n.strings.purchasesRestored); refresh() }
             PurchaseResult.Cancelled -> Unit
             is PurchaseResult.Failed -> _messages.send(r.message)
         }
@@ -120,7 +123,10 @@ fun ProfileScreen(
     onSignedOut: () -> Unit,
     theme: AppTheme = AppTheme.Default,
     onThemeChange: (AppTheme) -> Unit = {},
+    language: AppLanguage? = null,
+    onLanguageChange: (AppLanguage?) -> Unit = {},
 ) {
+    val t = LocalStrings.current
     val state by vm.state.collectAsState()
     val form by vm.form.collectAsState()
     val saving by vm.saving.collectAsState()
@@ -135,57 +141,82 @@ fun ProfileScreen(
             val f = form ?: return
             Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(20.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
                 OfflineBanner(s.offline)
-                Text("Profile & settings", style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.SemiBold)
+                Text(t.profileTitle, style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.SemiBold)
 
-                SectionTitle("Baby")
-                OutlinedTextField(f.name, { v -> vm.edit { copy(name = v.take(80)) } }, label = { Text("Name") }, singleLine = true, modifier = Modifier.fillMaxWidth())
-                SettingRow("Birth date", f.birthDate.toString()) { pickBirth = true }
+                SectionTitle(t.babySection)
+                OutlinedTextField(f.name, { v -> vm.edit { copy(name = v.take(80)) } }, label = { Text(t.nameLabel) }, singleLine = true, modifier = Modifier.fillMaxWidth())
+                SettingRow(t.birthDate, f.birthDate.toString()) { pickBirth = true }
                 Row(verticalAlignment = Alignment.CenterVertically) {
-                    Text("Born early (premature)", Modifier.weight(1f))
+                    Text(t.bornEarly, Modifier.weight(1f))
                     Switch(f.isPremature, { v -> vm.edit { copy(isPremature = v) } })
                 }
-                if (f.isPremature) SettingRow("Original due date", f.dueDate?.toString() ?: "Choose a date") { pickDue = true }
-                (f.validation as? AgeCalculator.Result.Invalid)?.let { Text(it.reason, color = MaterialTheme.colorScheme.error) }
+                if (f.isPremature) SettingRow(t.dueDate, f.dueDate?.toString() ?: t.chooseDate) { pickDue = true }
+                (f.validation as? AgeCalculator.Result.Invalid)?.let { Text(t.ageProblem(it.reason), color = MaterialTheme.colorScheme.error) }
 
-                SectionTitle("Daily time")
+                SectionTitle(t.dailyTime)
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    TIME_BUDGETS.forEach { (m, label) ->
-                        FilterChip(selected = f.minutes == m, onClick = { vm.edit { copy(minutes = m) } }, label = { Text(label) })
+                    TIME_BUDGETS.forEach { m ->
+                        FilterChip(selected = f.minutes == m, onClick = { vm.edit { copy(minutes = m) } }, label = { Text(t.budget(m)) })
                     }
                 }
                 Button(onClick = { vm.save() }, enabled = !saving && f.name.isNotBlank() && f.validation is AgeCalculator.Result.Ok,
-                    modifier = Modifier.fillMaxWidth()) { Text(if (saving) "Saving…" else "Save changes") }
+                    modifier = Modifier.fillMaxWidth()) { Text(if (saving) t.saving else t.saveChanges) }
 
-                SectionTitle("Appearance")
+                SectionTitle(t.appearance)
                 ThemePicker(selected = theme, onSelect = onThemeChange)
 
-                SectionTitle("Notifications")
+                SectionTitle(t.languageLabel)
+                LanguagePicker(language, onLanguageChange)
+
+                SectionTitle(t.notifications)
                 Row(verticalAlignment = Alignment.CenterVertically) {
-                    Text("New week has started", Modifier.weight(1f))
+                    Text(t.newWeekStarted, Modifier.weight(1f))
                     Switch(f.weeklyNotifications, { v -> vm.edit { copy(weeklyNotifications = v) } })
                 }
                 Row(verticalAlignment = Alignment.CenterVertically) {
-                    Text("Gentle daily reminder", Modifier.weight(1f))
+                    Text(t.dailyReminder, Modifier.weight(1f))
                     Switch(f.dailyReminder, { v -> vm.edit { copy(dailyReminder = v) } })
                 }
 
-                SectionTitle("Subscription")
+                SectionTitle(t.subscription)
                 val sub = s.data.subscription
                 Text(when {
-                    sub == null -> "Status unavailable offline"
-                    sub.hasPremium && sub.status == "trial" -> "Free trial active"
-                    sub.hasPremium -> "Full plan active"
-                    else -> "Free plan"
+                    sub == null -> t.statusUnavailable
+                    sub.hasPremium && sub.status == "trial" -> t.trialActive
+                    sub.hasPremium -> t.fullPlanActive
+                    else -> t.freePlan
                 })
-                if (sub?.hasPremium != true) OutlinedButton(onClick = onUpgrade) { Text("See the full plan") }
-                TextButton(onClick = { vm.restore() }) { Text("Restore purchases") }
+                if (sub?.hasPremium != true) OutlinedButton(onClick = onUpgrade) { Text(t.seeFullPlan) }
+                TextButton(onClick = { vm.restore() }) { Text(t.restorePurchases) }
 
                 HorizontalDivider()
-                TextButton(onClick = { vm.signOut(onSignedOut) }) { Text("Sign out", color = MaterialTheme.colorScheme.error) }
-                DisclaimerCard("Guidance supports play and development and does not replace a pediatrician.")
+                TextButton(onClick = { vm.signOut(onSignedOut) }) { Text(t.signOut, color = MaterialTheme.colorScheme.error) }
+                DisclaimerCard(t.guidanceDisclaimer)
             }
             if (pickBirth) DatePickerSheet(f.birthDate, { pickBirth = false }) { d -> vm.edit { copy(birthDate = d) } }
             if (pickDue) DatePickerSheet(f.dueDate ?: f.birthDate, { pickDue = false }) { d -> vm.edit { copy(dueDate = d) } }
+        }
+    }
+}
+
+/** Phone language (null) plus each supported language, shown in its own name. */
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+private fun LanguagePicker(selected: AppLanguage?, onSelect: (AppLanguage?) -> Unit) {
+    val t = LocalStrings.current
+    var open by remember { mutableStateOf(false) }
+    ExposedDropdownMenuBox(expanded = open, onExpandedChange = { open = it }) {
+        OutlinedTextField(
+            value = selected?.nativeName ?: "${t.systemLanguage} · ${AppLanguage.fromCode(com.babyshark.app.i18n.systemLanguageCode()).nativeName}",
+            onValueChange = {}, readOnly = true, singleLine = true,
+            trailingIcon = { ExposedDropdownMenuDefaults.TrailingIcon(open) },
+            modifier = Modifier.fillMaxWidth().menuAnchor(),
+        )
+        ExposedDropdownMenu(expanded = open, onDismissRequest = { open = false }) {
+            DropdownMenuItem(text = { Text(t.systemLanguage) }, onClick = { open = false; onSelect(null) })
+            AppLanguage.entries.forEach { l ->
+                DropdownMenuItem(text = { Text(l.nativeName) }, onClick = { open = false; onSelect(l) })
+            }
         }
     }
 }

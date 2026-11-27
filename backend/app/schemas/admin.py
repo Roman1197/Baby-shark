@@ -4,7 +4,7 @@ from datetime import datetime
 
 from pydantic import BaseModel, Field, model_validator
 
-from app.schemas.common import AnimationKey, ApiModel, Domain, StepType, WeekNumber
+from app.schemas.common import AnimationKey, ApiModel, Domain, LocaleCode, StepType, WeekNumber
 
 
 # ---------- Weeks ----------
@@ -24,6 +24,7 @@ class AdminStepOut(ApiModel):
     description: str
     step_type: StepType
     exercise_id: int | None
+    translations: dict[str, dict] = Field(default_factory=dict)
 
 
 class AdminWeekExerciseOut(BaseModel):
@@ -46,6 +47,7 @@ class AdminWeekDetail(BaseModel):
     steps: list[AdminStepOut]
     exercises: list[AdminWeekExerciseOut]
     milestone_ids_in_range: list[int]
+    translations: dict[str, dict] = Field(default_factory=dict)
 
 
 class AdminWeekUpdate(BaseModel):
@@ -113,6 +115,7 @@ class ExerciseUpdate(BaseModel):
 
 class ExerciseOut(ExerciseBase, ApiModel):
     id: int
+    translations: dict[str, dict] = Field(default_factory=dict)
 
 
 # ---------- Milestones ----------
@@ -146,6 +149,38 @@ class MilestoneUpdate(BaseModel):
 
 class MilestoneOut(MilestoneBase, ApiModel):
     id: int
+    translations: dict[str, dict] = Field(default_factory=dict)
+
+
+# ---------- Translations (English stays in the main fields; other locales here) ----------
+class ExerciseTranslation(BaseModel):
+    title: str | None = Field(default=None, max_length=160)
+    short_summary: str | None = Field(default=None, max_length=300)
+    instructions_json: list[str] | None = None
+    what_to_watch_for: str | None = None
+    materials: list[str] | None = None
+
+
+class StepTranslation(BaseModel):
+    title: str | None = Field(default=None, max_length=160)
+    description: str | None = None
+
+
+class WeekTranslation(BaseModel):
+    title: str | None = Field(default=None, max_length=160)
+    summary: str | None = None
+    parent_guidance: str | None = None
+    leap_or_stage_note: str | None = None
+    steps: dict[int, StepTranslation] = Field(default_factory=dict, description="Keyed by step id")
+
+
+class MilestoneTranslation(BaseModel):
+    title: str | None = Field(default=None, max_length=160)
+    description: str | None = None
+    supportive_note: str | None = None
+
+
+TranslatableLocale = LocaleCode
 
 
 # ---------- Media & metrics ----------

@@ -181,6 +181,18 @@
       "file": "backend/app/routers/webhooks.py"
     },
     {
+      "id": "endpoint:PUT /admin/exercises/{exercise_id}/translations/{locale}",
+      "kind": "endpoint",
+      "label": "PUT /admin/exercises/{exercise_id}/translations/{locale}",
+      "file": "backend/app/routers/admin.py"
+    },
+    {
+      "id": "endpoint:PUT /admin/milestones/{milestone_id}/translations/{locale}",
+      "kind": "endpoint",
+      "label": "PUT /admin/milestones/{milestone_id}/translations/{locale}",
+      "file": "backend/app/routers/admin.py"
+    },
+    {
       "id": "endpoint:PUT /admin/weeks/{week_number}",
       "kind": "endpoint",
       "label": "PUT /admin/weeks/{week_number}",
@@ -196,6 +208,12 @@
       "id": "endpoint:PUT /admin/weeks/{week_number}/steps",
       "kind": "endpoint",
       "label": "PUT /admin/weeks/{week_number}/steps",
+      "file": "backend/app/routers/admin.py"
+    },
+    {
+      "id": "endpoint:PUT /admin/weeks/{week_number}/translations/{locale}",
+      "kind": "endpoint",
+      "label": "PUT /admin/weeks/{week_number}/translations/{locale}",
       "file": "backend/app/routers/admin.py"
     },
     {
@@ -427,6 +445,12 @@
       "file": "backend/app/domain/age.py"
     },
     {
+      "id": "rule:i18n",
+      "kind": "domain_rule",
+      "label": "Locale resolution (?lang / Accept-Language), CLDR plural rules, translation fallback to English",
+      "file": "backend/app/i18n/__init__.py"
+    },
+    {
       "id": "rule:plan",
       "kind": "domain_rule",
       "label": "Pick 2-3 daily exercises within time budget, rotate by day, domain variety",
@@ -553,6 +577,12 @@
       "file": "backend/app/schemas/admin.py"
     },
     {
+      "id": "schema:ExerciseTranslation",
+      "kind": "schema",
+      "label": "ExerciseTranslation",
+      "file": "backend/app/schemas/admin.py"
+    },
+    {
       "id": "schema:ExerciseUpdate",
       "kind": "schema",
       "label": "ExerciseUpdate",
@@ -595,6 +625,12 @@
       "file": "backend/app/schemas/parent.py"
     },
     {
+      "id": "schema:MilestoneTranslation",
+      "kind": "schema",
+      "label": "MilestoneTranslation",
+      "file": "backend/app/schemas/admin.py"
+    },
+    {
       "id": "schema:MilestoneUpdate",
       "kind": "schema",
       "label": "MilestoneUpdate",
@@ -629,6 +665,12 @@
       "kind": "schema",
       "label": "StepProgress",
       "file": "backend/app/schemas/parent.py"
+    },
+    {
+      "id": "schema:StepTranslation",
+      "kind": "schema",
+      "label": "StepTranslation",
+      "file": "backend/app/schemas/admin.py"
     },
     {
       "id": "schema:SubscriptionOut",
@@ -677,6 +719,12 @@
       "kind": "schema",
       "label": "WeekSummary",
       "file": "backend/app/schemas/parent.py"
+    },
+    {
+      "id": "schema:WeekTranslation",
+      "kind": "schema",
+      "label": "WeekTranslation",
+      "file": "backend/app/schemas/admin.py"
     },
     {
       "id": "screen:DashboardPage",
@@ -1110,6 +1158,11 @@
       "relation": "applies_rule"
     },
     {
+      "source": "feature:baby-profile",
+      "target": "rule:i18n",
+      "relation": "applies_rule"
+    },
+    {
       "source": "feature:subscription",
       "target": "endpoint:GET /me/subscription",
       "relation": "exposes"
@@ -1250,6 +1303,11 @@
       "relation": "applies_rule"
     },
     {
+      "source": "feature:today",
+      "target": "rule:i18n",
+      "relation": "applies_rule"
+    },
+    {
       "source": "feature:roadmap",
       "target": "endpoint:GET /babies/{baby_id}/roadmap",
       "relation": "exposes"
@@ -1370,6 +1428,11 @@
       "relation": "applies_rule"
     },
     {
+      "source": "feature:roadmap",
+      "target": "rule:i18n",
+      "relation": "applies_rule"
+    },
+    {
       "source": "feature:completions",
       "target": "endpoint:POST /babies/{baby_id}/exercises/{exercise_id}/complete",
       "relation": "exposes"
@@ -1475,6 +1538,11 @@
       "relation": "applies_rule"
     },
     {
+      "source": "feature:completions",
+      "target": "rule:i18n",
+      "relation": "applies_rule"
+    },
+    {
       "source": "feature:admin-weeks",
       "target": "endpoint:GET /admin/weeks",
       "relation": "exposes"
@@ -1497,6 +1565,11 @@
     {
       "source": "feature:admin-weeks",
       "target": "endpoint:PUT /admin/weeks/{week_number}/exercises",
+      "relation": "exposes"
+    },
+    {
+      "source": "feature:admin-weeks",
+      "target": "endpoint:PUT /admin/weeks/{week_number}/translations/{locale}",
       "relation": "exposes"
     },
     {
@@ -1537,6 +1610,16 @@
     {
       "source": "feature:admin-weeks",
       "target": "schema:AdminWeekExercisesReplace",
+      "relation": "uses_schema"
+    },
+    {
+      "source": "feature:admin-weeks",
+      "target": "schema:WeekTranslation",
+      "relation": "uses_schema"
+    },
+    {
+      "source": "feature:admin-weeks",
+      "target": "schema:StepTranslation",
       "relation": "uses_schema"
     },
     {
@@ -1651,6 +1734,16 @@
     },
     {
       "source": "feature:admin-library",
+      "target": "endpoint:PUT /admin/exercises/{exercise_id}/translations/{locale}",
+      "relation": "exposes"
+    },
+    {
+      "source": "feature:admin-library",
+      "target": "endpoint:PUT /admin/milestones/{milestone_id}/translations/{locale}",
+      "relation": "exposes"
+    },
+    {
+      "source": "feature:admin-library",
       "target": "schema:ExerciseCreate",
       "relation": "uses_schema"
     },
@@ -1687,6 +1780,16 @@
     {
       "source": "feature:admin-library",
       "target": "schema:UploadUrlResponse",
+      "relation": "uses_schema"
+    },
+    {
+      "source": "feature:admin-library",
+      "target": "schema:ExerciseTranslation",
+      "relation": "uses_schema"
+    },
+    {
+      "source": "feature:admin-library",
+      "target": "schema:MilestoneTranslation",
       "relation": "uses_schema"
     },
     {
@@ -1872,6 +1975,21 @@
     {
       "source": "client:admin-web",
       "target": "endpoint:GET /admin/metrics",
+      "relation": "calls"
+    },
+    {
+      "source": "client:admin-web",
+      "target": "endpoint:PUT /admin/exercises/{exercise_id}/translations/{locale}",
+      "relation": "calls"
+    },
+    {
+      "source": "client:admin-web",
+      "target": "endpoint:PUT /admin/milestones/{milestone_id}/translations/{locale}",
+      "relation": "calls"
+    },
+    {
+      "source": "client:admin-web",
+      "target": "endpoint:PUT /admin/weeks/{week_number}/translations/{locale}",
       "relation": "calls"
     },
     {

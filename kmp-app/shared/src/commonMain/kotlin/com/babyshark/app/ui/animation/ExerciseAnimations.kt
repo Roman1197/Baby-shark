@@ -73,6 +73,13 @@ fun ExerciseAnimation(
     animated: Boolean = true,
 ) {
     val scene = Scene.resolve(key, domain)
+    val str = com.babyshark.app.i18n.LocalStrings.current
+    val description = when (scene) {
+        Scene.CUDDLE -> str.sceneCuddle; Scene.FACE -> str.sceneFace; Scene.COO -> str.sceneCoo
+        Scene.CONTRAST -> str.sceneContrast; Scene.TUMMY -> str.sceneTummy; Scene.SOUND -> str.sceneSound
+        Scene.TRACKING -> str.sceneTracking; Scene.LEGS -> str.sceneLegs; Scene.MIRROR -> str.sceneMirror
+        Scene.SONG -> str.sceneSong; Scene.TOUCH -> str.sceneTouch; Scene.SMILE -> str.sceneSmile
+    }
     val cs = MaterialTheme.colorScheme
     val pal = Palette(
         skin = Color(0xFFF6D3B5), parent = cs.primaryContainer, accent = domainColor(domain),
@@ -84,7 +91,7 @@ fun ExerciseAnimation(
     Canvas(
         modifier.fillMaxWidth().height(height)
             .background(pal.bg, RoundedCornerShape(20.dp))
-            .semantics { contentDescription = scene.description },
+            .semantics { contentDescription = description },
     ) { drawScene(scene, t, pal) }
 }
 

@@ -13,6 +13,8 @@ import androidx.lifecycle.viewModelScope
 import com.babyshark.app.data.dto.ExerciseCard
 import com.babyshark.app.data.dto.TodayResponse
 import com.babyshark.app.data.repository.AppRepository
+import com.babyshark.app.i18n.I18n
+import com.babyshark.app.i18n.LocalStrings
 import com.babyshark.app.ui.common.*
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -44,8 +46,8 @@ class TodayViewModel(private val repo: AppRepository, private val babyId: Long) 
             offline = (_state.value as UiState.Ready).offline)
         try {
             val sent = repo.setExerciseDone(babyId, card.id, current.weekNumber, newDone)
-            if (!sent) _messages.send("Saved. It will sync when you're back online.")
-            else if (newDone) _messages.send("Lovely. ${card.title} done.")
+            if (!sent) _messages.send(I18n.strings.savedWillSync)
+            else if (newDone) _messages.send(I18n.strings.f(I18n.strings.lovelyDone, "title" to card.title))
         } catch (e: Exception) {
             if (e is kotlinx.coroutines.CancellationException) throw e
             _state.value = UiState.Ready(current) // roll back
@@ -66,7 +68,7 @@ fun TodayScreen(
     LaunchedEffect(Unit) { vm.messages.collect { snackbar.showSnackbar(it) } }
 
     when (val s = state) {
-        UiState.Loading -> LoadingView("Preparing today's activities…")
+        UiState.Loading -> LoadingView(LocalStrings.current.preparingToday)
         is UiState.Error -> ErrorView(s.message, onRetry = { vm.refresh() }, onSignIn = if (s.needsSignIn) onSignIn else null)
         is UiState.Ready -> TodayContent(s, onOpen = { onOpenExercise(it, s.data.weekNumber) }, onToggle = vm::toggle,
             onUnlock = { onUnlock(s.data.babyName, s.data.weekNumber) })
@@ -81,13 +83,14 @@ private fun TodayContent(
     onUnlock: () -> Unit,
 ) {
     val t = s.data
+    val str = LocalStrings.current
     LazyColumn(contentPadding = PaddingValues(20.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
         item { OfflineBanner(s.offline) }
         item {
-            Text("Week ${t.weekNumber} · Day ${t.age.dayInWeek + 1}", style = MaterialTheme.typography.labelLarge,
+            Text(str.f(str.weekDayHeader, "w" to t.weekNumber, "d" to t.age.dayInWeek + 1), style = MaterialTheme.typography.labelLarge,
                 color = MaterialTheme.colorScheme.primary)
-            Text(t.weekTitle ?: "Today with ${t.babyName}", style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.SemiBold)
-            Text("${t.babyName} is ${t.age.chronological.label} old", color = MaterialTheme.colorScheme.onSurfaceVariant)
+            Text(t.weekTitle ?: str.f(str.todayWith, "name" to t.babyName), style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.SemiBold)
+            Text(str.f(str.babyIsOld, "name" to t.babyName, "age" to t.age.chronological.label), color = MaterialTheme.colorScheme.onSurfaceVariant)
             t.age.adjustedNote?.let {
                 Spacer(Modifier.height(4.dp))
                 Text(it, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
@@ -97,24 +100,24 @@ private fun TodayContent(
             item { com.babyshark.app.ui.animation.Appear {
                 Card(colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.secondaryContainer)) {
                     Column(Modifier.padding(16.dp)) {
-                        Text("This stage", style = MaterialTheme.typography.labelLarge)
+                        Text(str.thisStage, style = MaterialTheme.typography.labelLarge)
                         Text(note)
                     }
                 }
             } }
         }
         if (t.age.curriculumComplete) {
-            item { EmptyView("What a first year!", "${t.babyName} has completed the 0–12 month path. You can still revisit any week in Progress.") }
+            item { EmptyView(str.firstYearTitle, str.f(str.firstYearBody, "name" to t.babyName)) }
         }
-        item { SectionTitle("Today's activities · ${t.budgetLabel}") }
+        item { SectionTitle(str.f(str.todaysActivities, "budget" to t.budgetLabel)) }
         if (!t.weekPublished || t.exercises.isEmpty()) {
-            item { EmptyView("Activities are on their way", "This week's plan is still being prepared by our specialists. Simple cuddles, talking and face time are always perfect.") }
+            item { EmptyView(str.comingTitle, str.comingBody) }
         } else {
             items(t.exercises, key = { it.id }) { card ->
                 ExerciseCardView(card, onOpen = { if (card.locked) onUnlock() else onOpen(card) }, onToggleDone = { onToggle(card) })
             }
             if (!t.hasPremium && t.exercises.any { it.locked }) {
-                item { OutlinedButton(onClick = onUnlock, modifier = Modifier.fillMaxWidth()) { Text("Unlock the full plan") } }
+                item { OutlinedButton(onClick = onUnlock, modifier = Modifier.fillMaxWidth()) { Text(str.unlockFullPlan) } }
             }
         }
         item { DisclaimerCard(t.medicalDisclaimer) }

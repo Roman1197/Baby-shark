@@ -16,7 +16,14 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.lifecycle.viewmodel.compose.viewModel
+import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.ui.unit.LayoutDirection
 import com.babyshark.app.data.dto.ExerciseCard
+import com.babyshark.app.i18n.AppLanguage
+import com.babyshark.app.i18n.I18n
+import com.babyshark.app.i18n.LocalStrings
+import com.babyshark.app.i18n.Strings
+import com.babyshark.app.i18n.systemLanguageCode
 import com.babyshark.app.ui.common.LoadingView
 import com.babyshark.app.ui.onboarding.OnboardingFlow
 import com.babyshark.app.ui.onboarding.OnboardingViewModel
@@ -35,10 +42,12 @@ import com.babyshark.app.ui.today.ExerciseDetailScreen
 import com.babyshark.app.ui.today.TodayScreen
 import com.babyshark.app.ui.today.TodayViewModel
 
-enum class Tab(val label: String, val icon: ImageVector) {
-    TODAY("Today", Icons.Filled.WbSunny),
-    PROGRESS("Progress", Icons.Filled.Route),
-    PROFILE("Profile", Icons.Filled.Person),
+enum class Tab(val icon: ImageVector) {
+    TODAY(Icons.Filled.WbSunny),
+    PROGRESS(Icons.Filled.Route),
+    PROFILE(Icons.Filled.Person);
+
+    fun label(s: Strings) = when (this) { TODAY -> s.tabToday; PROGRESS -> s.tabProgress; PROFILE -> s.tabProfile }
 }
 
 /** A tiny back stack, so no extra navigation library is needed. Screens are pushed on top of the tabs. */
@@ -77,6 +86,21 @@ fun App(graph: AppGraph) {
     val scope = rememberCoroutineScope()
     val setTheme: (AppTheme) -> Unit = { t -> scope.launch { graph.tokens.saveTheme(t.name) } }
 
+    // Language: the saved choice, or the phone's language when none is saved.
+    val languagePref by graph.tokens.languageCode.collectAsState(initial = null)
+    val chosenLanguage = languagePref?.let(AppLanguage::fromCode)
+    val language = chosenLanguage ?: AppLanguage.fromCode(systemLanguageCode())
+    // Set synchronously so view models created in this composition already use the new language.
+    remember(language) { I18n.set(language); language }
+    val strings = language.strings
+    val lang = language.code
+    val setLanguage: (AppLanguage?) -> Unit = { l -> scope.launch { graph.tokens.saveLanguage(l?.code) } }
+    val yourBaby = strings.yourBaby.replaceFirstChar { it.uppercase() }
+
+    CompositionLocalProvider(
+        LocalStrings provides strings,
+        LocalLayoutDirection provides if (language.isRtl) LayoutDirection.Rtl else LayoutDirection.Ltr,
+    ) {
     BabySharkTheme(theme) {
         Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
             when (val route = stack.last()) {
@@ -103,14 +127,14 @@ fun App(graph: AppGraph) {
                         snackbarHost = { SnackbarHost(snackbar) },
                         topBar = {
                             if (isDetail) TopAppBar(
-                                title = { Text(if (route is Route.Week) "Week ${route.number}" else "Activity") },
-                                navigationIcon = { IconButton(onClick = ::pop) { Icon(Icons.AutoMirrored.Filled.ArrowBack, "Back") } },
+                                title = { Text(if (route is Route.Week) strings.weekTitle(route.number) else strings.activityTitle) },
+                                navigationIcon = { IconButton(onClick = ::pop) { Icon(Icons.AutoMirrored.Filled.ArrowBack, strings.back) } },
                             ) else if (graph.isDemo) DemoBanner()
                         },
                         bottomBar = {
                             if (!isDetail) NavigationBar {
                                 Tab.entries.forEach { t ->
-                                    NavigationBarItem(selected = tab == t, onClick = { tab = t }, icon = { Icon(t.icon, null) }, label = { Text(t.label) })
+                                    NavigationBarItem(selected = tab == t, onClick = { tab = t }, icon = { Icon(t.icon, null) }, label = { Text(t.label(strings)) })
                                 }
                             }
                         },
@@ -121,24 +145,25 @@ fun App(graph: AppGraph) {
                             when (route) {
                                 is Route.Exercise -> ExerciseDetailScreen(route.card, route.week, id, repo, snackbar)
                                 is Route.Week -> WeekDetailScreen(
-                                    viewModel(key = "week-$id-${route.number}") { WeekDetailViewModel(repo, id, route.number) },
-                                    snackbar, openExercise, onUnlock = { unlock("Your baby", route.number) },
+                                    viewModel(key = "week-$id-${route.number}-$lang") { WeekDetailViewModel(repo, id, route.number) },
+                                    snackbar, openExercise, onUnlock = { unlock(yourBaby, route.number) },
                                 )
                                 else -> when (tab) {
                                     Tab.TODAY -> {
-                                        val vm = viewModel(key = "today-$id") { TodayViewModel(repo, id) }
+                                        val vm = viewModel(key = "today-$id-$lang") { TodayViewModel(repo, id) }
                                         LaunchedEffect(refreshKey) { if (refreshKey > 0) vm.refresh() }
                                         TodayScreen(vm, snackbar, openExercise, unlock, onSignIn = toOnboarding)
                                     }
                                     Tab.PROGRESS -> {
-                                        val vm = viewModel(key = "progress-$id") { ProgressViewModel(repo, id) }
+                                        val vm = viewModel(key = "progress-$id-$lang") { ProgressViewModel(repo, id) }
                                         LaunchedEffect(refreshKey) { if (refreshKey > 0) vm.refresh() }
                                         ProgressScreen(vm, snackbar, onOpenWeek = { push(Route.Week(it)) }, onSignIn = toOnboarding)
                                     }
                                     Tab.PROFILE -> ProfileScreen(
-                                        viewModel(key = "profile-$id") { ProfileViewModel(repo, graph.billing, id) }, snackbar,
-                                        onUpgrade = { unlock("Your baby", 0) }, onSignedOut = toOnboarding,
+                                        viewModel(key = "profile-$id-$lang") { ProfileViewModel(repo, graph.billing, id) }, snackbar,
+                                        onUpgrade = { unlock(yourBaby, 0) }, onSignedOut = toOnboarding,
                                         theme = theme, onThemeChange = setTheme,
+                                        language = chosenLanguage, onLanguageChange = setLanguage,
                                     )
                                 }
                             }
@@ -148,6 +173,7 @@ fun App(graph: AppGraph) {
             }
         }
     }
+    }
 }
 
 /** Shown in demo builds (API_BASE_URL = "mock"), so testers know data lives only on this phone. */
@@ -155,7 +181,7 @@ fun App(graph: AppGraph) {
 private fun DemoBanner() {
     Surface(color = MaterialTheme.colorScheme.secondaryContainer, modifier = Modifier.fillMaxWidth()) {
         Text(
-            "Demo mode: no server. Data stays on this phone.",
+            LocalStrings.current.demoBanner,
             style = MaterialTheme.typography.labelMedium,
             modifier = Modifier.statusBarsPadding().padding(horizontal = 16.dp, vertical = 6.dp),
         )

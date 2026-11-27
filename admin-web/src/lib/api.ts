@@ -9,6 +9,7 @@ import type {
   ExerciseInput,
   Milestone,
   MilestoneInput,
+  LocaleCode,
   TokenPair,
   UploadUrlResponse,
 } from "./types";
@@ -112,4 +113,11 @@ export const api = {
     request<UploadUrlResponse>("POST", "/admin/media/upload-url", { filename, content_type }),
 
   metrics: () => request<AdminMetrics>("GET", "/admin/metrics"),
+
+  translateExercise: (id: number, locale: LocaleCode, body: Record<string, unknown>) =>
+    request<Exercise>("PUT", `/admin/exercises/${id}/translations/${locale}`, body),
+  translateMilestone: (id: number, locale: LocaleCode, body: Record<string, unknown>) =>
+    request<Milestone>("PUT", `/admin/milestones/${id}/translations/${locale}`, body),
+  translateWeek: (n: number, locale: LocaleCode, body: Record<string, unknown>) =>
+    request<AdminWeekDetail>("PUT", `/admin/weeks/${n}/translations/${locale}`, body),
 };

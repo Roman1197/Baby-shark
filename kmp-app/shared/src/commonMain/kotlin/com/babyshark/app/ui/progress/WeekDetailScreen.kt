@@ -13,6 +13,8 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.babyshark.app.data.dto.*
 import com.babyshark.app.data.repository.AppRepository
+import com.babyshark.app.i18n.I18n
+import com.babyshark.app.i18n.LocalStrings
 import com.babyshark.app.ui.common.*
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -48,7 +50,7 @@ class WeekDetailViewModel(private val repo: AppRepository, private val babyId: L
             stepsDone = steps.count { it.done }, exercisesDone = exercises.count { it.completed }))
         try {
             val sent = if (linked != null) repo.setExerciseDone(babyId, linked, week, target) else repo.setStepDone(babyId, step.id, target)
-            if (!sent) _messages.send("Saved. It will sync when you're back online.")
+            if (!sent) _messages.send(I18n.strings.savedWillSync)
         } catch (e: Exception) {
             if (e is kotlinx.coroutines.CancellationException) throw e
             _state.value = ready
@@ -66,6 +68,7 @@ fun WeekDetailScreen(
 ) {
     val state by vm.state.collectAsState()
     LaunchedEffect(Unit) { vm.messages.collect { snackbar.showSnackbar(it) } }
+    val t = LocalStrings.current
     when (val s = state) {
         UiState.Loading -> LoadingView()
         is UiState.Error -> ErrorView(s.message, onRetry = { vm.refresh() })
@@ -75,21 +78,21 @@ fun WeekDetailScreen(
             LazyColumn(contentPadding = PaddingValues(20.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
                 item { OfflineBanner(s.offline) }
                 item {
-                    Text("Week ${w.weekNumber}", style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.primary)
+                    Text(t.weekTitle(w.weekNumber), style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.primary)
                     Text(w.title, style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.SemiBold)
                     if (w.summary.isNotBlank()) Text(w.summary)
                 }
                 if (w.parentGuidance.isNotBlank()) item { com.babyshark.app.ui.animation.Appear {
                     Card(colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.primaryContainer)) {
-                        Column(Modifier.padding(16.dp)) { Text("For you", style = MaterialTheme.typography.labelLarge); Text(w.parentGuidance) }
+                        Column(Modifier.padding(16.dp)) { Text(t.forYou, style = MaterialTheme.typography.labelLarge); Text(w.parentGuidance) }
                     }
                 } }
                 if (w.leapOrStageNote.isNotBlank()) item {
                     Text(w.leapOrStageNote, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 }
 
-                item { SectionTitle("Step by step · ${w.stepsDone}/${w.stepsTotal} done") }
-                if (w.steps.isEmpty()) item { EmptyView("No steps yet", "This week's path is still being prepared.") }
+                item { SectionTitle(t.f(t.stepByStep, "d" to w.stepsDone, "t" to w.stepsTotal)) }
+                if (w.steps.isEmpty()) item { EmptyView(t.noStepsTitle, t.noStepsBody) }
                 items(w.steps, key = { "s${it.id}" }) { step ->
                     val ex = step.exerciseId?.let(byId::get)
                     val locked = ex?.locked == true
@@ -101,13 +104,13 @@ fun WeekDetailScreen(
                                 if (step.description.isNotBlank()) Text(step.description, style = MaterialTheme.typography.bodySmall)
                             }
                             if (ex != null) TextButton(onClick = { if (ex.locked) onUnlock() else onOpenExercise(ex, w.weekNumber) }) {
-                                Text(if (ex.locked) "Unlock" else "Open")
+                                Text(if (ex.locked) t.unlock else t.open)
                             }
                         }
                     }
                 }
 
-                item { SectionTitle("Exercises · ${w.exercisesDone}/${w.exercisesTotal} completed") }
+                item { SectionTitle(t.f(t.exercisesDone, "d" to w.exercisesDone, "t" to w.exercisesTotal)) }
                 items(w.exercises, key = { "e${it.id}" }) { card ->
                     ExerciseCardView(card, onOpen = { if (card.locked) onUnlock() else onOpenExercise(card, w.weekNumber) },
                         onToggleDone = {
@@ -117,9 +120,9 @@ fun WeekDetailScreen(
                 }
 
                 if (w.milestones.isNotEmpty()) {
-                    item { SectionTitle("Milestones around this week") }
+                    item { SectionTitle(t.milestonesAround) }
                     items(w.milestones, key = { "m${it.id}" }) { m ->
-                        Text("• ${m.title}: ${m.status.label}", style = MaterialTheme.typography.bodyMedium)
+                        Text("• ${m.title}: ${t.milestoneStatus(m.status)}", style = MaterialTheme.typography.bodyMedium)
                     }
                 }
                 item { DisclaimerCard(w.medicalDisclaimer) }

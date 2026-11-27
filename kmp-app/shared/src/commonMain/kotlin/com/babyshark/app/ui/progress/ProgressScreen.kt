@@ -20,6 +20,8 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.babyshark.app.data.dto.*
 import com.babyshark.app.data.repository.AppRepository
+import com.babyshark.app.i18n.I18n
+import com.babyshark.app.i18n.LocalStrings
 import com.babyshark.app.ui.common.*
 import com.babyshark.app.ui.theme.domainColor
 import kotlinx.coroutines.channels.Channel
@@ -50,7 +52,7 @@ class ProgressViewModel(private val repo: AppRepository, private val babyId: Lon
             if (it.id == m.id) it.copy(status = status) else it
         }))
         try {
-            if (!repo.setMilestone(babyId, m.id, status)) _messages.send("Saved. It will sync when you're back online.")
+            if (!repo.setMilestone(babyId, m.id, status)) _messages.send(I18n.strings.savedWillSync)
         } catch (e: Exception) {
             if (e is kotlinx.coroutines.CancellationException) throw e
             _state.value = ready
@@ -64,7 +66,7 @@ fun ProgressScreen(vm: ProgressViewModel, snackbar: SnackbarHostState, onOpenWee
     val state by vm.state.collectAsState()
     LaunchedEffect(Unit) { vm.messages.collect { snackbar.showSnackbar(it) } }
     when (val s = state) {
-        UiState.Loading -> LoadingView("Loading your first-year path…")
+        UiState.Loading -> LoadingView(LocalStrings.current.loadingPath)
         is UiState.Error -> ErrorView(s.message, onRetry = { vm.refresh() }, onSignIn = if (s.needsSignIn) onSignIn else null)
         is UiState.Ready -> ProgressContent(s.data, s.offline, onOpenWeek, vm::setMilestone)
     }
@@ -77,30 +79,32 @@ private fun ProgressContent(
     onOpenWeek: (Int) -> Unit,
     onMilestone: (MilestoneItem, MilestoneStatus) -> Unit,
 ) {
+    val t = LocalStrings.current
     LazyColumn(contentPadding = PaddingValues(20.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
         item { OfflineBanner(offline) }
-        item { Text("Your first-year path", style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.SemiBold) }
+        item { Text(t.yourPath, style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.SemiBold) }
         item { Timeline(r, onOpenWeek) }
         item { SummaryCard(r) }
 
-        item { SectionTitle("Week by week") }
+        item { SectionTitle(t.weekByWeek) }
         // Current week first, then nearby weeks; the full list follows.
         val ordered = r.weeks.sortedWith(compareBy({ it.status != WeekStatus.CURRENT }, { it.weekNumber }))
         items(ordered, key = { it.weekNumber }) { w -> WeekRow(w) { onOpenWeek(w.weekNumber) } }
 
-        item { SectionTitle("Milestones") }
+        item { SectionTitle(t.milestonesTitle) }
         item {
-            Text("Every baby has their own timing. These are gentle markers, not tests.",
+            Text(t.milestonesNote,
                 style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
         }
         val relevant = r.milestones.filter { it.typicalWeekStart <= r.activeWeek + 8 }
-        if (relevant.isEmpty()) item { EmptyView("No milestones yet", "Milestones for the coming weeks will appear here.") }
+        if (relevant.isEmpty()) item { EmptyView(t.noMilestonesTitle, t.noMilestonesBody) }
         items(relevant, key = { "m${it.id}" }) { m -> MilestoneRow(m, onMilestone, onOpenWeek) }
     }
 }
 
 @Composable
 private fun Timeline(r: RoadmapResponse, onOpenWeek: (Int) -> Unit) {
+    val t = LocalStrings.current
     val listState = rememberLazyListState(initialFirstVisibleItemIndex = (r.activeWeek - 2).coerceAtLeast(0))
     LazyRow(state = listState, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
         items(r.weeks, key = { it.weekNumber }) { w ->
@@ -114,7 +118,7 @@ private fun Timeline(r: RoadmapResponse, onOpenWeek: (Int) -> Unit) {
                     .clickable(enabled = w.isPublished) { onOpenWeek(w.weekNumber) },
                 horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.Center,
             ) {
-                Text("Wk", style = MaterialTheme.typography.labelSmall, color = fg)
+                Text(t.wkShort, style = MaterialTheme.typography.labelSmall, color = fg)
                 Text("${w.weekNumber}", style = MaterialTheme.typography.titleMedium, color = fg, fontWeight = FontWeight.SemiBold)
                 if (w.status == WeekStatus.PAST && w.exercisesDone > 0) Text("✓", color = fg, style = MaterialTheme.typography.labelSmall)
             }
@@ -124,17 +128,18 @@ private fun Timeline(r: RoadmapResponse, onOpenWeek: (Int) -> Unit) {
 
 @Composable
 private fun SummaryCard(r: RoadmapResponse) {
+    val t = LocalStrings.current
     Card {
         Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-            Text("Week ${r.activeWeek} of 52", fontWeight = FontWeight.SemiBold)
+            Text(t.f(t.weekOf52, "n" to r.activeWeek), fontWeight = FontWeight.SemiBold)
             LinearProgressIndicator(progress = { r.activeWeek / 52f }, modifier = Modifier.fillMaxWidth())
-            Text("${r.totalExercisesCompleted} activities completed across ${r.weeksWithActivity} weeks",
+            Text(t.activitiesSummary(r.totalExercisesCompleted, r.weeksWithActivity),
                 color = MaterialTheme.colorScheme.onSurfaceVariant)
             val max = (r.domainBreakdown.values.maxOrNull() ?: 0).coerceAtLeast(1)
             Domain.entries.forEach { d ->
                 val n = r.domainBreakdown[d.name.lowercase()] ?: 0
                 Row(verticalAlignment = Alignment.CenterVertically) {
-                    Text(d.label, Modifier.width(140.dp), style = MaterialTheme.typography.bodySmall)
+                    Text(t.domain(d), Modifier.width(140.dp), style = MaterialTheme.typography.bodySmall)
                     LinearProgressIndicator(
                         progress = { n.toFloat() / max }, color = domainColor(d),
                         modifier = Modifier.weight(1f).height(8.dp),
@@ -149,6 +154,7 @@ private fun SummaryCard(r: RoadmapResponse) {
 @Composable
 private fun WeekRow(w: WeekSummary, onClick: () -> Unit) {
     val current = w.status == WeekStatus.CURRENT
+    val t = LocalStrings.current
     OutlinedCard(
         Modifier.fillMaxWidth().clickable(enabled = w.isPublished, onClick = onClick),
         border = if (current) BorderStroke(2.dp, MaterialTheme.colorScheme.primary) else CardDefaults.outlinedCardBorder(),
@@ -156,13 +162,13 @@ private fun WeekRow(w: WeekSummary, onClick: () -> Unit) {
         Row(Modifier.padding(14.dp), verticalAlignment = Alignment.CenterVertically) {
             Column(Modifier.weight(1f)) {
                 Text(
-                    when (w.status) { WeekStatus.CURRENT -> "Current week"; WeekStatus.PAST -> "Week ${w.weekNumber}"; WeekStatus.UPCOMING -> "Coming up · Week ${w.weekNumber}" },
+                    when (w.status) { WeekStatus.CURRENT -> t.currentWeek; WeekStatus.PAST -> t.weekTitle(w.weekNumber); WeekStatus.UPCOMING -> t.f(t.comingUp, "n" to w.weekNumber) },
                     style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.primary,
                 )
                 Text(w.title, fontWeight = FontWeight.Medium)
                 Text(
-                    if (w.isPublished) "${w.stepsDone}/${w.stepsTotal} steps done · ${w.exercisesDone}/${w.exercisesTotal} exercises completed"
-                    else "Coming soon",
+                    if (w.isPublished) t.f(t.weekProgress, "sd" to w.stepsDone, "st" to w.stepsTotal, "ed" to w.exercisesDone, "et" to w.exercisesTotal)
+                    else t.comingSoon,
                     style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
             }
@@ -176,6 +182,7 @@ private fun WeekRow(w: WeekSummary, onClick: () -> Unit) {
 @Composable
 private fun MilestoneRow(m: MilestoneItem, onChange: (MilestoneItem, MilestoneStatus) -> Unit, onOpenWeek: (Int) -> Unit) {
     var expanded by remember { mutableStateOf(false) }
+    val t = LocalStrings.current
     Card {
         Column(Modifier.padding(14.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
@@ -183,19 +190,19 @@ private fun MilestoneRow(m: MilestoneItem, onChange: (MilestoneItem, MilestoneSt
                 Spacer(Modifier.width(8.dp))
                 Text(m.title, Modifier.weight(1f), fontWeight = FontWeight.Medium)
                 Box {
-                    AssistChip(onClick = { expanded = true }, label = { Text(m.status.label) })
+                    AssistChip(onClick = { expanded = true }, label = { Text(t.milestoneStatus(m.status)) })
                     DropdownMenu(expanded = expanded, onDismissRequest = { expanded = false }) {
                         MilestoneStatus.entries.forEach { st ->
-                            DropdownMenuItem(text = { Text(st.label) }, onClick = { expanded = false; onChange(m, st) })
+                            DropdownMenuItem(text = { Text(t.milestoneStatus(st)) }, onClick = { expanded = false; onChange(m, st) })
                         }
                     }
                 }
             }
             Text(m.description, style = MaterialTheme.typography.bodySmall)
-            Text("Often around weeks ${m.typicalWeekStart}–${m.typicalWeekEnd}. ${m.supportiveNote}",
+            Text(t.f(t.oftenAround, "a" to m.typicalWeekStart, "b" to m.typicalWeekEnd) + " " + m.supportiveNote,
                 style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
             TextButton(onClick = { onOpenWeek(m.typicalWeekStart) }, contentPadding = PaddingValues(0.dp)) {
-                Text("See activities for Week ${m.typicalWeekStart}")
+                Text(t.f(t.seeActivities, "n" to m.typicalWeekStart))
             }
         }
     }

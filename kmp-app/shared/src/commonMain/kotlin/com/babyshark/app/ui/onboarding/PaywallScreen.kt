@@ -19,6 +19,8 @@ import androidx.lifecycle.viewModelScope
 import com.babyshark.app.billing.BillingService
 import com.babyshark.app.billing.Plan
 import com.babyshark.app.billing.PurchaseResult
+import com.babyshark.app.i18n.I18n
+import com.babyshark.app.i18n.LocalStrings
 import com.babyshark.app.ui.common.DisclaimerCard
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -45,7 +47,7 @@ class PaywallViewModel(private val billing: BillingService) : ViewModel() {
                 _state.update { it.copy(plans = plans, selected = plans.firstOrNull { p -> p.isAnnual }?.id ?: plans.firstOrNull()?.id, loading = false) }
             } catch (e: Exception) {
                 if (e is kotlinx.coroutines.CancellationException) throw e
-                _state.update { it.copy(loading = false, message = "We couldn't load plans right now. You can continue with free activities.") }
+                _state.update { it.copy(loading = false, message = I18n.strings.plansError) }
             }
         }
     }
@@ -66,7 +68,7 @@ class PaywallViewModel(private val billing: BillingService) : ViewModel() {
             action()
         } catch (e: Exception) {
             if (e is kotlinx.coroutines.CancellationException) throw e
-            PurchaseResult.Failed("Something went wrong with the store. Please try again.")
+            PurchaseResult.Failed(I18n.strings.storeError)
         }
         _state.update {
             when (r) {
@@ -78,31 +80,22 @@ class PaywallViewModel(private val billing: BillingService) : ViewModel() {
     }
 }
 
-private val FAQ = listOf(
-    "Can I cancel anytime?" to "Yes. Cancel in your App Store or Google Play settings before the trial ends and you won't be charged.",
-    "What do I get for free?" to "A few free-preview activities every week, plus the full 0–52 week path overview.",
-    "Is this medical advice?" to "No. It's play-based guidance. Your pediatrician is always the right person for health questions.",
-)
 
 @Composable
 fun PaywallScreen(vm: PaywallViewModel, babyName: String, week: Int, onClose: () -> Unit) {
     val s by vm.state.collectAsState()
+    val t = LocalStrings.current
     LaunchedEffect(s.done) { if (s.done) onClose() }
     val trialDays = s.plans.firstOrNull { it.id == s.selected }?.trialDays ?: 7
 
     Column(Modifier.fillMaxSize().safeDrawingPadding()) {
         Row(Modifier.fillMaxWidth().padding(8.dp), horizontalArrangement = Arrangement.End) {
-            IconButton(onClick = onClose) { Icon(Icons.Filled.Close, "Close and continue with free activities") }
+            IconButton(onClick = onClose) { Icon(Icons.Filled.Close, t.closeContinueFree) }
         }
         Column(Modifier.weight(1f).verticalScroll(rememberScrollState()).padding(horizontal = 24.dp),
             verticalArrangement = Arrangement.spacedBy(16.dp)) {
-            Text("$babyName's plan for Week $week is ready", style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.SemiBold)
-            listOf(
-                "2–3 gentle activities each day, matched to $babyName's week",
-                "A step-by-step path through all 52 weeks of the first year",
-                "Calm milestone tracking, without comparisons",
-                "Short videos and clear 'what to watch for' notes",
-            ).forEach { b ->
+            Text(t.f(t.paywallTitle, "name" to babyName, "n" to week), style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.SemiBold)
+            listOf(t.f(t.pwBullet1, "name" to babyName), t.pwBullet2, t.pwBullet3, t.pwBullet4).forEach { b ->
                 Row(verticalAlignment = Alignment.Top) {
                     Icon(Icons.Filled.Check, null, tint = MaterialTheme.colorScheme.primary)
                     Spacer(Modifier.width(8.dp)); Text(b)
@@ -111,9 +104,9 @@ fun PaywallScreen(vm: PaywallViewModel, babyName: String, week: Int, onClose: ()
 
             Card(colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant)) {
                 Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                    Timeline("Today", "Full access starts. No charge today.")
-                    Timeline("Before trial ends", "We'll remind you 2 days before your trial ends.")
-                    Timeline("After $trialDays days", "Your plan begins, unless you cancel first.")
+                    Timeline(t.tlToday, t.tlTodayBody)
+                    Timeline(t.tlBefore, t.tlBeforeBody)
+                    Timeline(t.f(t.tlAfter, "n" to trialDays), t.tlAfterBody)
                 }
             }
 
@@ -126,30 +119,30 @@ fun PaywallScreen(vm: PaywallViewModel, babyName: String, week: Int, onClose: ()
                 ) {
                     Row(Modifier.padding(16.dp), verticalAlignment = Alignment.CenterVertically) {
                         Column(Modifier.weight(1f)) {
-                            Text(p.title, fontWeight = FontWeight.SemiBold)
+                            Text(if (p.isAnnual) t.planAnnual else t.planMonthly, fontWeight = FontWeight.SemiBold)
                             Text(p.priceLabel)
                             p.perMonthLabel?.let { Text(it, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant) }
                         }
-                        if (p.isAnnual) AssistChip(onClick = { vm.select(p.id) }, label = { Text("Best value") })
+                        if (p.isAnnual) AssistChip(onClick = { vm.select(p.id) }, label = { Text(t.bestValue) })
                     }
                 }
             }
             s.message?.let { Text(it, color = MaterialTheme.colorScheme.error) }
 
-            Text("Questions", style = MaterialTheme.typography.titleMedium)
-            FAQ.forEach { (q, a) ->
+            Text(t.questions, style = MaterialTheme.typography.titleMedium)
+            listOf(t.faqCancelQ to t.faqCancelA, t.faqFreeQ to t.faqFreeA, t.faqMedicalQ to t.faqMedicalA).forEach { (q, a) ->
                 Column { Text(q, fontWeight = FontWeight.Medium); Text(a, color = MaterialTheme.colorScheme.onSurfaceVariant) }
             }
-            DisclaimerCard("Guidance supports play and development and does not replace a pediatrician.")
+            DisclaimerCard(t.guidanceDisclaimer)
         }
         Column(Modifier.padding(24.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             Button(onClick = vm::purchase, enabled = s.selected != null && !s.purchasing,
                 modifier = Modifier.fillMaxWidth().height(52.dp)) {
-                Text(if (s.purchasing) "Starting…" else "Start $trialDays-day free trial")
+                Text(if (s.purchasing) t.starting else t.f(t.startTrial, "n" to trialDays))
             }
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
-                TextButton(onClick = onClose) { Text("Continue with free activities") }
-                TextButton(onClick = vm::restore, enabled = !s.purchasing) { Text("Restore") }
+                TextButton(onClick = onClose) { Text(t.continueFree) }
+                TextButton(onClick = vm::restore, enabled = !s.purchasing) { Text(t.restore) }
             }
         }
     }

@@ -1,10 +1,19 @@
 "use client";
 import { useState } from "react";
 import { AsyncView, DomainBadge, Empty, ErrorBox } from "@/components/StateViews";
+import { TranslationPanel, type TranslatableField } from "@/components/TranslationPanel";
 import { ExerciseForm } from "@/features/exercises/ExerciseForm";
 import { api } from "@/lib/api";
 import { DOMAIN_LABEL, DOMAINS, type Domain, type Exercise } from "@/lib/types";
 import { useAsync } from "@/lib/useAsync";
+
+const EXERCISE_FIELDS: TranslatableField[] = [
+  { key: "title", label: "Title", kind: "text" },
+  { key: "short_summary", label: "Short summary", kind: "text" },
+  { key: "instructions_json", label: "Steps (one per line)", kind: "lines" },
+  { key: "what_to_watch_for", label: "What to watch for", kind: "textarea" },
+  { key: "materials", label: "Materials (one per line)", kind: "lines" },
+];
 
 export default function ExercisesPage() {
   const { state, reload, set } = useAsync(api.listExercises);
@@ -34,15 +43,30 @@ export default function ExercisesPage() {
       <AsyncView state={state} onRetry={reload}>
         {(list) => {
           if (editing) {
+            const current = editing === "new" ? null : editing;
             return (
-              <ExerciseForm
-                initial={editing === "new" ? undefined : editing}
-                onCancel={() => setEditing(null)}
-                onSaved={(ex) => {
-                  set(editing === "new" ? [...list, ex] : list.map((e) => (e.id === ex.id ? ex : e)));
-                  setEditing(null);
-                }}
-              />
+              <div className="space-y-6">
+                <ExerciseForm
+                  initial={current ?? undefined}
+                  onCancel={() => setEditing(null)}
+                  onSaved={(ex) => {
+                    set(editing === "new" ? [...list, ex] : list.map((e) => (e.id === ex.id ? ex : e)));
+                    setEditing(null);
+                  }}
+                />
+                {current && (
+                  <TranslationPanel
+                    fields={EXERCISE_FIELDS}
+                    english={current as unknown as Record<string, unknown>}
+                    get={(loc, key) => current.translations?.[loc]?.[key]}
+                    onSave={async (loc, values) => {
+                      const updated = await api.translateExercise(current.id, loc, values);
+                      set(list.map((e) => (e.id === updated.id ? updated : e)));
+                      setEditing(updated);
+                    }}
+                  />
+                )}
+              </div>
             );
           }
           const shown = list.filter((e) => (!domain || e.domain === domain) && e.title.toLowerCase().includes(q.toLowerCase()));

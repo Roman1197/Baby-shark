@@ -12,6 +12,8 @@ import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.stringPreferencesKey
 import kotlinx.coroutines.flow.first
 import com.babyshark.app.domain.AgeCalculator
+import com.babyshark.app.i18n.GeneratedMessages
+import com.babyshark.app.i18n.I18n
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
@@ -31,6 +33,8 @@ import kotlinx.serialization.Serializable
  * - The rules below are a *test double* of backend/app/domain/{plan,access,progress}.py, kept deliberately
  *   simple. The backend remains the source of truth; don't add product logic here.
  * - State (accounts, babies, completions, trial) is persisted on the device via [MockStore].
+ * - Text is localized like the API: the current app language (the Accept-Language the real client sends),
+ *   falling back to English per field.
  */
 class MockApiService(private val store: MockStore, private val latencyMs: Long = 250) : ApiService {
 
@@ -84,6 +88,19 @@ class MockApiService(private val store: MockStore, private val latencyMs: Long =
             result
         }
     }
+
+    // ------------------------------------------------------------------ localization
+    private val lang: String get() = I18n.code
+    private val msg get() = GeneratedMessages.forLanguage(lang)
+    private fun weekDayLabel(w: Int, d: Int) = I18n.strings.weekDay(w, d)
+    private fun <T> Map<String, T>.forLang(): T? = this[lang]
+    private fun pick(t: String?, en: String) = t?.takeIf { it.isNotBlank() } ?: en
+    private fun <E> pickList(t: List<E>?, en: List<E>) = t?.takeIf { it.isNotEmpty() } ?: en
+
+    private fun MockContent.Week.title() = pick(i18n.forLang()?.title, title)
+    private fun MockContent.Week.summary() = pick(i18n.forLang()?.summary, summary)
+    private fun MockContent.Week.guidance() = pick(i18n.forLang()?.guidance, guidance)
+    private fun MockContent.Week.stageNote() = pick(i18n.forLang()?.stageNote, stageNote)
 
     private fun today(): LocalDate = Clock.System.todayIn(TimeZone.currentSystemDefault())
     private fun now(): Long = Clock.System.now().toEpochMilliseconds()
@@ -159,9 +176,9 @@ class MockApiService(private val store: MockStore, private val latencyMs: Long =
             pickDaily(weekExercises(week), budget, age.dayInWeek).map { card(it, s, b.id, week.number, premium) }
         s to AppJson.encodeToString(TodayResponse.serializer(), TodayResponse(
             babyId = b.id, babyName = b.name, age = age.toDto(), weekNumber = week.number,
-            weekTitle = week.title.takeIf { week.published }, leapOrStageNote = week.stageNote.takeIf { week.published && it.isNotBlank() },
-            weekPublished = week.published, budgetLabel = BUDGET_LABELS.getValue(budget), exercises = cards,
-            hasPremium = premium, medicalDisclaimer = DISCLAIMER,
+            weekTitle = week.title().takeIf { week.published }, leapOrStageNote = week.stageNote().takeIf { week.published && it.isNotBlank() },
+            weekPublished = week.published, budgetLabel = msg.budget.getValue(budget), exercises = cards,
+            hasPremium = premium, medicalDisclaimer = msg.disclaimer,
         ))
     }
 
@@ -170,11 +187,11 @@ class MockApiService(private val store: MockStore, private val latencyMs: Long =
         val active = ageOf(b).activeWeek
         val weeks = MockContent.weeks.map { w ->
             val status = statusOf(w.number, active)
-            if (!w.published) WeekSummary(w.number, "Week ${w.number}", status, false, 0, 0, 0, 0)
+            if (!w.published) WeekSummary(w.number, msg.weekTitle.replace("{n}", "${w.number}"), status, false, 0, 0, 0, 0)
             else {
                 val ex = weekExercises(w)
                 WeekSummary(
-                    weekNumber = w.number, title = w.title, status = status, isPublished = true,
+                    weekNumber = w.number, title = w.title(), status = status, isPublished = true,
                     stepsDone = w.steps.count { stepDone(it, s, b.id, w.number) }, stepsTotal = w.steps.size,
                     exercisesDone = ex.count { exDone(s, b.id, it.id, w.number) }, exercisesTotal = ex.size,
                 )
@@ -194,19 +211,20 @@ class MockApiService(private val store: MockStore, private val latencyMs: Long =
 
     override suspend fun weekJson(babyId: Long, week: Int): String = tx { s ->
         val b = s.baby(babyId)
-        val w = MockContent.weeks.getOrNull(week)?.takeIf { it.published } ?: throw ApiException.Http(404, "This week isn't available yet")
+        val w = MockContent.weeks.getOrNull(week)?.takeIf { it.published } ?: throw ApiException.Http(404, msg.weekUnavailable)
         val premium = s.premium()
         val steps = w.steps.map {
-            StepProgress(it.id, it.order, it.title, it.description, it.type, it.exerciseId, stepDone(it, s, b.id, week))
+            val t = it.i18n.forLang()
+            StepProgress(it.id, it.order, pick(t?.title, it.title), pick(t?.body, it.description), it.type, it.exerciseId, stepDone(it, s, b.id, week))
         }
         val cards = weekExercises(w).map { card(it, s, b.id, week, premium) }
         s to AppJson.encodeToString(WeekDetailResponse.serializer(), WeekDetailResponse(
-            weekNumber = week, title = w.title, summary = w.summary, parentGuidance = w.guidance,
-            leapOrStageNote = w.stageNote, isPublished = true, status = statusOf(week, ageOf(b).activeWeek),
+            weekNumber = week, title = w.title(), summary = w.summary(), parentGuidance = w.guidance(),
+            leapOrStageNote = w.stageNote(), isPublished = true, status = statusOf(week, ageOf(b).activeWeek),
             steps = steps, exercises = cards,
             milestones = MockContent.milestones.filter { week in it.start..it.end }.map { milestone(it, s, b.id) },
             stepsDone = steps.count { it.done }, stepsTotal = steps.size,
-            exercisesDone = cards.count { it.completed }, exercisesTotal = cards.size, medicalDisclaimer = DISCLAIMER,
+            exercisesDone = cards.count { it.completed }, exercisesTotal = cards.size, medicalDisclaimer = msg.disclaimer,
         ))
     }
 
@@ -215,7 +233,7 @@ class MockApiService(private val store: MockStore, private val latencyMs: Long =
             val b = s.baby(babyId)
             val ex = MockContent.exercises.firstOrNull { it.id == exerciseId } ?: throw ApiException.Http(404, "Exercise not found")
             val wk = week ?: ageOf(b).activeWeek
-            if (done && !ex.free && !s.premium()) throw ApiException.PaymentRequired("This activity is part of the full plan")
+            if (done && !ex.free && !s.premium()) throw ApiException.PaymentRequired(msg.premiumRequired)
             val key = "${b.id}:$exerciseId:$wk"
             s.copy(exerciseDone = if (done) s.exerciseDone + key else s.exerciseDone - key) to CompletionOut(exerciseId, wk, done)
         }
@@ -250,20 +268,21 @@ class MockApiService(private val store: MockStore, private val latencyMs: Long =
 
     private fun validate(b: MockBaby) {
         val r = runCatching { ageResult(b) }.getOrElse { throw ApiException.Http(422, "Invalid date") }
-        if (r is AgeCalculator.Result.Invalid) throw ApiException.Http(422, r.reason)
+        if (r is AgeCalculator.Result.Invalid) throw ApiException.Http(422, I18n.strings.ageProblem(r.reason))
     }
 
     private fun ageOf(b: MockBaby): AgeCalculator.InfantAge =
         (ageResult(b) as? AgeCalculator.Result.Ok)?.age ?: throw ApiException.Http(422, "Baby profile has invalid dates")
 
     private fun AgeCalculator.InfantAge.toDto() = BabyAge(
-        chronological = AgeWeekDay(chronological.weeks, chronological.days, chronological.label),
-        adjusted = adjusted?.let { AgeWeekDay(it.weeks, it.days, it.label) },
+        chronological = AgeWeekDay(chronological.weeks, chronological.days, weekDayLabel(chronological.weeks, chronological.days)),
+        adjusted = adjusted?.let { AgeWeekDay(it.weeks, it.days, weekDayLabel(it.weeks, it.days)) },
         activeWeek = activeWeek, dayInWeek = dayInWeek, isAdjusted = adjusted != null,
         curriculumComplete = curriculumComplete,
         adjustedNote = adjusted?.let { adj ->
-            if (beforeDueDate) "Your baby is ${chronological.label} old and hasn't reached their due date yet. We'll start from Week 0 activities, using adjusted age."
-            else "Born ${chronological.label} ago. Activities follow adjusted age: ${adj.label}."
+            val chrono = weekDayLabel(chronological.weeks, chronological.days)
+            if (beforeDueDate) msg.adjustedBefore.replace("{chrono}", chrono)
+            else msg.adjustedAfter.replace("{chrono}", chrono).replace("{adjusted}", weekDayLabel(adj.weeks, adj.days))
         },
     )
 
@@ -308,27 +327,25 @@ class MockApiService(private val store: MockStore, private val latencyMs: Long =
 
     private fun card(e: MockContent.Ex, s: State, baby: Long, week: Int, premium: Boolean): ExerciseCard {
         val visible = premium || e.free
+        val t = e.i18n.forLang()
         return ExerciseCard(
-            id = e.id, title = e.title, shortSummary = e.summary, durationMinutes = e.minutes, domain = e.domain,
+            id = e.id, title = pick(t?.title, e.title), shortSummary = pick(t?.summary, e.summary), durationMinutes = e.minutes, domain = e.domain,
             isFreePreview = e.free, locked = !visible, completed = exDone(s, baby, e.id, week),
-            instructions = e.instructions.takeIf { visible }, whatToWatchFor = e.watchFor.takeIf { visible },
-            materials = e.materials.takeIf { visible }, mediaUrl = null, animationKey = e.animation,
+            instructions = pickList(t?.instructions, e.instructions).takeIf { visible },
+            whatToWatchFor = pick(t?.watchFor, e.watchFor).takeIf { visible },
+            materials = pickList(t?.materials, e.materials).takeIf { visible }, mediaUrl = null, animationKey = e.animation,
         )
     }
 
     private fun milestone(m: MockContent.Ms, s: State, baby: Long) = MilestoneItem(
-        id = m.id, title = m.title, description = m.description, domain = m.domain,
-        typicalWeekStart = m.start, typicalWeekEnd = m.end, supportiveNote = m.note,
+        id = m.id, title = pick(m.i18n.forLang()?.title, m.title), description = pick(m.i18n.forLang()?.description, m.description),
+        domain = m.domain, typicalWeekStart = m.start, typicalWeekEnd = m.end, supportiveNote = pick(m.i18n.forLang()?.note, m.note),
         status = s.milestones["$baby:${m.id}"] ?: MilestoneStatus.NOT_YET, relatedWeeks = (m.start..m.end).toList(),
     )
 
     companion object {
         const val DEMO_EMAIL = "parent@example.com"
         const val DEMO_PASSWORD = "parent12345"
-        private val BUDGET_LABELS = mapOf(5 to "3–5 min", 10 to "5–10 min", 15 to "10–15 min")
-        private const val DISCLAIMER =
-            "These activities support everyday play and development. They don't replace advice from your " +
-                "pediatrician. If something about your baby worries you, please check in with them."
     }
 }
 
@@ -351,7 +368,7 @@ class MockBillingService(private val api: MockApiService) : BillingService {
     }
 
     override suspend fun restore(): PurchaseResult =
-        if (api.restore()) PurchaseResult.Success else PurchaseResult.Failed("No previous demo purchase found.")
+        if (api.restore()) PurchaseResult.Success else PurchaseResult.Failed(I18n.strings.noPreviousPurchases)
 }
 
 /** Keeps demo state in its own DataStore file, separate from auth tokens and the response cache. */

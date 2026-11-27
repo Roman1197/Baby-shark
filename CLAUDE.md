@@ -15,4 +15,6 @@ Read `CONTRIBUTING.md` first. Its rules are non-negotiable. In short:
    If you change an API response shape, update the demo backend too (`kmp-app/.../data/mock/MockApiService.kt`).
    Then refresh Graphify (`/graphify .` or `graphify update .`) and commit the graph outputs with the code.
 
+**Languages:** the app ships in en, he, ar, ru, es, de, fr, it and nl (he and ar are RTL). Put no user-facing text directly in a screen: add it to `Strings` and to every `Strings*.kt`. Server text and locale rules live in `backend/app/i18n/`. See CONTRIBUTING.md.
+
 Scope is strictly infants in Weeks 0–52. Don't add toddler or older-child flows.

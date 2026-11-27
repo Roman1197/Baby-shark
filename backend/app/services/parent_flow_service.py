@@ -14,7 +14,9 @@ from sqlalchemy.orm import selectinload
 
 from app.domain.access import can_view_exercise
 from app.domain.age import MAX_WEEK, MIN_WEEK
-from app.domain.plan import TIME_BUDGETS, Candidate, normalize_budget, select_daily_exercises
+from app.domain.plan import Candidate, normalize_budget, select_daily_exercises
+from app.i18n import DEFAULT, localized as L
+from app.i18n.messages import budget_label, msg
 from app.domain.progress import StepInfo, domain_breakdown, is_step_done, week_status
 from app.models import (
     Baby,
@@ -68,7 +70,9 @@ async def _completed_step_ids(session: AsyncSession, baby_id: int) -> set[int]:
     return set(await session.scalars(select(BabyStepCompletion.step_id).where(BabyStepCompletion.baby_id == baby_id)))
 
 
-async def _milestone_items(session: AsyncSession, baby_id: int, week_number: int | None = None) -> list[MilestoneItem]:
+async def _milestone_items(
+    session: AsyncSession, baby_id: int, week_number: int | None = None, locale: str = DEFAULT
+) -> list[MilestoneItem]:
     q = select(Milestone).order_by(Milestone.typical_week_start, Milestone.id)
     if week_number is not None:
         q = q.where(Milestone.typical_week_start <= week_number, Milestone.typical_week_end >= week_number)
@@ -83,12 +87,12 @@ async def _milestone_items(session: AsyncSession, baby_id: int, week_number: int
     return [
         MilestoneItem(
             id=m.id,
-            title=m.title,
-            description=m.description,
+            title=L(m.translations, locale, "title", m.title),
+            description=L(m.translations, locale, "description", m.description),
             domain=m.domain,  # type: ignore[arg-type]
             typical_week_start=m.typical_week_start,
             typical_week_end=m.typical_week_end,
-            supportive_note=m.supportive_note,
+            supportive_note=L(m.translations, locale, "supportive_note", m.supportive_note),
             status=statuses.get(m.id, "not_yet"),
             related_weeks=list(range(m.typical_week_start, m.typical_week_end + 1)),
         )
@@ -96,20 +100,21 @@ async def _milestone_items(session: AsyncSession, baby_id: int, week_number: int
     ]
 
 
-def _card(ex: Exercise, *, premium: bool, completed: bool) -> ExerciseCard:
+def _card(ex: Exercise, *, premium: bool, completed: bool, locale: str = DEFAULT) -> ExerciseCard:
     visible = can_view_exercise(is_free_preview=ex.is_free_preview, premium=premium)
+    t = ex.translations
     return ExerciseCard(
         id=ex.id,
-        title=ex.title,
-        short_summary=ex.short_summary,
+        title=L(t, locale, "title", ex.title),
+        short_summary=L(t, locale, "short_summary", ex.short_summary),
         duration_minutes=ex.duration_minutes,
         domain=ex.domain,  # type: ignore[arg-type]
         is_free_preview=ex.is_free_preview,
         locked=not visible,
         completed=completed,
-        instructions=list(ex.instructions_json) if visible else None,
-        what_to_watch_for=ex.what_to_watch_for if visible else None,
-        materials=list(ex.materials) if visible else None,
+        instructions=list(L(t, locale, "instructions_json", ex.instructions_json)) if visible else None,
+        what_to_watch_for=L(t, locale, "what_to_watch_for", ex.what_to_watch_for) if visible else None,
+        materials=list(L(t, locale, "materials", ex.materials)) if visible else None,
         media_url=ex.media_url if visible else None,
         animation_key=ex.animation_key,  # type: ignore[arg-type]
     )
@@ -131,7 +136,7 @@ def _step_infos(week: DevelopmentWeek) -> list[StepInfo]:
 
 
 # ---------------------------------------------------------------- Today
-async def today(session: AsyncSession, baby: Baby) -> TodayResponse:
+async def today(session: AsyncSession, baby: Baby, locale: str = DEFAULT) -> TodayResponse:
     age = infant_age(baby)
     premium = await user_has_premium(session, baby.user_id)
     week = await _week(session, age.active_week)
@@ -148,7 +153,8 @@ async def today(session: AsyncSession, baby: Baby) -> TodayResponse:
             day_in_week=age.day_in_week,
         )
         cards = [
-            _card(exercises[p.exercise_id], premium=premium, completed=(age.active_week, p.exercise_id) in completed)
+            _card(exercises[p.exercise_id], premium=premium, completed=(age.active_week, p.exercise_id) in completed,
+                  locale=locale)
             for p in picks
         ]
 
@@ -156,19 +162,21 @@ async def today(session: AsyncSession, baby: Baby) -> TodayResponse:
     return TodayResponse(
         baby_id=baby.id,
         baby_name=baby.name,
-        age=to_baby_age(age),
+        age=to_baby_age(age, locale),
         week_number=age.active_week,
-        week_title=week.title if published else None,
-        leap_or_stage_note=(week.leap_or_stage_note or None) if published else None,
+        week_title=L(week.translations, locale, "title", week.title) if week and published else None,
+        leap_or_stage_note=(L(week.translations, locale, "leap_or_stage_note", week.leap_or_stage_note) or None)
+        if week and published else None,
         week_published=published,
-        budget_label=TIME_BUDGETS[budget],
+        budget_label=budget_label(locale, budget),
         exercises=cards,
         has_premium=premium,
+        medical_disclaimer=msg(locale, "disclaimer"),
     )
 
 
 # ---------------------------------------------------------------- Roadmap
-async def roadmap(session: AsyncSession, baby: Baby) -> RoadmapResponse:
+async def roadmap(session: AsyncSession, baby: Baby, locale: str = DEFAULT) -> RoadmapResponse:
     age = infant_age(baby)
     weeks = {
         w.week_number: w
@@ -189,7 +197,7 @@ async def roadmap(session: AsyncSession, baby: Baby) -> RoadmapResponse:
         if not published:
             # Unpublished weeks are shown as "coming soon" placeholders, with no content leak.
             summaries.append(WeekSummary(
-                week_number=n, title=f"Week {n}", status=week_status(n, age.active_week), is_published=False,
+                week_number=n, title=msg(locale, "week_title", n=n), status=week_status(n, age.active_week), is_published=False,
                 steps_done=0, steps_total=0, exercises_done=0, exercises_total=0,
             ))
             continue
@@ -198,7 +206,7 @@ async def roadmap(session: AsyncSession, baby: Baby) -> RoadmapResponse:
         ex_ids = [e.id for e in _week_exercises(w)]
         summaries.append(WeekSummary(
             week_number=n,
-            title=w.title,
+            title=L(w.translations, locale, "title", w.title),
             status=week_status(n, age.active_week),
             is_published=True,
             steps_done=sum(
@@ -222,23 +230,25 @@ async def roadmap(session: AsyncSession, baby: Baby) -> RoadmapResponse:
         weeks_with_activity=len({w for w, _ in completed}),
         total_exercises_completed=len(completed),
         domain_breakdown=domain_breakdown(domains_by_id[e] for e in completed_ex_ids if e in domains_by_id),
-        milestones=await _milestone_items(session, baby.id),
+        milestones=await _milestone_items(session, baby.id, locale=locale),
     )
 
 
 # ---------------------------------------------------------------- Week detail
-async def week_detail(session: AsyncSession, baby: Baby, week_number: int) -> WeekDetailResponse:
+async def week_detail(session: AsyncSession, baby: Baby, week_number: int, locale: str = DEFAULT) -> WeekDetailResponse:
     age = infant_age(baby)
     week = await _week(session, week_number)
     if week is None or not week.is_published:
-        raise HTTPException(status.HTTP_404_NOT_FOUND, "This week isn't available yet")
+        raise HTTPException(status.HTTP_404_NOT_FOUND, msg(locale, "week_unavailable"))
     premium = await user_has_premium(session, baby.user_id)
     completed = await _completed_pairs(session, baby.id)
     step_done_ids = await _completed_step_ids(session, baby.id)
 
     steps = [
         StepProgress(
-            id=s.id, step_order=s.step_order, title=s.title, description=s.description,
+            id=s.id, step_order=s.step_order,
+            title=L(s.translations, locale, "title", s.title),
+            description=L(s.translations, locale, "description", s.description),
             step_type=s.step_type,  # type: ignore[arg-type]
             exercise_id=s.exercise_id,
             done=is_step_done(
@@ -248,28 +258,32 @@ async def week_detail(session: AsyncSession, baby: Baby, week_number: int) -> We
         )
         for s in week.steps
     ]
-    exercises = [_card(e, premium=premium, completed=(week_number, e.id) in completed) for e in _week_exercises(week)]
+    exercises = [
+        _card(e, premium=premium, completed=(week_number, e.id) in completed, locale=locale) for e in _week_exercises(week)
+    ]
+    t = week.translations
     return WeekDetailResponse(
         week_number=week_number,
-        title=week.title,
-        summary=week.summary,
-        parent_guidance=week.parent_guidance,
-        leap_or_stage_note=week.leap_or_stage_note,
+        title=L(t, locale, "title", week.title),
+        summary=L(t, locale, "summary", week.summary),
+        parent_guidance=L(t, locale, "parent_guidance", week.parent_guidance),
+        leap_or_stage_note=L(t, locale, "leap_or_stage_note", week.leap_or_stage_note),
         is_published=True,
         status=week_status(week_number, age.active_week),
         steps=steps,
         exercises=exercises,
-        milestones=await _milestone_items(session, baby.id, week_number),
+        milestones=await _milestone_items(session, baby.id, week_number, locale),
         steps_done=sum(s.done for s in steps),
         steps_total=len(steps),
         exercises_done=sum(c.completed for c in exercises),
         exercises_total=len(exercises),
+        medical_disclaimer=msg(locale, "disclaimer"),
     )
 
 
 # ---------------------------------------------------------------- mutations
 async def set_exercise_completion(
-    session: AsyncSession, baby: Baby, exercise_id: int, week_number: int | None, done: bool
+    session: AsyncSession, baby: Baby, exercise_id: int, week_number: int | None, done: bool, locale: str = DEFAULT
 ) -> CompletionOut:
     wk = week_number if week_number is not None else infant_age(baby).active_week
     exercise = await session.get(Exercise, exercise_id)
@@ -279,7 +293,7 @@ async def set_exercise_completion(
     if done:
         premium = await user_has_premium(session, baby.user_id)
         if not can_view_exercise(is_free_preview=exercise.is_free_preview, premium=premium):
-            raise HTTPException(status.HTTP_402_PAYMENT_REQUIRED, "This activity is part of the full plan")
+            raise HTTPException(status.HTTP_402_PAYMENT_REQUIRED, msg(locale, "premium_required"))
         # Idempotent: completing twice is a no-op.
         await session.execute(
             pg_insert(BabyExerciseCompletion)

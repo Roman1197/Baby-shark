@@ -44,6 +44,6 @@ class FakeBillingService : BillingService {
 
     override suspend fun restore(): PurchaseResult {
         delay(400)
-        return PurchaseResult.Failed("No previous purchases found on this account.")
+        return PurchaseResult.Failed(com.babyshark.app.i18n.I18n.strings.noPreviousPurchases)
     }
 }

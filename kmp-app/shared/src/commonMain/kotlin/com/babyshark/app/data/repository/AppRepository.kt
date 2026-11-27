@@ -6,6 +6,7 @@ import com.babyshark.app.data.api.AppJson
 import com.babyshark.app.data.api.ApiService
 import com.babyshark.app.data.dto.*
 import com.babyshark.app.data.local.TokenStore
+import com.babyshark.app.i18n.I18n
 import kotlinx.datetime.Clock
 import kotlinx.serialization.KSerializer
 
@@ -42,7 +43,7 @@ class AppRepository(
     // ---------------------------------------------------------------- babies
     suspend fun createBaby(body: BabyCreate): Baby = api.createBaby(body).also { tokens.saveBabyId(it.id) }
 
-    suspend fun babies(): Loaded<List<Baby>> = cached("babies", kotlinx.serialization.builtins.ListSerializer(Baby.serializer())) {
+    suspend fun babies(): Loaded<List<Baby>> = cached("babies:$lang", kotlinx.serialization.builtins.ListSerializer(Baby.serializer())) {
         AppJson.encodeToString(kotlinx.serialization.builtins.ListSerializer(Baby.serializer()), api.babies())
     }
 
@@ -58,10 +59,12 @@ class AppRepository(
     }
 
     // ---------------------------------------------------------------- parent flow reads
-    suspend fun today(babyId: Long) = cached("today:$babyId", TodayResponse.serializer()) { api.todayJson(babyId) }
-    suspend fun roadmap(babyId: Long) = cached("roadmap:$babyId", RoadmapResponse.serializer()) { api.roadmapJson(babyId) }
+    // Cache keys include the language, so offline content matches the language it was saved in.
+    private val lang get() = I18n.code
+    suspend fun today(babyId: Long) = cached("today:$babyId:$lang", TodayResponse.serializer()) { api.todayJson(babyId) }
+    suspend fun roadmap(babyId: Long) = cached("roadmap:$babyId:$lang", RoadmapResponse.serializer()) { api.roadmapJson(babyId) }
     suspend fun week(babyId: Long, week: Int) =
-        cached("week:$babyId:$week", WeekDetailResponse.serializer()) { api.weekJson(babyId, week) }
+        cached("week:$babyId:$week:$lang", WeekDetailResponse.serializer()) { api.weekJson(babyId, week) }
 
     private suspend fun <T> cached(key: String, serializer: KSerializer<T>, fetch: suspend () -> String): Loaded<T> {
         return try {

@@ -21,27 +21,11 @@ import kotlinx.datetime.todayIn
 
 enum class OnboardingStep { WELCOME, BABY, GOAL, CHALLENGE, TIME, TRUST, ACCOUNT, ASSEMBLY }
 
-data class Option(val key: String, val label: String)
-
-val GOALS = listOf(
-    Option("daily_play", "Daily play & exercises"),
-    Option("fussiness_leaps", "Understanding fussiness & developmental leaps"),
-    Option("milestones", "Tracking milestones calmly"),
-    Option("rhythm_sleep", "Daily rhythm & sleep"),
-)
-val CHALLENGES = listOf(
-    Option("no_game_ideas", "I don't know what games to play"),
-    Option("fussy_quickly", "My baby gets fussy or tired quickly"),
-    Option("conflicting_advice", "Conflicting advice online"),
-    Option("limited_time", "Limited time"),
-)
-val TIME_BUDGETS = listOf(5 to "3–5 min", 10 to "5–10 min", 15 to "10–15 min")
-val ASSEMBLY_STEPS = listOf(
-    "Matching activities to your baby's week",
-    "Balancing movement, senses, sounds and connection",
-    "Fitting it into your daily time",
-    "Preparing your first-year path",
-)
+// Keys are sent to the API; display text comes from Strings (goal(), challenge(), budget()).
+val GOAL_KEYS = listOf("daily_play", "fussiness_leaps", "milestones", "rhythm_sleep")
+val CHALLENGE_KEYS = listOf("no_game_ideas", "fussy_quickly", "conflicting_advice", "limited_time")
+val TIME_BUDGETS = listOf(5, 10, 15)
+const val ASSEMBLY_STEP_COUNT = 4
 
 data class OnboardingState(
     val step: OnboardingStep = OnboardingStep.WELCOME,
@@ -124,7 +108,7 @@ class OnboardingViewModel(private val repo: AppRepository) : ViewModel() {
                 )
             )
             // Brief, calm progress steps (the real work is already done).
-            for (i in 2..ASSEMBLY_STEPS.size) {
+            for (i in 2..ASSEMBLY_STEP_COUNT) {
                 delay(450)
                 _state.update { it.copy(assemblyProgress = i) }
             }

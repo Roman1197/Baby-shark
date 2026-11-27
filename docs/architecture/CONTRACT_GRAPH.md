@@ -12,6 +12,7 @@ Before changing a node, find it here (or with `graphify query`) and update every
 | `mirror:rule:age` | `kmp-app/shared/src/commonMain/kotlin/com/babyshark/app/domain/AgeCalculator.kt` | rule:age (client mirror) |
 | `rule:access` | `backend/app/domain/access.py` | Premium gating: trial/active and not expired, or free preview |
 | `rule:age` | `backend/app/domain/age.py` | Chronological/adjusted age, active week clamped 0..52 |
+| `rule:i18n` | `backend/app/i18n/__init__.py` | Locale resolution (?lang / Accept-Language), CLDR plural rules, translation fallback to English |
 | `rule:plan` | `backend/app/domain/plan.py` | Pick 2-3 daily exercises within time budget, rotate by day, domain variety |
 | `rule:progress` | `backend/app/domain/progress.py` | Week status past/current/upcoming, step done rules, domain breakdown |
 
@@ -19,8 +20,8 @@ Before changing a node, find it here (or with `graphify query`) and update every
 
 ### admin-library
 
-- **endpoint**: `GET /admin/exercises`, `POST /admin/exercises`, `PATCH /admin/exercises/{exercise_id}`, `DELETE /admin/exercises/{exercise_id}`, `GET /admin/milestones`, `POST /admin/milestones`, `PATCH /admin/milestones/{milestone_id}`, `POST /admin/media/upload-url`
-- **schema**: `ExerciseCreate`, `ExerciseUpdate`, `ExerciseOut`, `MilestoneCreate`, `MilestoneUpdate`, `MilestoneOut`, `UploadUrlRequest`, `UploadUrlResponse`
+- **endpoint**: `GET /admin/exercises`, `POST /admin/exercises`, `PATCH /admin/exercises/{exercise_id}`, `DELETE /admin/exercises/{exercise_id}`, `GET /admin/milestones`, `POST /admin/milestones`, `PATCH /admin/milestones/{milestone_id}`, `POST /admin/media/upload-url`, `PUT /admin/exercises/{exercise_id}/translations/{locale}`, `PUT /admin/milestones/{milestone_id}/translations/{locale}`
+- **schema**: `ExerciseCreate`, `ExerciseUpdate`, `ExerciseOut`, `MilestoneCreate`, `MilestoneUpdate`, `MilestoneOut`, `UploadUrlRequest`, `UploadUrlResponse`, `ExerciseTranslation`, `MilestoneTranslation`
 - **table**: `exercises`, `milestones`
 - **ts_type**: `Exercise`, `ExerciseInput`, `Milestone`, `MilestoneInput`, `UploadUrlResponse`
 - **screen**: `ExercisesPage`, `ExerciseForm`, `MilestonesPage`, `MilestoneForm`
@@ -44,6 +45,10 @@ flowchart LR
   endpoint_PATCH__admin_milestones__milestone_id_ --> feature_admin_library
   endpoint_POST__admin_media_upload_url["POST /admin/media/upload-url"]
   endpoint_POST__admin_media_upload_url --> feature_admin_library
+  endpoint_PUT__admin_exercises__exercise_id__translations__locale_["PUT /admin/exercises/{exercise_id}/translations/{locale}"]
+  endpoint_PUT__admin_exercises__exercise_id__translations__locale_ --> feature_admin_library
+  endpoint_PUT__admin_milestones__milestone_id__translations__locale_["PUT /admin/milestones/{milestone_id}/translations/{locale}"]
+  endpoint_PUT__admin_milestones__milestone_id__translations__locale_ --> feature_admin_library
   table_exercises[("exercises")]
   feature_admin_library --> table_exercises
   table_milestones[("milestones")]
@@ -88,8 +93,8 @@ flowchart LR
 
 ### admin-weeks
 
-- **endpoint**: `GET /admin/weeks`, `GET /admin/weeks/{week_number}`, `PUT /admin/weeks/{week_number}`, `PUT /admin/weeks/{week_number}/steps`, `PUT /admin/weeks/{week_number}/exercises`
-- **schema**: `AdminWeekListItem`, `AdminWeekDetail`, `AdminWeekUpdate`, `AdminStepOut`, `AdminStepIn`, `AdminStepsReplace`, `AdminWeekExerciseOut`, `AdminWeekExercisesReplace`
+- **endpoint**: `GET /admin/weeks`, `GET /admin/weeks/{week_number}`, `PUT /admin/weeks/{week_number}`, `PUT /admin/weeks/{week_number}/steps`, `PUT /admin/weeks/{week_number}/exercises`, `PUT /admin/weeks/{week_number}/translations/{locale}`
+- **schema**: `AdminWeekListItem`, `AdminWeekDetail`, `AdminWeekUpdate`, `AdminStepOut`, `AdminStepIn`, `AdminStepsReplace`, `AdminWeekExerciseOut`, `AdminWeekExercisesReplace`, `WeekTranslation`, `StepTranslation`
 - **table**: `development_weeks`, `week_steps`, `week_exercises`
 - **ts_type**: `AdminWeekListItem`, `AdminWeekDetail`, `AdminWeekUpdate`, `AdminStep`, `AdminStepIn`, `AdminWeekExercise`
 - **screen**: `WeeksPage`, `WeekPage`, `WeekEditor`, `StepsEditor`, `WeekExercisesEditor`
@@ -107,6 +112,8 @@ flowchart LR
   endpoint_PUT__admin_weeks__week_number__steps --> feature_admin_weeks
   endpoint_PUT__admin_weeks__week_number__exercises["PUT /admin/weeks/{week_number}/exercises"]
   endpoint_PUT__admin_weeks__week_number__exercises --> feature_admin_weeks
+  endpoint_PUT__admin_weeks__week_number__translations__locale_["PUT /admin/weeks/{week_number}/translations/{locale}"]
+  endpoint_PUT__admin_weeks__week_number__translations__locale_ --> feature_admin_weeks
   table_development_weeks[("development_weeks")]
   feature_admin_weeks --> table_development_weeks
   table_week_steps[("week_steps")]
@@ -156,7 +163,7 @@ flowchart LR
 - **endpoint**: `GET /me/babies`, `POST /me/babies`, `PATCH /me/babies/{baby_id}`
 - **schema**: `BabyCreate`, `BabyUpdate`, `BabyOut`, `BabyAge`, `AgeWeekDay`
 - **table**: `babies`
-- **domain_rule**: `Chronological/adjusted age, active week clamped 0..52`
+- **domain_rule**: `Chronological/adjusted age, active week clamped 0..52`, `Locale resolution (?lang / Accept-Language), CLDR plural rules, translation fallback to English`
 - **kt_dto**: `BabyCreate`, `BabyUpdate`, `Baby`, `BabyAge`, `AgeWeekDay`
 - **screen**: `OnboardingFlow`, `ProfileScreen`
 
@@ -177,6 +184,8 @@ flowchart LR
   feature_baby_profile --> screen_ProfileScreen
   rule_age{"Chronological/adjusted age, active week clamped 0..52"}
   feature_baby_profile --> rule_age
+  rule_i18n{"Locale resolution (?lang / Accept-Language), CLDR plural rules, translation fallback to English"}
+  feature_baby_profile --> rule_i18n
 ```
 
 ### completions
@@ -184,7 +193,7 @@ flowchart LR
 - **endpoint**: `POST /babies/{baby_id}/exercises/{exercise_id}/complete`, `DELETE /babies/{baby_id}/exercises/{exercise_id}/complete`, `POST /babies/{baby_id}/steps/{step_id}/complete`, `DELETE /babies/{baby_id}/steps/{step_id}/complete`, `PUT /babies/{baby_id}/milestones/{milestone_id}`
 - **schema**: `CompletionOut`, `StepCompletionOut`, `MilestoneStatusUpdate`, `MilestoneStatusOut`
 - **table**: `baby_exercise_completions`, `baby_step_completions`, `baby_milestone_statuses`
-- **domain_rule**: `Premium gating: trial/active and not expired, or free preview`
+- **domain_rule**: `Premium gating: trial/active and not expired, or free preview`, `Locale resolution (?lang / Accept-Language), CLDR plural rules, translation fallback to English`
 - **kt_dto**: `CompletionOut`, `StepCompletionOut`, `MilestoneStatusUpdate`, `MilestoneStatusOut`
 - **screen**: `TodayScreen`, `ExerciseDetailScreen`, `WeekDetailScreen`, `ProgressScreen`
 
@@ -217,6 +226,8 @@ flowchart LR
   feature_completions --> screen_ProgressScreen
   rule_access{"Premium gating: trial/active and not expired, or free preview"}
   feature_completions --> rule_access
+  rule_i18n{"Locale resolution (?lang / Accept-Language), CLDR plural rules, translation fallback to English"}
+  feature_completions --> rule_i18n
 ```
 
 ### devices
@@ -256,7 +267,7 @@ flowchart LR
 - **endpoint**: `GET /babies/{baby_id}/roadmap`, `GET /babies/{baby_id}/weeks/{week_number}`
 - **schema**: `RoadmapResponse`, `WeekSummary`, `WeekDetailResponse`, `StepProgress`, `MilestoneItem`
 - **table**: `development_weeks`, `week_steps`, `week_exercises`, `milestones`, `baby_exercise_completions`, `baby_step_completions`, `baby_milestone_statuses`
-- **domain_rule**: `Chronological/adjusted age, active week clamped 0..52`, `Week status past/current/upcoming, step done rules, domain breakdown`, `Premium gating: trial/active and not expired, or free preview`
+- **domain_rule**: `Chronological/adjusted age, active week clamped 0..52`, `Week status past/current/upcoming, step done rules, domain breakdown`, `Premium gating: trial/active and not expired, or free preview`, `Locale resolution (?lang / Accept-Language), CLDR plural rules, translation fallback to English`
 - **kt_dto**: `RoadmapResponse`, `WeekSummary`, `WeekDetailResponse`, `StepProgress`, `MilestoneItem`
 - **screen**: `ProgressScreen`, `WeekDetailScreen`
 
@@ -291,6 +302,8 @@ flowchart LR
   feature_roadmap --> rule_progress
   rule_access{"Premium gating: trial/active and not expired, or free preview"}
   feature_roadmap --> rule_access
+  rule_i18n{"Locale resolution (?lang / Accept-Language), CLDR plural rules, translation fallback to English"}
+  feature_roadmap --> rule_i18n
 ```
 
 ### subscription
@@ -324,7 +337,7 @@ flowchart LR
 - **endpoint**: `GET /babies/{baby_id}/today`
 - **schema**: `TodayResponse`, `ExerciseCard`
 - **table**: `development_weeks`, `week_exercises`, `exercises`, `baby_exercise_completions`
-- **domain_rule**: `Chronological/adjusted age, active week clamped 0..52`, `Pick 2-3 daily exercises within time budget, rotate by day, domain variety`, `Premium gating: trial/active and not expired, or free preview`
+- **domain_rule**: `Chronological/adjusted age, active week clamped 0..52`, `Pick 2-3 daily exercises within time budget, rotate by day, domain variety`, `Premium gating: trial/active and not expired, or free preview`, `Locale resolution (?lang / Accept-Language), CLDR plural rules, translation fallback to English`
 - **kt_dto**: `TodayResponse`, `ExerciseCard`
 - **screen**: `TodayScreen`, `ExerciseDetailScreen`
 
@@ -351,6 +364,8 @@ flowchart LR
   feature_today --> rule_plan
   rule_access{"Premium gating: trial/active and not expired, or free preview"}
   feature_today --> rule_access
+  rule_i18n{"Locale resolution (?lang / Accept-Language), CLDR plural rules, translation fallback to English"}
+  feature_today --> rule_i18n
 ```
 
 ## Totals
@@ -358,13 +373,13 @@ flowchart LR
 | Kind | Count |
 |---|---|
 | client | 2 |
-| domain_rule | 4 |
+| domain_rule | 5 |
 | domain_rule_mirror | 1 |
-| endpoint | 32 |
+| endpoint | 35 |
 | feature | 11 |
 | kt_dto | 22 |
-| schema | 40 |
+| schema | 44 |
 | screen | 18 |
 | table | 13 |
 | ts_type | 13 |
-| links | 203 |
+| links | 217 |

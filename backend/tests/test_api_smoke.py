@@ -41,6 +41,7 @@ def client():
         async def go():
             async with httpx.AsyncClient(transport=transport, base_url="http://t") as c:
                 headers = {"Authorization": f"Bearer {token}"} if token else {}
+                headers.update(kw.pop("headers", {}))
                 return await c.request(method, url, headers=headers, **kw)
         return loop.run_until_complete(go())
 
@@ -68,6 +69,14 @@ def test_parent_flow(client):
     r = client("GET", f"/babies/{baby['id']}/roadmap", token)
     assert r.status_code == 200 and len(r.json()["weeks"]) == 53
 
+    # Localized content and server messages
+    r = client("GET", f"/babies/{baby['id']}/today", token, headers={"Accept-Language": "he-IL"})
+    he = r.json()
+    assert he["week_title"] == "הרמות קטנות, כוח גדול"
+    assert "רופא" in he["medical_disclaimer"]
+    r = client("GET", f"/babies/{baby['id']}/today?lang=ru", token)
+    assert r.json()["age"]["chronological"]["label"] == "2 недели и 3 дня"
+
     free = next((c for c in today["exercises"] if not c["locked"]), None)
     if free:
         r = client("POST", f"/babies/{baby['id']}/exercises/{free['id']}/complete", token)
@@ -85,3 +94,10 @@ def test_admin_guard_and_steps(client):
     r = client("PUT", "/admin/weeks/2/steps", token, json={"steps": reordered})
     assert r.status_code == 200, r.text
     assert [s["id"] for s in r.json()["steps"]] == [s["id"] for s in reversed(steps)]
+
+    sid = r.json()["steps"][0]["id"]
+    r = client("PUT", "/admin/weeks/2/translations/fr", token,
+               json={"title": "Titre", "steps": {str(sid): {"title": "Étape"}}})
+    assert r.status_code == 200, r.text
+    assert r.json()["translations"]["fr"]["title"] == "Titre"
+    assert client("PUT", "/admin/weeks/2/translations/en", token, json={"title": "x"}).status_code == 422

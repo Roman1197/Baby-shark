@@ -40,4 +40,9 @@ Graphify ingests `docs/` as well as code, so the contract graph also becomes par
   - Daily plan selection: `backend/app/domain/plan.py`
   - Premium gating: `backend/app/domain/access.py`
 - **Demo mode** (`kmp-app/.../data/mock/`) is a test double of the backend that runs on the phone. Its content is generated from the backend seed (`python tools/mock/gen_mock_content.py`, checked in CI). When a response shape changes, update `MockApiService.kt` in the same change. Never put product logic there that the backend doesn't have.
+- **Languages** (en, he, ar, ru, es, de, fr, it, nl; he and ar are right-to-left):
+  - Locale rules and server text live in `backend/app/i18n/`. Regenerate the app copy with `python tools/mock/gen_mock_content.py` (CI checks it) and keep `PluralsTest.kt` in step with `PLURAL_CASES` in `backend/tests/test_i18n.py`.
+  - App UI text lives in `kmp-app/.../i18n/Strings*.kt`. Never hard-code user-facing text in a screen: add a field to `Strings`, then a value in every language. Composables read `LocalStrings.current`; view models read `I18n.strings`.
+  - Layouts must work right-to-left. Use start/end, `AutoMirrored` icons, and no hard-coded left/right.
+  - Curriculum translations are drafted with `python tools/i18n/translate_curriculum.py` and reviewed by native speakers before they're published.
 - Evolve the API by adding: new optional fields or new endpoints. Never remove or retype a field the clients use. Check the graph before you edit.

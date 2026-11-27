@@ -8,7 +8,9 @@ from fastapi import HTTPException, status
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from app.domain.age import AgeInputError, InfantAge, WeekDay, adjusted_age_note, compute_infant_age, format_week_day
+from app.domain.age import AgeInputError, InfantAge, WeekDay, compute_infant_age
+from app.i18n import DEFAULT
+from app.i18n.messages import msg, week_day_label
 from app.models import Baby, User
 from app.schemas.baby import AgeWeekDay, BabyAge, BabyCreate, BabyOut, BabyUpdate
 
@@ -28,25 +30,35 @@ def infant_age(baby: Baby, today: date | None = None) -> InfantAge:
     )
 
 
-def _wd(wd: WeekDay) -> AgeWeekDay:
-    return AgeWeekDay(weeks=wd.weeks, days=wd.days, label=format_week_day(wd))
+def _wd(wd: WeekDay, locale: str) -> AgeWeekDay:
+    return AgeWeekDay(weeks=wd.weeks, days=wd.days, label=week_day_label(locale, wd.weeks, wd.days))
 
 
-def to_baby_age(age: InfantAge) -> BabyAge:
+def _adjusted_note(age: InfantAge, locale: str) -> str | None:
+    if age.adjusted is None:
+        return None
+    chrono = week_day_label(locale, age.chronological.weeks, age.chronological.days)
+    if age.before_due_date:
+        return msg(locale, "adjusted_before", chrono=chrono)
+    return msg(locale, "adjusted_after", chrono=chrono,
+               adjusted=week_day_label(locale, age.adjusted.weeks, age.adjusted.days))
+
+
+def to_baby_age(age: InfantAge, locale: str = DEFAULT) -> BabyAge:
     return BabyAge(
-        chronological=_wd(age.chronological),
-        adjusted=_wd(age.adjusted) if age.adjusted else None,
+        chronological=_wd(age.chronological, locale),
+        adjusted=_wd(age.adjusted, locale) if age.adjusted else None,
         active_week=age.active_week,
         day_in_week=age.day_in_week,
         is_adjusted=age.is_adjusted,
         curriculum_complete=age.curriculum_complete,
-        adjusted_note=adjusted_age_note(age),
+        adjusted_note=_adjusted_note(age, locale),
     )
 
 
-def to_baby_out(baby: Baby) -> BabyOut:
+def to_baby_out(baby: Baby, locale: str = DEFAULT) -> BabyOut:
     return BabyOut.model_validate(
-        {**{c: getattr(baby, c) for c in BabyOut.model_fields if c != "age"}, "age": to_baby_age(infant_age(baby))}
+        {**{c: getattr(baby, c) for c in BabyOut.model_fields if c != "age"}, "age": to_baby_age(infant_age(baby), locale)}
     )
 
 

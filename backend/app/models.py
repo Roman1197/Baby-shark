@@ -80,6 +80,8 @@ class DevelopmentWeek(Base):
     parent_guidance: Mapped[str] = mapped_column(Text, default="")
     leap_or_stage_note: Mapped[str] = mapped_column(Text, default="")
     is_published: Mapped[bool] = mapped_column(Boolean, default=False)
+    # {locale: {title, summary, parent_guidance, leap_or_stage_note}}; English lives in the columns above
+    translations: Mapped[dict[str, Any]] = mapped_column(JSON, default=dict)
     updated_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True), server_default=func.now(), onupdate=func.now()
     )
@@ -110,6 +112,8 @@ class Exercise(Base):
     media_url: Mapped[str | None] = mapped_column(String(500), nullable=True)
     is_free_preview: Mapped[bool] = mapped_column(Boolean, default=False)
     animation_key: Mapped[str | None] = mapped_column(String(32), nullable=True)
+    # {locale: {title, short_summary, instructions_json, what_to_watch_for, materials}}
+    translations: Mapped[dict[str, Any]] = mapped_column(JSON, default=dict)
 
 
 class WeekStep(Base):
@@ -126,6 +130,7 @@ class WeekStep(Base):
     description: Mapped[str] = mapped_column(Text, default="")
     step_type: Mapped[str] = mapped_column(String(20))
     exercise_id: Mapped[int | None] = mapped_column(ForeignKey("exercises.id", ondelete="SET NULL"), nullable=True)
+    translations: Mapped[dict[str, Any]] = mapped_column(JSON, default=dict)  # {locale: {title, description}}
 
     week: Mapped[DevelopmentWeek] = relationship(back_populates="steps")
     exercise: Mapped[Exercise | None] = relationship()
@@ -164,6 +169,7 @@ class Milestone(Base):
     typical_week_start: Mapped[int] = mapped_column(Integer)
     typical_week_end: Mapped[int] = mapped_column(Integer)
     supportive_note: Mapped[str] = mapped_column(Text, default="")
+    translations: Mapped[dict[str, Any]] = mapped_column(JSON, default=dict)  # {locale: {title, description, supportive_note}}
 
 
 class BabyExerciseCompletion(Base):
@@ -228,6 +234,7 @@ class DeviceToken(Base):
     token: Mapped[str] = mapped_column(String(512))
     weekly_updates: Mapped[bool] = mapped_column(Boolean, default=True)
     daily_reminder: Mapped[bool] = mapped_column(Boolean, default=True)
+    locale: Mapped[str] = mapped_column(String(8), default="en")  # language for push notifications
     updated_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True), server_default=func.now(), onupdate=func.now()
     )

@@ -18,9 +18,28 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "backend"))
 
-from app.seed_content import EXERCISES, MILESTONES, WEEKS, placeholder_title  # noqa: E402
+from app.i18n.messages import MESSAGES  # noqa: E402
+from app.seed_content import EXERCISES, MILESTONES, STAGE_BANDS, WEEKS, placeholder_title  # noqa: E402
+from app.seed_i18n import (  # noqa: E402
+    exercise_translations,
+    milestone_translations,
+    placeholder_step_translations,
+    placeholder_week_translations,
+    step_translations,
+    week_translations,
+)
 
 OUT = ROOT / "kmp-app/shared/src/commonMain/kotlin/com/babyshark/app/data/mock/MockContent.kt"
+OUT_MESSAGES = ROOT / "kmp-app/shared/src/commonMain/kotlin/com/babyshark/app/i18n/GeneratedMessages.kt"
+
+
+def stage_index(n: int):
+    return next((i for i, (lo, hi, _) in enumerate(STAGE_BANDS) if lo <= n <= hi), None)
+
+
+def kmap(entries: dict[str, str]) -> str:
+    """Kotlin mapOf("he" to X(...), ...)."""
+    return "mapOf(" + ", ".join(f'{kstr(k)} to {v}' for k, v in entries.items()) + ")"
 MAX_WEEK = 52
 
 
@@ -30,6 +49,26 @@ def kstr(s: str) -> str:
 
 def klist(items: list[str]) -> str:
     return "listOf(" + ", ".join(kstr(i) for i in items) + ")"
+
+
+def exT(key: str) -> str:
+    return kmap({loc: f"ExT({kstr(t['title'])}, {kstr(t['short_summary'])}, {klist(t['instructions_json'])}, "
+                      f"{kstr(t['what_to_watch_for'])}, {klist(t['materials'])})"
+                 for loc, t in exercise_translations(key).items()})
+
+
+def textT(tr: dict) -> str:
+    return kmap({loc: f"TextT({kstr(t['title'])}, {kstr(t.get('description', ''))})" for loc, t in tr.items()})
+
+
+def weekT(tr: dict) -> str:
+    return kmap({loc: f"WeekT({kstr(t['title'])}, {kstr(t.get('summary', ''))}, {kstr(t.get('parent_guidance', ''))}, "
+                      f"{kstr(t.get('leap_or_stage_note', ''))})" for loc, t in tr.items()})
+
+
+def msT(index: int) -> str:
+    return kmap({loc: f"MsT({kstr(t['title'])}, {kstr(t['description'])}, {kstr(t['supportive_note'])})"
+                 for loc, t in milestone_translations(index).items()})
 
 
 def generate() -> str:
@@ -44,12 +83,18 @@ def generate() -> str:
         "internal object MockContent {",
         "    data class Ex(val id: Long, val title: String, val summary: String, val instructions: List<String>,",
         "                  val watchFor: String, val minutes: Int, val domain: Domain, val materials: List<String>, val free: Boolean,",
-        "                  val animation: String?)",
-        "    data class Step(val id: Long, val order: Int, val type: StepType, val title: String, val description: String, val exerciseId: Long?)",
+        "                  val animation: String?, val i18n: Map<String, ExT> = emptyMap())",
+        "    data class ExT(val title: String, val summary: String, val instructions: List<String>, val watchFor: String, val materials: List<String>)",
+        "    data class TextT(val title: String, val body: String)",
+        "    data class Step(val id: Long, val order: Int, val type: StepType, val title: String, val description: String, val exerciseId: Long?,",
+        "                    val i18n: Map<String, TextT> = emptyMap())",
         "    data class Week(val number: Int, val title: String, val summary: String, val guidance: String, val stageNote: String,",
-        "                    val published: Boolean, val exerciseIds: List<Long>, val steps: List<Step>)",
+        "                    val published: Boolean, val exerciseIds: List<Long>, val steps: List<Step>,",
+        "                    val i18n: Map<String, WeekT> = emptyMap())",
+        "    data class WeekT(val title: String, val summary: String, val guidance: String, val stageNote: String)",
         "    data class Ms(val id: Long, val title: String, val description: String, val domain: Domain,",
-        "                  val start: Int, val end: Int, val note: String)",
+        "                  val start: Int, val end: Int, val note: String, val i18n: Map<String, MsT> = emptyMap())",
+        "    data class MsT(val title: String, val description: String, val note: String)",
         "",
         "    val exercises: List<Ex> = listOf(",
     ]
@@ -58,7 +103,8 @@ def generate() -> str:
             f"        Ex({ex_ids[key]}, {kstr(e['title'])}, {kstr(e['short_summary'])}, {klist(e['instructions_json'])},\n"
             f"           {kstr(e['what_to_watch_for'])}, {e['duration_minutes']}, Domain.{e['domain'].upper()}, "
             f"{klist(e['materials'])}, {'true' if e.get('is_free_preview') else 'false'}, "
-            f"{kstr(e['animation_key']) if e.get('animation_key') else 'null'}),"
+            f"{kstr(e['animation_key']) if e.get('animation_key') else 'null'},\n"
+            f"           {exT(key)}),"
         )
     lines += ["    )", "", "    val weeks: List<Week> = listOf("]
 
@@ -69,29 +115,79 @@ def generate() -> str:
             steps = []
             for order, (stype, title, desc, ex_key) in enumerate(w["steps"], start=1):
                 ex = str(ex_ids[ex_key]) if ex_key else "null"
-                steps.append(f"Step({step_id}, {order}, StepType.{stype.upper()}, {kstr(title)}, {kstr(desc)}, {ex})")
+                steps.append(f"Step({step_id}, {order}, StepType.{stype.upper()}, {kstr(title)}, {kstr(desc)}, {ex}, "
+                             f"{textT(step_translations(n, order - 1))})")
                 step_id += 1
             ex_list = ", ".join(str(ex_ids[k]) for k in w["exercises"])
             lines.append(
                 f"        Week({n}, {kstr(w['title'])}, {kstr(w['summary'])}, {kstr(w['parent_guidance'])},\n"
                 f"             {kstr(w['leap_or_stage_note'])}, true, listOf({ex_list}),\n"
-                f"             listOf({', '.join(steps)})),"
+                f"             listOf({', '.join(steps)}),\n"
+                f"             {weekT(week_translations(n))}),"
             )
         else:
             step = (f"Step({step_id}, 1, StepType.CHECK_IN, \"Weekly check-in\", "
-                    f"\"How did this week feel? Note one thing your baby enjoyed.\", null)")
+                    f"\"How did this week feel? Note one thing your baby enjoyed.\", null, "
+                    f"{textT(placeholder_step_translations())})")
             step_id += 1
             lines.append(
                 f"        Week({n}, {kstr(placeholder_title(n))}, \"Content for this week is being prepared by our specialists.\", "
-                f"\"\", \"\", false, emptyList(), listOf({step})),"
+                f"\"\", \"\", false, emptyList(), listOf({step}), {weekT(placeholder_week_translations(n, stage_index(n)))}),"
             )
     lines += ["    )", "", "    val milestones: List<Ms> = listOf("]
     for i, m in enumerate(MILESTONES, start=1):
         lines.append(
             f"        Ms({i}, {kstr(m['title'])}, {kstr(m['description'])}, Domain.{m['domain'].upper()}, "
-            f"{m['typical_week_start']}, {m['typical_week_end']}, {kstr(m['supportive_note'])}),"
+            f"{m['typical_week_start']}, {m['typical_week_end']}, {kstr(m['supportive_note'])}, "
+            f"{msT(i - 1)}),"
         )
     lines += ["    )", "}", ""]
+    return "\n".join(lines)
+
+
+def plural_forms(forms: dict[str, str]) -> str:
+    args = ", ".join(f"{k} = {kstr(v)}" for k, v in forms.items())
+    return f"PluralForms({args})"
+
+
+def generate_messages() -> str:
+    lines = [
+        "// GENERATED by tools/mock/gen_mock_content.py from backend/app/i18n/messages.py. Don't edit by hand.",
+        "package com.babyshark.app.i18n",
+        "",
+        "/** Server-side text in every language, shared by the UI (age labels) and the demo backend. */",
+        "data class ServerMessage(",
+        "    val disclaimer: String, val budget: Map<Int, String>, val weeks: PluralForms, val days: PluralForms,",
+        "    val joiner: String, val adjustedBefore: String, val adjustedAfter: String, val weekTitle: String,",
+        "    val weekUnavailable: String, val premiumRequired: String,",
+        ")",
+        "",
+        "object GeneratedMessages {",
+        "    val all: Map<String, ServerMessage> = mapOf(",
+    ]
+    for loc, m in MESSAGES.items():
+        budget = ", ".join(f"{k} to {kstr(v)}" for k, v in m["budget"].items())
+        lines.append(
+            f"        {kstr(loc)} to ServerMessage(\n"
+            f"            disclaimer = {kstr(m['disclaimer'])},\n"
+            f"            budget = mapOf({budget}),\n"
+            f"            weeks = {plural_forms(m['weeks'])},\n"
+            f"            days = {plural_forms(m['days'])},\n"
+            f"            joiner = {kstr(m['joiner'])},\n"
+            f"            adjustedBefore = {kstr(m['adjusted_before'])},\n"
+            f"            adjustedAfter = {kstr(m['adjusted_after'])},\n"
+            f"            weekTitle = {kstr(m['week_title'])},\n"
+            f"            weekUnavailable = {kstr(m['week_unavailable'])},\n"
+            f"            premiumRequired = {kstr(m['premium_required'])},\n"
+            f"        ),"
+        )
+    lines += [
+        "    )",
+        "",
+        "    fun forLanguage(code: String): ServerMessage = all[code] ?: all.getValue(\"en\")",
+        "}",
+        "",
+    ]
     return "\n".join(lines)
 
 
@@ -99,16 +195,19 @@ def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--check", action="store_true")
     args = ap.parse_args()
-    content = generate()
+    outputs = {OUT: generate(), OUT_MESSAGES: generate_messages()}
     if args.check:
-        if not OUT.exists() or OUT.read_text() != content:
-            print(f"{OUT.relative_to(ROOT)} is stale. Run python tools/mock/gen_mock_content.py", file=sys.stderr)
+        stale = [p for p, c in outputs.items() if not p.exists() or p.read_text() != c]
+        for p in stale:
+            print(f"{p.relative_to(ROOT)} is stale. Run python tools/mock/gen_mock_content.py", file=sys.stderr)
+        if stale:
             return 1
-        print("Mock content is in sync with the backend seed.")
+        print("Generated Kotlin (mock content + messages) is in sync with the backend.")
         return 0
-    OUT.parent.mkdir(parents=True, exist_ok=True)
-    OUT.write_text(content)
-    print(f"Wrote {OUT.relative_to(ROOT)}")
+    for p, c in outputs.items():
+        p.parent.mkdir(parents=True, exist_ok=True)
+        p.write_text(c)
+        print(f"Wrote {p.relative_to(ROOT)}")
     return 0
 
 

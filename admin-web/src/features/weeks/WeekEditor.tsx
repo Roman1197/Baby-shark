@@ -4,6 +4,7 @@ import { AsyncView, DomainBadge, ErrorBox } from "@/components/StateViews";
 import { api } from "@/lib/api";
 import type { AdminWeekDetail, AdminWeekUpdate, Exercise, Milestone } from "@/lib/types";
 import { useAsync } from "@/lib/useAsync";
+import { TranslationPanel, type TranslatableField } from "@/components/TranslationPanel";
 import { StepsEditor } from "./StepsEditor";
 import { WeekExercisesEditor } from "./WeekExercisesEditor";
 
@@ -34,6 +35,7 @@ export function WeekEditor({ weekNumber }: { weekNumber: number }) {
             <MetadataForm week={d.week} onSaved={onWeek} />
             <StepsEditor week={d.week} exercises={d.exercises} onSaved={onWeek} />
             <WeekExercisesEditor week={d.week} library={d.exercises} onSaved={onWeek} onLibraryChange={onExercises} />
+            <WeekTranslations week={d.week} onSaved={onWeek} />
             <section className="card">
               <h2 className="mb-3 font-semibold">Milestones typical around Week {d.week.week_number}</h2>
               {inRange.length === 0 ? (
@@ -125,5 +127,54 @@ function MetadataForm({ week, onSaved }: { week: AdminWeekDetail; onSaved: (w: A
         {saved && <span className="text-sm text-calm-600">Saved</span>}
       </div>
     </section>
+  );
+}
+
+const WEEK_FIELDS: TranslatableField[] = [
+  { key: "title", label: "Title", kind: "text" },
+  { key: "summary", label: "Summary", kind: "textarea" },
+  { key: "parent_guidance", label: "Parent guidance", kind: "textarea" },
+  { key: "leap_or_stage_note", label: "Stage note", kind: "textarea" },
+];
+
+/** Week metadata plus every step, in one translation form per language. */
+function WeekTranslations({ week, onSaved }: { week: AdminWeekDetail; onSaved: (w: AdminWeekDetail) => void }) {
+  const fields: TranslatableField[] = [
+    ...WEEK_FIELDS,
+    ...week.steps.flatMap((s, i) => [
+      { key: `step:${s.id}:title`, label: `Step ${i + 1} title`, kind: "text" as const },
+      { key: `step:${s.id}:description`, label: `Step ${i + 1} description`, kind: "textarea" as const },
+    ]),
+  ];
+  const english: Record<string, unknown> = { ...week };
+  week.steps.forEach((s) => {
+    english[`step:${s.id}:title`] = s.title;
+    english[`step:${s.id}:description`] = s.description;
+  });
+  const get = (loc: string, key: string): unknown => {
+    if (key.startsWith("step:")) {
+      const [, id, field] = key.split(":");
+      return week.steps.find((s) => s.id === Number(id))?.translations?.[loc as "he"]?.[field];
+    }
+    return week.translations?.[loc as "he"]?.[key];
+  };
+  return (
+    <TranslationPanel
+      fields={fields}
+      english={english}
+      get={get}
+      onSave={async (loc, values) => {
+        const body: Record<string, unknown> = {};
+        const steps: Record<string, Record<string, unknown>> = {};
+        for (const [k, v] of Object.entries(values)) {
+          if (k.startsWith("step:")) {
+            const [, id, field] = k.split(":");
+            (steps[id] ??= {})[field] = v;
+          } else body[k] = v;
+        }
+        body.steps = steps;
+        onSaved(await api.translateWeek(week.week_number, loc, body));
+      }}
+    />
   );
 }

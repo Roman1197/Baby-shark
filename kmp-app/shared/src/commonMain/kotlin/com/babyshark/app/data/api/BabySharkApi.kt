@@ -19,7 +19,10 @@ import io.ktor.client.request.put
 import io.ktor.client.request.setBody
 import io.ktor.client.statement.HttpResponse
 import io.ktor.client.statement.bodyAsText
+import com.babyshark.app.i18n.I18n
+import io.ktor.client.request.header
 import io.ktor.http.ContentType
+import io.ktor.http.HttpHeaders
 import io.ktor.http.contentType
 import io.ktor.http.isSuccess
 import io.ktor.serialization.kotlinx.json.json
@@ -32,8 +35,8 @@ import kotlinx.serialization.json.jsonPrimitive
 
 /** Typed failures so screens can show calm, specific messages. */
 sealed class ApiException(message: String) : Exception(message) {
-    class Offline : ApiException("You're offline. Showing what we saved earlier.")
-    class Unauthorized : ApiException("Please sign in again.")
+    class Offline : ApiException(I18n.strings.errOffline)
+    class Unauthorized : ApiException(I18n.strings.errSignInAgain)
     class PaymentRequired(msg: String) : ApiException(msg)
     class Http(val code: Int, msg: String) : ApiException(msg)
 }
@@ -77,8 +80,10 @@ class BabySharkApi(baseUrl: String, engineClient: HttpClient, private val tokens
             }
         }
         defaultRequest {
+            // Evaluated per request, so a language change applies immediately.
             url(baseUrl.trimEnd('/') + "/")
             contentType(ContentType.Application.Json)
+            header(HttpHeaders.AcceptLanguage, I18n.code)
         }
         expectSuccess = false
     }
@@ -113,8 +118,8 @@ class BabySharkApi(baseUrl: String, engineClient: HttpClient, private val tokens
         val detail = parseDetail(res.bodyAsText())
         return when (res.status.value) {
             401 -> ApiException.Unauthorized()
-            402 -> ApiException.PaymentRequired(detail ?: "Part of the full plan")
-            else -> ApiException.Http(res.status.value, detail ?: "Something went wrong (${res.status.value})")
+            402 -> ApiException.PaymentRequired(detail ?: I18n.strings.partOfFullPlan)
+            else -> ApiException.Http(res.status.value, detail ?: I18n.strings.f(I18n.strings.errWithCode, "code" to res.status.value))
         }
     }
 

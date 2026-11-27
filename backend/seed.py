@@ -21,7 +21,19 @@ from app.db import SessionLocal
 from app.domain.age import MAX_WEEK
 from app.models import Baby, DevelopmentWeek, Exercise, Milestone, User, WeekExercise, WeekStep
 from app.security import hash_password
-from app.seed_content import EXERCISES, MILESTONES, WEEKS, placeholder_title
+from app.seed_content import EXERCISES, MILESTONES, STAGE_BANDS, WEEKS, placeholder_title
+from app.seed_i18n import (
+    exercise_translations,
+    milestone_translations,
+    placeholder_step_translations,
+    placeholder_week_translations,
+    step_translations,
+    week_translations,
+)
+
+
+def _stage_index(n: int) -> int | None:
+    return next((i for i, (lo, hi, _) in enumerate(STAGE_BANDS) if lo <= n <= hi), None)
 
 
 async def _upsert_exercises(session) -> dict[str, int]:
@@ -34,6 +46,7 @@ async def _upsert_exercises(session) -> dict[str, int]:
         else:
             for k, v in data.items():
                 setattr(ex, k, v)
+        ex.translations = exercise_translations(key)
         await session.flush()
         ids[key] = ex.id
     return ids
@@ -58,36 +71,43 @@ async def seed_content(session) -> None:
         if n in WEEKS:
             data = WEEKS[n]
             week = await _upsert_week(session, n, data, published=True)
+            week.translations = week_translations(n)
             # Seeded weeks own their steps and assignments, so rebuild them.
             await session.execute(delete(WeekStep).where(WeekStep.week_id == week.id))
             await session.execute(delete(WeekExercise).where(WeekExercise.week_id == week.id))
             await session.flush()
             for order, (stype, title, desc, ex_key) in enumerate(data["steps"], start=1):
                 session.add(WeekStep(week_id=week.id, step_order=order, title=title, description=desc,
-                                     step_type=stype, exercise_id=ex_ids[ex_key] if ex_key else None))
+                                     step_type=stype, exercise_id=ex_ids[ex_key] if ex_key else None,
+                                     translations=step_translations(n, order - 1)))
             for order, ex_key in enumerate(data["exercises"]):
                 session.add(WeekExercise(week_id=week.id, exercise_id=ex_ids[ex_key], sort_order=order))
         else:
             existing = await session.scalar(select(DevelopmentWeek).where(DevelopmentWeek.week_number == n))
             if existing is not None:
-                continue  # never overwrite a placeholder an admin has started editing
+                if not existing.translations:  # fill translations only; never overwrite an admin's edits
+                    existing.translations = placeholder_week_translations(n, _stage_index(n))
+                continue
             week = await _upsert_week(session, n, dict(
                 title=placeholder_title(n),
                 summary="Content for this week is being prepared by our specialists.",
                 parent_guidance="",
                 leap_or_stage_note="",
             ), published=False)
+            week.translations = placeholder_week_translations(n, _stage_index(n))
             session.add(WeekStep(week_id=week.id, step_order=1, title="Weekly check-in",
                                  description="How did this week feel? Note one thing your baby enjoyed.",
-                                 step_type="check_in"))
+                                 step_type="check_in", translations=placeholder_step_translations()))
 
-    for m in MILESTONES:
+    for i, m in enumerate(MILESTONES):
         row = await session.scalar(select(Milestone).where(Milestone.title == m["title"]))
         if row is None:
-            session.add(Milestone(**m))
+            row = Milestone(**m)
+            session.add(row)
         else:
             for k, v in m.items():
                 setattr(row, k, v)
+        row.translations = milestone_translations(i)
 
 
 async def seed_users(session, demo: bool) -> None:

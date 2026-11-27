@@ -8,6 +8,7 @@ The live OpenAPI schema is at `GET /docs` and `GET /openapi.json` on the backend
 - Auth: `Authorization: Bearer <access_token>`. Access tokens last 30 minutes and refresh tokens 30 days.
 - Errors: `{"detail": "<human message>"}`. Validation errors (422) return a list under `detail`.
 - `401` means re-authenticate, `402` means premium content, and `404` covers both "doesn't exist" and "not yours".
+- **Language:** parent endpoints localize text by `?lang=` or `Accept-Language` (`en he ar ru es de fr it nl`; `iw` → `he`), falling back to English per field. Content stores `translations` as `{locale: {field: value}}`; admins set them with `PUT /admin/{weeks/{n}|exercises/{id}|milestones/{id}}/translations/{locale}` (an empty value removes that field). Push text uses each device's `locale`.
 - **Evolution:** additive only. Add optional fields or new endpoints, and never rename or retype a field. Clients ignore unknown fields.
 
 ## Week scope
@@ -45,4 +46,5 @@ The live OpenAPI schema is at `GET /docs` and `GET /openapi.json` on the backend
 | Age and active week | `backend/app/domain/age.py` | Chronological age from `birth_date`. For premature babies, adjusted age comes from `expected_due_date` (or `gestational_weeks_at_birth`). The active week is the driving age clamped to `0..52`. `curriculum_complete` is set after Week 52. |
 | Daily plan | `backend/app/domain/plan.py` | Exercises assigned to the week (plus step-linked ones), rotated by day, one per domain first, total within the budget (5, 10 or 15 min), and always at least 2 when available. |
 | Access | `backend/app/domain/access.py` | Premium means status `trial` or `active` (`cancelled` keeps access until `expires_at`). Free-preview exercises are always visible. |
+| Language | `backend/app/i18n/` | Supported locales, `Accept-Language` resolution, CLDR plural rules and per-field English fallback. Server text (age labels, budget, disclaimer, push) lives in `messages.py`; the app gets the same text from the generated `GeneratedMessages.kt`. |
 | Progress | `backend/app/domain/progress.py` | Week status is past, current or upcoming. An activity step is done when its linked exercise was completed for that week or the step was ticked. |

@@ -21,14 +21,15 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.babyshark.app.data.dto.Domain
 import com.babyshark.app.data.dto.ExerciseCard
+import com.babyshark.app.i18n.LocalStrings
 import com.babyshark.app.ui.theme.domainColor
 
 @Composable
-fun LoadingView(label: String = "Loading…") {
+fun LoadingView(label: String? = null) {
     Column(Modifier.fillMaxSize(), verticalArrangement = Arrangement.Center, horizontalAlignment = Alignment.CenterHorizontally) {
         CircularProgressIndicator()
         Spacer(Modifier.height(12.dp))
-        Text(label, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        Text(label ?: LocalStrings.current.loading, color = MaterialTheme.colorScheme.onSurfaceVariant)
     }
 }
 
@@ -41,8 +42,9 @@ fun ErrorView(message: String, onRetry: () -> Unit, onSignIn: (() -> Unit)? = nu
     ) {
         Text(message, textAlign = TextAlign.Center, style = MaterialTheme.typography.bodyLarge)
         Spacer(Modifier.height(16.dp))
-        if (onSignIn != null) Button(onClick = onSignIn) { Text("Sign in") }
-        else Button(onClick = onRetry) { Text("Try again") }
+        val s = LocalStrings.current
+        if (onSignIn != null) Button(onClick = onSignIn) { Text(s.signIn) }
+        else Button(onClick = onRetry) { Text(s.tryAgain) }
     }
 }
 
@@ -66,7 +68,7 @@ fun OfflineBanner(visible: Boolean) {
     ) {
         Icon(Icons.Filled.CloudOff, contentDescription = null, tint = MaterialTheme.colorScheme.onSecondaryContainer)
         Spacer(Modifier.width(8.dp))
-        Text("Offline: showing your saved plan. Changes will sync later.", color = MaterialTheme.colorScheme.onSecondaryContainer,
+        Text(LocalStrings.current.offlineBanner, color = MaterialTheme.colorScheme.onSecondaryContainer,
             style = MaterialTheme.typography.bodySmall)
     }
 }
@@ -90,12 +92,13 @@ fun DomainChip(domain: Domain) {
     ) {
         Box(Modifier.size(8.dp).background(c, CircleShape))
         Spacer(Modifier.width(6.dp))
-        Text(domain.label, style = MaterialTheme.typography.labelSmall)
+        Text(LocalStrings.current.domain(domain), style = MaterialTheme.typography.labelSmall)
     }
 }
 
 @Composable
 fun ExerciseCardView(card: ExerciseCard, onOpen: () -> Unit, onToggleDone: () -> Unit) {
+    val s = LocalStrings.current
     Card(Modifier.fillMaxWidth().clickable(onClick = onOpen), elevation = CardDefaults.cardElevation(1.dp)) {
         Row(Modifier.padding(16.dp), verticalAlignment = Alignment.CenterVertically) {
             com.babyshark.app.ui.animation.ExerciseAnimation(
@@ -106,7 +109,7 @@ fun ExerciseCardView(card: ExerciseCard, onOpen: () -> Unit, onToggleDone: () ->
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     DomainChip(card.domain)
                     Spacer(Modifier.width(8.dp))
-                    Text("${card.durationMinutes} min", style = MaterialTheme.typography.labelMedium,
+                    Text(s.minutes(card.durationMinutes), style = MaterialTheme.typography.labelMedium,
                         color = MaterialTheme.colorScheme.onSurfaceVariant)
                 }
                 Spacer(Modifier.height(8.dp))
@@ -116,11 +119,11 @@ fun ExerciseCardView(card: ExerciseCard, onOpen: () -> Unit, onToggleDone: () ->
             }
             Spacer(Modifier.width(12.dp))
             when {
-                card.locked -> Icon(Icons.Filled.Lock, contentDescription = "Part of the full plan",
+                card.locked -> Icon(Icons.Filled.Lock, contentDescription = s.partOfFullPlan,
                     tint = MaterialTheme.colorScheme.onSurfaceVariant)
                 else -> IconButton(onClick = onToggleDone) {
-                    if (card.completed) Icon(Icons.Filled.CheckCircle, "Completed", tint = MaterialTheme.colorScheme.primary)
-                    else Icon(Icons.Outlined.RadioButtonUnchecked, "Mark as completed")
+                    if (card.completed) Icon(Icons.Filled.CheckCircle, s.completed, tint = MaterialTheme.colorScheme.primary)
+                    else Icon(Icons.Outlined.RadioButtonUnchecked, s.markCompleted)
                 }
             }
         }

@@ -23,14 +23,14 @@ import androidx.compose.animation.core.tween
 import androidx.compose.ui.draw.scale
 import com.babyshark.app.ui.animation.Appear
 import com.babyshark.app.ui.animation.ExerciseAnimation
+import com.babyshark.app.i18n.GeneratedMessages
+import com.babyshark.app.i18n.LocalStrings
 import com.babyshark.app.ui.common.DisclaimerCard
 import com.babyshark.app.ui.common.DomainChip
 import com.babyshark.app.ui.common.SectionTitle
 import com.babyshark.app.ui.common.userMessage
 import kotlinx.coroutines.launch
 
-private const val DISCLAIMER =
-    "These activities support everyday play and development. They don't replace advice from your pediatrician."
 
 @Composable
 fun ExerciseDetailScreen(
@@ -44,6 +44,7 @@ fun ExerciseDetailScreen(
     var busy by remember { mutableStateOf(false) }
     val scope = rememberCoroutineScope()
     val uri = LocalUriHandler.current
+    val t = LocalStrings.current
     val bounce = remember { Animatable(1f) }
     LaunchedEffect(done) {
         // Celebrate only a fresh completion, not when opening an already-done card.
@@ -57,7 +58,7 @@ fun ExerciseDetailScreen(
         Row(verticalAlignment = Alignment.CenterVertically) {
             DomainChip(card.domain)
             Spacer(Modifier.width(8.dp))
-            Text("${card.durationMinutes} min", color = MaterialTheme.colorScheme.onSurfaceVariant)
+            Text(t.minutes(card.durationMinutes), color = MaterialTheme.colorScheme.onSurfaceVariant)
         }
         ExerciseAnimation(card.animationKey, card.domain, height = 200.dp)
         Text(card.title, style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.SemiBold)
@@ -65,16 +66,16 @@ fun ExerciseDetailScreen(
 
         card.mediaUrl?.let { url ->
             OutlinedButton(onClick = { runCatching { uri.openUri(url) } }) {
-                Icon(Icons.Filled.PlayCircle, null); Spacer(Modifier.width(8.dp)); Text("Watch the short video")
+                Icon(Icons.Filled.PlayCircle, null); Spacer(Modifier.width(8.dp)); Text(t.watchVideo)
             }
         }
 
         if (!card.materials.isNullOrEmpty()) {
-            SectionTitle("You'll need")
+            SectionTitle(t.youllNeed)
             card.materials.forEach { Text("• $it") }
         }
 
-        SectionTitle("Steps")
+        SectionTitle(t.stepsTitle)
         card.instructions.orEmpty().forEachIndexed { i, step ->
             Appear(i) { Row(verticalAlignment = Alignment.Top) {
                 Box(Modifier.size(26.dp).background(MaterialTheme.colorScheme.primaryContainer, CircleShape), contentAlignment = Alignment.Center) {
@@ -86,7 +87,7 @@ fun ExerciseDetailScreen(
         }
 
         card.whatToWatchFor?.takeIf { it.isNotBlank() }?.let {
-            SectionTitle("What to watch for")
+            SectionTitle(t.whatToWatch)
             Text(it)
         }
 
@@ -99,7 +100,7 @@ fun ExerciseDetailScreen(
                     try {
                         val sent = repo.setExerciseDone(babyId, card.id, weekNumber, target)
                         done = target
-                        if (!sent) snackbar.showSnackbar("Saved. It will sync when you're back online.")
+                        if (!sent) snackbar.showSnackbar(t.savedWillSync)
                     } catch (e: Exception) {
                         if (e is kotlinx.coroutines.CancellationException) throw e
                         snackbar.showSnackbar(e.userMessage())
@@ -110,9 +111,9 @@ fun ExerciseDetailScreen(
             modifier = Modifier.fillMaxWidth().height(52.dp).scale(bounce.value),
             colors = if (done) ButtonDefaults.outlinedButtonColors() else ButtonDefaults.buttonColors(),
         ) {
-            if (done) { Icon(Icons.Filled.CheckCircle, null); Spacer(Modifier.width(8.dp)); Text("Completed · tap to undo") }
-            else Text("Mark as completed")
+            if (done) { Icon(Icons.Filled.CheckCircle, null); Spacer(Modifier.width(8.dp)); Text(t.completedUndo) }
+            else Text(t.markCompleted)
         }
-        DisclaimerCard(DISCLAIMER)
+        DisclaimerCard(GeneratedMessages.forLanguage(t.language).disclaimer)
     }
 }

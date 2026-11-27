@@ -35,6 +35,20 @@ export const ANIMATION_LABEL: Record<AnimationKey, string> = {
   touch: "Texture touch",
   smile: "Smiles",
 };
+export type LocaleCode = "en" | "he" | "ar" | "ru" | "es" | "de" | "fr" | "it" | "nl";
+/** Mirrors SUPPORTED in backend/app/i18n/__init__.py. English lives in the main fields. */
+export const TRANSLATION_LOCALES: { code: Exclude<LocaleCode, "en">; name: string; rtl: boolean }[] = [
+  { code: "he", name: "עברית", rtl: true },
+  { code: "ar", name: "العربية", rtl: true },
+  { code: "ru", name: "Русский", rtl: false },
+  { code: "es", name: "Español", rtl: false },
+  { code: "de", name: "Deutsch", rtl: false },
+  { code: "fr", name: "Français", rtl: false },
+  { code: "it", name: "Italiano", rtl: false },
+  { code: "nl", name: "Nederlands", rtl: false },
+];
+/** { locale: { field: value } } */
+export type Translations = Partial<Record<LocaleCode, Record<string, unknown>>>;
 export const MIN_WEEK = 0;
 export const MAX_WEEK = 52;
 
@@ -61,6 +75,7 @@ export interface AdminStep {
   description: string;
   step_type: StepType;
   exercise_id: number | null;
+  translations?: Translations;
 }
 
 /** Step being edited. id is absent for new steps. */
@@ -92,6 +107,7 @@ export interface AdminWeekDetail {
   steps: AdminStep[];
   exercises: AdminWeekExercise[];
   milestone_ids_in_range: number[];
+  translations?: Translations;
 }
 
 export interface AdminWeekUpdate {
@@ -114,8 +130,9 @@ export interface Exercise {
   media_url: string | null;
   is_free_preview: boolean;
   animation_key: AnimationKey | null;
+  translations?: Translations;
 }
-export type ExerciseInput = Omit<Exercise, "id">;
+export type ExerciseInput = Omit<Exercise, "id" | "translations">;
 
 export interface Milestone {
   id: number;
@@ -125,8 +142,9 @@ export interface Milestone {
   typical_week_start: number;
   typical_week_end: number;
   supportive_note: string;
+  translations?: Translations;
 }
-export type MilestoneInput = Omit<Milestone, "id">;
+export type MilestoneInput = Omit<Milestone, "id" | "translations">;
 
 export interface UploadUrlResponse {
   upload_url: string;

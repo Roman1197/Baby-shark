@@ -1,10 +1,11 @@
 from typing import Annotated
 
-from fastapi import Depends, HTTPException, status
+from fastapi import Depends, Header, HTTPException, Query, status
 from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.db import get_session
+from app.i18n import resolve_locale
 from app.models import Baby, User
 from app.security import TokenError, decode_token
 
@@ -49,3 +50,14 @@ async def get_owned_baby(baby_id: int, user: CurrentUser, session: SessionDep) -
 
 
 OwnedBaby = Annotated[Baby, Depends(get_owned_baby)]
+
+
+def get_locale(
+    lang: Annotated[str | None, Query(description="Override language, e.g. 'he'")] = None,
+    accept_language: Annotated[str | None, Header()] = None,
+) -> str:
+    """Content language for parent-facing responses: ?lang= wins, then Accept-Language, then English."""
+    return resolve_locale(lang, accept_language)
+
+
+Locale = Annotated[str, Depends(get_locale)]

@@ -20,8 +20,11 @@ from app.schemas.admin import (
     MilestoneUpdate,
     UploadUrlRequest,
     UploadUrlResponse,
+    ExerciseTranslation,
+    MilestoneTranslation,
+    WeekTranslation,
 )
-from app.schemas.common import Domain, WeekNumber
+from app.schemas.common import Domain, LocaleCode, WeekNumber
 from app.services import admin_service as svc
 
 router = APIRouter(prefix="/admin", tags=["admin"], dependencies=[Depends(require_admin)])
@@ -56,6 +59,13 @@ async def replace_week_exercises(
     return await svc.replace_week_exercises(session, week_number, body)
 
 
+@router.put("/weeks/{week_number}/translations/{locale}", response_model=AdminWeekDetail)
+async def translate_week(
+    week_number: WeekPath, locale: LocaleCode, body: WeekTranslation, session: SessionDep
+) -> AdminWeekDetail:
+    return await svc.translate_week(session, week_number, locale, body)
+
+
 # ---------- exercises
 @router.get("/exercises", response_model=list[ExerciseOut])
 async def list_exercises(
@@ -79,6 +89,11 @@ async def delete_exercise(exercise_id: int, session: SessionDep) -> None:
     await svc.delete_exercise(session, exercise_id)
 
 
+@router.put("/exercises/{exercise_id}/translations/{locale}", response_model=ExerciseOut)
+async def translate_exercise(exercise_id: int, locale: LocaleCode, body: ExerciseTranslation, session: SessionDep):
+    return await svc.translate_exercise(session, exercise_id, locale, body)
+
+
 # ---------- milestones
 @router.get("/milestones", response_model=list[MilestoneOut])
 async def list_milestones(session: SessionDep):
@@ -93,6 +108,11 @@ async def create_milestone(body: MilestoneCreate, session: SessionDep):
 @router.patch("/milestones/{milestone_id}", response_model=MilestoneOut)
 async def update_milestone(milestone_id: int, body: MilestoneUpdate, session: SessionDep):
     return await svc.update_milestone(session, milestone_id, body)
+
+
+@router.put("/milestones/{milestone_id}/translations/{locale}", response_model=MilestoneOut)
+async def translate_milestone(milestone_id: int, locale: LocaleCode, body: MilestoneTranslation, session: SessionDep):
+    return await svc.translate_milestone(session, milestone_id, locale, body)
 
 
 # ---------- media & metrics

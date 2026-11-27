@@ -3,7 +3,7 @@ from typing import Literal
 
 from pydantic import BaseModel, Field
 
-from app.schemas.common import ApiModel, PreferredMinutes, SubscriptionStatusValue
+from app.schemas.common import ApiModel, LocaleCode, PreferredMinutes, SubscriptionStatusValue
 
 PrimaryGoal = Literal["daily_play", "fussiness_leaps", "milestones", "rhythm_sleep"]
 CurrentChallenge = Literal["no_game_ideas", "fussy_quickly", "conflicting_advice", "limited_time"]
@@ -75,3 +75,4 @@ class DeviceRegister(BaseModel):
     token: str = Field(min_length=10, max_length=512)
     weekly_updates: bool = True
     daily_reminder: bool = True
+    locale: LocaleCode = "en"  # language for push notifications

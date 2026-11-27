@@ -1,10 +1,17 @@
 "use client";
 import { useState } from "react";
 import { AsyncView, DomainBadge, Empty } from "@/components/StateViews";
+import { TranslationPanel, type TranslatableField } from "@/components/TranslationPanel";
 import { MilestoneForm } from "@/features/milestones/MilestoneForm";
 import { api } from "@/lib/api";
 import { MAX_WEEK, type Milestone } from "@/lib/types";
 import { useAsync } from "@/lib/useAsync";
+
+const MILESTONE_FIELDS: TranslatableField[] = [
+  { key: "title", label: "Title", kind: "text" },
+  { key: "description", label: "Description", kind: "textarea" },
+  { key: "supportive_note", label: "Supportive note", kind: "textarea" },
+];
 
 export default function MilestonesPage() {
   const { state, reload, set } = useAsync(api.listMilestones);
@@ -19,16 +26,31 @@ export default function MilestonesPage() {
       <AsyncView state={state} onRetry={reload}>
         {(list) => {
           if (editing) {
+            const current = editing === "new" ? null : editing;
             return (
-              <MilestoneForm
-                initial={editing === "new" ? undefined : editing}
-                onCancel={() => setEditing(null)}
-                onSaved={(m) => {
-                  const next = editing === "new" ? [...list, m] : list.map((x) => (x.id === m.id ? m : x));
-                  set(next.sort((a, b) => a.typical_week_start - b.typical_week_start));
-                  setEditing(null);
-                }}
-              />
+              <div className="space-y-6">
+                <MilestoneForm
+                  initial={current ?? undefined}
+                  onCancel={() => setEditing(null)}
+                  onSaved={(m) => {
+                    const next = editing === "new" ? [...list, m] : list.map((x) => (x.id === m.id ? m : x));
+                    set(next.sort((a, b) => a.typical_week_start - b.typical_week_start));
+                    setEditing(null);
+                  }}
+                />
+                {current && (
+                  <TranslationPanel
+                    fields={MILESTONE_FIELDS}
+                    english={current as unknown as Record<string, unknown>}
+                    get={(loc, key) => current.translations?.[loc]?.[key]}
+                    onSave={async (loc, values) => {
+                      const updated = await api.translateMilestone(current.id, loc, values);
+                      set(list.map((x) => (x.id === updated.id ? updated : x)));
+                      setEditing(updated);
+                    }}
+                  />
+                )}
+              </div>
             );
           }
           if (list.length === 0) return <Empty title="No milestones yet" />;

@@ -19,10 +19,14 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import com.babyshark.app.i18n.LocalStrings
 
 /** Horizontal row of theme cards: three swatch dots plus a name. */
 @Composable
 fun ThemePicker(selected: AppTheme, onSelect: (AppTheme) -> Unit) {
+    val s = LocalStrings.current
+    // Same order as AppTheme.entries.
+    val names = listOf(s.themePeach, s.themeApricot, s.themeHoney, s.themeRose, s.themeLavender, s.themeNight)
     LazyRow(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
         items(AppTheme.entries) { t ->
             val isSel = t == selected
@@ -44,7 +48,7 @@ fun ThemePicker(selected: AppTheme, onSelect: (AppTheme) -> Unit) {
                         modifier = Modifier.size(18.dp).background(t.scheme.primary, CircleShape).padding(2.dp))
                 }
                 Spacer(Modifier.height(6.dp))
-                Text(t.label, style = MaterialTheme.typography.labelSmall, color = t.scheme.onBackground, textAlign = TextAlign.Center)
+                Text(names.getOrElse(t.ordinal) { t.label }, style = MaterialTheme.typography.labelSmall, color = t.scheme.onBackground, textAlign = TextAlign.Center)
             }
         }
     }

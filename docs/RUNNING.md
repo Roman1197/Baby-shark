@@ -113,10 +113,25 @@ graphify install                 # registers the /graphify skill with your AI as
 
 Once a graph exists, ask it before you edit, for example `graphify query "what depends on week_steps?"`. Run it again after each change set (see `CONTRIBUTING.md`).
 
+## 6. Languages
+
+The app follows the phone's language; **Profile → Language** overrides it (Hebrew and Arabic switch to right-to-left). The API localizes by `Accept-Language`, for example `curl -H 'Accept-Language: he' .../babies/1/today`. Translate content in the admin portal's **Translations** panel on any week, exercise or milestone.
+
+Draft translations of the 52-week curriculum (needs `ANTHROPIC_API_KEY`; uses the Message Batches API):
+
+```bash
+python tools/i18n/translate_curriculum.py --sync --locales he --weeks 0-1   # try a little first
+python tools/i18n/translate_curriculum.py                                   # everything, as one batch
+python tools/i18n/translate_curriculum.py --check                           # validate the overlays
+```
+
+Overlays go to `content/curriculum/i18n/<locale>/`. They're machine drafts: have a native speaker and a qualified specialist review them before parents see them.
+
 ## Checklist for "it works end-to-end"
 
 1. `GET /health` returns `{"status":"ok"}`.
 2. Admin portal: Week 2 shows 4 steps and 4 assigned exercises. Reordering steps and saving keeps their ids.
 3. Mobile, new parent: complete onboarding with a birth date about 2 weeks ago. The paywall names the baby and their week, and closing it opens Today with 2–3 cards.
 4. Tick a card while offline (airplane mode). A "will sync" message appears. Reconnect and pull Progress, and the tick is on the server.
-5. Progress shows 53 weeks (0–52), with the current week highlighted and Weeks 5+ marked "Coming soon".
+5. Profile → Language → עברית: the app turns right-to-left and Today's activities come back in Hebrew.
+6. Progress shows 53 weeks (0–52), with the current week highlighted and Weeks 5+ marked "Coming soon".

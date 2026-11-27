@@ -19,6 +19,8 @@ from app.db import SessionLocal
 from app.domain.age import AgeInputError
 from app.models import Baby, DevelopmentWeek, DeviceToken, NotificationLog, SubscriptionState
 from app.services.baby_service import infant_age
+from app.i18n import localized
+from app.i18n.messages import msg
 from app.services.notifications import LoggingSender, PushMessage, PushSender
 
 log = logging.getLogger("worker")
@@ -36,16 +38,17 @@ async def _claim(session: AsyncSession, user_id: int, key: str, payload: dict) -
     return res.scalar() is not None
 
 
-async def _tokens(session: AsyncSession, user_id: int, *, weekly: bool) -> list[str]:
-    q = select(DeviceToken.token).where(DeviceToken.user_id == user_id)
+async def _tokens(session: AsyncSession, user_id: int, *, weekly: bool) -> list[tuple[str, str]]:
+    """(token, locale) pairs, so each device gets the notification in its own language."""
+    q = select(DeviceToken.token, DeviceToken.locale).where(DeviceToken.user_id == user_id)
     if weekly:
         q = q.where(DeviceToken.weekly_updates.is_(True))
-    return list(await session.scalars(q))
+    return [(t, loc or "en") for t, loc in (await session.execute(q)).all()]
 
 
 async def weekly_stage_notifications(session: AsyncSession, sender: PushSender) -> int:
     published = {
-        w.week_number: w.title
+        w.week_number: w
         for w in await session.scalars(select(DevelopmentWeek).where(DevelopmentWeek.is_published.is_(True)))
     }
     sent = 0
@@ -59,11 +62,12 @@ async def weekly_stage_notifications(session: AsyncSession, sender: PushSender) 
         key = f"week:{baby.id}:{age.active_week}"
         if not await _claim(session, baby.user_id, key, {"week": age.active_week}):
             continue
-        for token in await _tokens(session, baby.user_id, weekly=True):
+        wk = published[age.active_week]
+        for token, loc in await _tokens(session, baby.user_id, weekly=True):
             await sender.send(PushMessage(
                 token=token,
-                title=f"{baby.name} is starting Week {age.active_week}",
-                body=f"{published[age.active_week]}: a few gentle new activities are ready.",
+                title=msg(loc, "push_week_title", name=baby.name, n=age.active_week),
+                body=msg(loc, "push_week_body", title=localized(wk.translations, loc, "title", wk.title)),
                 data={"type": "week_start", "baby_id": str(baby.id), "week": str(age.active_week)},
             ))
             sent += 1
@@ -86,11 +90,11 @@ async def trial_reminders(session: AsyncSession, sender: PushSender) -> int:
         key = f"trial-ending:{st.expires_at.date().isoformat()}"  # type: ignore[union-attr]
         if not await _claim(session, st.user_id, key, {"expires_at": st.expires_at.isoformat()}):  # type: ignore[union-attr]
             continue
-        for token in await _tokens(session, st.user_id, weekly=False):
+        for token, loc in await _tokens(session, st.user_id, weekly=False):
             await sender.send(PushMessage(
                 token=token,
-                title="Your free trial ends soon",
-                body="No pressure. You can keep the full plan or continue with the free activities.",
+                title=msg(loc, "push_trial_title"),
+                body=msg(loc, "push_trial_body"),
                 data={"type": "trial_ending"},
             ))
             sent += 1

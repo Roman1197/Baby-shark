@@ -20,6 +20,14 @@ class TokenStore(private val store: DataStore<Preferences>) {
     private val refresh = stringPreferencesKey("refresh_token")
     private val babyId = longPreferencesKey("baby_id")
     private val theme = stringPreferencesKey("theme")
+    private val language = stringPreferencesKey("language")
+
+    /** Chosen app language code, or null to follow the phone's language. Kept across sign-out. */
+    val languageCode: Flow<String?> = store.data.map { it[language] }
+
+    suspend fun saveLanguage(code: String?) {
+        store.edit { if (code == null) it.remove(language) else it[language] = code }
+    }
 
     /** Selected app theme name (see ui/theme/AppTheme). Kept across sign-out. */
     val themeName: Flow<String?> = store.data.map { it[theme] }

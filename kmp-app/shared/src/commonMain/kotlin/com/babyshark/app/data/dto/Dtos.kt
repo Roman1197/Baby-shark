@@ -12,14 +12,7 @@ enum class Domain {
     @SerialName("sensory") SENSORY,
     @SerialName("language") LANGUAGE,
     @SerialName("social") SOCIAL;
-
-    val label: String
-        get() = when (this) {
-            MOTOR -> "Motor"
-            SENSORY -> "Sensory & Vision"
-            LANGUAGE -> "Language & Hearing"
-            SOCIAL -> "Social-Emotional"
-        }
+    // Display names: Strings.domain(d)
 }
 
 @Serializable
@@ -27,13 +20,7 @@ enum class MilestoneStatus(val wire: String) {
     @SerialName("not_yet") NOT_YET("not_yet"),
     @SerialName("in_progress") IN_PROGRESS("in_progress"),
     @SerialName("achieved") ACHIEVED("achieved");
-
-    val label: String
-        get() = when (this) {
-            NOT_YET -> "Not yet"
-            IN_PROGRESS -> "In progress"
-            ACHIEVED -> "Achieved"
-        }
+    // Display names: Strings.milestoneStatus(s)
 }
 
 @Serializable

@@ -4,7 +4,7 @@ from typing import Annotated
 
 from fastapi import APIRouter, Path, Query
 
-from app.deps import OwnedBaby, SessionDep
+from app.deps import Locale, OwnedBaby, SessionDep
 from app.schemas.common import WeekNumber
 from app.schemas.parent import (
     CompletionOut,
@@ -23,27 +23,27 @@ WeekQuery = Annotated[int | None, Query(ge=0, le=52, description="Defaults to th
 
 
 @router.get("/today", response_model=TodayResponse)
-async def today(baby: OwnedBaby, session: SessionDep) -> TodayResponse:
-    return await svc.today(session, baby)
+async def today(baby: OwnedBaby, session: SessionDep, locale: Locale) -> TodayResponse:
+    return await svc.today(session, baby, locale)
 
 
 @router.get("/roadmap", response_model=RoadmapResponse)
-async def roadmap(baby: OwnedBaby, session: SessionDep) -> RoadmapResponse:
-    return await svc.roadmap(session, baby)
+async def roadmap(baby: OwnedBaby, session: SessionDep, locale: Locale) -> RoadmapResponse:
+    return await svc.roadmap(session, baby, locale)
 
 
 @router.get("/weeks/{week_number}", response_model=WeekDetailResponse)
 async def week_detail(
-    baby: OwnedBaby, session: SessionDep, week_number: Annotated[WeekNumber, Path()]
+    baby: OwnedBaby, session: SessionDep, locale: Locale, week_number: Annotated[WeekNumber, Path()]
 ) -> WeekDetailResponse:
-    return await svc.week_detail(session, baby, week_number)
+    return await svc.week_detail(session, baby, week_number, locale)
 
 
 @router.post("/exercises/{exercise_id}/complete", response_model=CompletionOut)
 async def complete_exercise(
-    exercise_id: int, baby: OwnedBaby, session: SessionDep, week_number: WeekQuery = None
+    exercise_id: int, baby: OwnedBaby, session: SessionDep, locale: Locale, week_number: WeekQuery = None
 ) -> CompletionOut:
-    return await svc.set_exercise_completion(session, baby, exercise_id, week_number, done=True)
+    return await svc.set_exercise_completion(session, baby, exercise_id, week_number, done=True, locale=locale)
 
 
 @router.delete("/exercises/{exercise_id}/complete", response_model=CompletionOut)
