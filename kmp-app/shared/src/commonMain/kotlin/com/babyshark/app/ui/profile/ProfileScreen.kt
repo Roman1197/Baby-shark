@@ -102,15 +102,18 @@ class ProfileViewModel(private val repo: AppRepository, private val billing: Bil
         } finally { _saving.value = false }
     }
 
+    private val premium = com.babyshark.app.billing.PremiumSync(billing, repo::subscription, repo::syncSubscription)
+
     fun restore() = viewModelScope.launch {
+        premium.prepare()
         when (val r = billing.restore()) {
-            PurchaseResult.Success -> { _messages.send(I18n.strings.purchasesRestored); refresh() }
+            PurchaseResult.Success -> { premium.confirm(); _messages.send(I18n.strings.purchasesRestored); refresh() }
             PurchaseResult.Cancelled -> Unit
             is PurchaseResult.Failed -> _messages.send(r.message)
         }
     }
 
-    fun signOut(done: () -> Unit) = viewModelScope.launch { repo.signOut(); done() }
+    fun signOut(done: () -> Unit) = viewModelScope.launch { premium.signedOut(); repo.signOut(); done() }
 }
 
 @Composable

@@ -53,7 +53,7 @@ val StringsEn = Strings(
     tlAfterBody = "Your plan begins, unless you cancel first.", bestValue = "Best value", questions = "Questions",
     guidanceDisclaimer = "Guidance supports play and development and does not replace a pediatrician.",
     starting = "Starting…", startTrial = "Start {n}-day free trial", continueFree = "Continue with free activities",
-    restore = "Restore", planAnnual = "Annual", planMonthly = "Monthly", noPreviousPurchases = "No previous purchases found on this account.",
+    restore = "Restore", perMonth = "{price} / month", planAnnual = "Annual", planMonthly = "Monthly", noPreviousPurchases = "No previous purchases found on this account.",
     purchasesRestored = "Purchases restored",
     preparingToday = "Preparing today's activities…", weekDayHeader = "Week {w} · Day {d}", todayWith = "Today with {name}",
     thisStage = "This stage", firstYearTitle = "What a first year!",

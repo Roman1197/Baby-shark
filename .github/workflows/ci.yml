@@ -96,6 +96,8 @@ jobs:
           # (Settings → Secrets and variables → Actions → Variables) or pass it when running manually.
           # Default "mock" = on-device demo backend, so the APK works with no server.
           API_BASE_URL: ${{ inputs.api_base_url || vars.API_BASE_URL || 'mock' }}
+          # Public RevenueCat Google Play SDK key (goog_…), repo secret. Empty = no real store purchases.
+          REVENUECAT_ANDROID_API_KEY: ${{ secrets.REVENUECAT_ANDROID_API_KEY }}
         run: |
           echo "Building with API_BASE_URL=$API_BASE_URL"
           gradle :shared:testDebugUnitTest :androidApp:assembleDebug \

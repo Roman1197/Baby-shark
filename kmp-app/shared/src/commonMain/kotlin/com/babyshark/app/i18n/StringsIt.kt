@@ -53,7 +53,7 @@ val StringsIt = Strings(
     tlAfterBody = "Il tuo piano inizia, a meno che tu non disdica prima.", bestValue = "Più conveniente", questions = "Domande",
     guidanceDisclaimer = "Le indicazioni sostengono il gioco e lo sviluppo e non sostituiscono il pediatra.",
     starting = "Avvio…", startTrial = "Inizia la prova gratuita di {n} giorni", continueFree = "Continua con le attività gratuite",
-    restore = "Ripristina", planAnnual = "Annuale", planMonthly = "Mensile", noPreviousPurchases = "Nessun acquisto precedente trovato per questo account.",
+    restore = "Ripristina", perMonth = "{price} al mese", planAnnual = "Annuale", planMonthly = "Mensile", noPreviousPurchases = "Nessun acquisto precedente trovato per questo account.",
     purchasesRestored = "Acquisti ripristinati",
     preparingToday = "Stiamo preparando le attività di oggi…", weekDayHeader = "Settimana {w} · Giorno {d}", todayWith = "Oggi con {name}",
     thisStage = "Questa fase", firstYearTitle = "Che primo anno!",

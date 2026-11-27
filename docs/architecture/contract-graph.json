@@ -31,6 +31,12 @@
       "file": "kmp-app/androidApp/src/main/kotlin/com/babyshark/android/push/BabySharkMessagingService.kt"
     },
     {
+      "id": "component:BillingService",
+      "kind": "component",
+      "label": "BillingService",
+      "file": "kmp-app/shared/src/commonMain/kotlin/com/babyshark/app/billing/Billing.kt"
+    },
+    {
       "id": "component:FirebasePushSender",
       "kind": "component",
       "label": "FirebasePushSender",
@@ -59,6 +65,12 @@
       "kind": "component",
       "label": "NotificationSettingsSection",
       "file": "kmp-app/shared/src/commonMain/kotlin/com/babyshark/app/ui/profile/NotificationSettings.kt"
+    },
+    {
+      "id": "component:PremiumSync",
+      "kind": "component",
+      "label": "PremiumSync",
+      "file": "kmp-app/shared/src/commonMain/kotlin/com/babyshark/app/billing/Billing.kt"
     },
     {
       "id": "component:PushAppDelegate",
@@ -95,6 +107,30 @@
       "kind": "component",
       "label": "PushTokens",
       "file": "kmp-app/shared/src/commonMain/kotlin/com/babyshark/app/push/PushTokens.kt"
+    },
+    {
+      "id": "component:RevenueCatBillingService",
+      "kind": "component",
+      "label": "RevenueCatBillingService",
+      "file": "kmp-app/androidApp/src/main/kotlin/com/babyshark/android/billing/RevenueCatBillingService.kt"
+    },
+    {
+      "id": "component:RevenueCatClient",
+      "kind": "component",
+      "label": "RevenueCatClient",
+      "file": "backend/app/services/revenuecat_client.py"
+    },
+    {
+      "id": "component:RevenueCatStoreBridge",
+      "kind": "component",
+      "label": "RevenueCatStoreBridge",
+      "file": "kmp-app/iosApp/iosApp/RevenueCatStoreBridge.swift"
+    },
+    {
+      "id": "component:StoreBridge",
+      "kind": "component",
+      "label": "StoreBridge",
+      "file": "kmp-app/shared/src/commonMain/kotlin/com/babyshark/app/billing/StoreBridge.kt"
     },
     {
       "id": "endpoint:DELETE /admin/exercises/{exercise_id}",
@@ -268,6 +304,12 @@
       "id": "endpoint:POST /me/babies",
       "kind": "endpoint",
       "label": "POST /me/babies",
+      "file": "backend/app/routers/me.py"
+    },
+    {
+      "id": "endpoint:POST /me/subscription/sync",
+      "kind": "endpoint",
+      "label": "POST /me/subscription/sync",
       "file": "backend/app/routers/me.py"
     },
     {
@@ -647,6 +689,12 @@
       "kind": "domain_rule",
       "label": "Week status past/current/upcoming, step done rules, domain breakdown",
       "file": "backend/app/domain/progress.py"
+    },
+    {
+      "id": "rule:subscription-sync",
+      "kind": "domain_rule",
+      "label": "RevenueCat customer record -> trial/active/cancelled/expired, entitlement 'premium', grace period keeps access",
+      "file": "backend/app/domain/subscription.py"
     },
     {
       "id": "schema:AdminMetrics",
@@ -1456,6 +1504,11 @@
     },
     {
       "source": "feature:subscription",
+      "target": "endpoint:POST /me/subscription/sync",
+      "relation": "exposes"
+    },
+    {
+      "source": "feature:subscription",
       "target": "schema:SubscriptionOut",
       "relation": "uses_schema"
     },
@@ -1481,7 +1534,42 @@
     },
     {
       "source": "feature:subscription",
+      "target": "component:RevenueCatClient",
+      "relation": "implemented_by"
+    },
+    {
+      "source": "feature:subscription",
+      "target": "component:BillingService",
+      "relation": "implemented_by"
+    },
+    {
+      "source": "feature:subscription",
+      "target": "component:PremiumSync",
+      "relation": "implemented_by"
+    },
+    {
+      "source": "feature:subscription",
+      "target": "component:StoreBridge",
+      "relation": "implemented_by"
+    },
+    {
+      "source": "feature:subscription",
+      "target": "component:RevenueCatBillingService",
+      "relation": "implemented_by"
+    },
+    {
+      "source": "feature:subscription",
+      "target": "component:RevenueCatStoreBridge",
+      "relation": "implemented_by"
+    },
+    {
+      "source": "feature:subscription",
       "target": "rule:access",
+      "relation": "applies_rule"
+    },
+    {
+      "source": "feature:subscription",
+      "target": "rule:subscription-sync",
       "relation": "applies_rule"
     },
     {
@@ -2567,6 +2655,11 @@
     {
       "source": "client:kmp-app",
       "target": "endpoint:GET /me/subscription",
+      "relation": "calls"
+    },
+    {
+      "source": "client:kmp-app",
+      "target": "endpoint:POST /me/subscription/sync",
       "relation": "calls"
     },
     {

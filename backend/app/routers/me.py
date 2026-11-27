@@ -30,6 +30,12 @@ async def my_subscription(user: CurrentUser, session: SessionDep) -> Subscriptio
     return await subscription_service.subscription_out(session, user.id)
 
 
+@router.post("/subscription/sync", response_model=SubscriptionOut)
+async def sync_subscription(user: CurrentUser, session: SessionDep) -> SubscriptionOut:
+    """Call after a store purchase or restore: asks RevenueCat directly instead of waiting for the webhook."""
+    return await subscription_service.sync_from_store(session, user.id)
+
+
 @router.put("/devices", status_code=status.HTTP_204_NO_CONTENT)
 async def register_device(body: DeviceRegister, user: CurrentUser, session: SessionDep) -> None:
     dev = await session.scalar(select(DeviceToken).where(DeviceToken.token == body.token))

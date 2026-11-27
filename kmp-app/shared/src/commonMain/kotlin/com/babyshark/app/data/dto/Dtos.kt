@@ -104,6 +104,8 @@ data class Subscription(
     @SerialName("product_id") val productId: String? = null,
     @SerialName("expires_at") val expiresAt: String? = null,
     @SerialName("has_premium") val hasPremium: Boolean,
+    // RevenueCat appUserID for this account (BillingService.identify)
+    @SerialName("app_user_id") val appUserId: String? = null,
 )
 
 @Serializable

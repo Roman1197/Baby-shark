@@ -36,7 +36,10 @@ data class PaywallState(
     val done: Boolean = false,
 )
 
-class PaywallViewModel(private val billing: BillingService) : ViewModel() {
+class PaywallViewModel(
+    private val billing: BillingService,
+    private val premium: com.babyshark.app.billing.PremiumSync? = null,
+) : ViewModel() {
     private val _state = MutableStateFlow(PaywallState())
     val state = _state.asStateFlow()
 
@@ -61,11 +64,19 @@ class PaywallViewModel(private val billing: BillingService) : ViewModel() {
 
     fun restore() = perform { billing.restore() }
 
+    /** Link the store to this account first; after a yes, wait briefly for the server to confirm. */
+    private suspend fun withServer(action: suspend () -> PurchaseResult): PurchaseResult {
+        premium?.prepare()
+        val r = action()
+        if (r == PurchaseResult.Success) premium?.confirm()
+        return r
+    }
+
     private fun perform(action: suspend () -> PurchaseResult) = viewModelScope.launch {
         if (_state.value.purchasing) return@launch
         _state.update { it.copy(purchasing = true, message = null) }
         val r = try {
-            action()
+            withServer(action)
         } catch (e: Exception) {
             if (e is kotlinx.coroutines.CancellationException) throw e
             PurchaseResult.Failed(I18n.strings.storeError)

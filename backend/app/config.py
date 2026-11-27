@@ -38,6 +38,11 @@ class Settings(BaseSettings):
         None, validation_alias=AliasChoices("FIREBASE_CREDENTIALS_PATH", "BS_FIREBASE_CREDENTIALS_PATH")
     )
 
+    # RevenueCat REST API secret key (server only; never ship it in the app) and the entitlement that
+    # unlocks the full plan. Without the key, POST /me/subscription/sync just returns the stored state.
+    revenuecat_secret_key: str | None = None
+    revenuecat_entitlement: str = "premium"
+
     # Seed admin (dev only)
     seed_admin_email: str = "admin@example.com"
     seed_admin_password: str = "admin12345"

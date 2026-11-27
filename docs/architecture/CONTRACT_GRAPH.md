@@ -16,6 +16,7 @@ Before changing a node, find it here (or with `graphify query`) and update every
 | `rule:notifications` | `backend/app/domain/notifications.py` | Push events, dedup keys, preferences then quiet hours (parent's time zone), FCM data contract with week_number 0..52 |
 | `rule:plan` | `backend/app/domain/plan.py` | Pick 2-3 daily exercises within time budget, rotate by day, domain variety |
 | `rule:progress` | `backend/app/domain/progress.py` | Week status past/current/upcoming, step done rules, domain breakdown |
+| `rule:subscription-sync` | `backend/app/domain/subscription.py` | RevenueCat customer record -> trial/active/cancelled/expired, entitlement 'premium', grace period keeps access |
 
 ## Features
 
@@ -358,12 +359,13 @@ flowchart LR
 
 ### subscription
 
-- **endpoint**: `GET /me/subscription`, `POST /webhooks/revenuecat`
+- **endpoint**: `GET /me/subscription`, `POST /webhooks/revenuecat`, `POST /me/subscription/sync`
 - **schema**: `SubscriptionOut`
 - **table**: `subscription_states`
-- **domain_rule**: `Premium gating: trial/active and not expired, or free preview`
+- **domain_rule**: `Premium gating: trial/active and not expired, or free preview`, `RevenueCat customer record -> trial/active/cancelled/expired, entitlement 'premium', grace period keeps access`
 - **kt_dto**: `Subscription`
 - **screen**: `PaywallScreen`, `ProfileScreen`
+- **component**: `RevenueCatClient`, `BillingService`, `PremiumSync`, `StoreBridge`, `RevenueCatBillingService`, `RevenueCatStoreBridge`
 
 ```mermaid
 flowchart LR
@@ -372,6 +374,8 @@ flowchart LR
   endpoint_GET__me_subscription --> feature_subscription
   endpoint_POST__webhooks_revenuecat["POST /webhooks/revenuecat"]
   endpoint_POST__webhooks_revenuecat --> feature_subscription
+  endpoint_POST__me_subscription_sync["POST /me/subscription/sync"]
+  endpoint_POST__me_subscription_sync --> feature_subscription
   table_subscription_states[("subscription_states")]
   feature_subscription --> table_subscription_states
   screen_PaywallScreen[/"PaywallScreen"/]
@@ -380,6 +384,8 @@ flowchart LR
   feature_subscription --> screen_ProfileScreen
   rule_access{"Premium gating: trial/active and not expired, or free preview"}
   feature_subscription --> rule_access
+  rule_subscription_sync{"RevenueCat customer record -> trial/active/cancelled/expired, entitlement 'premium', grace period keeps access"}
+  feature_subscription --> rule_subscription_sync
 ```
 
 ### today
@@ -423,11 +429,11 @@ flowchart LR
 | Kind | Count |
 |---|---|
 | client | 2 |
-| component | 13 |
+| component | 19 |
 | deep_link_route | 2 |
-| domain_rule | 6 |
+| domain_rule | 7 |
 | domain_rule_mirror | 1 |
-| endpoint | 40 |
+| endpoint | 41 |
 | event | 4 |
 | feature | 12 |
 | kt_dto | 27 |
@@ -435,4 +441,4 @@ flowchart LR
 | screen | 18 |
 | table | 16 |
 | ts_type | 18 |
-| links | 272 |
+| links | 281 |

@@ -42,7 +42,7 @@ data class Strings(
     val paywallTitle: String, val pwBullet1: String, val pwBullet2: String, val pwBullet3: String, val pwBullet4: String,
     val tlToday: String, val tlTodayBody: String, val tlBefore: String, val tlBeforeBody: String, val tlAfter: String,
     val tlAfterBody: String, val bestValue: String, val questions: String, val guidanceDisclaimer: String,
-    val starting: String, val startTrial: String, val continueFree: String, val restore: String, val planAnnual: String,
+    val starting: String, val startTrial: String, val continueFree: String, val restore: String, val perMonth: String, val planAnnual: String,
     val planMonthly: String, val noPreviousPurchases: String, val purchasesRestored: String,
     // today & exercise
     val preparingToday: String, val weekDayHeader: String, val todayWith: String, val thisStage: String,

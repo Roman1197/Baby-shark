@@ -20,6 +20,11 @@ android {
         // Default 10.0.2.2 = host machine from the Android emulator.
         val apiBaseUrl = providers.gradleProperty("apiBaseUrl").orNull?.takeIf { it.isNotBlank() } ?: "http://10.0.2.2:8000"
         buildConfigField("String", "API_BASE_URL", "\"$apiBaseUrl\"")
+        // RevenueCat public Google Play SDK key (starts with "goog_"). -PrevenuecatAndroidKey=… or env
+        // REVENUECAT_ANDROID_API_KEY. Empty = no real store: demo builds use the on-device mock instead.
+        val rcKey = providers.gradleProperty("revenuecatAndroidKey").orNull
+            ?: providers.environmentVariable("REVENUECAT_ANDROID_API_KEY").orNull ?: ""
+        buildConfigField("String", "REVENUECAT_ANDROID_KEY", "\"$rcKey\"")
         versionCode = providers.gradleProperty("versionCode").orNull?.toIntOrNull() ?: 1
     }
     // One fixed debug key for every build (local and CI), so a newer APK installs over an older one.
@@ -48,4 +53,5 @@ dependencies {
     implementation(libs.androidx.activity.compose)
     implementation(platform(libs.firebase.bom))
     implementation(libs.firebase.messaging)
+    implementation(libs.revenuecat.purchases)
 }

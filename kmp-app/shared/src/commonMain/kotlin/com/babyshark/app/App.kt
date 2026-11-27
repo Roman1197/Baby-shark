@@ -111,7 +111,12 @@ fun App(graph: AppGraph, onSignedInWithBaby: () -> Unit = {}) {
         val t = pushToken
         if (t != null && babyId != null) repo.syncPushToken(t)
     }
-    LaunchedEffect(babyId != null) { if (babyId != null) onSignedInWithBaby() }
+    LaunchedEffect(babyId != null) {
+        if (babyId != null) {
+            onSignedInWithBaby()
+            graph.premium.prepare() // store purchases belong to this account
+        }
+    }
     val pendingPushRoute by PushNavigationCoordinator.route.collectAsState()
 
     CompositionLocalProvider(
@@ -128,7 +133,7 @@ fun App(graph: AppGraph, onSignedInWithBaby: () -> Unit = {}) {
                     babyId = null // re-read below
                     resetTo(Route.Paywall(name, week))
                 }
-                is Route.Paywall -> PaywallScreen(viewModel(key = "paywall") { PaywallViewModel(graph.billing) }, route.babyName, route.week) {
+                is Route.Paywall -> PaywallScreen(viewModel(key = "paywall") { PaywallViewModel(graph.billing, graph.premium) }, route.babyName, route.week) {
                     if (stack.size > 1) pop() else resetTo(Route.Main)
                 }
                 else -> {

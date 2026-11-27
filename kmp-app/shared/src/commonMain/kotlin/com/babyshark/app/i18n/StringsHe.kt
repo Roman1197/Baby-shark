@@ -54,7 +54,7 @@ val StringsHe = Strings(
     tlAfterBody = "התוכנית מתחילה, אלא אם תבטלו קודם.", bestValue = "הכי משתלם", questions = "שאלות",
     guidanceDisclaimer = "ההדרכה תומכת במשחק ובהתפתחות ואינה מחליפה רופא/ת ילדים.",
     starting = "מתחילים…", startTrial = "התחילו ניסיון חינם ל־{n} ימים", continueFree = "המשך עם פעילויות חינמיות",
-    restore = "שחזור", planAnnual = "שנתי", planMonthly = "חודשי", noPreviousPurchases = "לא נמצאו רכישות קודמות בחשבון הזה.",
+    restore = "שחזור", perMonth = "{price} לחודש", planAnnual = "שנתי", planMonthly = "חודשי", noPreviousPurchases = "לא נמצאו רכישות קודמות בחשבון הזה.",
     purchasesRestored = "הרכישות שוחזרו",
     preparingToday = "מכינים את הפעילויות של היום…", weekDayHeader = "שבוע {w} · יום {d}", todayWith = "היום עם {name}",
     thisStage = "השלב הזה", firstYearTitle = "איזו שנה ראשונה!",

@@ -68,6 +68,8 @@ class SubscriptionOut(ApiModel):
     product_id: str | None
     expires_at: datetime | None
     has_premium: bool
+    # Pass this to the store SDK (RevenueCat appUserID) so purchases and webhooks reach this account.
+    app_user_id: str | None = None
 
 
 class DeviceRegister(BaseModel):

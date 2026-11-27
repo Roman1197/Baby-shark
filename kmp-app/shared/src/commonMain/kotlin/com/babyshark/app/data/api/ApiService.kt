@@ -15,6 +15,8 @@ interface ApiService {
     suspend fun createBaby(body: BabyCreate): Baby
     suspend fun updateBaby(id: Long, body: BabyUpdate): Baby
     suspend fun subscription(): Subscription
+    /** Asks the server to confirm a just-made store purchase with RevenueCat. */
+    suspend fun syncSubscription(): Subscription
     suspend fun registerDevice(body: DeviceRegister)
 
     suspend fun registerPushDevice(body: PushDeviceRegister): PushDeviceOut

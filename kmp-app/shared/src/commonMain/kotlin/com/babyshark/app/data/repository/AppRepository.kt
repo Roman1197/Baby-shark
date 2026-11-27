@@ -71,6 +71,7 @@ class AppRepository(
 
     suspend fun updateBaby(id: Long, body: BabyUpdate): Baby = api.updateBaby(id, body)
     suspend fun subscription(): Subscription = api.subscription()
+    suspend fun syncSubscription(): Subscription = api.syncSubscription()
 
     /** After login: choose the stored baby, or the first one on the account. */
     suspend fun ensureActiveBaby(): Long? {

@@ -40,4 +40,5 @@ class AppGraph(deps: PlatformDeps) {
     private val api: ApiService = mock ?: BabySharkApi(deps.apiBaseUrl, deps.httpClient(), tokens)
     val repository = AppRepository(api, db, tokens)
     val billing: BillingService = mock?.let { MockBillingService(it) } ?: deps.billing()
+    val premium = com.babyshark.app.billing.PremiumSync(billing, repository::subscription, repository::syncSubscription)
 }

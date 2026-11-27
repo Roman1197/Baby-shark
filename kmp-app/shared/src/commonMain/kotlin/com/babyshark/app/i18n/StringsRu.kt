@@ -54,7 +54,7 @@ val StringsRu = Strings(
     tlAfterBody = "Начинается подписка, если вы не отмените её раньше.", bestValue = "Выгоднее всего", questions = "Вопросы",
     guidanceDisclaimer = "Рекомендации поддерживают игру и развитие и не заменяют педиатра.",
     starting = "Запускаем…", startTrial = "Начать бесплатный период на {n} дней", continueFree = "Продолжить с бесплатными занятиями",
-    restore = "Восстановить", planAnnual = "Годовой", planMonthly = "Месячный", noPreviousPurchases = "В этом аккаунте не найдено прошлых покупок.",
+    restore = "Восстановить", perMonth = "{price} в месяц", planAnnual = "Годовой", planMonthly = "Месячный", noPreviousPurchases = "В этом аккаунте не найдено прошлых покупок.",
     purchasesRestored = "Покупки восстановлены",
     preparingToday = "Готовим занятия на сегодня…", weekDayHeader = "Неделя {w} · День {d}", todayWith = "Сегодня с малышом: {name}",
     thisStage = "Этот этап", firstYearTitle = "Вот это первый год!",

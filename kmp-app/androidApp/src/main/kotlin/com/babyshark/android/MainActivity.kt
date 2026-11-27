@@ -14,13 +14,26 @@ import com.babyshark.android.push.PushChannels
 import com.babyshark.app.AndroidDeps
 import com.babyshark.app.App
 import com.babyshark.app.AppGraph
+import com.babyshark.app.PlatformDeps
+import com.babyshark.app.billing.BillingService
+import com.babyshark.android.billing.CurrentActivity
+import com.babyshark.android.billing.RevenueCatBillingService
 import com.babyshark.app.push.PushNavigationCoordinator
 import com.babyshark.app.push.PushTokens
 import com.google.firebase.FirebaseApp
 import com.google.firebase.messaging.FirebaseMessaging
 
 class BabySharkApplication : Application() {
-    val graph: AppGraph by lazy { AppGraph(AndroidDeps(this, BuildConfig.API_BASE_URL)) }
+    val graph: AppGraph by lazy {
+        val base = AndroidDeps(this, BuildConfig.API_BASE_URL)
+        AppGraph(object : PlatformDeps by base {
+            // Real Google Play billing when a RevenueCat key was built in; otherwise the default
+            // (the demo build uses its on-device mock store regardless).
+            override fun billing(): BillingService =
+                if (BuildConfig.REVENUECAT_ANDROID_KEY.isNotBlank()) RevenueCatBillingService(this@BabySharkApplication, BuildConfig.REVENUECAT_ANDROID_KEY)
+                else base.billing()
+        })
+    }
 
     override fun onCreate() {
         super.onCreate()
@@ -42,6 +55,16 @@ class MainActivity : ComponentActivity() {
         if (savedInstanceState == null) forwardNotification(intent)
         val graph = (application as BabySharkApplication).graph
         setContent { App(graph, onSignedInWithBaby = ::requestNotificationPermission) }
+    }
+
+    override fun onResume() {
+        super.onResume()
+        CurrentActivity.set(this) // Google Play's purchase sheet needs the visible activity
+    }
+
+    override fun onDestroy() {
+        if (CurrentActivity.get() === this) CurrentActivity.set(null)
+        super.onDestroy()
     }
 
     // Warm start (singleTop): the app was already open.

@@ -21,3 +21,10 @@ The shared Compose UI is exported as the static `Shared` framework from `:shared
    - Without `GoogleService-Info.plist` the app runs with push turned off.
 
 Or skip steps 1 to 3 by generating the project with the [Kotlin Multiplatform wizard](https://kmp.jetbrains.com) and copying `iosApp/` from it.
+
+6. Subscriptions (App Store via RevenueCat):
+   - Add the Swift package `https://github.com/RevenueCat/purchases-ios-spm` with the **RevenueCat** product, and add `iosApp/RevenueCatStoreBridge.swift` to the target.
+   - Add the **In-App Purchase** capability.
+   - In Info.plist, add `RevenueCatAPIKey` (String) with the public App Store SDK key from RevenueCat (starts with `appl_`). Without it the app runs without the App Store.
+   - Products, entitlement and offering setup: [`docs/MONETIZATION.md`](../../docs/MONETIZATION.md).
+

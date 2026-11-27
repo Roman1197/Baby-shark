@@ -25,6 +25,10 @@
     "rule:notifications": {
       "file": "backend/app/domain/notifications.py",
       "summary": "Push events, dedup keys, preferences then quiet hours (parent's time zone), FCM data contract with week_number 0..52"
+    },
+    "rule:subscription-sync": {
+      "file": "backend/app/domain/subscription.py",
+      "summary": "RevenueCat customer record -> trial/active/cancelled/expired, entitlement 'premium', grace period keeps access"
     }
   },
   "features": [
@@ -95,7 +99,8 @@
       "id": "subscription",
       "endpoints": [
         "GET /me/subscription",
-        "POST /webhooks/revenuecat"
+        "POST /webhooks/revenuecat",
+        "POST /me/subscription/sync"
       ],
       "schemas": [
         "SubscriptionOut"
@@ -104,7 +109,8 @@
         "subscription_states"
       ],
       "rules": [
-        "rule:access"
+        "rule:access",
+        "rule:subscription-sync"
       ],
       "kt_dtos": [
         "Subscription"
@@ -112,6 +118,32 @@
       "screens": [
         "PaywallScreen",
         "ProfileScreen"
+      ],
+      "components": [
+        {
+          "id": "RevenueCatClient",
+          "file": "backend/app/services/revenuecat_client.py"
+        },
+        {
+          "id": "BillingService",
+          "file": "kmp-app/shared/src/commonMain/kotlin/com/babyshark/app/billing/Billing.kt"
+        },
+        {
+          "id": "PremiumSync",
+          "file": "kmp-app/shared/src/commonMain/kotlin/com/babyshark/app/billing/Billing.kt"
+        },
+        {
+          "id": "StoreBridge",
+          "file": "kmp-app/shared/src/commonMain/kotlin/com/babyshark/app/billing/StoreBridge.kt"
+        },
+        {
+          "id": "RevenueCatBillingService",
+          "file": "kmp-app/androidApp/src/main/kotlin/com/babyshark/android/billing/RevenueCatBillingService.kt"
+        },
+        {
+          "id": "RevenueCatStoreBridge",
+          "file": "kmp-app/iosApp/iosApp/RevenueCatStoreBridge.swift"
+        }
       ]
     },
     {

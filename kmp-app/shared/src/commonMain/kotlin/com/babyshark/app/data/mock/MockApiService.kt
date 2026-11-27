@@ -162,8 +162,11 @@ class MockApiService(private val store: MockStore, private val latencyMs: Long =
             status = if (p) "trial" else if (s.everPurchased) "expired" else "none",
             expiresAt = s.premiumUntilMs?.let { Instant.fromEpochMilliseconds(it).toString() },
             hasPremium = p,
+            appUserId = "demo",
         )
     }
+
+    override suspend fun syncSubscription(): Subscription = subscription()
 
     override suspend fun registerDevice(body: DeviceRegister) = tx { s -> s to Unit }
 

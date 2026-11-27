@@ -53,7 +53,7 @@ val StringsFr = Strings(
     tlAfterBody = "Votre abonnement commence, sauf si vous résiliez avant.", bestValue = "Meilleure offre", questions = "Questions",
     guidanceDisclaimer = "Ces conseils accompagnent le jeu et le développement et ne remplacent pas un pédiatre.",
     starting = "Démarrage…", startTrial = "Commencer l'essai gratuit de {n} jours", continueFree = "Continuer avec les activités gratuites",
-    restore = "Restaurer", planAnnual = "Annuel", planMonthly = "Mensuel", noPreviousPurchases = "Aucun achat précédent trouvé sur ce compte.",
+    restore = "Restaurer", perMonth = "{price} par mois", planAnnual = "Annuel", planMonthly = "Mensuel", noPreviousPurchases = "Aucun achat précédent trouvé sur ce compte.",
     purchasesRestored = "Achats restaurés",
     preparingToday = "Préparation des activités du jour…", weekDayHeader = "Semaine {w} · Jour {d}", todayWith = "Aujourd'hui avec {name}",
     thisStage = "Cette étape", firstYearTitle = "Quelle première année !",

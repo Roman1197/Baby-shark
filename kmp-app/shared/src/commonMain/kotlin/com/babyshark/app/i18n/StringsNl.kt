@@ -53,7 +53,7 @@ val StringsNl = Strings(
     tlAfterBody = "Je abonnement begint, tenzij je eerder opzegt.", bestValue = "Voordeligst", questions = "Vragen",
     guidanceDisclaimer = "De begeleiding ondersteunt spel en ontwikkeling en vervangt geen kinderarts.",
     starting = "Bezig met starten…", startTrial = "Start {n} dagen gratis proberen", continueFree = "Doorgaan met gratis activiteiten",
-    restore = "Herstellen", planAnnual = "Jaarlijks", planMonthly = "Maandelijks", noPreviousPurchases = "Geen eerdere aankopen gevonden voor dit account.",
+    restore = "Herstellen", perMonth = "{price} per maand", planAnnual = "Jaarlijks", planMonthly = "Maandelijks", noPreviousPurchases = "Geen eerdere aankopen gevonden voor dit account.",
     purchasesRestored = "Aankopen hersteld",
     preparingToday = "De activiteiten van vandaag worden klaargezet…", weekDayHeader = "Week {w} · Dag {d}", todayWith = "Vandaag met {name}",
     thisStage = "Deze fase", firstYearTitle = "Wat een eerste jaar!",

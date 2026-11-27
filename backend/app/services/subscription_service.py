@@ -40,13 +40,34 @@ async def user_has_premium(session: AsyncSession, user_id: int) -> bool:
 async def subscription_out(session: AsyncSession, user_id: int) -> SubscriptionOut:
     st = await get_state(session, user_id)
     if st is None:
-        return SubscriptionOut(status="none", product_id=None, expires_at=None, has_premium=False)
+        return SubscriptionOut(
+            status="none", product_id=None, expires_at=None, has_premium=False, app_user_id=str(user_id)
+        )
     return SubscriptionOut(
         status=st.status,  # type: ignore[arg-type]
         product_id=st.product_id,
         expires_at=st.expires_at,
         has_premium=await user_has_premium(session, user_id),
+        app_user_id=str(user_id),
     )
+
+
+async def sync_from_store(session: AsyncSession, user_id: int) -> SubscriptionOut:
+    """Refresh from RevenueCat right after a purchase or restore. Falls back to the stored state."""
+    from app.config import get_settings
+    from app.domain.subscription import state_from_subscriber
+    from app.services.revenuecat_client import fetch_subscriber
+
+    body = await fetch_subscriber(str(user_id))
+    found = state_from_subscriber(body, get_settings().revenuecat_entitlement) if body else None
+    if found is not None:
+        st = await get_state(session, user_id)
+        if st is None:
+            st = SubscriptionState(user_id=user_id, provider="revenuecat")
+            session.add(st)
+        st.status, st.product_id, st.expires_at = found.status, found.product_id, found.expires_at
+        await session.commit()
+    return await subscription_out(session, user_id)
 
 
 async def apply_revenuecat_event(session: AsyncSession, event: dict) -> None:

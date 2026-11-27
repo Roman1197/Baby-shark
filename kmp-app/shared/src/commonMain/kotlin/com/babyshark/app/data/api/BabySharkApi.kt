@@ -143,6 +143,7 @@ class BabySharkApi(baseUrl: String, engineClient: HttpClient, private val tokens
     override suspend fun createBaby(body: BabyCreate): Baby = call { client.post("me/babies") { setBody(body) } }
     override suspend fun updateBaby(id: Long, body: BabyUpdate): Baby = call { client.patch("me/babies/$id") { setBody(body) } }
     override suspend fun subscription(): Subscription = call { client.get("me/subscription") }
+    override suspend fun syncSubscription(): Subscription = call { client.post("me/subscription/sync") }
     override suspend fun registerDevice(body: DeviceRegister): Unit = call { client.put("me/devices") { setBody(body) } }
 
     // ---- push notifications

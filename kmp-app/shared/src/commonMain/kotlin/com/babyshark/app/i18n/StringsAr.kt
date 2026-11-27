@@ -54,7 +54,7 @@ val StringsAr = Strings(
     tlAfterBody = "تبدأ خطتك، ما لم تلغِ قبل ذلك.", bestValue = "الأفضل قيمة", questions = "أسئلة",
     guidanceDisclaimer = "تدعم الإرشادات اللعب والنمو ولا تُغني عن طبيب الأطفال.",
     starting = "جارٍ البدء…", startTrial = "ابدأ تجربة مجانية لمدة {n} أيام", continueFree = "المتابعة بالأنشطة المجانية",
-    restore = "استعادة", planAnnual = "سنوي", planMonthly = "شهري", noPreviousPurchases = "لم يتم العثور على مشتريات سابقة في هذا الحساب.",
+    restore = "استعادة", perMonth = "{price} شهريًا", planAnnual = "سنوي", planMonthly = "شهري", noPreviousPurchases = "لم يتم العثور على مشتريات سابقة في هذا الحساب.",
     purchasesRestored = "تمت استعادة المشتريات",
     preparingToday = "نجهّز أنشطة اليوم…", weekDayHeader = "الأسبوع {w} · اليوم {d}", todayWith = "اليوم مع {name}",
     thisStage = "هذه المرحلة", firstYearTitle = "يا لها من سنة أولى!",
