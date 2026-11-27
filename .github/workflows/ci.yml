@@ -78,6 +78,18 @@ jobs:
         with: { distribution: temurin, java-version: "17" }
       - uses: gradle/actions/setup-gradle@v4
         with: { gradle-version: "8.10.2" }
+      - name: Firebase config for push (optional)
+        env:
+          # Repo secret with the contents of google-services.json from your Firebase project.
+          # Without it the APK builds with push notifications turned off.
+          GOOGLE_SERVICES_JSON: ${{ secrets.GOOGLE_SERVICES_JSON }}
+        run: |
+          if [ -n "$GOOGLE_SERVICES_JSON" ]; then
+            printf '%s' "$GOOGLE_SERVICES_JSON" > androidApp/google-services.json
+            echo "Push enabled: google-services.json written"
+          else
+            echo "No GOOGLE_SERVICES_JSON secret: building without push"
+          fi
       - name: Build debug APK
         env:
           # Address the phone uses to reach the backend. Set the repo variable API_BASE_URL

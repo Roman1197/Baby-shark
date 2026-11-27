@@ -145,6 +145,15 @@ class BabySharkApi(baseUrl: String, engineClient: HttpClient, private val tokens
     override suspend fun subscription(): Subscription = call { client.get("me/subscription") }
     override suspend fun registerDevice(body: DeviceRegister): Unit = call { client.put("me/devices") { setBody(body) } }
 
+    // ---- push notifications
+    override suspend fun registerPushDevice(body: PushDeviceRegister): PushDeviceOut =
+        call { client.post("notifications/devices/register") { setBody(body) } }
+    override suspend fun unregisterPushDevice(body: PushDeviceUnregister): Unit =
+        call { client.post("notifications/devices/unregister") { setBody(body) } }
+    override suspend fun notificationPreferences(): NotificationPreferences = call { client.get("notifications/preferences") }
+    override suspend fun updateNotificationPreferences(body: NotificationPreferencesUpdate): NotificationPreferences =
+        call { client.patch("notifications/preferences") { setBody(body) } }
+
     // ---- parent flow (raw JSON variants feed the offline cache)
     override suspend fun todayJson(babyId: Long): String = callText { client.get("babies/$babyId/today") }
     override suspend fun roadmapJson(babyId: Long): String = callText { client.get("babies/$babyId/roadmap") }

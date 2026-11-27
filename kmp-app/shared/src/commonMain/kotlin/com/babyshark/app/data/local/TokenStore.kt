@@ -21,6 +21,15 @@ class TokenStore(private val store: DataStore<Preferences>) {
     private val babyId = longPreferencesKey("baby_id")
     private val theme = stringPreferencesKey("theme")
     private val language = stringPreferencesKey("language")
+    private val installId = stringPreferencesKey("install_id")
+
+    /** Random id for this app install (sent as device_id with the push token). Kept across sign-out. */
+    suspend fun installId(): String {
+        store.data.first()[installId]?.let { return it }
+        val id = (1..32).map { "0123456789abcdef"[kotlin.random.Random.nextInt(16)] }.joinToString("")
+        store.edit { it[installId] = id }
+        return id
+    }
 
     /** Chosen app language code, or null to follow the phone's language. Kept across sign-out. */
     val languageCode: Flow<String?> = store.data.map { it[language] }

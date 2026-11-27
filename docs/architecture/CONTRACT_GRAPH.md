@@ -270,7 +270,10 @@ flowchart LR
 - **table**: `device_push_tokens`, `notification_preferences`, `notification_deliveries`
 - **domain_rule**: `Push events, dedup keys, preferences then quiet hours (parent's time zone), FCM data contract with week_number 0..52`, `Chronological/adjusted age, active week clamped 0..52`, `Locale resolution (?lang / Accept-Language), CLDR plural rules, translation fallback to English`
 - **event**: `baby_week_advanced`, `daily_plan_ready`, `trial_ending_soon`, `admin_test`
-- **component**: `PushDeliveryEngine`, `FirebasePushSender`
+- **ts_type**: `AdminTestSendRequest`, `AdminTestSendOut`, `NotificationDelivery`, `DeepLinkRoute`, `DeliveryStatus`
+- **kt_dto**: `PushDeviceRegister`, `PushDeviceUnregister`, `PushDeviceOut`, `NotificationPreferences`, `NotificationPreferencesUpdate`
+- **screen**: `ProfileScreen`
+- **component**: `PushDeliveryEngine`, `FirebasePushSender`, `AppRoute`, `PushDeepLinkParser`, `PushNavigationCoordinator`, `PushTokens`, `NotificationSettingsSection`, `MockApiService.push`, `BabySharkMessagingService`, `PushChannels`, `MainActivity.deepLinks`, `IosPush`, `PushAppDelegate`
 
 ```mermaid
 flowchart LR
@@ -291,6 +294,8 @@ flowchart LR
   feature_push_notifications --> table_notification_preferences
   table_notification_deliveries[("notification_deliveries")]
   feature_push_notifications --> table_notification_deliveries
+  screen_ProfileScreen[/"ProfileScreen"/]
+  feature_push_notifications --> screen_ProfileScreen
   event_baby_week_advanced>"baby_week_advanced"]
   feature_push_notifications --> event_baby_week_advanced
   event_daily_plan_ready>"daily_plan_ready"]
@@ -418,16 +423,16 @@ flowchart LR
 | Kind | Count |
 |---|---|
 | client | 2 |
-| component | 2 |
+| component | 13 |
 | deep_link_route | 2 |
 | domain_rule | 6 |
 | domain_rule_mirror | 1 |
 | endpoint | 40 |
 | event | 4 |
 | feature | 12 |
-| kt_dto | 22 |
+| kt_dto | 27 |
 | schema | 52 |
 | screen | 18 |
 | table | 16 |
-| ts_type | 13 |
-| links | 245 |
+| ts_type | 18 |
+| links | 272 |

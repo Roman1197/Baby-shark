@@ -191,7 +191,68 @@
         {
           "id": "FirebasePushSender",
           "file": "backend/app/services/fcm.py"
+        },
+        {
+          "id": "AppRoute",
+          "file": "kmp-app/shared/src/commonMain/kotlin/com/babyshark/app/push/AppRoute.kt"
+        },
+        {
+          "id": "PushDeepLinkParser",
+          "file": "kmp-app/shared/src/commonMain/kotlin/com/babyshark/app/push/PushDeepLinkParser.kt"
+        },
+        {
+          "id": "PushNavigationCoordinator",
+          "file": "kmp-app/shared/src/commonMain/kotlin/com/babyshark/app/push/PushNavigationCoordinator.kt"
+        },
+        {
+          "id": "PushTokens",
+          "file": "kmp-app/shared/src/commonMain/kotlin/com/babyshark/app/push/PushTokens.kt"
+        },
+        {
+          "id": "NotificationSettingsSection",
+          "file": "kmp-app/shared/src/commonMain/kotlin/com/babyshark/app/ui/profile/NotificationSettings.kt"
+        },
+        {
+          "id": "MockApiService.push",
+          "file": "kmp-app/shared/src/commonMain/kotlin/com/babyshark/app/data/mock/MockApiService.kt"
+        },
+        {
+          "id": "BabySharkMessagingService",
+          "file": "kmp-app/androidApp/src/main/kotlin/com/babyshark/android/push/BabySharkMessagingService.kt"
+        },
+        {
+          "id": "PushChannels",
+          "file": "kmp-app/androidApp/src/main/kotlin/com/babyshark/android/push/PushChannels.kt"
+        },
+        {
+          "id": "MainActivity.deepLinks",
+          "file": "kmp-app/androidApp/src/main/kotlin/com/babyshark/android/MainActivity.kt"
+        },
+        {
+          "id": "IosPush",
+          "file": "kmp-app/shared/src/iosMain/kotlin/com/babyshark/app/push/IosPush.kt"
+        },
+        {
+          "id": "PushAppDelegate",
+          "file": "kmp-app/iosApp/iosApp/PushAppDelegate.swift"
         }
+      ],
+      "kt_dtos": [
+        "PushDeviceRegister",
+        "PushDeviceUnregister",
+        "PushDeviceOut",
+        "NotificationPreferences",
+        "NotificationPreferencesUpdate"
+      ],
+      "screens": [
+        "ProfileScreen"
+      ],
+      "ts_types": [
+        "AdminTestSendRequest",
+        "AdminTestSendOut",
+        "NotificationDelivery",
+        "DeepLinkRoute",
+        "DeliveryStatus"
       ]
     },
     {

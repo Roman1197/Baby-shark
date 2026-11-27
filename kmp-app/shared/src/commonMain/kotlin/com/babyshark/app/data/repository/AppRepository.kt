@@ -7,6 +7,8 @@ import com.babyshark.app.data.api.ApiService
 import com.babyshark.app.data.dto.*
 import com.babyshark.app.data.local.TokenStore
 import com.babyshark.app.i18n.I18n
+import com.babyshark.app.push.PushToken
+import com.babyshark.app.push.PushTokens
 import kotlinx.datetime.Clock
 import kotlinx.serialization.KSerializer
 
@@ -35,10 +37,30 @@ class AppRepository(
     private suspend fun save(p: TokenPair) = tokens.saveTokens(p.accessToken, p.refreshToken)
 
     suspend fun signOut() {
+        // Stop this parent's notifications on this phone before the account is forgotten.
+        PushTokens.current.value?.let { t -> runCatching { api.unregisterPushDevice(PushDeviceUnregister(t.token)) } }
+        lastPushRegistration = null
         tokens.clear()
         q.clearResponses()
         q.clearActions()
     }
+
+    // ---------------------------------------------------------------- push notifications
+    private var lastPushRegistration: Pair<String, String>? = null // (token, locale) last sent
+
+    /** Sends the FCM token to the backend once per (token, language). Returns false when it couldn't. */
+    suspend fun syncPushToken(token: PushToken): Boolean {
+        if (!isSignedIn()) return false
+        val key = token.token to lang
+        if (lastPushRegistration == key) return true
+        return runCatching {
+            api.registerPushDevice(PushDeviceRegister(token.platform, token.token, tokens.installId(), lang))
+        }.onSuccess { lastPushRegistration = key }.isSuccess
+    }
+
+    suspend fun notificationPreferences(): NotificationPreferences = api.notificationPreferences()
+    suspend fun updateNotificationPreferences(body: NotificationPreferencesUpdate): NotificationPreferences =
+        api.updateNotificationPreferences(body)
 
     // ---------------------------------------------------------------- babies
     suspend fun createBaby(body: BabyCreate): Baby = api.createBaby(body).also { tokens.saveBabyId(it.id) }

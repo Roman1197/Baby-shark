@@ -2,6 +2,8 @@
 import type {
   AdminMetrics,
   AdminStepIn,
+  AdminTestSendOut,
+  AdminTestSendRequest,
   AdminWeekDetail,
   AdminWeekListItem,
   AdminWeekUpdate,
@@ -120,4 +122,6 @@ export const api = {
     request<Milestone>("PUT", `/admin/milestones/${id}/translations/${locale}`, body),
   translateWeek: (n: number, locale: LocaleCode, body: Record<string, unknown>) =>
     request<AdminWeekDetail>("PUT", `/admin/weeks/${n}/translations/${locale}`, body),
+  notificationsTestSend: (body: AdminTestSendRequest) =>
+    request<AdminTestSendOut>("POST", "/admin/notifications/test-send", body),
 };

@@ -114,6 +114,46 @@ data class DeviceRegister(
     @SerialName("daily_reminder") val dailyReminder: Boolean = true,
 )
 
+// ---------------- push notifications (backend/app/schemas/notifications.py)
+@Serializable
+data class PushDeviceRegister(
+    val platform: String, // android | ios
+    @SerialName("fcm_token") val fcmToken: String,
+    @SerialName("device_id") val deviceId: String? = null,
+    val locale: String = "en",
+)
+
+@Serializable
+data class PushDeviceUnregister(@SerialName("fcm_token") val fcmToken: String)
+
+@Serializable
+data class PushDeviceOut(
+    val id: Long,
+    val platform: String,
+    @SerialName("device_id") val deviceId: String? = null,
+    @SerialName("is_active") val isActive: Boolean,
+    @SerialName("last_seen_at") val lastSeenAt: String,
+)
+
+@Serializable
+data class NotificationPreferences(
+    @SerialName("weekly_stage_enabled") val weeklyStageEnabled: Boolean = true,
+    @SerialName("daily_exercises_enabled") val dailyExercisesEnabled: Boolean = true,
+    @SerialName("quiet_hours_start") val quietHoursStart: String = "21:30", // "HH:MM" local time
+    @SerialName("quiet_hours_end") val quietHoursEnd: String = "08:30",
+    val timezone: String = "UTC",
+)
+
+/** PATCH body: null fields are left out (AppJson has explicitNulls = false), so they stay unchanged. */
+@Serializable
+data class NotificationPreferencesUpdate(
+    @SerialName("weekly_stage_enabled") val weeklyStageEnabled: Boolean? = null,
+    @SerialName("daily_exercises_enabled") val dailyExercisesEnabled: Boolean? = null,
+    @SerialName("quiet_hours_start") val quietHoursStart: String? = null,
+    @SerialName("quiet_hours_end") val quietHoursEnd: String? = null,
+    val timezone: String? = null,
+)
+
 // ---------------- parent flow
 @Serializable
 data class ExerciseCard(

@@ -17,6 +17,11 @@ interface ApiService {
     suspend fun subscription(): Subscription
     suspend fun registerDevice(body: DeviceRegister)
 
+    suspend fun registerPushDevice(body: PushDeviceRegister): PushDeviceOut
+    suspend fun unregisterPushDevice(body: PushDeviceUnregister)
+    suspend fun notificationPreferences(): NotificationPreferences
+    suspend fun updateNotificationPreferences(body: NotificationPreferencesUpdate): NotificationPreferences
+
     suspend fun todayJson(babyId: Long): String
     suspend fun roadmapJson(babyId: Long): String
     suspend fun weekJson(babyId: Long, week: Int): String

@@ -30,7 +30,11 @@ import com.babyshark.app.ui.onboarding.OnboardingViewModel
 import com.babyshark.app.ui.onboarding.PaywallScreen
 import com.babyshark.app.ui.onboarding.PaywallViewModel
 import com.babyshark.app.ui.profile.ProfileScreen
+import com.babyshark.app.ui.profile.NotificationSettingsViewModel
 import com.babyshark.app.ui.profile.ProfileViewModel
+import com.babyshark.app.push.AppRoute
+import com.babyshark.app.push.PushNavigationCoordinator
+import com.babyshark.app.push.PushTokens
 import com.babyshark.app.ui.progress.ProgressScreen
 import com.babyshark.app.ui.progress.ProgressViewModel
 import com.babyshark.app.ui.progress.WeekDetailScreen
@@ -60,9 +64,13 @@ sealed interface Route {
     data class Week(val number: Int) : Route
 }
 
+/**
+ * @param onSignedInWithBaby called once the parent reaches the main screens; Android asks for the
+ *   notification permission there, so it isn't asked before the parent has seen the app.
+ */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun App(graph: AppGraph) {
+fun App(graph: AppGraph, onSignedInWithBaby: () -> Unit = {}) {
     val repo = graph.repository
     val stack = remember { mutableStateListOf<Route>(Route.Splash) }
     var tab by remember { mutableStateOf(Tab.TODAY) }
@@ -97,6 +105,15 @@ fun App(graph: AppGraph) {
     val setLanguage: (AppLanguage?) -> Unit = { l -> scope.launch { graph.tokens.saveLanguage(l?.code) } }
     val yourBaby = strings.yourBaby.replaceFirstChar { it.uppercase() }
 
+    // Push: send the FCM token to the backend once signed in, and again when it or the language changes.
+    val pushToken by PushTokens.current.collectAsState()
+    LaunchedEffect(pushToken, babyId, lang) {
+        val t = pushToken
+        if (t != null && babyId != null) repo.syncPushToken(t)
+    }
+    LaunchedEffect(babyId != null) { if (babyId != null) onSignedInWithBaby() }
+    val pendingPushRoute by PushNavigationCoordinator.route.collectAsState()
+
     CompositionLocalProvider(
         LocalStrings provides strings,
         LocalLayoutDirection provides if (language.isRtl) LayoutDirection.Rtl else LayoutDirection.Ltr,
@@ -121,6 +138,22 @@ fun App(graph: AppGraph) {
                         LaunchedEffect(Unit) { babyId = repo.activeBabyId() ?: run { toOnboarding(); null } }
                         LoadingView()
                         return@Surface
+                    }
+                    // A tapped notification (cold or warm launch): open its screen, then clear it.
+                    LaunchedEffect(pendingPushRoute, id) {
+                        val r = pendingPushRoute ?: return@LaunchedEffect
+                        resetTo(Route.Main)
+                        when (r) {
+                            AppRoute.Today -> tab = Tab.TODAY
+                            AppRoute.Roadmap -> tab = Tab.PROGRESS
+                            is AppRoute.WeekDetail -> {
+                                tab = Tab.PROGRESS
+                                // Only this phone's baby; a notification for another account's baby opens Progress.
+                                if (r.babyId == id.toString()) push(Route.Week(r.weekNumber))
+                            }
+                        }
+                        refreshKey++
+                        PushNavigationCoordinator.consumeRoute()
                     }
                     val isDetail = route !is Route.Main
                     Scaffold(
@@ -164,6 +197,7 @@ fun App(graph: AppGraph) {
                                         onUpgrade = { unlock(yourBaby, 0) }, onSignedOut = toOnboarding,
                                         theme = theme, onThemeChange = setTheme,
                                         language = chosenLanguage, onLanguageChange = setLanguage,
+                                        notifications = viewModel(key = "notifications-$id") { NotificationSettingsViewModel(repo) },
                                     )
                                 }
                             }

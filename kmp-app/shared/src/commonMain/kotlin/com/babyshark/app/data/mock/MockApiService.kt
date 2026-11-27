@@ -56,6 +56,8 @@ class MockApiService(private val store: MockStore, private val latencyMs: Long =
         val milestones: Map<String, MilestoneStatus> = emptyMap(), // "baby:milestone"
         val premiumUntilMs: Long? = null,
         val everPurchased: Boolean = false,
+        val notificationPrefs: Map<String, NotificationPreferences> = emptyMap(), // email -> prefs
+        val pushTokens: Map<String, String> = emptyMap(), // active FCM token -> email
     )
 
     private val mutex = Mutex()
@@ -164,6 +166,43 @@ class MockApiService(private val store: MockStore, private val latencyMs: Long =
     }
 
     override suspend fun registerDevice(body: DeviceRegister) = tx { s -> s to Unit }
+
+    // Push: the demo has no server to send notifications, but it keeps the same state and validation.
+    override suspend fun registerPushDevice(body: PushDeviceRegister): PushDeviceOut = tx { s ->
+        val email = s.me()
+        if (body.platform !in setOf("android", "ios")) throw ApiException.Http(422, "platform must be android or ios")
+        s.copy(pushTokens = s.pushTokens + (body.fcmToken to email)) to PushDeviceOut(
+            id = (body.fcmToken.hashCode().toLong() and 0x7fffffff), platform = body.platform, deviceId = body.deviceId,
+            isActive = true, lastSeenAt = Clock.System.now().toString(),
+        )
+    }
+
+    override suspend fun unregisterPushDevice(body: PushDeviceUnregister) = tx { s ->
+        val email = s.me()
+        val owned = s.pushTokens[body.fcmToken] == email
+        (if (owned) s.copy(pushTokens = s.pushTokens - body.fcmToken) else s) to Unit
+    }
+
+    override suspend fun notificationPreferences(): NotificationPreferences = tx { s ->
+        s to (s.notificationPrefs[s.me()] ?: NotificationPreferences())
+    }
+
+    override suspend fun updateNotificationPreferences(body: NotificationPreferencesUpdate): NotificationPreferences = tx { s ->
+        val email = s.me()
+        val hhmm = Regex("^([01]\\d|2[0-3]):[0-5]\\d(:[0-5]\\d)?$")
+        listOfNotNull(body.quietHoursStart, body.quietHoursEnd).forEach {
+            if (!hhmm.matches(it)) throw ApiException.Http(422, "time must be HH:MM")
+        }
+        val cur = s.notificationPrefs[email] ?: NotificationPreferences()
+        val next = cur.copy(
+            weeklyStageEnabled = body.weeklyStageEnabled ?: cur.weeklyStageEnabled,
+            dailyExercisesEnabled = body.dailyExercisesEnabled ?: cur.dailyExercisesEnabled,
+            quietHoursStart = body.quietHoursStart?.take(5) ?: cur.quietHoursStart,
+            quietHoursEnd = body.quietHoursEnd?.take(5) ?: cur.quietHoursEnd,
+            timezone = body.timezone ?: cur.timezone,
+        )
+        s.copy(notificationPrefs = s.notificationPrefs + (email to next)) to next
+    }
 
     // ------------------------------------------------------------------ parent flow
     override suspend fun todayJson(babyId: Long): String = tx { s ->

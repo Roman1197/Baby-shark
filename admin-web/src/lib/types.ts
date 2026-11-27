@@ -161,3 +161,37 @@ export interface AdminMetrics {
   total_weeks: number;
   completed_exercises: number;
 }
+
+// ---------------- push notifications (backend/app/schemas/notifications.py)
+export type DeepLinkRoute = "today" | "roadmap" | "week_detail";
+export type DeliveryStatus = "pending" | "sent" | "failed" | "skipped_quiet_hours" | "skipped_disabled";
+
+export interface AdminTestSendRequest {
+  user_id?: number; // default: the signed-in admin
+  title?: string;
+  body?: string;
+  route?: DeepLinkRoute;
+  baby_id?: number; // required with week_detail
+  week_number?: number; // 0..52, required with week_detail
+  respect_preferences?: boolean;
+}
+
+export interface NotificationDelivery {
+  id: number;
+  dedup_key: string;
+  event_type: string;
+  user_id: number;
+  baby_id: number | null;
+  status: DeliveryStatus;
+  fcm_message_id: string | null;
+  error_code: string | null;
+  payload_json: Record<string, unknown>;
+  created_at: string;
+  sent_at: string | null;
+}
+
+export interface AdminTestSendOut {
+  delivery: NotificationDelivery;
+  tokens_attempted: number;
+  tokens_deactivated: number;
+}

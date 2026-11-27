@@ -45,8 +45,6 @@ data class ProfileForm(
     val isPremature: Boolean,
     val dueDate: LocalDate?,
     val minutes: Int,
-    val weeklyNotifications: Boolean = true,
-    val dailyReminder: Boolean = true,
 ) {
     val validation: AgeCalculator.Result
         get() = AgeCalculator.compute(birthDate, Clock.System.todayIn(TimeZone.currentSystemDefault()), isPremature, dueDate)
@@ -125,6 +123,7 @@ fun ProfileScreen(
     onThemeChange: (AppTheme) -> Unit = {},
     language: AppLanguage? = null,
     onLanguageChange: (AppLanguage?) -> Unit = {},
+    notifications: NotificationSettingsViewModel? = null,
 ) {
     val t = LocalStrings.current
     val state by vm.state.collectAsState()
@@ -168,15 +167,7 @@ fun ProfileScreen(
                 SectionTitle(t.languageLabel)
                 LanguagePicker(language, onLanguageChange)
 
-                SectionTitle(t.notifications)
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    Text(t.newWeekStarted, Modifier.weight(1f))
-                    Switch(f.weeklyNotifications, { v -> vm.edit { copy(weeklyNotifications = v) } })
-                }
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    Text(t.dailyReminder, Modifier.weight(1f))
-                    Switch(f.dailyReminder, { v -> vm.edit { copy(dailyReminder = v) } })
-                }
+                if (notifications != null) NotificationSettingsSection(notifications, snackbar)
 
                 SectionTitle(t.subscription)
                 val sub = s.data.subscription

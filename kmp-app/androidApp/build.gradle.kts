@@ -4,6 +4,10 @@ plugins {
     alias(libs.plugins.compose.compiler)
 }
 
+// Firebase (push notifications) is configured by google-services.json from your Firebase project.
+// Without the file the app still builds and runs; push is simply off (see docs/RUNNING.md).
+if (file("google-services.json").exists()) apply(plugin = "com.google.gms.google-services")
+
 android {
     namespace = "com.babyshark.android"
     compileSdk = 35
@@ -42,4 +46,6 @@ android {
 dependencies {
     implementation(project(":shared"))
     implementation(libs.androidx.activity.compose)
+    implementation(platform(libs.firebase.bom))
+    implementation(libs.firebase.messaging)
 }

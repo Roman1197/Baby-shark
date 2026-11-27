@@ -19,16 +19,82 @@
       "file": "kmp-app/shared/src/commonMain/kotlin/com/babyshark/app/data/api/BabySharkApi.kt"
     },
     {
+      "id": "component:AppRoute",
+      "kind": "component",
+      "label": "AppRoute",
+      "file": "kmp-app/shared/src/commonMain/kotlin/com/babyshark/app/push/AppRoute.kt"
+    },
+    {
+      "id": "component:BabySharkMessagingService",
+      "kind": "component",
+      "label": "BabySharkMessagingService",
+      "file": "kmp-app/androidApp/src/main/kotlin/com/babyshark/android/push/BabySharkMessagingService.kt"
+    },
+    {
       "id": "component:FirebasePushSender",
       "kind": "component",
       "label": "FirebasePushSender",
       "file": "backend/app/services/fcm.py"
     },
     {
+      "id": "component:IosPush",
+      "kind": "component",
+      "label": "IosPush",
+      "file": "kmp-app/shared/src/iosMain/kotlin/com/babyshark/app/push/IosPush.kt"
+    },
+    {
+      "id": "component:MainActivity.deepLinks",
+      "kind": "component",
+      "label": "MainActivity.deepLinks",
+      "file": "kmp-app/androidApp/src/main/kotlin/com/babyshark/android/MainActivity.kt"
+    },
+    {
+      "id": "component:MockApiService.push",
+      "kind": "component",
+      "label": "MockApiService.push",
+      "file": "kmp-app/shared/src/commonMain/kotlin/com/babyshark/app/data/mock/MockApiService.kt"
+    },
+    {
+      "id": "component:NotificationSettingsSection",
+      "kind": "component",
+      "label": "NotificationSettingsSection",
+      "file": "kmp-app/shared/src/commonMain/kotlin/com/babyshark/app/ui/profile/NotificationSettings.kt"
+    },
+    {
+      "id": "component:PushAppDelegate",
+      "kind": "component",
+      "label": "PushAppDelegate",
+      "file": "kmp-app/iosApp/iosApp/PushAppDelegate.swift"
+    },
+    {
+      "id": "component:PushChannels",
+      "kind": "component",
+      "label": "PushChannels",
+      "file": "kmp-app/androidApp/src/main/kotlin/com/babyshark/android/push/PushChannels.kt"
+    },
+    {
+      "id": "component:PushDeepLinkParser",
+      "kind": "component",
+      "label": "PushDeepLinkParser",
+      "file": "kmp-app/shared/src/commonMain/kotlin/com/babyshark/app/push/PushDeepLinkParser.kt"
+    },
+    {
       "id": "component:PushDeliveryEngine",
       "kind": "component",
       "label": "PushDeliveryEngine",
       "file": "backend/app/services/push_service.py"
+    },
+    {
+      "id": "component:PushNavigationCoordinator",
+      "kind": "component",
+      "label": "PushNavigationCoordinator",
+      "file": "kmp-app/shared/src/commonMain/kotlin/com/babyshark/app/push/PushNavigationCoordinator.kt"
+    },
+    {
+      "id": "component:PushTokens",
+      "kind": "component",
+      "label": "PushTokens",
+      "file": "kmp-app/shared/src/commonMain/kotlin/com/babyshark/app/push/PushTokens.kt"
     },
     {
       "id": "endpoint:DELETE /admin/exercises/{exercise_id}",
@@ -436,6 +502,36 @@
       "id": "kt_dto:MilestoneStatusUpdate",
       "kind": "kt_dto",
       "label": "MilestoneStatusUpdate",
+      "file": "kmp-app/shared/src/commonMain/kotlin/com/babyshark/app/data/dto/Dtos.kt"
+    },
+    {
+      "id": "kt_dto:NotificationPreferences",
+      "kind": "kt_dto",
+      "label": "NotificationPreferences",
+      "file": "kmp-app/shared/src/commonMain/kotlin/com/babyshark/app/data/dto/Dtos.kt"
+    },
+    {
+      "id": "kt_dto:NotificationPreferencesUpdate",
+      "kind": "kt_dto",
+      "label": "NotificationPreferencesUpdate",
+      "file": "kmp-app/shared/src/commonMain/kotlin/com/babyshark/app/data/dto/Dtos.kt"
+    },
+    {
+      "id": "kt_dto:PushDeviceOut",
+      "kind": "kt_dto",
+      "label": "PushDeviceOut",
+      "file": "kmp-app/shared/src/commonMain/kotlin/com/babyshark/app/data/dto/Dtos.kt"
+    },
+    {
+      "id": "kt_dto:PushDeviceRegister",
+      "kind": "kt_dto",
+      "label": "PushDeviceRegister",
+      "file": "kmp-app/shared/src/commonMain/kotlin/com/babyshark/app/data/dto/Dtos.kt"
+    },
+    {
+      "id": "kt_dto:PushDeviceUnregister",
+      "kind": "kt_dto",
+      "label": "PushDeviceUnregister",
       "file": "kmp-app/shared/src/commonMain/kotlin/com/babyshark/app/data/dto/Dtos.kt"
     },
     {
@@ -1087,6 +1183,18 @@
       "file": "admin-web/src/lib/types.ts"
     },
     {
+      "id": "ts_type:AdminTestSendOut",
+      "kind": "ts_type",
+      "label": "AdminTestSendOut",
+      "file": "admin-web/src/lib/types.ts"
+    },
+    {
+      "id": "ts_type:AdminTestSendRequest",
+      "kind": "ts_type",
+      "label": "AdminTestSendRequest",
+      "file": "admin-web/src/lib/types.ts"
+    },
+    {
       "id": "ts_type:AdminWeekDetail",
       "kind": "ts_type",
       "label": "AdminWeekDetail",
@@ -1111,6 +1219,18 @@
       "file": "admin-web/src/lib/types.ts"
     },
     {
+      "id": "ts_type:DeepLinkRoute",
+      "kind": "ts_type",
+      "label": "DeepLinkRoute",
+      "file": "admin-web/src/lib/types.ts"
+    },
+    {
+      "id": "ts_type:DeliveryStatus",
+      "kind": "ts_type",
+      "label": "DeliveryStatus",
+      "file": "admin-web/src/lib/types.ts"
+    },
+    {
       "id": "ts_type:Exercise",
       "kind": "ts_type",
       "label": "Exercise",
@@ -1132,6 +1252,12 @@
       "id": "ts_type:MilestoneInput",
       "kind": "ts_type",
       "label": "MilestoneInput",
+      "file": "admin-web/src/lib/types.ts"
+    },
+    {
+      "id": "ts_type:NotificationDelivery",
+      "kind": "ts_type",
+      "label": "NotificationDelivery",
       "file": "admin-web/src/lib/types.ts"
     },
     {
@@ -1470,6 +1596,61 @@
     },
     {
       "source": "feature:push-notifications",
+      "target": "ts_type:AdminTestSendRequest",
+      "relation": "admin_type"
+    },
+    {
+      "source": "feature:push-notifications",
+      "target": "ts_type:AdminTestSendOut",
+      "relation": "admin_type"
+    },
+    {
+      "source": "feature:push-notifications",
+      "target": "ts_type:NotificationDelivery",
+      "relation": "admin_type"
+    },
+    {
+      "source": "feature:push-notifications",
+      "target": "ts_type:DeepLinkRoute",
+      "relation": "admin_type"
+    },
+    {
+      "source": "feature:push-notifications",
+      "target": "ts_type:DeliveryStatus",
+      "relation": "admin_type"
+    },
+    {
+      "source": "feature:push-notifications",
+      "target": "kt_dto:PushDeviceRegister",
+      "relation": "mobile_dto"
+    },
+    {
+      "source": "feature:push-notifications",
+      "target": "kt_dto:PushDeviceUnregister",
+      "relation": "mobile_dto"
+    },
+    {
+      "source": "feature:push-notifications",
+      "target": "kt_dto:PushDeviceOut",
+      "relation": "mobile_dto"
+    },
+    {
+      "source": "feature:push-notifications",
+      "target": "kt_dto:NotificationPreferences",
+      "relation": "mobile_dto"
+    },
+    {
+      "source": "feature:push-notifications",
+      "target": "kt_dto:NotificationPreferencesUpdate",
+      "relation": "mobile_dto"
+    },
+    {
+      "source": "feature:push-notifications",
+      "target": "screen:ProfileScreen",
+      "relation": "shown_in"
+    },
+    {
+      "source": "feature:push-notifications",
       "target": "event:baby_week_advanced",
       "relation": "emits"
     },
@@ -1511,6 +1692,61 @@
     {
       "source": "feature:push-notifications",
       "target": "component:FirebasePushSender",
+      "relation": "implemented_by"
+    },
+    {
+      "source": "feature:push-notifications",
+      "target": "component:AppRoute",
+      "relation": "implemented_by"
+    },
+    {
+      "source": "feature:push-notifications",
+      "target": "component:PushDeepLinkParser",
+      "relation": "implemented_by"
+    },
+    {
+      "source": "feature:push-notifications",
+      "target": "component:PushNavigationCoordinator",
+      "relation": "implemented_by"
+    },
+    {
+      "source": "feature:push-notifications",
+      "target": "component:PushTokens",
+      "relation": "implemented_by"
+    },
+    {
+      "source": "feature:push-notifications",
+      "target": "component:NotificationSettingsSection",
+      "relation": "implemented_by"
+    },
+    {
+      "source": "feature:push-notifications",
+      "target": "component:MockApiService.push",
+      "relation": "implemented_by"
+    },
+    {
+      "source": "feature:push-notifications",
+      "target": "component:BabySharkMessagingService",
+      "relation": "implemented_by"
+    },
+    {
+      "source": "feature:push-notifications",
+      "target": "component:PushChannels",
+      "relation": "implemented_by"
+    },
+    {
+      "source": "feature:push-notifications",
+      "target": "component:MainActivity.deepLinks",
+      "relation": "implemented_by"
+    },
+    {
+      "source": "feature:push-notifications",
+      "target": "component:IosPush",
+      "relation": "implemented_by"
+    },
+    {
+      "source": "feature:push-notifications",
+      "target": "component:PushAppDelegate",
       "relation": "implemented_by"
     },
     {
@@ -2290,6 +2526,11 @@
     },
     {
       "source": "client:admin-web",
+      "target": "endpoint:POST /admin/notifications/test-send",
+      "relation": "calls"
+    },
+    {
+      "source": "client:admin-web",
       "target": "endpoint:POST /auth/refresh",
       "relation": "calls"
     },
@@ -2331,6 +2572,26 @@
     {
       "source": "client:kmp-app",
       "target": "endpoint:PUT /me/devices",
+      "relation": "calls"
+    },
+    {
+      "source": "client:kmp-app",
+      "target": "endpoint:POST /notifications/devices/register",
+      "relation": "calls"
+    },
+    {
+      "source": "client:kmp-app",
+      "target": "endpoint:POST /notifications/devices/unregister",
+      "relation": "calls"
+    },
+    {
+      "source": "client:kmp-app",
+      "target": "endpoint:GET /notifications/preferences",
+      "relation": "calls"
+    },
+    {
+      "source": "client:kmp-app",
+      "target": "endpoint:PATCH /notifications/preferences",
       "relation": "calls"
     },
     {

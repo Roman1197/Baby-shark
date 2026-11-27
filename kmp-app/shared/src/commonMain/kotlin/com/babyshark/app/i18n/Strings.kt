@@ -60,7 +60,11 @@ data class Strings(
     val profileSaved: String, val profileTitle: String, val babySection: String, val nameLabel: String,
     val bornEarly: String, val dailyTime: String, val saving: String, val saveChanges: String, val appearance: String,
     val languageLabel: String, val systemLanguage: String, val notifications: String, val newWeekStarted: String,
-    val dailyReminder: String, val subscription: String, val statusUnavailable: String, val trialActive: String,
+    val dailyReminder: String,
+    // Push notifications: quiet hours (Profile) and Android notification channel names
+    val quietHours: String, val quietFrom: String, val quietTo: String, val quietHoursNote: String,
+    val channelWeekly: String, val channelDaily: String, val channelGeneral: String,
+    val subscription: String, val statusUnavailable: String, val trialActive: String,
     val fullPlanActive: String, val freePlan: String, val seeFullPlan: String, val restorePurchases: String, val signOut: String,
     // themes
     val themePeach: String, val themeApricot: String, val themeHoney: String, val themeRose: String,

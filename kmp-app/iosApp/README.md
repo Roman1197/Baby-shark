@@ -13,6 +13,11 @@ The shared Compose UI is exported as the static `Shared` framework from `:shared
    - **Other Linker Flags**: `-framework Shared`
    - **User Script Sandboxing**: `No`
 4. Info.plist: for the local dev API, add `NSAppTransportSecurity > NSAllowsLocalNetworking = YES`.
-5. Push (APNs via FCM): add the Push Notifications capability and Firebase iOS SDK, then send the FCM token to `PUT /me/devices`.
+5. Push notifications (APNs via FCM):
+   - In the Firebase console, add an iOS app with this bundle id, upload your APNs auth key (.p8), and download `GoogleService-Info.plist` into `iosApp/iosApp/` (don't commit it).
+   - Add the Swift package `https://github.com/firebase/firebase-ios-sdk` with the **FirebaseMessaging** product.
+   - Signing & Capabilities: add **Push Notifications** and **Background Modes → Remote notifications**.
+   - Add `iosApp/PushAppDelegate.swift` to the target. `iOSApp.swift` already installs it with `@UIApplicationDelegateAdaptor`. It asks for permission, forwards the APNs token to Firebase, sends the FCM token to the shared code (which calls `POST /notifications/devices/register`), and passes notification taps to `PushNavigationCoordinator.shared.onNotificationClicked(data:)`.
+   - Without `GoogleService-Info.plist` the app runs with push turned off.
 
 Or skip steps 1 to 3 by generating the project with the [Kotlin Multiplatform wizard](https://kmp.jetbrains.com) and copying `iosApp/` from it.

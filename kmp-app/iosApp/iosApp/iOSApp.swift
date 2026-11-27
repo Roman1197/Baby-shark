@@ -3,6 +3,9 @@ import Shared
 
 @main
 struct iOSApp: App {
+    // Push notifications and notification taps (PushAppDelegate.swift).
+    @UIApplicationDelegateAdaptor(PushAppDelegate.self) var pushDelegate
+
     var body: some Scene {
         WindowGroup {
             ComposeView().ignoresSafeArea(.keyboard)
