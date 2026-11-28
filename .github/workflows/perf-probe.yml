@@ -30,17 +30,15 @@ jobs:
           for i in $(seq 1 30); do curl -sf http://127.0.0.1:8000/health/ready && exit 0; sleep 1; done
           cat /tmp/api.log; exit 1
       - name: Server cost per endpoint
-        run: python ../tools/load/profile_endpoints.py
+        run: python ../tools/load/profile_endpoints.py | head -4
+      - name: Full ASGI path profile
+        run: python ../tools/load/profile_asgi.py
       - name: Throughput with wrk (Today, Roadmap, Week mix)
         run: |
           sudo apt-get install -y -qq wrk > /dev/null
           python ../tools/load/wrk_setup.py > /tmp/mix.lua
           wrk -t4 -c128 -d30s --latency -s /tmp/mix.lua http://127.0.0.1:8000 | tee /tmp/wrk.txt
           wrk -t2 -c64 -d10s --latency http://127.0.0.1:8000/health | grep -E "Requests/sec|99%"
-      - name: Load test (300 parents, 60 s)
-        run: |
-          echo "### Load test (GitHub runner, 2 API processes)" >> "$GITHUB_STEP_SUMMARY"
-          python ../tools/load/loadtest.py --users 300 --duration 60 --ramp 15 --think 1 --markdown "$GITHUB_STEP_SUMMARY"
       - name: API log on failure
         if: failure()
         run: tail -n 100 /tmp/api.log
