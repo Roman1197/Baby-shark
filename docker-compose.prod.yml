@@ -1,11 +1,11 @@
-# Baby Shark production stack on the Oracle VM (ARM64). Its own Compose project, network, volume
-# and containers. It does not share anything with the sakura stack.
+# Baby Shark production stack on the Oracle VM (ARM64). Its own Compose project, database, volume
+# and containers. It shares only the Docker network of the yalla-v stack, so yalla-v's Cloudflare
+# tunnel can reach the API. Nothing from the sakura stack is used.
 #
-# Public traffic: its own Cloudflare tunnel (cloudflared container, token from .env). The tunnel's
-# public hostname points at http://babyshark_backend:8000 (set in the Zero Trust dashboard).
-# Host ports: only 127.0.0.1:8100, for local checks on the VM. Postgres has no host port.
-# Deploy: .github/workflows/deploy-backend.yml, run by the self-hosted runner on this VM.
-# See docs/DEPLOY.md.
+# Public traffic: the yalla-v tunnel (rsvp_tunnel) routes the API hostname to
+# http://babyshark_backend:8000. That ingress rule lives in ~/.cloudflared/config.yml on the VM (docs/DEPLOY.md).
+# Host ports: only 127.0.0.1:8100, for local checks. Postgres has no host port.
+# Deploy: .github/workflows/deploy-backend.yml, run by the babyshark self-hosted runner on this VM.
 
 name: babyshark
 
@@ -44,6 +44,9 @@ services:
     command: sh -c "alembic upgrade head && exec uvicorn app.main:app --host 0.0.0.0 --port 8000"
     ports:
       - "127.0.0.1:8100:8000"
+    networks:
+      - default
+      - tunnel
     depends_on:
       postgres:
         condition: service_healthy
@@ -63,17 +66,12 @@ services:
       backend:
         condition: service_healthy
 
-  # Dedicated Cloudflare tunnel for Baby Shark (not the sakura tunnel). Outbound only, no ports.
+networks:
+  # The yalla-v stack's network (its Compose project is "wedding-rsvp"). Bring yalla-v up first.
+  # Set TUNNEL_NETWORK in .env if that project name ever changes.
   tunnel:
-    image: cloudflare/cloudflared:latest
-    container_name: babyshark_tunnel
-    restart: always
-    command: tunnel --no-autoupdate run
-    environment:
-      TUNNEL_TOKEN: ${BABYSHARK_TUNNEL_TOKEN:?set BABYSHARK_TUNNEL_TOKEN in .env}
-    depends_on:
-      backend:
-        condition: service_healthy
+    name: ${TUNNEL_NETWORK:-wedding-rsvp_default}
+    external: true
 
 volumes:
   babyshark_pgdata:

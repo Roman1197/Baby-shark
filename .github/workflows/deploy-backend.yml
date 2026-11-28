@@ -1,7 +1,7 @@
 name: Deploy backend
 
-# Deploys the Baby Shark API and worker to the Oracle VM. The job runs on the dedicated self-hosted
-# runner registered on that VM (label: babyshark). It never runs on GitHub-hosted machines.
+# Deploys the Baby Shark API and worker to the Oracle VM. The job runs only on the self-hosted runner
+# registered on that VM with the label babyshark-prod (docs/DEPLOY.md, part 3). Never on GitHub-hosted machines.
 # The server's ~/babyshark/.env is not in git and is never overwritten here.
 
 on:
@@ -25,7 +25,8 @@ permissions:
 jobs:
   deploy:
     name: Build and deploy on the VM
-    runs-on: [self-hosted, linux, ARM64, babyshark]
+    if: github.ref == 'refs/heads/main'
+    runs-on: [self-hosted, babyshark-prod]
     timeout-minutes: 30
     env:
       APP_DIR: /home/ubuntu/babyshark
@@ -37,17 +38,24 @@ jobs:
           test "$(uname -m)" = "aarch64" || { echo "Expected aarch64, got $(uname -m)"; exit 1; }
 
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
 
       - name: Check the server .env exists
         run: |
-          test -f "$APP_DIR/.env" || { echo "Create $APP_DIR/.env first (docs/DEPLOY.md, step 3)."; exit 1; }
+          test -f "$APP_DIR/.env" || { echo "Create $APP_DIR/.env first (docs/DEPLOY.md, part 2)."; exit 1; }
+
+      - name: Check the yalla-v network exists (the tunnel's route to the API)
+        run: |
+          docker network inspect wedding-rsvp_default > /dev/null 2>&1 \
+            || { echo "wedding-rsvp_default is missing: bring the yalla-v stack up first."; exit 1; }
 
       - name: Copy the committed code to the app folder (keeps .env)
         run: |
           mkdir -p "$APP_DIR"
           tar -cf - --exclude=.git --exclude=.env . | tar -xf - -C "$APP_DIR"
 
-      - name: Build and start the API, worker and tunnel
+      - name: Build and start the API and worker
         working-directory: /home/ubuntu/babyshark
         run: $COMPOSE up -d --build --remove-orphans
 
