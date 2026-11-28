@@ -1,118 +1,122 @@
 # Deploying the Baby Shark API to production
 
-The production backend runs on the same Oracle VM as yalla-v (see `yalla-v/DEPLOY.md`) as a separate
-Compose project, `babyshark`. It has its own Postgres and its own worker. Public traffic goes through
-the **existing yalla-v Cloudflare Tunnel**, which gets one new hostname. Nothing is exposed directly, and
-Postgres has no host port.
+The Baby Shark backend runs on the Oracle Cloud VM (Ampere A1, **ARM64**) as its own Compose project,
+`babyshark`. It has its own Postgres, worker, Cloudflare tunnel, network and volume. It shares nothing with
+the sakura site, and nothing on that site is touched.
 
 ```
-Phone apps ─┐
-            ├─ https://babyshark-api.yalla-v.com ── Cloudflare ── yalla-v tunnel container
-Admin portal┘                                                       │ (shared Docker network)
-                                                                    ▼
-                                             babyshark_backend (FastAPI :8000) ── babyshark_db (Postgres)
-                                             babyshark_worker  (push + reminders)
+Phone apps / admin portal ── https://<api-hostname> ── Cloudflare ── babyshark_tunnel (outbound only)
+                                                                         │ (babyshark default network)
+                                                                         ▼
+                                              babyshark_backend :8000 ── babyshark_db (Postgres 16)
+                                              babyshark_worker (push, reminders)
+  Host: 127.0.0.1:8100 only (local checks). Postgres has no host port.
 ```
 
-Hostname used below: `babyshark-api.yalla-v.com`. You can use another one under your domain. Change
-it in the DNS step, the tunnel rule, and `BABYSHARK_API_URL` (the deploy script's health check).
+Deploys run from GitHub Actions on a runner that lives on the VM (`.github/workflows/deploy-backend.yml`).
+Every image is built on the VM itself, so it is ARM64 with no cross-building.
 
 ---
 
-## 0. Prerequisites
-- The yalla-v stack is running on the VM. Its Compose network, `wedding-rsvp_default`, must exist.
-  Check with `docker network ls`.
-- Your SSH key works: `ssh -i ~/.ssh/yallav_oracle ubuntu@151.145.83.254`.
-- The repo is pushed to `origin/main`.
+## 0. Access rules for the agent
+- Create a separate SSH key for any agent: `ssh-keygen -t ed25519 -f babyshark_agent`. Add only the `.pub`
+  to `~/.ssh/authorized_keys`, or better, to a separate Linux user. Keep your own key to yourself.
+- Adding a user to the `docker` group gives full control of every container, including sakura's.
+  Remove the key, or delete the user, when the work is done.
+- Never run `docker system prune --volumes`, `docker volume prune`, or `docker compose down` in
+  `~/sakura-mma`. Do not restart the Docker service.
 
-## 1. DNS: add the hostname to the tunnel (on your computer)
+## 1. Check the VM (run once, on the VM)
 ```bash
-cloudflared tunnel route dns yalla-v babyshark-api.yalla-v.com
-```
-This creates a proxied CNAME in Cloudflare for the existing `yalla-v` tunnel.
-
-## 2. Route the hostname to the backend (on the VM)
-The tunnel config is a file on the host, `~/.cloudflared/config.yml`. Add the rule **above** the
-catch-all rule. Keep `yalla-v.com` as it is:
-
-```yaml
-ingress:
-  - hostname: yalla-v.com
-    service: http://frontend:80
-  - hostname: babyshark-api.yalla-v.com        # new
-    service: http://babyshark_backend:8000      # new
-  - service: http_status:404                    # catch-all, must stay last
+nproc && free -h && df -h / && docker ps
+uname -m                  # must print aarch64
 ```
 
-Then restart only the tunnel so it reloads the config. This is a few seconds of downtime for yalla-v:
+## 2. Create the Baby Shark tunnel (Cloudflare Zero Trust)
+1. Zero Trust → **Networks → Tunnels → Create a tunnel** → type *Cloudflared* → name `babyshark`.
+2. Copy the token (`eyJ…`). It goes in `.env` as `BABYSHARK_TUNNEL_TOKEN`.
+3. Under **Public hostname**, add the API hostname (for example `babyshark-api.<your-domain>`) with
+   service `HTTP` and URL `babyshark_backend:8000`. The tunnel runs in the same Compose network, so this
+   name resolves. Do not edit the sakura tunnel.
+
+## 3. Create the server `.env` (on the VM, once)
 ```bash
-cd ~/wedding-rsvp && docker compose -p wedding-rsvp -f docker-compose.prod.yml restart tunnel
+mkdir -p ~/babyshark
+# The repo is private, so paste the template instead of downloading it. Its content is .env.prod.example
+# in the repo. Then fill it in:
+nano ~/babyshark/.env && chmod 600 ~/babyshark/.env
 ```
+Fill every `CHANGE_ME` value. Generate secrets with `openssl rand -hex 32`:
+- `BABYSHARK_TUNNEL_TOKEN` (from step 2)
+- `POSTGRES_PASSWORD`, `BS_JWT_SECRET`, `BS_SEED_ADMIN_PASSWORD`, `BS_REVENUECAT_WEBHOOK_SECRET`
+- `BS_CORS_ORIGINS`: the admin portal origin as a JSON list
 
-## 3. Server `.env` (on the VM, first time only)
-Create the directory and the `.env` from the template in the repo. The deploy script never overwrites
-this file, and it refuses to run without it:
+The file is untracked and lives only on the server. The deploy never overwrites it.
+
+## 4. Register the GitHub runner for this repo (on the VM)
+Use a **separate folder**, not `~/actions-runner` (that belongs to sakura).
+1. In GitHub: repo `Roman1197/Baby-shark` → **Settings → Actions → Runners → New self-hosted runner**
+   → Linux, ARM64. Copy the download and token commands it shows.
+2. On the VM:
+   ```bash
+   mkdir -p ~/actions-runner-babyshark && cd ~/actions-runner-babyshark
+   # run the download + extract commands from GitHub, then:
+   ./config.sh --url https://github.com/Roman1197/Baby-shark --token <TOKEN> \
+     --name babyshark-vm --labels babyshark --unattended
+   sudo ./svc.sh install ubuntu && sudo ./svc.sh start
+   ```
+3. The runner must be able to run `docker` without sudo. It already can, because `ubuntu` is in the
+   `docker` group.
+
+Only `main` deploys, through the workflow. Anyone who can push to `main` can run code on this VM, so keep
+branch protection on.
+
+## 5. Deploy
+Push to `main` (or run the *Deploy backend* workflow by hand). The job:
+1. Checks it is on ARM64.
+2. Copies the committed code to `~/babyshark` (never `.env`).
+3. Runs `docker compose -p babyshark -f docker-compose.prod.yml up -d --build`.
+4. Runs `seed.py --no-demo` (idempotent) and checks `http://127.0.0.1:8100/health`.
+
+The API container runs `alembic upgrade head` on every start.
+
+First-time check from the VM:
 ```bash
-ssh -i ~/.ssh/yallav_oracle ubuntu@151.145.83.254 'mkdir -p ~/baby-shark && cat > ~/baby-shark/.env' < <(git show origin/main:.env.prod.example)
-ssh -i ~/.ssh/yallav_oracle ubuntu@151.145.83.254
-nano ~/baby-shark/.env
+curl -s http://127.0.0.1:8100/health                  # {"status":"ok"}
+curl -s https://<api-hostname>/health                 # through the tunnel
+docker ps --filter name=babyshark                     # babyshark_db, _backend, _worker, _tunnel
 ```
-Fill in every `CHANGE_ME` value. Generate secrets with `openssl rand -hex 32`:
-- `POSTGRES_PASSWORD`
-- `BS_JWT_SECRET`
-- `BS_SEED_ADMIN_PASSWORD` (used to sign in to the admin portal)
-- `BS_REVENUECAT_WEBHOOK_SECRET`
-- `BS_CORS_ORIGINS`: the admin portal origin, as a JSON list, for example `["https://admin.yalla-v.com"]`
 
-Set `BS_REVENUECAT_SECRET_KEY` (server only) when you set up billing. Set the Firebase and S3 values when
-you set up push and media. See `docs/MONETIZATION.md`.
-
-## 4. Deploy (from your computer)
+## 6. Backups
 ```bash
-git push                      # publish first; the script ships origin/<branch>
-./deploy-babyshark.sh         # builds the image, runs migrations and the seed, checks /health
+chmod +x ~/babyshark/ops/backup-db.sh
+~/babyshark/ops/backup-db.sh                          # test once
+crontab -e
+# add:
+15 3 * * * $HOME/babyshark/ops/backup-db.sh >> $HOME/babyshark-backups/backup.log 2>&1
 ```
-The script does the following:
-1. Copies the committed tree to `/home/ubuntu/baby-shark` (the `.env` is backed up first).
-2. Runs `docker compose -p babyshark -f docker-compose.prod.yml up -d --build backend worker`.
-3. Runs `seed.py --no-demo` to load the content and create the admin. It is idempotent.
-4. Checks `https://babyshark-api.yalla-v.com/health`.
+Dumps go to `~/babyshark-backups` and are kept for 14 days. They are compressed `pg_dump -Fc` files, and
+each one is verified with `pg_restore --list` before it counts. **Copy the dumps off the VM** (for example to
+your computer or to object storage) regularly. A backup on the same disk does not protect against losing the VM.
 
-The backend container runs `alembic upgrade head` on every start, so schema migrations apply
-automatically.
-
-## 5. Verify
+To restore:
 ```bash
-curl -s https://babyshark-api.yalla-v.com/health            # {"status":"ok"}
-curl -s -o /dev/null -w '%{http_code}\n' https://babyshark-api.yalla-v.com/docs
+docker exec -i babyshark_db pg_restore -U babyshark -d babyshark --clean --if-exists < babyshark_<stamp>.dump
 ```
-Then point a build at the production API. CI passes the URL like this:
-`-PapiBaseUrl=https://babyshark-api.yalla-v.com`. Sign in to the admin portal with `BS_SEED_ADMIN_EMAIL`
-and `BS_SEED_ADMIN_PASSWORD`.
-
----
 
 ## Day-to-day
 ```bash
-# logs
-ssh ubuntu@151.145.83.254 'docker logs --tail 100 -f babyshark_backend'
-ssh ubuntu@151.145.83.254 'docker logs --tail 100 -f babyshark_worker'
-
-# status
-ssh ubuntu@151.145.83.254 'cd ~/baby-shark && docker compose -p babyshark -f docker-compose.prod.yml ps'
-
-# backup the database (keep the dump off the server)
-ssh ubuntu@151.145.83.254 'docker exec babyshark_db pg_dump -U babyshark -Fc babyshark' > babyshark_$(date +%F).dump
+docker logs --tail 100 -f babyshark_backend
+docker logs --tail 100 -f babyshark_worker
+cd ~/babyshark && docker compose -p babyshark -f docker-compose.prod.yml ps
 ```
 
-Updating is `git push` followed by `./deploy-babyshark.sh`. Rolling back means `git push` of a
-reverted commit, then running the deploy script again. Migrations are not reversed automatically, so
-review any migration before you roll back code that depends on it.
+Rolling back means reverting the commit on `main`, which redeploys automatically. Migrations are not
+reversed automatically, so check any migration before you roll back code that depends on it.
 
 ## Notes
-- The worker runs `python -m app.worker`, which loops hourly. It is the only process that sends push
-  notifications. The API never sends them directly.
-- Media uploads need the S3-compatible settings in `.env`. Until those are set, uploads fail, but the
-  rest of the API works.
+- The worker is the only process that sends push notifications. The API never sends them directly.
+- Media uploads need the S3-compatible settings in `.env`. Until those are set, uploads fail, but the rest
+  of the API works.
 - Without `BS_REVENUECAT_SECRET_KEY`, `POST /me/subscription/sync` returns the stored subscription state
   without checking the store. The RevenueCat webhook still updates it.

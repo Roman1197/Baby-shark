@@ -1,12 +1,11 @@
-# Baby Shark production stack. Runs on the same Oracle VM as yalla-v, as its own Compose project.
+# Baby Shark production stack on the Oracle VM (ARM64). Its own Compose project, network, volume
+# and containers. It does not share anything with the sakura stack.
 #
-# Public traffic enters through the existing yalla-v Cloudflare Tunnel: the tunnel container and
-# babyshark_backend share the yalla-v Docker network (TUNNEL_NETWORK), and an ingress rule maps the
-# API hostname to http://babyshark_backend:8000. Nothing is published to the host, and Postgres has
-# no host port. See docs/DEPLOY.md.
-#
-# Usage on the server:  cp .env.prod.example .env && nano .env
-#                       docker compose -p babyshark -f docker-compose.prod.yml up -d --build
+# Public traffic: its own Cloudflare tunnel (cloudflared container, token from .env). The tunnel's
+# public hostname points at http://babyshark_backend:8000 (set in the Zero Trust dashboard).
+# Host ports: only 127.0.0.1:8100, for local checks on the VM. Postgres has no host port.
+# Deploy: .github/workflows/deploy-backend.yml, run by the self-hosted runner on this VM.
+# See docs/DEPLOY.md.
 
 name: babyshark
 
@@ -19,9 +18,6 @@ x-backend: &backend
   environment:
     BS_ENV: prod
     BS_DATABASE_URL: postgresql+asyncpg://babyshark:${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}@postgres:5432/babyshark
-  networks:
-    - default
-    - tunnel
 
 services:
   postgres:
@@ -33,7 +29,7 @@ services:
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}
       POSTGRES_DB: babyshark
     volumes:
-      - pgdata:/var/lib/postgresql/data
+      - babyshark_pgdata:/var/lib/postgresql/data
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U babyshark -d babyshark"]
       interval: 10s
@@ -46,6 +42,8 @@ services:
     <<: *backend
     container_name: babyshark_backend
     command: sh -c "alembic upgrade head && exec uvicorn app.main:app --host 0.0.0.0 --port 8000"
+    ports:
+      - "127.0.0.1:8100:8000"
     depends_on:
       postgres:
         condition: service_healthy
@@ -65,12 +63,17 @@ services:
       backend:
         condition: service_healthy
 
-networks:
-  # The yalla-v stack's default network (its Compose project is "wedding-rsvp"). It must exist:
-  # bring yalla-v up first.
+  # Dedicated Cloudflare tunnel for Baby Shark (not the sakura tunnel). Outbound only, no ports.
   tunnel:
-    name: ${TUNNEL_NETWORK:-wedding-rsvp_default}
-    external: true
+    image: cloudflare/cloudflared:latest
+    container_name: babyshark_tunnel
+    restart: always
+    command: tunnel --no-autoupdate run
+    environment:
+      TUNNEL_TOKEN: ${BABYSHARK_TUNNEL_TOKEN:?set BABYSHARK_TUNNEL_TOKEN in .env}
+    depends_on:
+      backend:
+        condition: service_healthy
 
 volumes:
-  pgdata:
+  babyshark_pgdata:

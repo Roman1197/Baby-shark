@@ -1,0 +1,66 @@
+name: Deploy backend
+
+# Deploys the Baby Shark API and worker to the Oracle VM. The job runs on the dedicated self-hosted
+# runner registered on that VM (label: babyshark). It never runs on GitHub-hosted machines.
+# The server's ~/babyshark/.env is not in git and is never overwritten here.
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "backend/**"
+      - "docker-compose.prod.yml"
+      - ".env.prod.example"
+      - ".github/workflows/deploy-backend.yml"
+      - "ops/**"
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-babyshark
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    name: Build and deploy on the VM
+    runs-on: [self-hosted, linux, ARM64, babyshark]
+    timeout-minutes: 30
+    env:
+      APP_DIR: /home/ubuntu/babyshark
+      COMPOSE: docker compose -p babyshark -f docker-compose.prod.yml
+
+    steps:
+      - name: Check architecture is ARM64
+        run: |
+          test "$(uname -m)" = "aarch64" || { echo "Expected aarch64, got $(uname -m)"; exit 1; }
+
+      - uses: actions/checkout@v4
+
+      - name: Check the server .env exists
+        run: |
+          test -f "$APP_DIR/.env" || { echo "Create $APP_DIR/.env first (docs/DEPLOY.md, step 3)."; exit 1; }
+
+      - name: Copy the committed code to the app folder (keeps .env)
+        run: |
+          mkdir -p "$APP_DIR"
+          tar -cf - --exclude=.git --exclude=.env . | tar -xf - -C "$APP_DIR"
+
+      - name: Build and start the API, worker and tunnel
+        working-directory: /home/ubuntu/babyshark
+        run: $COMPOSE up -d --build --remove-orphans
+
+      - name: Seed content and admin account (idempotent)
+        working-directory: /home/ubuntu/babyshark
+        run: $COMPOSE run --rm backend python seed.py --no-demo
+
+      - name: Health check on the VM
+        run: |
+          for i in $(seq 1 20); do
+            code=$(curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:8100/health || true)
+            if [ "$code" = "200" ]; then echo "API healthy"; exit 0; fi
+            sleep 3
+          done
+          docker logs --tail 80 babyshark_backend || true
+          exit 1
