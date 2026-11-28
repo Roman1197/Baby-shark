@@ -1,0 +1,56 @@
+name: perf-probe
+on: { push: { branches: [perf-probe] } }
+jobs:
+  load:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_USER: babyshark
+          POSTGRES_PASSWORD: babyshark
+          POSTGRES_DB: babyshark
+        ports: ["5432:5432"]
+        options: --health-cmd "pg_isready -U babyshark" --health-interval 5s --health-retries 10
+    env:
+      BS_DATABASE_URL: "postgresql+asyncpg://babyshark:babyshark@localhost:5432/babyshark"
+      BS_JWT_SECRET: "ci-load-test-secret-that-is-long-enough-000000"
+      BS_AUTH_RATE_LIMIT_PER_MINUTE: "0"  # every virtual parent signs up from the same IP
+    defaults:
+      run: { working-directory: backend }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -r requirements.txt
+      - run: alembic upgrade head && python seed.py --no-demo
+      - name: Start the API
+        run: |
+          nohup uvicorn app.main:app --host 127.0.0.1 --port 8000 --workers 2 --no-access-log > /tmp/api.log 2>&1 &
+          for i in $(seq 1 30); do curl -sf http://127.0.0.1:8000/health/ready && exit 0; sleep 1; done
+          cat /tmp/api.log; exit 1
+      - name: Server cost per endpoint
+        run: python ../tools/load/profile_endpoints.py
+      - name: Client ceiling on /health
+        run: |
+          python - <<'PY'
+          import asyncio, time, httpx
+          async def main():
+              async with httpx.AsyncClient(base_url="http://127.0.0.1:8000", limits=httpx.Limits(max_connections=100)) as c:
+                  n = 0; end = time.monotonic() + 10
+                  async def w():
+                      nonlocal n
+                      while time.monotonic() < end:
+                          await c.get("/health"); n += 1
+                  await asyncio.gather(*(w() for _ in range(100)))
+                  print(f"/health: {n/10:.0f} req/s")
+          asyncio.run(main())
+          PY
+      - name: Load test (300 parents, 60 s)
+        run: |
+          echo "### Load test (GitHub runner, 2 API processes)" >> "$GITHUB_STEP_SUMMARY"
+          python ../tools/load/loadtest.py --users 300 --duration 60 --ramp 15 --think 1 --markdown "$GITHUB_STEP_SUMMARY"
+      - name: API log on failure
+        if: failure()
+        run: tail -n 100 /tmp/api.log
+
