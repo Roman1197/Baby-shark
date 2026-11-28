@@ -32,10 +32,12 @@ only make the peak smaller.
 Measured in CI on a 4-vCPU GitHub runner that also runs Postgres and the load generator (so the VM, which
 runs neither the load generator nor CI, does at least as well per core):
 
-| Measurement | Result |
+| Measurement (CI run of 29 Nov 2026) | Result |
 |---|---|
-| Full request in-process (auth → ownership → progress → JSON), one process | **~2.5 ms** (Today, Roadmap, Week) |
-| Signed-in mix with wrk, 2 API processes, saturated | **~500 req/s** |
+| Full request in-process (auth → ownership → progress → JSON), one process | **2.2–2.5 ms** (Today, Roadmap, Week); before this release 5–6 ms |
+| wrk, signed-in mix, 2 API processes, 16 connections | **570 req/s**, p50 35 ms, p90 52 ms, p99 111 ms |
+| wrk, same, 128 connections (deliberate overload) | 536 req/s; the tail grows (p99 1.6 s) because requests queue |
+| 150 simulated parents (sign-up, Today, ticks, Roadmap, Week) | 247 req/s, p50 17 ms, p95 under 200 ms, **0 errors** |
 | `/health` (HTTP stack alone) | ~6,000 req/s |
 
 Production runs **3 API processes capped at 2 CPUs**, which is about **500–700 req/s**: roughly 10× the
