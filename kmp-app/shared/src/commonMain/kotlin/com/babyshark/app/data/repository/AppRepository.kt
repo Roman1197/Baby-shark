@@ -76,9 +76,11 @@ class AppRepository(
     // ---------------------------------------------------------------- babies
     suspend fun createBaby(body: BabyCreate): Baby = api.createBaby(body).also { tokens.saveBabyId(it.id) }
 
-    suspend fun babies(): Loaded<List<Baby>> = cached("babies:$lang", kotlinx.serialization.builtins.ListSerializer(Baby.serializer())) {
-        AppJson.encodeToString(kotlinx.serialization.builtins.ListSerializer(Baby.serializer()), api.babies())
-    }
+    // Account data: always asked from the server (force), the cache is only the offline fallback.
+    suspend fun babies(): Loaded<List<Baby>> =
+        cached("babies:$lang", kotlinx.serialization.builtins.ListSerializer(Baby.serializer()), ALL, 0, force = true) {
+            AppJson.encodeToString(kotlinx.serialization.builtins.ListSerializer(Baby.serializer()), api.babies())
+        }
 
     suspend fun updateBaby(id: Long, body: BabyUpdate): Baby = api.updateBaby(id, body).also { markChanged(id) }
     suspend fun subscription(): Subscription = api.subscription()
