@@ -1,6 +1,6 @@
 # API contract (v0.1)
 
-The live OpenAPI schema is at `GET /docs` and `GET /openapi.json` on the backend. This page summarises the contract and the rules behind it. For the cross-layer wiring (endpoint → schema → table → client type → screen), see [`CONTRACT_GRAPH.md`](CONTRACT_GRAPH.md).
+The live OpenAPI schema is at `GET /docs` and `GET /openapi.json` on the backend (dev only; production hides them unless `BS_EXPOSE_DOCS=true`). This page summarises the contract and the rules behind it. For the cross-layer wiring (endpoint → schema → table → client type → screen), see [`CONTRACT_GRAPH.md`](CONTRACT_GRAPH.md).
 
 ## Conventions
 
@@ -9,6 +9,9 @@ The live OpenAPI schema is at `GET /docs` and `GET /openapi.json` on the backend
 - Errors: `{"detail": "<human message>"}`. Validation errors (422) return a list under `detail`.
 - `401` means re-authenticate, `402` means premium content, and `404` covers both "doesn't exist" and "not yours".
 - **Language:** parent endpoints localize text by `?lang=` or `Accept-Language` (`en he ar ru es de fr it nl`; `iw` → `he`), falling back to English per field. Content stores `translations` as `{locale: {field: value}}`; admins set them with `PUT /admin/{weeks/{n}|exercises/{id}|milestones/{id}}/translations/{locale}` (an empty value removes that field). Push text uses each device's `locale`.
+- **Caching (added):** every `200` JSON `GET` carries an `ETag` and `Cache-Control: private, no-cache`. Send it back as `If-None-Match` and an unchanged response is `304` with no body. Responses are per parent, so shared caches (Cloudflare) never store them.
+- **Rate limits (added):** `POST /auth/login` and `/auth/register` return `429` with `Retry-After: 60` after too many attempts per email and IP (default 20 a minute, `BS_AUTH_RATE_LIMIT_PER_MINUTE`), or ten times that per IP.
+- **Health (added):** `GET /health` is liveness (no database). `GET /health/ready` is readiness: `200 {"status":"ready"}` when Postgres answers, `503` otherwise.
 - **Evolution:** additive only. Add optional fields or new endpoints, and never rename or retype a field. Clients ignore unknown fields.
 
 ## Week scope

@@ -1,21 +1,37 @@
-from fastapi import FastAPI
+from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
+from sqlalchemy import text
 
 from app.config import get_settings
+from app.db import engine
+from app.http_cache import ETagMiddleware
 from app.routers import admin, auth, me, notifications, parent, webhooks
+
+settings = get_settings()
+
+# Production must not start with development secrets (see Settings.production_problems).
+if settings.is_prod and (problems := settings.production_problems()):
+    raise RuntimeError("Refusing to start in production:\n  - " + "\n  - ".join(problems))
+
+_docs = settings.expose_docs if settings.expose_docs is not None else not settings.is_prod
 
 app = FastAPI(
     title="Baby Shark API: First-Year Development (Weeks 0–52)",
     version="0.1.0",
     description="Week-by-week guidance, daily activities and milestones for infants aged 0–12 months.",
+    docs_url="/docs" if _docs else None,
+    redoc_url="/redoc" if _docs else None,
+    openapi_url="/openapi.json" if _docs else None,
 )
 
+app.add_middleware(ETagMiddleware)
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=get_settings().cors_origins,
+    allow_origins=settings.cors_origins,
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
+    expose_headers=["ETag"],
 )
 
 app.include_router(auth.router)
@@ -28,4 +44,16 @@ app.include_router(webhooks.router)
 
 @app.get("/health", tags=["meta"])
 async def health() -> dict[str, str]:
+    """Liveness: the process is up. Does not touch the database."""
     return {"status": "ok"}
+
+
+@app.get("/health/ready", tags=["meta"])
+async def ready() -> dict[str, str]:
+    """Readiness: the database answers. Use this for deploy checks and uptime monitors."""
+    try:
+        async with engine.connect() as conn:
+            await conn.execute(text("SELECT 1"))
+    except Exception:
+        raise HTTPException(503, "database unavailable")
+    return {"status": "ready"}

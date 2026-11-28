@@ -10,7 +10,6 @@ from fastapi import HTTPException, status
 from sqlalchemy import delete, func, select
 from sqlalchemy.dialects.postgresql import insert as pg_insert
 from sqlalchemy.ext.asyncio import AsyncSession
-from sqlalchemy.orm import selectinload
 
 from app.domain.access import can_view_exercise
 from app.domain.age import MAX_WEEK, MIN_WEEK
@@ -23,10 +22,8 @@ from app.models import (
     BabyExerciseCompletion,
     BabyMilestoneStatus,
     BabyStepCompletion,
-    DevelopmentWeek,
     Exercise,
     Milestone,
-    WeekExercise,
     WeekStep,
 )
 from app.schemas.parent import (
@@ -41,20 +38,17 @@ from app.schemas.parent import (
     WeekDetailResponse,
     WeekSummary,
 )
+from app.services import content_cache
 from app.services.baby_service import infant_age, to_baby_age
+from app.services.content_cache import ExerciseSnap, WeekSnap
 from app.services.subscription_service import user_has_premium
 
 
 # ---------------------------------------------------------------- loaders
-async def _week(session: AsyncSession, week_number: int) -> DevelopmentWeek | None:
-    return await session.scalar(
-        select(DevelopmentWeek)
-        .where(DevelopmentWeek.week_number == week_number)
-        .options(
-            selectinload(DevelopmentWeek.steps).selectinload(WeekStep.exercise),
-            selectinload(DevelopmentWeek.week_exercises).selectinload(WeekExercise.exercise),
-        )
-    )
+# Shared curriculum content comes from the in-memory snapshot (app/services/content_cache.py).
+# Per-baby state (completions, milestone statuses, subscription) is always read from Postgres.
+async def _week(session: AsyncSession, week_number: int) -> WeekSnap | None:
+    return (await content_cache.get(session)).weeks.get(week_number)
 
 
 async def _completed_pairs(session: AsyncSession, baby_id: int) -> set[tuple[int, int]]:
@@ -73,10 +67,8 @@ async def _completed_step_ids(session: AsyncSession, baby_id: int) -> set[int]:
 async def _milestone_items(
     session: AsyncSession, baby_id: int, week_number: int | None = None, locale: str = DEFAULT
 ) -> list[MilestoneItem]:
-    q = select(Milestone).order_by(Milestone.typical_week_start, Milestone.id)
-    if week_number is not None:
-        q = q.where(Milestone.typical_week_start <= week_number, Milestone.typical_week_end >= week_number)
-    milestones = list(await session.scalars(q))
+    content = await content_cache.get(session)
+    milestones = list(content.milestones) if week_number is None else content.milestones_for_week(week_number)
     statuses = dict(
         (await session.execute(
             select(BabyMilestoneStatus.milestone_id, BabyMilestoneStatus.status).where(
@@ -100,7 +92,7 @@ async def _milestone_items(
     ]
 
 
-def _card(ex: Exercise, *, premium: bool, completed: bool, locale: str = DEFAULT) -> ExerciseCard:
+def _card(ex: ExerciseSnap, *, premium: bool, completed: bool, locale: str = DEFAULT) -> ExerciseCard:
     visible = can_view_exercise(is_free_preview=ex.is_free_preview, premium=premium)
     t = ex.translations
     return ExerciseCard(
@@ -120,9 +112,9 @@ def _card(ex: Exercise, *, premium: bool, completed: bool, locale: str = DEFAULT
     )
 
 
-def _week_exercises(week: DevelopmentWeek) -> list[Exercise]:
+def _week_exercises(week: WeekSnap) -> list[ExerciseSnap]:
     """Assigned exercises plus any exercise linked from a step, de-duplicated and in order."""
-    seen: dict[int, Exercise] = {}
+    seen: dict[int, ExerciseSnap] = {}
     for we in week.week_exercises:
         seen.setdefault(we.exercise_id, we.exercise)
     for step in week.steps:
@@ -131,7 +123,7 @@ def _week_exercises(week: DevelopmentWeek) -> list[Exercise]:
     return list(seen.values())
 
 
-def _step_infos(week: DevelopmentWeek) -> list[StepInfo]:
+def _step_infos(week: WeekSnap) -> list[StepInfo]:
     return [StepInfo(s.id, s.step_type, s.exercise_id) for s in week.steps]
 
 
@@ -178,15 +170,8 @@ async def today(session: AsyncSession, baby: Baby, locale: str = DEFAULT) -> Tod
 # ---------------------------------------------------------------- Roadmap
 async def roadmap(session: AsyncSession, baby: Baby, locale: str = DEFAULT) -> RoadmapResponse:
     age = infant_age(baby)
-    weeks = {
-        w.week_number: w
-        for w in await session.scalars(
-            select(DevelopmentWeek).options(
-                selectinload(DevelopmentWeek.steps).selectinload(WeekStep.exercise),
-                selectinload(DevelopmentWeek.week_exercises).selectinload(WeekExercise.exercise),
-            )
-        )
-    }
+    content = await content_cache.get(session)
+    weeks = content.weeks
     completed = await _completed_pairs(session, baby.id)
     step_done_ids = await _completed_step_ids(session, baby.id)
 
@@ -219,9 +204,7 @@ async def roadmap(session: AsyncSession, baby: Baby, locale: str = DEFAULT) -> R
         ))
 
     completed_ex_ids = [e for _, e in completed]
-    domains_by_id = dict(
-        (await session.execute(select(Exercise.id, Exercise.domain).where(Exercise.id.in_(completed_ex_ids)))).all()
-    ) if completed_ex_ids else {}
+    domains_by_id = {e.id: e.domain for e in content.exercises.values()}
 
     return RoadmapResponse(
         baby_id=baby.id,

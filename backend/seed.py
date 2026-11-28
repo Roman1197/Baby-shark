@@ -21,6 +21,7 @@ from app.db import SessionLocal
 from app.domain.age import MAX_WEEK
 from app.models import Baby, DevelopmentWeek, Exercise, Milestone, User, WeekExercise, WeekStep
 from app.security import hash_password
+from app.services import content_cache
 from app.seed_content import EXERCISES, MILESTONES, STAGE_BANDS, WEEKS, placeholder_title
 from app.seed_i18n import (
     exercise_translations,
@@ -108,6 +109,7 @@ async def seed_content(session) -> None:
             for k, v in m.items():
                 setattr(row, k, v)
         row.translations = milestone_translations(i)
+    content_cache.invalidate()  # same-process readers (tests) must not keep the old snapshot
 
 
 async def seed_users(session, demo: bool) -> None:

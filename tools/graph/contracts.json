@@ -509,7 +509,8 @@
     {
       "id": "meta",
       "endpoints": [
-        "GET /health"
+        "GET /health",
+        "GET /health/ready"
       ],
       "schemas": [],
       "tables": []

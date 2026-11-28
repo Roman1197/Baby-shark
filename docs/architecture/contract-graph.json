@@ -205,6 +205,12 @@
       "file": "backend/app/main.py"
     },
     {
+      "id": "endpoint:GET /health/ready",
+      "kind": "endpoint",
+      "label": "GET /health/ready",
+      "file": "backend/app/main.py"
+    },
+    {
       "id": "endpoint:GET /me/babies",
       "kind": "endpoint",
       "label": "GET /me/babies",
@@ -2520,6 +2526,11 @@
     {
       "source": "feature:meta",
       "target": "endpoint:GET /health",
+      "relation": "exposes"
+    },
+    {
+      "source": "feature:meta",
+      "target": "endpoint:GET /health/ready",
       "relation": "exposes"
     },
     {

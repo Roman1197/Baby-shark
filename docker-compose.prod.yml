@@ -6,8 +6,19 @@
 # http://babyshark_backend:8000. That ingress rule lives in ~/.cloudflared/config.yml on the VM (docs/DEPLOY.md).
 # Host ports: only 127.0.0.1:8100, for local checks. Postgres has no host port.
 # Deploy: .github/workflows/deploy-backend.yml, run by the babyshark self-hosted runner on this VM.
+#
+# Capacity (docs/SCALING.md): API_WORKERS uvicorn processes, each with a pool of
+# BS_DB_POOL_SIZE + BS_DB_MAX_OVERFLOW connections; the worker has its own pool. Postgres allows 150.
+# Every container has a memory and CPU cap so this stack can never starve the other sites on the VM,
+# and logs are rotated so they can't fill the shared disk.
 
 name: babyshark
+
+x-logging: &logging
+  driver: json-file
+  options:
+    max-size: "20m"
+    max-file: "5"
 
 x-backend: &backend
   build:
@@ -15,9 +26,7 @@ x-backend: &backend
   restart: always
   env_file:
     - .env
-  environment:
-    BS_ENV: prod
-    BS_DATABASE_URL: postgresql+asyncpg://babyshark:${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}@postgres:5432/babyshark
+  logging: *logging
 
 services:
   postgres:
@@ -28,8 +37,28 @@ services:
       POSTGRES_USER: babyshark
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}
       POSTGRES_DB: babyshark
+    command:
+      - postgres
+      - -c
+      - max_connections=150
+      - -c
+      - shared_buffers=${PG_SHARED_BUFFERS:-256MB}
+      - -c
+      - effective_cache_size=${PG_EFFECTIVE_CACHE_SIZE:-768MB}
+      - -c
+      - work_mem=4MB
+      - -c
+      - maintenance_work_mem=64MB
+      - -c
+      - wal_compression=on
+      - -c
+      - log_min_duration_statement=500
+    shm_size: 256m
+    mem_limit: ${DB_MEM_LIMIT:-1g}
+    cpus: ${DB_CPUS:-1.5}
     volumes:
       - babyshark_pgdata:/var/lib/postgresql/data
+    logging: *logging
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U babyshark -d babyshark"]
       interval: 10s
@@ -37,13 +66,22 @@ services:
       retries: 5
       start_period: 20s
 
-  # API. Applies migrations on every start (alembic is idempotent), then serves on :8000.
+  # API. Applies migrations on start (alembic is idempotent), then serves on :8000 with API_WORKERS processes.
   backend:
     <<: *backend
     container_name: babyshark_backend
-    command: sh -c "alembic upgrade head && exec uvicorn app.main:app --host 0.0.0.0 --port 8000"
+    environment:
+      BS_ENV: prod
+      BS_DATABASE_URL: postgresql+asyncpg://babyshark:${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}@postgres:5432/babyshark
+    command: >-
+      sh -c "alembic upgrade head &&
+      exec uvicorn app.main:app --host 0.0.0.0 --port 8000
+      --workers $${API_WORKERS:-3} --proxy-headers --forwarded-allow-ips='*'
+      --no-access-log --timeout-keep-alive 30"
     ports:
       - "127.0.0.1:8100:8000"
+    mem_limit: ${API_MEM_LIMIT:-1g}
+    cpus: ${API_CPUS:-2}
     networks:
       - default
       - tunnel
@@ -51,17 +89,25 @@ services:
       postgres:
         condition: service_healthy
     healthcheck:
-      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health', timeout=4)"]
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health/ready', timeout=4)"]
       interval: 15s
       timeout: 6s
       retries: 5
       start_period: 40s
 
-  # Push notifications and trial reminders (FCM). Loops hourly.
+  # Push notifications and trial reminders (FCM). A pass every 15 minutes. Exactly one of these.
   worker:
     <<: *backend
     container_name: babyshark_worker
-    command: python -m app.worker
+    environment:
+      BS_ENV: prod
+      BS_DATABASE_URL: postgresql+asyncpg://babyshark:${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}@postgres:5432/babyshark
+      # One connection per parallel delivery, plus a few for the batch queries.
+      BS_DB_POOL_SIZE: ${BS_WORKER_CONCURRENCY:-32}
+      BS_DB_MAX_OVERFLOW: "6"
+    command: python -m app.worker --every 15
+    mem_limit: ${WORKER_MEM_LIMIT:-512m}
+    cpus: ${WORKER_CPUS:-1}
     depends_on:
       backend:
         condition: service_healthy

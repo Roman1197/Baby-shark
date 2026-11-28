@@ -2,7 +2,7 @@
 
 from typing import Annotated
 
-from fastapi import APIRouter, Depends, Path, Query, status
+from fastapi import APIRouter, Depends, Path, Query, Request, status
 
 from app.deps import AdminUser, SessionDep, push_sender, require_admin
 from app.schemas.admin import (
@@ -27,10 +27,20 @@ from app.schemas.admin import (
 from app.schemas.common import Domain, LocaleCode, WeekNumber
 from app.schemas.notifications import AdminTestSendOut, AdminTestSendRequest, NotificationDeliveryOut
 from app.services import admin_service as svc
+from app.services import content_cache
 from app.services import push_service
 from app.services.notifications import PushSender
 
-router = APIRouter(prefix="/admin", tags=["admin"], dependencies=[Depends(require_admin)])
+async def _refresh_content_after_writes(request: Request):
+    """Any admin write may change the curriculum: drop this process's content snapshot afterwards."""
+    yield
+    if request.method != "GET":
+        content_cache.invalidate()
+
+
+router = APIRouter(
+    prefix="/admin", tags=["admin"], dependencies=[Depends(require_admin), Depends(_refresh_content_after_writes)]
+)
 WeekPath = Annotated[WeekNumber, Path()]
 
 

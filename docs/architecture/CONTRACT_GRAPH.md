@@ -255,13 +255,15 @@ flowchart LR
 
 ### meta
 
-- **endpoint**: `GET /health`
+- **endpoint**: `GET /health`, `GET /health/ready`
 
 ```mermaid
 flowchart LR
   feature_meta(["meta"])
   endpoint_GET__health["GET /health"]
   endpoint_GET__health --> feature_meta
+  endpoint_GET__health_ready["GET /health/ready"]
+  endpoint_GET__health_ready --> feature_meta
 ```
 
 ### push-notifications
@@ -433,7 +435,7 @@ flowchart LR
 | deep_link_route | 2 |
 | domain_rule | 7 |
 | domain_rule_mirror | 1 |
-| endpoint | 41 |
+| endpoint | 42 |
 | event | 4 |
 | feature | 12 |
 | kt_dto | 27 |
@@ -441,4 +443,4 @@ flowchart LR
 | screen | 18 |
 | table | 16 |
 | ts_type | 18 |
-| links | 281 |
+| links | 282 |

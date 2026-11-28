@@ -1,10 +1,13 @@
-from fastapi import APIRouter, HTTPException, status
+import asyncio
+
+from fastapi import APIRouter, HTTPException, Request, status
 from sqlalchemy import select
 
 from app.deps import SessionDep
 from app.models import User
 from app.schemas.auth import LoginRequest, RefreshRequest, RegisterRequest, TokenPair
 from app.security import TokenError, create_token, decode_token, hash_password, verify_password
+from app.services.rate_limit import check_auth_attempt
 
 router = APIRouter(prefix="/auth", tags=["auth"])
 
@@ -18,11 +21,14 @@ def _pair(user: User) -> TokenPair:
 
 
 @router.post("/register", response_model=TokenPair, status_code=status.HTTP_201_CREATED)
-async def register(body: RegisterRequest, session: SessionDep) -> TokenPair:
+async def register(body: RegisterRequest, request: Request, session: SessionDep) -> TokenPair:
     email = body.email.lower()
+    check_auth_attempt(request, email)
     if await session.scalar(select(User).where(User.email == email)):
         raise HTTPException(status.HTTP_409_CONFLICT, "An account with this email already exists")
-    user = User(email=email, password_hash=hash_password(body.password), role="parent")
+    # scrypt takes ~50 ms of CPU and releases the GIL: run it off the event loop so other requests keep flowing.
+    password_hash = await asyncio.to_thread(hash_password, body.password)
+    user = User(email=email, password_hash=password_hash, role="parent")
     session.add(user)
     await session.commit()
     await session.refresh(user)
@@ -30,9 +36,10 @@ async def register(body: RegisterRequest, session: SessionDep) -> TokenPair:
 
 
 @router.post("/login", response_model=TokenPair)
-async def login(body: LoginRequest, session: SessionDep) -> TokenPair:
+async def login(body: LoginRequest, request: Request, session: SessionDep) -> TokenPair:
+    check_auth_attempt(request, body.email)
     user = await session.scalar(select(User).where(User.email == body.email.lower()))
-    if user is None or not verify_password(body.password, user.password_hash):
+    if user is None or not await asyncio.to_thread(verify_password, body.password, user.password_hash):
         raise HTTPException(status.HTTP_401_UNAUTHORIZED, "Email or password is incorrect")
     return _pair(user)
 

@@ -9,6 +9,7 @@ from __future__ import annotations
 import asyncio
 import json
 import logging
+from concurrent.futures import ThreadPoolExecutor
 
 from app.services.notifications import PushMessage, SendResult
 
@@ -17,7 +18,9 @@ APP_NAME = "babyshark"
 
 
 class FirebasePushSender:
-    def __init__(self, *, credentials_json: str | None = None, credentials_path: str | None = None) -> None:
+    def __init__(
+        self, *, credentials_json: str | None = None, credentials_path: str | None = None, max_parallel: int = 32
+    ) -> None:
         import firebase_admin
         from firebase_admin import credentials
 
@@ -31,10 +34,13 @@ class FirebasePushSender:
             self._app = firebase_admin.get_app(APP_NAME)
         except ValueError:
             self._app = firebase_admin.initialize_app(cred, name=APP_NAME)
+        # Own thread pool: asyncio's default one has only cpu+4 threads, which would cap the worker's
+        # parallel sends far below its concurrency on a small VM. Each send is an HTTPS call that mostly waits.
+        self._pool = ThreadPoolExecutor(max_workers=max_parallel, thread_name_prefix="fcm")
 
     async def send(self, message: PushMessage) -> SendResult:
         # firebase-admin is synchronous; keep the event loop free.
-        return await asyncio.to_thread(self._send, message)
+        return await asyncio.get_running_loop().run_in_executor(self._pool, self._send, message)
 
     def _send(self, m: PushMessage) -> SendResult:
         from firebase_admin import exceptions, messaging
