@@ -34,6 +34,9 @@ EVENT_CHANNEL = {BABY_WEEK_ADVANCED: CHANNEL_WEEKLY, DAILY_PLAN_READY: CHANNEL_D
 
 # The daily plan notification goes out at or after this local hour (and outside quiet hours).
 DAILY_PLAN_LOCAL_HOUR = 9
+# The daily push is spread over 09:00–09:44 local time: each baby gets a fixed minute in that window, so
+# 100k parents don't all open the app in the same minute.
+DAILY_PLAN_SPREAD_MINUTES = 45
 
 DEFAULT_QUIET_START = time(21, 30)
 DEFAULT_QUIET_END = time(8, 30)
@@ -64,6 +67,13 @@ def week_advanced_key(baby_id: int, week: int) -> str:
 
 def daily_plan_key(baby_id: int, local_date: str) -> str:
     return f"{DAILY_PLAN_READY}:{baby_id}:{local_date}"
+
+
+def daily_plan_due(local: datetime | time, baby_id: int) -> bool:
+    """True once the baby's daily-plan minute (09:00 + baby_id mod 45) has passed, in local time."""
+    t = local.time() if isinstance(local, datetime) else local
+    slot = DAILY_PLAN_LOCAL_HOUR * 60 + baby_id % DAILY_PLAN_SPREAD_MINUTES
+    return t.hour * 60 + t.minute >= slot
 
 
 def trial_ending_key(user_id: int, expires_on: str) -> str:

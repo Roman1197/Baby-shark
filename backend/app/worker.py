@@ -141,7 +141,7 @@ async def check_and_emit_weekly_advancements(
 
 
 async def emit_daily_plan_ready(session: AsyncSession, sender: PushSender, now: datetime | None = None) -> int:
-    """Emit daily_plan_ready once per baby per local day, from 09:00 local time.
+    """Emit daily_plan_ready once per baby per local day, from the baby's slot in 09:00–09:44 local time.
 
     Skipped on the first day of a week when the weekly notification is on (that one already says it).
     """
@@ -153,7 +153,7 @@ async def emit_daily_plan_ready(session: AsyncSession, sender: PushSender, now: 
         for baby in babies:
             pref = prefs.get(baby.user_id) or push_service.default_preferences(baby.user_id)
             local = rules.local_now(now, pref.timezone)
-            if local.hour < rules.DAILY_PLAN_LOCAL_HOUR:
+            if not rules.daily_plan_due(local, baby.id):
                 continue
             try:
                 age = infant_age(baby, today=local.date())
@@ -231,6 +231,6 @@ if __name__ == "__main__":
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s %(message)s")
     p = argparse.ArgumentParser()
     p.add_argument("--once", action="store_true")
-    p.add_argument("--every", type=int, default=15, help="minutes between passes")
+    p.add_argument("--every", type=int, default=5, help="minutes between passes")
     a = p.parse_args()
     asyncio.run(main(a.every, a.once))

@@ -52,6 +52,7 @@ class Settings(BaseSettings):
     db_pool_size: int = 10
     db_max_overflow: int = 10
     db_pool_timeout_seconds: int = 10
+    db_pool_pre_ping: bool = False
     # Shared curriculum content (weeks, steps, exercises, milestones) is kept in memory for this long.
     # Admin edits clear it at once in the process that made them; other processes pick it up within this time.
     content_cache_seconds: int = 60

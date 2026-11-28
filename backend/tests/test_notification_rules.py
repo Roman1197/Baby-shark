@@ -62,3 +62,16 @@ def test_deep_link_data_contract():
         r.deep_link_data(route="week_detail", event_type="x", event_id="e")
     with pytest.raises(ValueError):
         r.deep_link_data(route="settings", event_type="x", event_id="e")
+
+
+def test_daily_plan_is_spread_over_45_minutes():
+    from datetime import time
+
+    assert not r.daily_plan_due(time(8, 59), baby_id=0)
+    assert r.daily_plan_due(time(9, 0), baby_id=0)
+    assert not r.daily_plan_due(time(9, 10), baby_id=11)  # slot 09:11
+    assert r.daily_plan_due(time(9, 11), baby_id=11)
+    assert r.daily_plan_due(time(9, 44), baby_id=44) and not r.daily_plan_due(time(9, 43), baby_id=44)
+    assert r.daily_plan_due(time(9, 0), baby_id=45)  # wraps around
+    slots = {next(m for m in range(60) if r.daily_plan_due(time(9, m), b)) for b in range(1000)}
+    assert slots == set(range(45))

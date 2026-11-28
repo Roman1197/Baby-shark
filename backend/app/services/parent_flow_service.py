@@ -7,7 +7,9 @@ it to the response schemas.
 from __future__ import annotations
 
 from fastapi import HTTPException, status
-from sqlalchemy import delete, func, select
+from dataclasses import dataclass
+
+from sqlalchemy import delete, func, literal_column, null, select, union_all
 from sqlalchemy.dialects.postgresql import insert as pg_insert
 from sqlalchemy.ext.asyncio import AsyncSession
 
@@ -51,6 +53,40 @@ async def _week(session: AsyncSession, week_number: int) -> WeekSnap | None:
     return (await content_cache.get(session)).weeks.get(week_number)
 
 
+@dataclass(frozen=True)
+class _Progress:
+    completed: set[tuple[int, int]]  # (week_number, exercise_id)
+    step_ids: set[int]
+    milestone_status: dict[int, str]
+
+
+async def _progress(session: AsyncSession, baby_id: int) -> _Progress:
+    """All of one baby's progress in a single round trip (exercise ticks, step ticks, milestone statuses)."""
+    ex = select(
+        literal_column("'e'").label("kind"), BabyExerciseCompletion.week_number.label("week"),
+        BabyExerciseCompletion.exercise_id.label("target"), null().label("status"),
+    ).where(BabyExerciseCompletion.baby_id == baby_id)
+    st = select(
+        literal_column("'s'").label("kind"), null().label("week"), BabyStepCompletion.step_id.label("target"),
+        null().label("status"),
+    ).where(BabyStepCompletion.baby_id == baby_id)
+    ms = select(
+        literal_column("'m'").label("kind"), null().label("week"), BabyMilestoneStatus.milestone_id.label("target"),
+        BabyMilestoneStatus.status.label("status"),
+    ).where(BabyMilestoneStatus.baby_id == baby_id)
+    completed: set[tuple[int, int]] = set()
+    step_ids: set[int] = set()
+    statuses: dict[int, str] = {}
+    for kind, week, target, status_ in (await session.execute(union_all(ex, st, ms))).all():
+        if kind == "e":
+            completed.add((week, target))
+        elif kind == "s":
+            step_ids.add(target)
+        else:
+            statuses[target] = status_
+    return _Progress(completed, step_ids, statuses)
+
+
 async def _completed_pairs(session: AsyncSession, baby_id: int) -> set[tuple[int, int]]:
     rows = await session.execute(
         select(BabyExerciseCompletion.week_number, BabyExerciseCompletion.exercise_id).where(
@@ -60,22 +96,11 @@ async def _completed_pairs(session: AsyncSession, baby_id: int) -> set[tuple[int
     return {(w, e) for w, e in rows.all()}
 
 
-async def _completed_step_ids(session: AsyncSession, baby_id: int) -> set[int]:
-    return set(await session.scalars(select(BabyStepCompletion.step_id).where(BabyStepCompletion.baby_id == baby_id)))
-
-
 async def _milestone_items(
-    session: AsyncSession, baby_id: int, week_number: int | None = None, locale: str = DEFAULT
+    session: AsyncSession, statuses: dict[int, str], week_number: int | None = None, locale: str = DEFAULT
 ) -> list[MilestoneItem]:
     content = await content_cache.get(session)
     milestones = list(content.milestones) if week_number is None else content.milestones_for_week(week_number)
-    statuses = dict(
-        (await session.execute(
-            select(BabyMilestoneStatus.milestone_id, BabyMilestoneStatus.status).where(
-                BabyMilestoneStatus.baby_id == baby_id
-            )
-        )).all()
-    )
     return [
         MilestoneItem(
             id=m.id,
@@ -85,7 +110,7 @@ async def _milestone_items(
             typical_week_start=m.typical_week_start,
             typical_week_end=m.typical_week_end,
             supportive_note=L(m.translations, locale, "supportive_note", m.supportive_note),
-            status=statuses.get(m.id, "not_yet"),
+            status=statuses.get(m.id, "not_yet"),  # type: ignore[arg-type]
             related_weeks=list(range(m.typical_week_start, m.typical_week_end + 1)),
         )
         for m in milestones
@@ -172,8 +197,8 @@ async def roadmap(session: AsyncSession, baby: Baby, locale: str = DEFAULT) -> R
     age = infant_age(baby)
     content = await content_cache.get(session)
     weeks = content.weeks
-    completed = await _completed_pairs(session, baby.id)
-    step_done_ids = await _completed_step_ids(session, baby.id)
+    progress = await _progress(session, baby.id)
+    completed, step_done_ids = progress.completed, progress.step_ids
 
     summaries: list[WeekSummary] = []
     for n in range(MIN_WEEK, MAX_WEEK + 1):
@@ -213,7 +238,7 @@ async def roadmap(session: AsyncSession, baby: Baby, locale: str = DEFAULT) -> R
         weeks_with_activity=len({w for w, _ in completed}),
         total_exercises_completed=len(completed),
         domain_breakdown=domain_breakdown(domains_by_id[e] for e in completed_ex_ids if e in domains_by_id),
-        milestones=await _milestone_items(session, baby.id, locale=locale),
+        milestones=await _milestone_items(session, progress.milestone_status, locale=locale),
     )
 
 
@@ -224,8 +249,8 @@ async def week_detail(session: AsyncSession, baby: Baby, week_number: int, local
     if week is None or not week.is_published:
         raise HTTPException(status.HTTP_404_NOT_FOUND, msg(locale, "week_unavailable"))
     premium = await user_has_premium(session, baby.user_id)
-    completed = await _completed_pairs(session, baby.id)
-    step_done_ids = await _completed_step_ids(session, baby.id)
+    progress = await _progress(session, baby.id)
+    completed, step_done_ids = progress.completed, progress.step_ids
 
     steps = [
         StepProgress(
@@ -255,7 +280,7 @@ async def week_detail(session: AsyncSession, baby: Baby, week_number: int, local
         status=week_status(week_number, age.active_week),
         steps=steps,
         exercises=exercises,
-        milestones=await _milestone_items(session, baby.id, week_number, locale),
+        milestones=await _milestone_items(session, progress.milestone_status, week_number, locale),
         steps_done=sum(s.done for s in steps),
         steps_total=len(steps),
         exercises_done=sum(c.completed for c in exercises),

@@ -17,9 +17,13 @@ data class Loaded<T>(val data: T, val fromCache: Boolean, val savedAtMs: Long?)
 
 /**
  * The single gateway the UI uses for data.
- * - Reads go network first, then fall back to the cache. Every successful read is cached.
- * - Writes made while offline are queued in `pending_action` and replayed on the next successful read.
+ * - Reads of Today, Roadmap and Week are served from the local cache while fresh ([CachePolicy]); otherwise
+ *   they go to the network and fall back to the cache when offline. Every successful read is cached.
+ * - Any change to a baby (a tick, a milestone, an edit) or to the subscription makes the cached reads stale.
+ * - Writes made while offline are queued in `pending_action` and replayed on the next network read.
  */
+private const val ALL = -1L
+
 class AppRepository(
     private val api: ApiService,
     private val db: BabySharkDb,
@@ -27,6 +31,12 @@ class AppRepository(
 ) {
     private val q get() = db.cacheQueries
     private fun now() = Clock.System.now().toEpochMilliseconds()
+
+    // When each baby (or everything, key -1) last changed in this app session. Cached reads saved before
+    // that are stale. After a restart, offline changes are in pending_action, which also forces the network.
+    private val changedAt = mutableMapOf<Long, Long>()
+    private fun markChanged(babyId: Long? = null) { changedAt[babyId ?: ALL] = now() }
+    private fun changedSince(babyId: Long) = maxOf(changedAt[babyId] ?: 0L, changedAt[ALL] ?: 0L)
 
     // ---------------------------------------------------------------- session
     suspend fun isSignedIn() = tokens.accessToken() != null
@@ -40,6 +50,7 @@ class AppRepository(
         // Stop this parent's notifications on this phone before the account is forgotten.
         PushTokens.current.value?.let { t -> runCatching { api.unregisterPushDevice(PushDeviceUnregister(t.token)) } }
         lastPushRegistration = null
+        changedAt.clear()
         tokens.clear()
         q.clearResponses()
         q.clearActions()
@@ -69,9 +80,10 @@ class AppRepository(
         AppJson.encodeToString(kotlinx.serialization.builtins.ListSerializer(Baby.serializer()), api.babies())
     }
 
-    suspend fun updateBaby(id: Long, body: BabyUpdate): Baby = api.updateBaby(id, body)
+    suspend fun updateBaby(id: Long, body: BabyUpdate): Baby = api.updateBaby(id, body).also { markChanged(id) }
     suspend fun subscription(): Subscription = api.subscription()
-    suspend fun syncSubscription(): Subscription = api.syncSubscription()
+    // A purchase or restore unlocks cards: every cached read must be fetched again.
+    suspend fun syncSubscription(): Subscription = api.syncSubscription().also { markChanged() }
 
     /** After login: choose the stored baby, or the first one on the account. */
     suspend fun ensureActiveBaby(): Long? {
@@ -84,12 +96,30 @@ class AppRepository(
     // ---------------------------------------------------------------- parent flow reads
     // Cache keys include the language, so offline content matches the language it was saved in.
     private val lang get() = I18n.code
-    suspend fun today(babyId: Long) = cached("today:$babyId:$lang", TodayResponse.serializer()) { api.todayJson(babyId) }
-    suspend fun roadmap(babyId: Long) = cached("roadmap:$babyId:$lang", RoadmapResponse.serializer()) { api.roadmapJson(babyId) }
-    suspend fun week(babyId: Long, week: Int) =
-        cached("week:$babyId:$week:$lang", WeekDetailResponse.serializer()) { api.weekJson(babyId, week) }
+    // force = true skips the freshness check (a manual retry or refresh).
+    suspend fun today(babyId: Long, force: Boolean = false) =
+        cached("today:$babyId:$lang", TodayResponse.serializer(), babyId, CachePolicy.TODAY_MS, force) { api.todayJson(babyId) }
+    suspend fun roadmap(babyId: Long, force: Boolean = false) =
+        cached("roadmap:$babyId:$lang", RoadmapResponse.serializer(), babyId, CachePolicy.ROADMAP_MS, force) { api.roadmapJson(babyId) }
+    suspend fun week(babyId: Long, week: Int, force: Boolean = false) =
+        cached("week:$babyId:$week:$lang", WeekDetailResponse.serializer(), babyId, CachePolicy.WEEK_MS, force) {
+            api.weekJson(babyId, week)
+        }
 
-    private suspend fun <T> cached(key: String, serializer: KSerializer<T>, fetch: suspend () -> String): Loaded<T> {
+    private suspend fun <T> cached(
+        key: String, serializer: KSerializer<T>, babyId: Long, maxAgeMs: Long, force: Boolean, fetch: suspend () -> String,
+    ): Loaded<T> {
+        if (!force) {
+            val row = q.getResponse(key).executeAsOneOrNull()
+            if (row != null && CachePolicy.isFresh(
+                    savedAtMs = row.saved_at_epoch_ms, nowMs = now(), maxAgeMs = maxAgeMs,
+                    changedAtMs = changedSince(babyId), hasPendingWrites = q.pendingActions().executeAsList().isNotEmpty(),
+                )
+            ) {
+                runCatching { return Loaded(AppJson.decodeFromString(serializer, row.json), fromCache = false, savedAtMs = null) }
+                // An unreadable row (older app version's format) falls through to the network.
+            }
+        }
         return try {
             flushPending()
             val json = fetch()
@@ -126,6 +156,8 @@ class AppRepository(
     } catch (e: ApiException.Offline) {
         q.enqueue(kind, babyId, target, week?.toLong(), value, now())
         false
+    } finally {
+        markChanged(babyId) // sent or queued, the cached screens no longer match
     }
 
     private suspend fun flushPending() {
