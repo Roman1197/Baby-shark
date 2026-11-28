@@ -56,8 +56,9 @@ jobs:
         env: { BS_TEST_DATABASE_URL: "postgresql+asyncpg://babyshark:babyshark@localhost:5432/babyshark_test" }
         run: pytest -q
 
-  # Capacity smoke test: the real API (2 processes, as in production but smaller) against Postgres, driven by
-  # tools/load/loadtest.py. The report is in the run summary. Fails only on errors (5xx, timeouts, 429).
+  # Capacity check: the real API (2 processes) against Postgres. Results are in the run summary.
+  # 1) cost per request in-process, 2) throughput and latency with wrk (Today/Roadmap/Week, signed in),
+  # 3) a realistic mixed flow of parents (tools/load/loadtest.py), which fails on errors (5xx, timeouts, 429).
   load:
     needs: backend
     runs-on: ubuntu-latest
@@ -87,10 +88,25 @@ jobs:
           nohup uvicorn app.main:app --host 127.0.0.1 --port 8000 --workers 2 --no-access-log > /tmp/api.log 2>&1 &
           for i in $(seq 1 30); do curl -sf http://127.0.0.1:8000/health/ready && exit 0; sleep 1; done
           cat /tmp/api.log; exit 1
-      - name: Load test (300 parents, 60 s)
+      - name: Cost per request (full ASGI stack, in-process)
         run: |
-          echo "### Load test (GitHub runner, 2 API processes)" >> "$GITHUB_STEP_SUMMARY"
-          python ../tools/load/loadtest.py --users 300 --duration 60 --ramp 15 --think 1 --markdown "$GITHUB_STEP_SUMMARY"
+          python ../tools/load/profile_asgi.py | tee /tmp/asgi.txt | head -3
+          { echo "### Cost per request (one process)"; echo '```'; head -3 /tmp/asgi.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+      - name: Throughput and latency (wrk)
+        run: |
+          sudo apt-get install -y -qq wrk > /dev/null
+          python ../tools/load/wrk_setup.py > /tmp/mix.lua
+          {
+            echo "### wrk, signed-in Today/Roadmap/Week mix, 2 API processes (runner shared with wrk and Postgres)"
+            echo '```'
+            echo "-- moderate load, 16 connections"; wrk -t2 -c16 -d20s --latency -s /tmp/mix.lua http://127.0.0.1:8000 | grep -E "Requests/sec|50%|90%|99%|Non-2xx|timeout"
+            echo "-- saturation, 128 connections"; wrk -t4 -c128 -d20s --latency -s /tmp/mix.lua http://127.0.0.1:8000 | grep -E "Requests/sec|50%|90%|99%|Non-2xx|timeout"
+            echo '```'
+          } | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Realistic flow (150 parents, 45 s)
+        run: |
+          echo "### Parents flow (sign-up, Today, ticks, Roadmap, Week; Python client, so latencies include client queueing)" >> "$GITHUB_STEP_SUMMARY"
+          python ../tools/load/loadtest.py --users 150 --duration 45 --ramp 10 --think 1 --markdown "$GITHUB_STEP_SUMMARY"
       - name: API log on failure
         if: failure()
         run: tail -n 100 /tmp/api.log

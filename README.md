@@ -15,6 +15,7 @@ A calm, week-by-week guide for parents of infants aged **0â€“12 months (Weeks 0â
 - **Run and verify:** [`docs/RUNNING.md`](docs/RUNNING.md)
 - **Engineering rules (Graphify, minimal diffs, contract-first):** [`CONTRIBUTING.md`](CONTRIBUTING.md)
 - **API contract:** [`docs/architecture/API_CONTRACT.md`](docs/architecture/API_CONTRACT.md)
+- **Going to production:** [`docs/GO_LIVE.md`](docs/GO_LIVE.md) (checklist), [`docs/DEPLOY.md`](docs/DEPLOY.md), [`docs/SCALING.md`](docs/SCALING.md) (100k parents), [`docs/DATA_STRATEGY.md`](docs/DATA_STRATEGY.md) (phone vs. server)
 
 ## Medical disclaimer
 

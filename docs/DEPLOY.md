@@ -118,12 +118,13 @@ it in GitHub under Settings → Actions → Runners.
       Pushes to `main` that touch `backend/`, the compose file or `ops/` also deploy by themselves.
       The job: checks ARM64 → checks `.env` and the yalla-v network → copies the code to `~/babyshark`
       (never `.env`) → `docker compose -p babyshark -f docker-compose.prod.yml up -d --build` → runs
-      `seed.py --no-demo` → checks `http://127.0.0.1:8100/health`.
+      `seed.py --no-demo` → checks `http://127.0.0.1:8100/health/ready` (the API and Postgres both answer).
 
 - [ ] **4.3 Verify:**
       ```bash
-      curl -s http://127.0.0.1:8100/health                      # {"status":"ok"}
-      curl -s https://babyshark-api.yalla-v.com/health          # through the yalla-v tunnel
+      curl -s http://127.0.0.1:8100/health/ready                # {"status":"ready"}
+      curl -s https://babyshark-api.yalla-v.com/health/ready    # through the yalla-v tunnel
+      docker logs babyshark_backend 2>&1 | head                 # "Refusing to start in production" = a placeholder left in .env
       docker ps --filter name=babyshark                         # _db, _backend, _worker
       ```
 
@@ -161,7 +162,11 @@ docker exec -i babyshark_db pg_restore -U babyshark -d babyshark --clean --if-ex
 | `uname -m` is not `aarch64` | The job stops on purpose. The runner must be on the ARM64 VM. |
 
 ## Notes
-- The worker is the only process that sends push notifications.
+- The worker is the only process that sends push notifications. It runs a pass every 5 minutes and logs how long each pass took.
+- Production hides `/docs` and `/openapi.json`. Set `BS_EXPOSE_DOCS=true` in `.env` to show them.
+- The API refuses to start in production while `.env` still has a placeholder (JWT secret, webhook secret, admin
+  password, localhost CORS). The log names each one.
+- Capacity, limits and what to watch: [SCALING.md](SCALING.md). What the phone stores: [DATA_STRATEGY.md](DATA_STRATEGY.md).
 - Media uploads need the S3-compatible settings in `.env`. Without them uploads fail, but the rest of the API works.
 - Without `BS_REVENUECAT_SECRET_KEY`, `POST /me/subscription/sync` returns the stored state without checking the store.
   The RevenueCat webhook still updates it.
