@@ -132,3 +132,28 @@ def test_connect_args_for_transaction_pooler_and_ssl(clean_env):
     assert args["ssl"] == "require" and args["statement_cache_size"] == 0 and args["prepared_statement_cache_size"] == 0
     a, b = args["prepared_statement_name_func"](), args["prepared_statement_name_func"]()
     assert a != b and a.startswith("__asyncpg_")
+
+
+# ------------------------------------------------------------------ error reporting privacy
+def test_error_reports_carry_no_personal_data():
+    from app.observability import scrub_event
+
+    event = {
+        "request": {
+            "url": "https://api/babies/7/today", "method": "POST",
+            "data": {"email": "mom@example.com", "password": "secret", "name": "Noa"},
+            "cookies": {"s": "x"}, "query_string": "email=mom@example.com",
+            "headers": {"Authorization": "Bearer abc", "CF-Connecting-IP": "1.2.3.4", "Accept-Language": "he"},
+        },
+        "user": {"id": 7, "email": "mom@example.com"},
+    }
+    out = scrub_event(event)
+    assert "data" not in out["request"] and "cookies" not in out["request"] and "query_string" not in out["request"]
+    assert out["request"]["headers"] == {"Accept-Language": "he"} and "user" not in out
+    assert out["request"]["url"].endswith("/today")
+
+
+def test_error_reporting_is_off_without_a_dsn(clean_env):
+    from app.observability import init_error_reporting
+
+    assert init_error_reporting("api") is False

@@ -6,10 +6,12 @@ from app.config import get_settings
 from app.db import engine
 from app.domain.notifications import is_valid_timezone
 from app.http_cache import ETagMiddleware
+from app.observability import init_error_reporting
 from app.routers import admin, auth, me, notifications, parent, webhooks
 from app.services.baby_service import request_timezone
 
 settings = get_settings()
+init_error_reporting("api")
 
 # Production must not start with development secrets (see Settings.production_problems).
 if settings.is_prod and (problems := settings.production_problems()):

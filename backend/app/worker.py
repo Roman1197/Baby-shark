@@ -216,12 +216,22 @@ async def run_once(sender: PushSender | None = None) -> None:
     log.info("worker pass: %d weekly, %d daily, %d trial notifications sent in %.1fs", w, d, t, secs)
 
 
+def _report(exc: BaseException) -> None:
+    try:
+        import sentry_sdk
+
+        sentry_sdk.capture_exception(exc)
+    except ImportError:
+        pass
+
+
 async def main(loop_minutes: int, once: bool) -> None:
     while True:
         try:
             await run_once()
-        except Exception:  # keep the loop alive and log the failure
+        except Exception as exc:  # keep the loop alive, log the failure and report it
             log.exception("worker pass failed")
+            _report(exc)
         if once:
             return
         await asyncio.sleep(loop_minutes * 60)
@@ -229,6 +239,9 @@ async def main(loop_minutes: int, once: bool) -> None:
 
 if __name__ == "__main__":
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s %(message)s")
+    from app.observability import init_error_reporting
+
+    init_error_reporting("worker")
     p = argparse.ArgumentParser()
     p.add_argument("--once", action="store_true")
     p.add_argument("--every", type=int, default=5, help="minutes between passes")

@@ -10,15 +10,16 @@
 #
 set -euo pipefail
 
-DEST="${BACKUP_DIR:-$HOME/babyshark-backups}"
+DEST="${BACKUP_DIR:-$HOME/${STACK:-babyshark}-backups}"
 KEEP_DAYS="${KEEP_DAYS:-14}"
-CONTAINER="${BABYSHARK_DB_CONTAINER:-babyshark_db}"
+STACK="${STACK:-babyshark}"  # babyshark-staging for the staging copy
+CONTAINER="${BABYSHARK_DB_CONTAINER:-${STACK}_db}"
 URL="${BACKUP_DATABASE_URL:-}"
 
 mkdir -p "$DEST"
 umask 077
 STAMP="$(date +%Y%m%d_%H%M%S)"
-OUT="$DEST/babyshark_$STAMP.dump"
+OUT="$DEST/${STACK}_$STAMP.dump"
 
 # Write to a temp file first, so a failed dump never leaves a truncated "latest" backup behind.
 if [ -n "$URL" ]; then
@@ -33,5 +34,5 @@ mv "$OUT.tmp" "$OUT"
 # Verify the archive is readable before counting it as a backup.
 "${CHECK[@]}" < "$OUT" > /dev/null
 
-find "$DEST" -name 'babyshark_*.dump' -mtime +"$KEEP_DAYS" -delete
+find "$DEST" -name "${STACK}_*.dump" -mtime +"$KEEP_DAYS" -delete
 echo "$(date -Is) backup ok: $OUT ($(du -h "$OUT" | cut -f1))"

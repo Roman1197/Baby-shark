@@ -11,6 +11,8 @@
 #   tunnel  Baby Shark's own Cloudflare tunnel (babyshark-api.yalla-v.com). Leave it out if the server has
 #           its own reverse proxy (it can reach the API on API_BIND:API_HOST_PORT).
 # Deploy: .github/workflows/deploy-backend.yml, on the self-hosted runner labelled babyshark-prod.
+# Two copies can run side by side: production (STACK=babyshark, project babyshark) and staging
+# (STACK=babyshark-staging, project babyshark-staging, its own folder, port and tunnel). See docs/STAGING.md.
 #
 # Default budget: 1 CPU and about 2.5 GB of memory in total (docs/SCALING.md: ~100–150k parents).
 # Every container has a cap so this stack can never starve other sites on the same server, and logs are
@@ -41,7 +43,7 @@ services:
   postgres:
     profiles: ["db"]
     image: postgres:16-alpine
-    container_name: babyshark_db
+    container_name: ${STACK:-babyshark}_db
     restart: always
     environment:
       POSTGRES_USER: babyshark
@@ -79,10 +81,12 @@ services:
   # API. Applies migrations on start (alembic is idempotent), then serves on :8000 with API_WORKERS processes.
   backend:
     <<: *backend
-    container_name: babyshark_backend
+    container_name: ${STACK:-babyshark}_backend
     environment:
       BS_ENV: prod
       BS_DATABASE_URL: ${BS_DATABASE_URL:-postgresql+asyncpg://babyshark:${POSTGRES_PASSWORD:-}@postgres:5432/babyshark}
+      BABYSHARK_ENVIRONMENT: ${BABYSHARK_ENVIRONMENT:-production}
+      BABYSHARK_RELEASE: ${BABYSHARK_RELEASE:-}
     command: >-
       sh -c "alembic upgrade head &&
       exec uvicorn app.main:app --host 0.0.0.0 --port 8000
@@ -103,10 +107,12 @@ services:
   worker:
     <<: *backend
     profiles: ["worker"]
-    container_name: babyshark_worker
+    container_name: ${STACK:-babyshark}_worker
     environment:
       BS_ENV: prod
       BS_DATABASE_URL: ${BS_DATABASE_URL:-postgresql+asyncpg://babyshark:${POSTGRES_PASSWORD:-}@postgres:5432/babyshark}
+      BABYSHARK_ENVIRONMENT: ${BABYSHARK_ENVIRONMENT:-production}
+      BABYSHARK_RELEASE: ${BABYSHARK_RELEASE:-}
       # One connection per parallel delivery, plus a few for the batch queries.
       BS_DB_POOL_SIZE: ${BS_WORKER_CONCURRENCY:-32}
       BS_DB_MAX_OVERFLOW: "6"
@@ -123,7 +129,7 @@ services:
   tunnel:
     profiles: ["tunnel"]
     image: cloudflare/cloudflared:latest
-    container_name: babyshark_tunnel
+    container_name: ${STACK:-babyshark}_tunnel
     restart: always
     command: tunnel --no-autoupdate run
     environment:

@@ -2,7 +2,7 @@ name: ci
 
 on:
   push:
-    branches: [main]
+    branches: [main, staging]
   pull_request:
   workflow_dispatch:
     inputs:
@@ -246,7 +246,8 @@ jobs:
           # Address the phone uses to reach the backend. Set the repo variable API_BASE_URL
           # (Settings → Secrets and variables → Actions → Variables) or pass it when running manually.
           # Default "mock" = on-device demo backend, so the APK works with no server.
-          API_BASE_URL: ${{ inputs.api_base_url || vars.API_BASE_URL || 'mock' }}
+          # On the staging branch the APK talks to the staging server (variable API_BASE_URL_STAGING).
+          API_BASE_URL: ${{ inputs.api_base_url || (github.ref_name == 'staging' && vars.API_BASE_URL_STAGING) || vars.API_BASE_URL || 'mock' }}
           # Public RevenueCat Google Play SDK key (goog_…), repo secret. Empty = no real store purchases.
           REVENUECAT_ANDROID_API_KEY: ${{ secrets.REVENUECAT_ANDROID_API_KEY }}
         run: |
@@ -256,7 +257,7 @@ jobs:
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
-          name: babyshark-debug-apk-${{ github.run_number }}${{ (inputs.api_base_url || vars.API_BASE_URL || 'mock') == 'mock' && '-demo' || '' }}
+          name: babyshark-debug-apk-${{ github.run_number }}${{ github.ref_name == 'staging' && '-staging' || '' }}${{ (inputs.api_base_url || (github.ref_name == 'staging' && vars.API_BASE_URL_STAGING) || vars.API_BASE_URL || 'mock') == 'mock' && '-demo' || '' }}
           path: kmp-app/androidApp/build/outputs/apk/debug/*.apk
           retention-days: 14
           if-no-files-found: error

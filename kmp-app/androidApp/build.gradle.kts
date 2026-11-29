@@ -4,9 +4,12 @@ plugins {
     alias(libs.plugins.compose.compiler)
 }
 
-// Firebase (push notifications) is configured by google-services.json from your Firebase project.
-// Without the file the app still builds and runs; push is simply off (see docs/RUNNING.md).
-if (file("google-services.json").exists()) apply(plugin = "com.google.gms.google-services")
+// Firebase (push notifications and Crashlytics crash reports) is configured by google-services.json from your
+// Firebase project. Without the file the app still builds and runs; push and crash reports are simply off.
+if (file("google-services.json").exists()) {
+    apply(plugin = "com.google.gms.google-services")
+    apply(plugin = "com.google.firebase.crashlytics")
+}
 
 android {
     namespace = "com.babyshark.android"
@@ -53,5 +56,6 @@ dependencies {
     implementation(libs.androidx.activity.compose)
     implementation(platform(libs.firebase.bom))
     implementation(libs.firebase.messaging)
+    implementation(libs.firebase.crashlytics)
     implementation(libs.revenuecat.purchases)
 }

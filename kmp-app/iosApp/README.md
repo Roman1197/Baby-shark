@@ -28,3 +28,10 @@ Or skip steps 1 to 3 by generating the project with the [Kotlin Multiplatform wi
    - In Info.plist, add `RevenueCatAPIKey` (String) with the public App Store SDK key from RevenueCat (starts with `appl_`). Without it the app runs without the App Store.
    - Products, entitlement and offering setup: [`docs/MONETIZATION.md`](../../docs/MONETIZATION.md).
 
+## 7. Crash reports (Crashlytics)
+
+1. In the same `firebase-ios-sdk` package, also add the product **FirebaseCrashlytics** to the `iosApp` target.
+2. Build Phases → **+** → New Run Script Phase: `"${BUILD_DIR%/Build/*}/SourcePackages/checkouts/firebase-ios-sdk/Crashlytics/run"`,
+   with the input files Firebase's Crashlytics guide lists (dSYM upload, so crashes show readable stack traces).
+3. `FirebaseApp.configure()` is already called in `PushAppDelegate`. See docs/MONITORING.md.
+

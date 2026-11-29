@@ -9,6 +9,8 @@ the VM. Work top to bottom. Each line links to the detailed steps.
       auto-deploy from `main` through a runner on the VM ([DEPLOY.md](DEPLOY.md)). Budget: 1 CPU, ~2.5 GB
 - [x] Nightly database backup on the VM: `ops/backup-db.sh` (cron); restore and server moves: `ops/restore-db.sh`,
       [MOVING_SERVERS.md](MOVING_SERVERS.md). The stack is configured only by `.env` (x86 or ARM, built-in or external DB)
+- [x] Error reporting: Sentry on the server (off until `BS_SENTRY_DSN`; no personal data), Crashlytics in the Android app ([MONITORING.md](MONITORING.md))
+- [x] Staging copy on the same VM, deployed from the `staging` branch with demo data ([STAGING.md](STAGING.md))
 - [x] Tested in CI: the production image (job `image`) and the whole production compose stack with backup and restore (job `compose`)
 - [x] Ready for later, when the VM is outgrown: Cloud Run + Supabase ([DEPLOY_CLOUDRUN.md](DEPLOY_CLOUDRUN.md)).
       Its workflows do nothing until their secrets exist
@@ -27,7 +29,8 @@ Follow [DEPLOY.md](DEPLOY.md) parts 1–5:
 - [ ] Runner `babyshark-vm` with the label `babyshark-prod`, in `~/actions-runner-babyshark`
 - [ ] First deploy (Actions → Deploy backend (VM)) and `/health/ready`
 - [ ] Backup cron, and a regular copy off the VM
-- [ ] Uptime monitor on `https://babyshark-api.yalla-v.com/health/ready` (e.g. UptimeRobot, free)
+- [ ] Monitoring: Sentry DSN in `.env`, UptimeRobot on `/health/ready` ([MONITORING.md](MONITORING.md))
+- [ ] Staging: second tunnel, `~/babyshark-staging/.env`, branch `staging` ([STAGING.md](STAGING.md))
 
 ## Your part — accounts and keys
 

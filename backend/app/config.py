@@ -70,6 +70,9 @@ class Settings(BaseSettings):
     auth_rate_limit_per_minute: int = 20
     # Push deliveries the worker runs at the same time.
     worker_concurrency: int = 32
+    # Error reporting (sentry.io or self-hosted Sentry). Empty = off. No personal data is sent (app/observability.py).
+    sentry_dsn: str = ""
+    sentry_traces_sample_rate: float = 0.0  # performance tracing; 0.05 = 5% of requests
     # Swagger UI and /openapi.json. Default: on in dev, off in prod.
     expose_docs: bool | None = None
 
