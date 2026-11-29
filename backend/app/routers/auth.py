@@ -4,7 +4,6 @@ from fastapi import APIRouter, HTTPException, Request, status
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy import select
 
-from app.config import get_settings
 from app.deps import SessionDep
 from app.domain.password import password_problems
 from app.models import User

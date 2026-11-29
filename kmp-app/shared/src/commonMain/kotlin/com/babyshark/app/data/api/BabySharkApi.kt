@@ -131,7 +131,7 @@ class BabySharkApi(baseUrl: String, engineClient: HttpClient, private val tokens
             throw ApiException.Offline()
         }
         if (res.status.isSuccess()) return res.bodyAsText()
-        throw errorFor(res)
+        throw errorFor(res, authFlow = false)
     }
 
     private suspend fun errorFor(res: HttpResponse, authFlow: Boolean): ApiException {
