@@ -42,7 +42,7 @@ jobs:
           if [ "$GITHUB_REF_NAME" = "staging" ]; then
             STACK=babyshark-staging; APP_DIR="${STAGING_DIR_VAR:-$HOME/babyshark-staging}"; SEED_ARGS=""
           else
-            STACK=babyshark; APP_DIR="${PROD_DIR_VAR:-$HOME/babyshark}"; SEED_ARGS="--no-demo"
+            STACK=babyshark; APP_DIR="${PROD_DIR_VAR:-$HOME/babyshark}"; SEED_ARGS="--no-demo --publish-curriculum"
           fi
           {
             echo "STACK=$STACK"

@@ -2,6 +2,7 @@
 
     python seed.py            # content + dev admin + demo parent
     python seed.py --no-demo  # content + admin only
+    python seed.py --publish-curriculum  # also publish weeks imported from curriculum_data
 
 * Weeks 0–4: published, with step-by-step paths, assigned exercises and milestones.
 * Weeks 5–52: draft placeholders (stage title + one check-in step) so the whole
@@ -23,6 +24,7 @@ from app.models import Baby, DevelopmentWeek, Exercise, Milestone, User, WeekExe
 from app.security import hash_password
 from app.services import content_cache
 from app.seed_content import EXERCISES, MILESTONES, STAGE_BANDS, WEEKS, placeholder_title
+from app.services.curriculum_import import import_curriculum
 from app.seed_i18n import (
     exercise_translations,
     milestone_translations,
@@ -130,15 +132,21 @@ async def seed_users(session, demo: bool) -> None:
                              preferred_minutes=10, primary_goal="daily_play"))
 
 
-async def main(demo: bool) -> None:
+async def main(demo: bool, publish_curriculum: bool = False) -> None:
     async with SessionLocal() as session:
         await seed_content(session)
+        counts = await import_curriculum(session, publish=publish_curriculum)
         await seed_users(session, demo)
         await session.commit()
     print(f"Seeded weeks 0–{MAX_WEEK} ({len(WEEKS)} rich), {len(EXERCISES)} exercises, {len(MILESTONES)} milestones.")
+    print(f"Curriculum: {counts['imported']} weeks imported (published: {publish_curriculum}), "
+          f"{counts['kept']} kept as they are, {counts['seed_owned']} owned by the seed.")
 
 
 if __name__ == "__main__":
     p = argparse.ArgumentParser()
     p.add_argument("--no-demo", action="store_true")
-    asyncio.run(main(demo=not p.parse_args().no_demo))
+    p.add_argument("--publish-curriculum", action="store_true",
+                   help="publish the placeholder weeks imported from curriculum_data (only weeks not yet imported)")
+    args = p.parse_args()
+    asyncio.run(main(demo=not args.no_demo, publish_curriculum=args.publish_curriculum))
