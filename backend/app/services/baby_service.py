@@ -2,28 +2,39 @@
 
 from __future__ import annotations
 
-from datetime import date
+from contextvars import ContextVar
+from datetime import date, datetime, timezone
 
 from fastapi import HTTPException, status
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.domain.age import AgeInputError, InfantAge, WeekDay, compute_infant_age
+from app.domain.notifications import zone
 from app.i18n import DEFAULT
 from app.i18n.messages import msg, week_day_label
 from app.models import Baby, User
 from app.schemas.baby import AgeWeekDay, BabyAge, BabyCreate, BabyOut, BabyUpdate
 
 
+# The caller's IANA time zone for this request (the app sends it as X-Timezone; see app/main.py).
+# Ages, the active week and the daily plan roll over at the parent's local midnight, not at UTC midnight.
+request_timezone: ContextVar[str | None] = ContextVar("request_timezone", default=None)
+
+
+def today_local() -> date:
+    """Today's date for the current request's parent (UTC when the app didn't say)."""
+    return datetime.now(timezone.utc).astimezone(zone(request_timezone.get())).date()
+
+
 def today_utc() -> date:
-    # One place to change if per-user time zones are added later.
-    return date.today()
+    return datetime.now(timezone.utc).date()
 
 
 def infant_age(baby: Baby, today: date | None = None) -> InfantAge:
     return compute_infant_age(
         birth_date=baby.birth_date,
-        today=today or today_utc(),
+        today=today or today_local(),
         is_premature=baby.is_premature,
         expected_due_date=baby.expected_due_date,
         gestational_weeks_at_birth=baby.gestational_weeks_at_birth,

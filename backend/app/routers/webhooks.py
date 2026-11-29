@@ -5,7 +5,7 @@ from fastapi import APIRouter, Header, HTTPException, Request, status
 
 from app.config import get_settings
 from app.deps import SessionDep
-from app.services.subscription_service import apply_revenuecat_event
+from app.services.subscription_service import handle_revenuecat_webhook
 
 router = APIRouter(prefix="/webhooks", tags=["webhooks"])
 
@@ -20,4 +20,4 @@ async def revenuecat(
     body = await request.json()
     event = body.get("event") if isinstance(body, dict) else None
     if isinstance(event, dict):
-        await apply_revenuecat_event(session, event)
+        await handle_revenuecat_webhook(session, event)

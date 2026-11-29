@@ -1,6 +1,7 @@
 import asyncio
 
 from fastapi import APIRouter, HTTPException, Request, status
+from sqlalchemy.exc import IntegrityError
 from sqlalchemy import select
 
 from app.deps import SessionDep
@@ -30,7 +31,11 @@ async def register(body: RegisterRequest, request: Request, session: SessionDep)
     password_hash = await asyncio.to_thread(hash_password, body.password)
     user = User(email=email, password_hash=password_hash, role="parent")
     session.add(user)
-    await session.commit()
+    try:
+        await session.commit()
+    except IntegrityError:  # the same email signed up at the same moment (double tap, two devices)
+        await session.rollback()
+        raise HTTPException(status.HTTP_409_CONFLICT, "An account with this email already exists")
     await session.refresh(user)
     return _pair(user)
 

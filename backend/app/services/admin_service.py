@@ -276,8 +276,13 @@ async def metrics(session: AsyncSession) -> AdminMetrics:
     today = today_utc()
     counts = [0] * len(WEEK_BUCKETS)
     graduated = 0
-    babies = list(await session.scalars(select(Baby)))
-    for b in babies:
+    # Only the four columns the age rules need (plain rows, not ORM objects): fast with 100k+ babies.
+    rows = await session.execute(
+        select(Baby.birth_date, Baby.is_premature, Baby.expected_due_date, Baby.gestational_weeks_at_birth)
+    )
+    babies = 0
+    for b in rows:
+        babies += 1
         try:
             age = compute_infant_age(
                 birth_date=b.birth_date, today=today, is_premature=b.is_premature,
@@ -297,7 +302,7 @@ async def metrics(session: AsyncSession) -> AdminMetrics:
     buckets.append(WeekBucket(label="Past Week 52", count=graduated))
     return AdminMetrics(
         registered_parents=parents,
-        babies_total=len(babies),
+        babies_total=babies,
         infants_by_week_bucket=buckets,
         published_weeks=published,
         total_weeks=MAX_WEEK + 1,

@@ -4,8 +4,10 @@ from sqlalchemy import text
 
 from app.config import get_settings
 from app.db import engine
+from app.domain.notifications import is_valid_timezone
 from app.http_cache import ETagMiddleware
 from app.routers import admin, auth, me, notifications, parent, webhooks
+from app.services.baby_service import request_timezone
 
 settings = get_settings()
 
@@ -24,6 +26,24 @@ app = FastAPI(
     openapi_url="/openapi.json" if _docs else None,
 )
 
+class TimezoneMiddleware:
+    """Reads the app's X-Timezone header (an IANA name such as Asia/Jerusalem) for this request."""
+
+    def __init__(self, app):
+        self.app = app
+
+    async def __call__(self, scope, receive, send):
+        if scope["type"] != "http":
+            return await self.app(scope, receive, send)
+        tz = next((v.decode("latin-1") for k, v in scope.get("headers", []) if k == b"x-timezone"), None)
+        token = request_timezone.set(tz if tz and len(tz) <= 64 and is_valid_timezone(tz) else None)
+        try:
+            await self.app(scope, receive, send)
+        finally:
+            request_timezone.reset(token)
+
+
+app.add_middleware(TimezoneMiddleware)
 app.add_middleware(ETagMiddleware)
 app.add_middleware(
     CORSMiddleware,
