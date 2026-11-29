@@ -8,6 +8,7 @@
 # Optional parts (COMPOSE_PROFILES in .env, default "db,worker,tunnel"):
 #   db      the built-in Postgres. Leave it out and set BS_DATABASE_URL to use an external or managed database.
 #   worker  push notifications. Exactly one server runs it.
+#   admin   the admin portal (Next.js) on babyshark-admin.yalla-v.com, through the same tunnel.
 #   tunnel  Baby Shark's own Cloudflare tunnel (babyshark-api.yalla-v.com). Leave it out if the server has
 #           its own reverse proxy (it can reach the API on API_BIND:API_HOST_PORT).
 # Deploy: .github/workflows/deploy-backend.yml, on the self-hosted runner labelled babyshark-prod.
@@ -123,6 +124,24 @@ services:
       <<: *needs-db
       backend:
         condition: service_healthy
+
+  # Admin portal. The tunnel's second public hostname (babyshark-admin.yalla-v.com) points at
+  # http://${STACK}_admin:3000. ADMIN_API_BASE_URL is baked in at build time (the browser calls the API directly),
+  # so the API's BS_CORS_ORIGINS must include the admin address.
+  admin:
+    profiles: ["admin"]
+    build:
+      context: ./admin-web
+      args:
+        NEXT_PUBLIC_API_BASE_URL: ${ADMIN_API_BASE_URL:-https://babyshark-api.yalla-v.com}
+    image: ${BABYSHARK_ADMIN_IMAGE:-babyshark-admin:latest}
+    container_name: ${STACK:-babyshark}_admin
+    restart: always
+    ports:
+      - "${API_BIND:-127.0.0.1}:${ADMIN_HOST_PORT:-8110}:3000"
+    mem_limit: ${ADMIN_MEM_LIMIT:-256m}
+    cpus: ${ADMIN_CPUS:-0.25}
+    logging: *logging
 
   # Baby Shark's own Cloudflare tunnel (outbound only, no ports). The same token works on any server, so
   # moving servers needs no DNS change: start the stack on the new one, stop it on the old one.

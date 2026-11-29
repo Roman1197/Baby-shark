@@ -12,6 +12,7 @@ on:
     branches: [main, staging]
     paths:
       - "backend/**"
+      - "admin-web/**"
       - "docker-compose.prod.yml"
       - ".env.prod.example"
       - ".github/workflows/deploy-backend.yml"
@@ -86,6 +87,7 @@ jobs:
         # Never removes volumes (the database), other sites' images, or running containers.
         run: |
           docker image prune -f --filter "label=org.babyshark.app=backend" | tail -1
+          docker image prune -f --filter "label=org.babyshark.app=admin" | tail -1
           docker builder prune -f --filter "until=72h" | tail -1
           df -h / | tail -1
 

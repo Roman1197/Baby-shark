@@ -32,6 +32,8 @@ jobs:
           filters: |
             backend:
               - "backend/**"
+              - "admin-web/Dockerfile"
+              - "admin-web/next.config.mjs"
               - "docker-compose*.yml"
               - ".env.prod.example"
               - "ops/**"
@@ -206,12 +208,14 @@ jobs:
         run: |
           cp .env.prod.example .env
           sed -i "s/CHANGE_ME[A-Za-z_]*/ci$(openssl rand -hex 20)/g" .env
-          sed -i 's/^COMPOSE_PROFILES=.*/COMPOSE_PROFILES=db,worker/' .env
+          sed -i 's/^COMPOSE_PROFILES=.*/COMPOSE_PROFILES=db,worker,admin/' .env
       - name: Start the stack
         run: |
           docker compose -p babyshark -f docker-compose.prod.yml up -d --build
           for i in $(seq 1 60); do curl -sf http://127.0.0.1:8100/health/ready && break; sleep 2; done
           curl -sf http://127.0.0.1:8100/health/ready
+          for i in $(seq 1 30); do curl -sf -o /dev/null http://127.0.0.1:8110/ && break; sleep 2; done
+          curl -sf -o /dev/null -w "admin portal: HTTP %{http_code}\n" http://127.0.0.1:8110/
       - name: Seed, then check the worker is running
         run: |
           docker compose -p babyshark -f docker-compose.prod.yml run --rm --no-deps backend python seed.py --no-demo
