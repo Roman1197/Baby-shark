@@ -4,6 +4,8 @@ on:
   push:
     branches: [main, staging]
   pull_request:
+  schedule:
+    - cron: "0 3 * * 1" # Mondays 03:00 UTC: the full suite, load tests included
   workflow_dispatch:
     inputs:
       api_base_url:
@@ -12,10 +14,35 @@ on:
         default: ""
 
 jobs:
+  # Also decides which jobs this push needs (GitHub bills every job as at least a full minute, and the
+  # free plan has 2,000 minutes a month on a private repo). Manual runs and the weekly run do everything.
   contracts:
     runs-on: ubuntu-latest
+    outputs:
+      backend: ${{ github.event_name != 'push' || steps.filter.outputs.backend }}
+      app: ${{ github.event_name != 'push' || steps.filter.outputs.app }}
+      admin: ${{ github.event_name != 'push' || steps.filter.outputs.admin }}
+      full: ${{ github.event_name == 'workflow_dispatch' || github.event_name == 'schedule' }}
     steps:
       - uses: actions/checkout@v4
+      - uses: dorny/paths-filter@v3
+        id: filter
+        if: github.event_name == 'push'
+        with:
+          filters: |
+            backend:
+              - "backend/**"
+              - "docker-compose*.yml"
+              - ".env.prod.example"
+              - "ops/**"
+              - "tools/load/**"
+              - ".github/workflows/ci.yml"
+            app:
+              - "kmp-app/**"
+              - ".github/workflows/ci.yml"
+            admin:
+              - "admin-web/**"
+              - ".github/workflows/ci.yml"
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
       - name: Curriculum JSON is valid and up to date
@@ -31,6 +58,8 @@ jobs:
           git diff --exit-code docs/architecture || (echo "Run tools/graph/build_contract_graph.py and commit docs/architecture" && exit 1)
 
   backend:
+    needs: contracts
+    if: needs.contracts.outputs.backend == 'true'
     runs-on: ubuntu-latest
     services:
       postgres:
@@ -60,7 +89,8 @@ jobs:
   # 1) cost per request in-process, 2) throughput and latency with wrk (Today/Roadmap/Week, signed in),
   # 3) a realistic mixed flow of parents (tools/load/loadtest.py), which fails on errors (5xx, timeouts, 429).
   load:
-    needs: backend
+    needs: [contracts, backend]
+    if: needs.contracts.outputs.full == 'true'
     runs-on: ubuntu-latest
     services:
       postgres:
@@ -114,7 +144,8 @@ jobs:
   # The backend behind a transaction-mode connection pooler, like Supabase's Supavisor (port 6543) in
   # production: the whole test suite and a short load test go through PgBouncer with BS_DB_TRANSACTION_POOLER.
   pooler:
-    needs: backend
+    needs: [contracts, backend]
+    if: needs.contracts.outputs.full == 'true'
     runs-on: ubuntu-latest
     services:
       postgres:
@@ -163,22 +194,11 @@ jobs:
         if: failure()
         run: tail -n 80 /tmp/api.log || true; docker logs pgbouncer 2>&1 | tail -n 40
 
-  # The production image (the one Cloud Run runs) builds and serves /health with Cloud Run's $PORT.
-  image:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - run: docker build -t babyshark-api backend
-      - name: Start it like Cloud Run does
-        run: |
-          docker run -d --name api -e PORT=8080 -p 8080:8080 babyshark-api
-          for i in $(seq 1 30); do curl -sf http://127.0.0.1:8080/health && exit 0; sleep 1; done
-          docker logs api; exit 1
-      - run: docker run --rm babyshark-api sh -c "test -f release.sh && python -c 'import app.worker'"
-
   # The production compose stack end to end, as on a server: build, start (db + worker), health, seed,
   # then the backup and restore scripts used to move servers.
   compose:
+    needs: contracts
+    if: needs.contracts.outputs.backend == 'true'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -203,11 +223,19 @@ jobs:
           echo RESTORE | ops/restore-db.sh "$(ls /tmp/bk/babyshark_*.dump | head -1)"
           for i in $(seq 1 60); do curl -sf http://127.0.0.1:8100/health/ready && exit 0; sleep 2; done
           exit 1
+      - name: The same image starts like Cloud Run starts it ($PORT, no compose)
+        run: |
+          docker run -d --name cloudrun-like -e PORT=8080 -p 8080:8080 babyshark-backend:latest
+          for i in $(seq 1 30); do curl -sf http://127.0.0.1:8080/health && break; sleep 1; done
+          curl -sf http://127.0.0.1:8080/health
+          docker run --rm babyshark-backend:latest sh -c "test -f release.sh && python -c 'import app.worker'"
       - name: Logs on failure
         if: failure()
-        run: docker compose -p babyshark -f docker-compose.prod.yml logs --tail 60
+        run: docker compose -p babyshark -f docker-compose.prod.yml logs --tail 60; docker logs cloudrun-like 2>&1 | tail -30 || true
 
   admin-web:
+    needs: contracts
+    if: needs.contracts.outputs.admin == 'true'
     runs-on: ubuntu-latest
     defaults:
       run: { working-directory: admin-web }
@@ -220,6 +248,8 @@ jobs:
       - run: npm run build
 
   kmp:
+    needs: contracts
+    if: needs.contracts.outputs.app == 'true'
     runs-on: ubuntu-latest
     permissions:
       contents: write # publish the APK to the "apk-latest" / "apk-staging" release

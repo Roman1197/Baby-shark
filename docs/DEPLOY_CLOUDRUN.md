@@ -126,7 +126,7 @@ What's left is the app side: `google-services.json` as the GitHub secret `GOOGLE
 | Artifact Registry (images) | 0.5 GB | never: the deploy keeps only the 3 newest images |
 | Supabase Postgres | 500 MB database, shared CPU | **~3,000–5,000 active parents: the first limit you'll reach** |
 | Firebase Cloud Messaging | free, unlimited | — |
-| GitHub Actions (CI, deploy, backups) | 2,000 minutes a month on a private repo | ~150 pushes a month (CI is ~12 min per push) |
+| GitHub Actions (CI, deploy, backups) | 2,000 minutes a month on a private repo | a few hundred pushes a month (CI runs only the changed parts: ~2–8 min per push; load tests weekly) |
 
 **Watch:** Supabase → Reports → Database size (upgrade at ~400 MB), and your billing emails.
 **First upgrade:** Supabase Pro (about $25/month, 8 GB). Nothing changes in the code or settings, because the
