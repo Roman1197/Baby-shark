@@ -1,5 +1,7 @@
 # Baby Shark API + worker image. Used by Cloud Run (deploy-cloudrun.yml) and docker-compose.prod.yml.
 FROM python:3.12-slim
+# Lets the deploy clean up only this app's old images on a shared server.
+LABEL org.babyshark.app="backend"
 
 ENV PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1 \

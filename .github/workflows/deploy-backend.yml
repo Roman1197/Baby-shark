@@ -79,6 +79,9 @@ jobs:
       - name: Seed content and accounts (idempotent; demo data only on staging)
         run: cd "$APP_DIR" && $COMPOSE run --rm --no-deps backend python seed.py $SEED_ARGS
 
+      - name: Remove this app's old images (never touches other sites' images or any volume)
+        run: docker image prune -f --filter "label=org.babyshark.app=backend" | tail -1
+
       - name: Health check on the VM
         run: |
           PORT="$(sed -n 's/^API_HOST_PORT=//p' "$APP_DIR/.env" | tail -1)"
