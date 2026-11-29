@@ -9,6 +9,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.ViewModel
+import androidx.lifecycle.compose.LifecycleResumeEffect
 import androidx.lifecycle.viewModelScope
 import com.babyshark.app.data.dto.ExerciseCard
 import com.babyshark.app.data.dto.TodayResponse
@@ -17,10 +18,14 @@ import com.babyshark.app.i18n.I18n
 import com.babyshark.app.i18n.LocalStrings
 import com.babyshark.app.ui.common.*
 import kotlinx.coroutines.channels.Channel
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.launch
+import kotlinx.datetime.Clock
+import kotlinx.datetime.TimeZone
+import kotlinx.datetime.todayIn
 
 class TodayViewModel(private val repo: AppRepository, private val babyId: Long) : ViewModel() {
     private val _state = MutableStateFlow<UiState<TodayResponse>>(UiState.Loading)
@@ -28,15 +33,40 @@ class TodayViewModel(private val repo: AppRepository, private val babyId: Long) 
     private val _messages = Channel<String>(Channel.BUFFERED)
     val messages = _messages.receiveAsFlow()
 
+    private var loadedDay = localToday()
+    private var loadedAtMs = 0L
+
     init { refresh() }
 
-    fun refresh() = viewModelScope.launch {
-        if (_state.value !is UiState.Ready) _state.value = UiState.Loading
-        _state.value = try { repo.today(babyId).toUi() } catch (e: Exception) {
+    /**
+     * Loads Today. [quiet] is a background refresh (app resumed, local midnight): it never shows the spinner
+     * and never replaces a plan on screen with an error. The repository's cache rules decide whether the
+     * network is used at all.
+     */
+    fun refresh(quiet: Boolean = false) = viewModelScope.launch {
+        val shown = _state.value is UiState.Ready
+        if (!shown) _state.value = UiState.Loading
+        try {
+            _state.value = repo.today(babyId).toUi()
+            loadedDay = localToday()
+            loadedAtMs = Clock.System.now().toEpochMilliseconds()
+        } catch (e: Exception) {
             if (e is kotlinx.coroutines.CancellationException) throw e
-            e.toUiError()
+            if (!(quiet && shown)) _state.value = e.toUiError()
         }
     }
+
+    /** The app came back to the foreground. */
+    fun onResumed() {
+        if (Clock.System.now().toEpochMilliseconds() - loadedAtMs > 5_000) refresh(quiet = true)
+    }
+
+    /** Called about once a minute while Today is on screen: a new local day means a new plan. */
+    fun onMinute() {
+        if (localToday() != loadedDay) refresh(quiet = true)
+    }
+
+    private fun localToday() = Clock.System.todayIn(TimeZone.currentSystemDefault())
 
     /** Optimistic toggle. The tick updates immediately, and the call is queued if offline. */
     fun toggle(card: ExerciseCard) = viewModelScope.launch {
@@ -66,6 +96,18 @@ fun TodayScreen(
 ) {
     val state by vm.state.collectAsState()
     LaunchedEffect(Unit) { vm.messages.collect { snackbar.showSnackbar(it) } }
+    // Fresh plan after the app was in the background, and after local midnight while it stays open.
+    val scope = rememberCoroutineScope()
+    LifecycleResumeEffect(vm) {
+        vm.onResumed()
+        val minuteTicker = scope.launch {
+            while (true) {
+                delay(60_000)
+                vm.onMinute()
+            }
+        }
+        onPauseOrDispose { minuteTicker.cancel() }
+    }
 
     when (val s = state) {
         UiState.Loading -> LoadingView(LocalStrings.current.preparingToday)

@@ -36,6 +36,7 @@ kotlin {
             implementation(libs.sqldelight.coroutines)
             implementation(libs.datastore.preferences.core)
             implementation(libs.lifecycle.viewmodel.compose)
+            implementation(libs.lifecycle.runtime.compose)
         }
         commonTest.dependencies {
             implementation(kotlin("test"))
