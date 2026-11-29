@@ -155,7 +155,10 @@ class AppRepository(
     ): Boolean = try {
         send()
         true
-    } catch (e: ApiException.Offline) {
+    } catch (e: ApiException) {
+        // Offline, a server hiccup or a sign-in to renew: keep the tick and send it later. A real rejection
+        // (402 locked, 404 gone) is shown to the parent.
+        if (!e.isTemporary) throw e
         q.enqueue(kind, babyId, target, week?.toLong(), value, now())
         false
     } finally {
@@ -175,10 +178,11 @@ class AppRepository(
                         ?.let { api.setMilestone(a.baby_id, a.target_id, it) }
                 }
                 q.deleteAction(a.id)
-            } catch (e: ApiException.Offline) {
-                return // still offline, so keep the queue
             } catch (e: ApiException) {
-                q.deleteAction(a.id) // rejected by the server (e.g. 404 or 402), so drop it
+                // Offline, a 5xx or a 401 keeps the queue (in order) for the next try. Only a real rejection
+                // (404 deleted, 402 locked) drops that one action.
+                if (e.isTemporary) return
+                q.deleteAction(a.id)
             }
         }
     }

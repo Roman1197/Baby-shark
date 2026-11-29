@@ -27,6 +27,7 @@ import io.ktor.http.contentType
 import io.ktor.http.isSuccess
 import io.ktor.serialization.kotlinx.json.json
 import kotlinx.coroutines.CancellationException
+import kotlinx.datetime.TimeZone
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonArray
 import kotlinx.serialization.json.JsonPrimitive
@@ -39,6 +40,10 @@ sealed class ApiException(message: String) : Exception(message) {
     class Unauthorized : ApiException(I18n.strings.errSignInAgain)
     class PaymentRequired(msg: String) : ApiException(msg)
     class Http(val code: Int, msg: String) : ApiException(msg)
+
+    /** Worth retrying later (offline, server hiccup, rate limit, sign-in to renew), not a rejection. */
+    val isTemporary: Boolean
+        get() = this is Offline || this is Unauthorized || (this is Http && (this.code >= 500 || this.code == 408 || this.code == 429))
 }
 
 val AppJson = Json {
@@ -69,8 +74,13 @@ class BabySharkApi(baseUrl: String, engineClient: HttpClient, private val tokens
                         setBody(RefreshRequest(rt))
                     }
                     if (!res.status.isSuccess()) {
-                        tokens.clear()
-                        return@refreshTokens null
+                        // Only a rejected refresh token signs the parent out. A server hiccup (5xx during a
+                        // deploy, a timeout) must not: it surfaces as Offline, and the cached screens show.
+                        if (res.status.value == 401 || res.status.value == 403) {
+                            tokens.clear()
+                            return@refreshTokens null
+                        }
+                        throw IllegalStateException("token refresh unavailable: ${res.status.value}")
                     }
                     val pair = res.body<TokenPair>()
                     tokens.saveTokens(pair.accessToken, pair.refreshToken)
@@ -84,6 +94,8 @@ class BabySharkApi(baseUrl: String, engineClient: HttpClient, private val tokens
             url(baseUrl.trimEnd('/') + "/")
             contentType(ContentType.Application.Json)
             header(HttpHeaders.AcceptLanguage, I18n.code)
+            // The server works out "today", the baby's age and week in the parent's time zone.
+            header("X-Timezone", TimeZone.currentSystemDefault().id)
         }
         expectSuccess = false
     }
