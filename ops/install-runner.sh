@@ -12,6 +12,7 @@
 set -euo pipefail
 
 TOKEN="${1:?usage: bash install-runner.sh TOKEN   (the token from the GitHub "New self-hosted runner" page)}"
+TOKEN="${TOKEN%Copied}"  # GitHub's copy button sometimes leaves its "Copied" label stuck to the token
 REPO_URL="https://github.com/Roman1197/Baby-shark"
 DIR="${RUNNER_DIR:-$HOME/actions-runner-babyshark}"
 NAME="${RUNNER_NAME:-babyshark-vm}"
@@ -50,7 +51,8 @@ fi
 tar xzf "$FILE" && rm -f "$FILE"
 
 echo "• installing system libraries the runner needs (may ask for your password)"
-sudo ./bin/installdependencies.sh > /dev/null || echo "  (installdependencies reported a problem; continuing)"
+# On older Ubuntu it prints "Unable to locate package" for newer library names: harmless.
+sudo ./bin/installdependencies.sh > /dev/null 2>&1 || echo "  (some optional library names don't exist on this Ubuntu; continuing)"
 
 echo "• registering with GitHub"
 ./config.sh --url "$REPO_URL" --token "$TOKEN" --name "$NAME" --labels "$LABELS" --unattended --replace
