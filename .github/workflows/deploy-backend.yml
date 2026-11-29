@@ -68,9 +68,12 @@ jobs:
             exit 1
           fi
 
-      - name: Copy the committed code to the app folder (keeps .env)
+      - name: Replace the app folder with a clean copy of the committed code (keeps only .env)
         run: |
           mkdir -p "$APP_DIR"
+          case "$APP_DIR" in "$HOME"/babyshark*) ;; *) echo "Refusing to clean unexpected folder $APP_DIR"; exit 1 ;; esac
+          # Old files (removed from the repo) must not linger. The database lives in a Docker volume, not here.
+          find "$APP_DIR" -mindepth 1 -maxdepth 1 ! -name .env ! -name '.env.bak*' -exec rm -rf {} +
           tar -cf - --exclude=.git --exclude=.env . | tar -xf - -C "$APP_DIR"
 
       - name: Build and start the stack (parts chosen by COMPOSE_PROFILES in .env)
@@ -79,8 +82,12 @@ jobs:
       - name: Seed content and accounts (idempotent; demo data only on staging)
         run: cd "$APP_DIR" && $COMPOSE run --rm --no-deps backend python seed.py $SEED_ARGS
 
-      - name: Remove this app's old images (never touches other sites' images or any volume)
-        run: docker image prune -f --filter "label=org.babyshark.app=backend" | tail -1
+      - name: Clean up after the deploy (old Baby Shark images, build cache older than 3 days)
+        # Never removes volumes (the database), other sites' images, or running containers.
+        run: |
+          docker image prune -f --filter "label=org.babyshark.app=backend" | tail -1
+          docker builder prune -f --filter "until=72h" | tail -1
+          df -h / | tail -1
 
       - name: Health check on the VM
         run: |
