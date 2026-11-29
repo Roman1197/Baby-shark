@@ -1,11 +1,21 @@
-name: Deploy backend (VM, manual)
+name: Deploy backend (VM)
 
-# Deploys the Baby Shark API and worker to the Oracle VM. The job runs only on the self-hosted runner
-# registered on that VM with the label babyshark-prod (docs/DEPLOY.md, part 3). Never on GitHub-hosted machines.
-# The server's ~/babyshark/.env is not in git and is never overwritten here.
+# Deploys the Baby Shark stack to whichever server runs the self-hosted runner labelled babyshark-prod
+# (docs/DEPLOY.md, part 3). Never on GitHub-hosted machines. Moving servers = register the runner on the new
+# one (docs/MOVING_SERVERS.md). The server's .env is not in git and is never overwritten here.
+# App folder: repository variable BABYSHARK_APP_DIR, default ~/babyshark.
 
-# Manual only: production runs on Cloud Run now (deploy-cloudrun.yml). Kept for running the stack on the VM.
+# Production runs on the VM. (deploy-cloudrun.yml is the ready alternative for when the VM is outgrown;
+# it does nothing until its Google Cloud secrets exist.)
 on:
+  push:
+    branches: [main]
+    paths:
+      - "backend/**"
+      - "docker-compose.prod.yml"
+      - ".env.prod.example"
+      - ".github/workflows/deploy-backend.yml"
+      - "ops/**"
   workflow_dispatch:
 
 concurrency:
@@ -22,13 +32,16 @@ jobs:
     runs-on: [self-hosted, babyshark-prod]
     timeout-minutes: 30
     env:
-      APP_DIR: /home/ubuntu/babyshark
+      APP_DIR_VAR: ${{ vars.BABYSHARK_APP_DIR }}
       COMPOSE: docker compose -p babyshark -f docker-compose.prod.yml
 
     steps:
-      - name: Check architecture is ARM64
+      - name: Server
         run: |
-          test "$(uname -m)" = "aarch64" || { echo "Expected aarch64, got $(uname -m)"; exit 1; }
+          APP_DIR="${APP_DIR_VAR:-$HOME/babyshark}"
+          echo "APP_DIR=$APP_DIR" >> "$GITHUB_ENV"
+          echo "$(hostname) · $(uname -m) · $(nproc) CPU · $(free -h | awk '/Mem:/{print $7}') memory available · app in $APP_DIR"
+          docker compose version
 
       - uses: actions/checkout@v4
         with:
@@ -37,29 +50,25 @@ jobs:
       - name: Check the server .env exists
         run: |
           test -f "$APP_DIR/.env" || { echo "Create $APP_DIR/.env first (docs/DEPLOY.md, part 2)."; exit 1; }
-
-      - name: Check the yalla-v network exists (the tunnel's route to the API)
-        run: |
-          docker network inspect wedding-rsvp_default > /dev/null 2>&1 \
-            || { echo "wedding-rsvp_default is missing: bring the yalla-v stack up first."; exit 1; }
+          grep -q '^COMPOSE_PROFILES=' "$APP_DIR/.env" \
+            || { echo "Add COMPOSE_PROFILES=db,worker,tunnel to $APP_DIR/.env (see .env.prod.example)."; exit 1; }
 
       - name: Copy the committed code to the app folder (keeps .env)
         run: |
           mkdir -p "$APP_DIR"
           tar -cf - --exclude=.git --exclude=.env . | tar -xf - -C "$APP_DIR"
 
-      - name: Build and start the API and worker
-        working-directory: /home/ubuntu/babyshark
-        run: $COMPOSE up -d --build --remove-orphans
+      - name: Build and start the stack (parts chosen by COMPOSE_PROFILES in .env)
+        run: cd "$APP_DIR" && $COMPOSE up -d --build --remove-orphans
 
       - name: Seed content and admin account (idempotent)
-        working-directory: /home/ubuntu/babyshark
-        run: $COMPOSE run --rm backend python seed.py --no-demo
+        run: cd "$APP_DIR" && $COMPOSE run --rm --no-deps backend python seed.py --no-demo
 
       - name: Health check on the VM
         run: |
+          PORT="$(sed -n 's/^API_HOST_PORT=//p' "$APP_DIR/.env" | tail -1)"
           for i in $(seq 1 20); do
-            code=$(curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:8100/health/ready || true)
+            code=$(curl -s -o /dev/null -w '%{http_code}' "http://127.0.0.1:${PORT:-8100}/health/ready" || true)
             if [ "$code" = "200" ]; then echo "API healthy"; exit 0; fi
             sleep 3
           done

@@ -86,6 +86,8 @@ class Settings(BaseSettings):
             problems.append("BS_REVENUECAT_WEBHOOK_SECRET is still a placeholder")
         if self.seed_admin_password in ("admin12345",) or self.seed_admin_password.startswith("CHANGE_ME"):
             problems.append("BS_SEED_ADMIN_PASSWORD is still a placeholder")
+        if "CHANGE_ME" in self.database_url:
+            problems.append("BS_DATABASE_URL / POSTGRES_PASSWORD is still a placeholder")
         if any("localhost" in o for o in self.cors_origins):
             problems.append("BS_CORS_ORIGINS still allows localhost")
         return problems

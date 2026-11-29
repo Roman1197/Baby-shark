@@ -1,14 +1,14 @@
 # Capacity: is it ready for 100,000 parents?
 
-Short answer: **yes**. Production runs on **Cloud Run + Supabase** ([DEPLOY_CLOUDRUN.md](DEPLOY_CLOUDRUN.md)):
-the API adds instances by itself, so the limit is the database plan, not a machine. The numbers below were measured
-per process. CI re-measures them on every push (jobs `load` and `pooler`, results in the run summary).
+Short answer: **yes**. Production runs on **your VM** ([DEPLOY.md](DEPLOY.md)) with a budget of **1 CPU,
+~2.5 GB of memory**, which handles roughly **100,000–150,000 registered parents**. Storage lasts longer: about
+45 KB per parent per year, so 25 GB holds ~400,000. CI re-measures the numbers below on every push (job `load`).
 
 | Stage | Hosting | Cost |
 |---|---|---|
-| Launch → ~3,000–5,000 active parents | Cloud Run free tier + Supabase Free (500 MB, shared CPU) | **$0** |
-| → ~100,000 parents | Cloud Run (still mostly free) + Supabase Pro (8 GB, dedicated CPU) | about $25–40/month |
-| beyond | raise `CLOUD_RUN_MAX_INSTANCES`, a bigger Supabase compute size | grows with use |
+| Launch → ~100–150k parents | the VM, 1 CPU / ~2.5 GB for the stack | $0 (your VM) |
+| More, or a VM that's needed for other sites | raise the caps in `.env` (more CPU, `API_WORKERS`) | $0 while the VM has room |
+| Beyond the VM | Cloud Run + Supabase ([DEPLOY_CLOUDRUN.md](DEPLOY_CLOUDRUN.md), ready to use) | about $25–40/month at 100k |
 
 ## 1. How much traffic 100k parents make
 
@@ -47,10 +47,8 @@ which runs neither, does at least as well per vCPU:
 | 150 simulated parents (sign-up, Today, ticks, Roadmap, Week) | 247 req/s, p50 17 ms, p95 under 200 ms, **0 errors** |
 | `/health` (HTTP stack alone) | ~6,000 req/s |
 
-On Cloud Run each instance (1 vCPU, 80 requests at a time) does roughly 250–300 req/s, and up to
-`CLOUD_RUN_MAX_INSTANCES` (default 4) of them start as needed: about **1,000 req/s**, over 15× the design peak.
-On the Supabase free plan the shared database CPU will run out before that, so upgrade it when its CPU graph
-stays high (Supabase → Reports).
+On the VM the API gets 1 CPU (2 processes) and Postgres another: about **150–250 req/s** for the API, after
+allowing for a slower ARM core. That's 2–4× the design peak of ~60 req/s at 100k parents.
 
 What made it that fast (this release):
 
@@ -75,36 +73,34 @@ What made it that fast (this release):
 
 ## 4. Database
 
-- Postgres on Supabase, reached through its transaction pooler (port 6543). Connections from the app at most:
-  4 instances × (5 + 5) + worker 10 = 50, well within the pooler's limit.
+- Postgres 16 in its own container, `max_connections=150`. Connections in use at most: API 2 × (10 + 10) + worker 38 ≈ 80.
 - Every per-request query is by primary key or an indexed `baby_id` / `user_id` (unique constraints double as
   indexes). No new indexes were needed.
 - Size at 100k parents: users and babies ≈ 50 MB; completions (≈ 3 a day per active parent for a year) ≈ 40M
-  rows ≈ 4–5 GB in the first year. That's why the free 500 MB lasts to ~3,000–5,000 active parents and Supabase Pro (8 GB)
-  covers the first 100k.
-- Nightly encrypted `pg_dump` (`backup-db.yml`, kept 14 days). Supabase Pro adds its own daily backups.
+  rows ≈ 4–5 GB in the first year. **Watch `df -h`**: the disk is shared with the other sites.
+- Nightly `pg_dump` backups (`ops/backup-db.sh`, 14 days). Copy them off the VM.
 
-## 5. Cost safety
+## 5. Protecting the other sites on the VM
 
-`CLOUD_RUN_MAX_INSTANCES` (default 4) caps how far the API can scale, and so the bill. A $1 budget alert emails you
-before any real cost. On the VM alternative, every container has a memory and CPU cap, so it can't starve the other sites.
+Every Baby Shark container has a memory and CPU cap (`API_CPUS`, `API_MEM_LIMIT`, …) and rotating logs (5 × 20 MB
+each). Under any load, Baby Shark slows down itself; it cannot starve sakuramma.com or yalla-v.
 
 ## 6. What to watch, and when to grow
 
 | Signal | Where | Act when |
 |---|---|---|
 | `GET /health/ready` | uptime monitor (e.g. UptimeRobot, free) | any failure |
-| API instances and latency | Cloud Run → babyshark-api → Metrics | often at `CLOUD_RUN_MAX_INSTANCES` |
-| Database CPU and size | Supabase → Reports | CPU high for long stretches, size above ~400 MB (free) |
-| Slow queries | Supabase → Query performance | any repeat offender |
-| Worker pass time | Cloud Run → Jobs → babyshark-worker ("worker pass: … in N s") | approaching 15 minutes |
+| API CPU | `docker stats babyshark_backend` | steadily above ~70% of `API_CPUS` |
+| Slow queries | `docker logs babyshark_db` (logs queries over 500 ms) | any repeat offender |
+| Worker pass time | `docker logs babyshark_worker` ("worker pass: … in N s") | approaching 5 minutes |
+| Disk | `df -h /` | above 70% |
 
 Growth steps, in order of cost:
 
-1. **Supabase Pro**, the first and usually the only step for a long time. The connection strings stay the same.
-2. **Raise `CLOUD_RUN_MAX_INSTANCES`** (repository variable) and, for no cold starts, add `--min-instances 1`.
-3. **A bigger Supabase compute size** or a read replica, when the database is the bottleneck.
-4. **Redis** (e.g. Upstash, free tier) for rate limits and the content cache across instances, if needed.
+1. **Raise the caps** in `~/babyshark/.env` (`API_CPUS`, `API_WORKERS`, `DB_CPUS`, memory) while the VM has room.
+2. **Move to Cloud Run + Supabase**: [DEPLOY_CLOUDRUN.md](DEPLOY_CLOUDRUN.md) is built and tested in CI. It takes
+   about 45 minutes of setup plus a database restore from a backup.
+3. **A bigger database** (Supabase compute size or read replica) when the database becomes the bottleneck.
 
 ## 7. Re-measuring
 

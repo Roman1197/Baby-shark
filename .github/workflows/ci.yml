@@ -176,6 +176,37 @@ jobs:
           docker logs api; exit 1
       - run: docker run --rm babyshark-api sh -c "test -f release.sh && python -c 'import app.worker'"
 
+  # The production compose stack end to end, as on a server: build, start (db + worker), health, seed,
+  # then the backup and restore scripts used to move servers.
+  compose:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Server .env from the template, placeholders replaced
+        run: |
+          cp .env.prod.example .env
+          sed -i "s/CHANGE_ME[A-Za-z_]*/ci$(openssl rand -hex 20)/g" .env
+          sed -i 's/^COMPOSE_PROFILES=.*/COMPOSE_PROFILES=db,worker/' .env
+      - name: Start the stack
+        run: |
+          docker compose -p babyshark -f docker-compose.prod.yml up -d --build
+          for i in $(seq 1 60); do curl -sf http://127.0.0.1:8100/health/ready && break; sleep 2; done
+          curl -sf http://127.0.0.1:8100/health/ready
+      - name: Seed, then check the worker is running
+        run: |
+          docker compose -p babyshark -f docker-compose.prod.yml run --rm --no-deps backend python seed.py --no-demo
+          sleep 5; docker ps --format '{{.Names}} {{.Status}}' | grep babyshark
+          test "$(docker inspect -f '{{.State.Running}}' babyshark_worker)" = "true"
+      - name: Backup and restore (the move-servers procedure)
+        run: |
+          BACKUP_DIR=/tmp/bk ops/backup-db.sh
+          echo RESTORE | ops/restore-db.sh "$(ls /tmp/bk/babyshark_*.dump | head -1)"
+          for i in $(seq 1 60); do curl -sf http://127.0.0.1:8100/health/ready && exit 0; sleep 2; done
+          exit 1
+      - name: Logs on failure
+        if: failure()
+        run: docker compose -p babyshark -f docker-compose.prod.yml logs --tail 60
+
   admin-web:
     runs-on: ubuntu-latest
     defaults:

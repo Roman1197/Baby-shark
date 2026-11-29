@@ -5,10 +5,13 @@ the VM. Work top to bottom. Each line links to the detailed steps.
 
 ## Done in the code
 
-- [x] Production on **Cloud Run + Supabase**, $0 at launch: `.github/workflows/deploy-cloudrun.yml` ([DEPLOY_CLOUDRUN.md](DEPLOY_CLOUDRUN.md))
-- [x] Nightly encrypted database backup: `.github/workflows/backup-db.yml`
-- [x] Tested in CI through a transaction pooler (job `pooler`) and as the production image (job `image`)
-- [x] VM alternative kept: `docker-compose.prod.yml`, manual workflow ([DEPLOY.md](DEPLOY.md))
+- [x] Production on **your VM**, at `babyshark-api.yalla-v.com` with its own tunnel: `docker-compose.prod.yml`,
+      auto-deploy from `main` through a runner on the VM ([DEPLOY.md](DEPLOY.md)). Budget: 1 CPU, ~2.5 GB
+- [x] Nightly database backup on the VM: `ops/backup-db.sh` (cron); restore and server moves: `ops/restore-db.sh`,
+      [MOVING_SERVERS.md](MOVING_SERVERS.md). The stack is configured only by `.env` (x86 or ARM, built-in or external DB)
+- [x] Tested in CI: the production image (job `image`) and the whole production compose stack with backup and restore (job `compose`)
+- [x] Ready for later, when the VM is outgrown: Cloud Run + Supabase ([DEPLOY_CLOUDRUN.md](DEPLOY_CLOUDRUN.md)).
+      Its workflows do nothing until their secrets exist
 - [x] Refuses to start with placeholder secrets; API docs hidden in production
 - [x] Sized for 100k parents with ~10× headroom at the 09:00 peak: [SCALING.md](SCALING.md)
 - [x] Phone shows fresh screens from local storage, server stays the source of truth: [DATA_STRATEGY.md](DATA_STRATEGY.md)
@@ -16,27 +19,27 @@ the VM. Work top to bottom. Each line links to the detailed steps.
 - [x] Load test in CI on every push (job `load`)
 - [x] Push notifications (FCM) and store billing (RevenueCat) wired end to end
 
-## Your part — hosting (once, ~45 min)
+## Your part — server (once, ~30 min)
 
-Follow [DEPLOY_CLOUDRUN.md](DEPLOY_CLOUDRUN.md) steps 1–6:
-- [ ] Supabase project in Frankfurt, two connection strings
-- [ ] Firebase/Google project on the Blaze plan, with a **$1 budget alert**
-- [ ] `ops/gcp-setup.sh` in Cloud Shell, which gives you the deploy key
-- [ ] GitHub secrets `GCP_SA_KEY`, `CLOUD_RUN_ENV_YAML`, `BACKUP_DATABASE_URL`, `BACKUP_PASSPHRASE`; variables `GCP_PROJECT_ID`, `GCP_REGION`
-- [ ] Run **Deploy to Cloud Run**, then set the variable `API_BASE_URL` to the address it prints
-- [ ] Uptime monitor on `…/health/ready` (e.g. UptimeRobot, free)
+Follow [DEPLOY.md](DEPLOY.md) parts 1–5:
+- [ ] Cloudflare tunnel `babyshark` with the public hostname `babyshark-api.yalla-v.com` → `babyshark_backend:8000`
+- [ ] `~/babyshark/.env` with real secrets and the tunnel token
+- [ ] Runner `babyshark-vm` with the label `babyshark-prod`, in `~/actions-runner-babyshark`
+- [ ] First deploy (Actions → Deploy backend (VM)) and `/health/ready`
+- [ ] Backup cron, and a regular copy off the VM
+- [ ] Uptime monitor on `https://babyshark-api.yalla-v.com/health/ready` (e.g. UptimeRobot, free)
 
 ## Your part — accounts and keys
 
 - [ ] Firebase: `google-services.json` as the GitHub secret `GOOGLE_SERVICES_JSON` ([RUNNING.md §7](RUNNING.md)).
-      The server needs no key on Cloud Run (`BS_FIREBASE_USE_ADC`).
+      The server's service-account key goes in `~/babyshark/.env` as `FIREBASE_CREDENTIALS_JSON`.
 - [ ] Google Play and App Store subscriptions, RevenueCat `premium` entitlement and webhook; keys in GitHub and
       the server `.env`: [MONETIZATION.md](MONETIZATION.md)
-- [ ] Media storage (Cloudflare R2 or S3) for exercise videos and images: `BS_S3_*` in `CLOUD_RUN_ENV_YAML`
+- [ ] Media storage (Cloudflare R2 or S3) for exercise videos and images: `BS_S3_*` in `~/babyshark/.env`
 
 ## Your part — the app
 
-- [ ] Point release builds at the server: repository variable `API_BASE_URL` = the Cloud Run address
+- [ ] Point release builds at the server: repository variable `API_BASE_URL` = `https://babyshark-api.yalla-v.com`
       (Settings → Secrets and variables → Actions → Variables). Without it, CI builds the demo app.
 - [ ] Release signing key for Google Play (the CI debug key is for testing only), then an internal-testing track
 - [ ] iOS: add the Swift packages and capabilities in Xcode: `kmp-app/iosApp/README.md`. iOS is not built in CI.
@@ -45,7 +48,7 @@ Follow [DEPLOY_CLOUDRUN.md](DEPLOY_CLOUDRUN.md) steps 1–6:
 
 ## The day you launch
 
-1. Deploy `main` (Actions → Deploy to Cloud Run → Run workflow) and check `/health/ready`.
+1. Deploy `main` (Actions → Deploy backend (VM) → Run workflow) and check `/health/ready`.
 2. Install the release build on your phone. Sign up, add a baby, tick an exercise, buy and restore in sandbox,
    and receive a push (admin → test send).
-3. Watch for the first day: Cloud Run → babyshark-api → Metrics and Logs; Supabase → Reports.
+3. Watch for the first day: `docker stats --no-stream | grep babyshark`, `docker logs babyshark_backend`, and the worker's pass times.

@@ -2,6 +2,16 @@
 
 Prerequisites: Docker, Python 3.12+, Node 20+, JDK 17, Android Studio (for Android) and Xcode 15+ (for iOS).
 
+## Quick start: the whole backend in Docker
+
+```bash
+docker compose up                       # Postgres, MinIO and the API on http://localhost:8000 (reloads on save)
+docker compose --profile worker up      # also the push worker
+```
+
+The API container migrates and seeds demo data on start. Nothing else to install. Sections 1–2 below run the
+backend on your machine instead (faster tests, debugger).
+
 ## 1. PostgreSQL (and optional MinIO for media)
 
 ```bash

@@ -1,61 +1,45 @@
-# Deploying the Baby Shark API on the Oracle VM (alternative)
+# Deploying the Baby Shark API to production (Oracle VM)
 
-> **Production now runs on Cloud Run + Supabase: see [DEPLOY_CLOUDRUN.md](DEPLOY_CLOUDRUN.md).** This page is for
-> running the same stack on the VM instead. Its deploy workflow is manual-only (Actions → Deploy backend (VM, manual)).
-
-The Baby Shark backend runs on the Oracle VM (ARM64) as its own Compose project, `babyshark`, with its own
-Postgres, worker and volume. Public traffic goes through the **existing yalla-v Cloudflare tunnel**, which
-gets one more hostname. Deploys come from GitHub Actions, through a self-hosted runner on the VM. Nothing
-on the sakura site is used or changed.
+Production runs on your Oracle VM (ARM64) as its own Compose project, `babyshark`, with its own Postgres,
+worker, volume and **its own Cloudflare tunnel**. The public address is a subdomain of yalla-v.com. Deploys come
+from GitHub Actions, through a self-hosted runner on the VM. Nothing of the sakura or yalla-v sites is used or changed.
 
 ```
-Phone apps / admin portal ── https://babyshark-api.yalla-v.com ── Cloudflare ── yalla-v tunnel (rsvp_tunnel)
-                                                                                       │ (wedding-rsvp_default network)
+Phone apps / admin portal ── https://babyshark-api.yalla-v.com ── Cloudflare ── babyshark_tunnel (outbound only)
+                                                                                       │ (babyshark network)
                                                                                        ▼
                                                             babyshark_backend :8000 ── babyshark_db (Postgres 16)
                                                             babyshark_worker (push, reminders)
   Host: 127.0.0.1:8100 only (local checks). Postgres has no host port.
 ```
 
-Hostname: `babyshark-api.yalla-v.com`. It is temporary. You plan to separate Baby Shark later, so the
-hostname and tunnel can move then without changing the app code.
+Default budget: **1 CPU and about 2.5 GB of memory** for the whole stack, enough for roughly 100,000–150,000
+parents ([SCALING.md](SCALING.md)). When the VM is outgrown, [DEPLOY_CLOUDRUN.md](DEPLOY_CLOUDRUN.md) is ready.
 
 ---
 
-## Part 1 — The yalla-v tunnel gets the new hostname
+## Part 1 — Baby Shark's own tunnel under yalla-v.com (Cloudflare dashboard, 5 min)
 
-Do this from your computer, once.
+A separate tunnel, so yalla-v's tunnel and config are never touched or restarted.
 
-- [ ] **1.1 Add the DNS record.** The tunnel is named `yalla-v` (see `yalla-v/DEPLOY.md`):
-      ```bash
-      cloudflared tunnel route dns yalla-v babyshark-api.yalla-v.com
-      ```
-      Or in Cloudflare → `yalla-v.com` → DNS → add a CNAME `babyshark-api` pointing to the tunnel.
+- [ ] **1.1** <https://one.dash.cloudflare.com> → the account that has `yalla-v.com` → **Networks → Tunnels →
+      Create a tunnel** → **Cloudflared** → name `babyshark`.
+- [ ] **1.2** On the "Install connector" page, copy the **token**: the long `eyJ…` value after `--token` in the
+      command it shows. It goes in `.env` as `BABYSHARK_TUNNEL_TOKEN` (part 2). Don't run the install command: the
+      stack runs the connector itself.
+- [ ] **1.3** **Public hostname** → Subdomain `babyshark-api`, Domain `yalla-v.com`, Type `HTTP`,
+      URL `babyshark_backend:8000` → **Save**. Cloudflare creates the DNS record for you.
 
-- [ ] **1.2 Add the ingress rule on the VM.** The tunnel config is a file on the host,
-      `~/.cloudflared/config.yml`, which `rsvp_tunnel` mounts. Add the new rule **above** the catch-all.
-      Leave the `yalla-v.com` rule as it is:
-      ```yaml
-      ingress:
-        - hostname: yalla-v.com
-          service: http://frontend:80
-        - hostname: babyshark-api.yalla-v.com
-          service: http://babyshark_backend:8000
-        - service: http_status:404
-      ```
-
-- [ ] **1.3 Reload the tunnel.** This drops yalla-v's connections for a few seconds:
-      ```bash
-      cd ~/wedding-rsvp && docker compose -p wedding-rsvp -f docker-compose.prod.yml restart tunnel
-      ```
-      Until the babyshark stack is running (part 4), the new hostname returns a 502. That is expected.
+Until the stack is running (part 4), the address shows a Cloudflare error page. That is expected.
 
 ## Part 2 — Server `.env` (once, on the VM)
 
 - [ ] **2.1** `mkdir -p ~/babyshark`
 - [ ] **2.2** `nano ~/babyshark/.env`. The repo is private, so paste the content of `.env.prod.example`
       from GitHub instead of downloading it.
-- [ ] **2.3** Fill every `CHANGE_ME` value. Generate secrets with `openssl rand -hex 32`:
+- [ ] **2.3** Fill every `CHANGE_ME` value. `BABYSHARK_TUNNEL_TOKEN` is the token from 1.2. Keep
+      `COMPOSE_PROFILES=db,worker,tunnel` (built-in database, push worker, own tunnel). All server-specific settings,
+      including CPU and memory, are in this file: see [MOVING_SERVERS.md](MOVING_SERVERS.md). Generate secrets with `openssl rand -hex 32`:
       `POSTGRES_PASSWORD`, `BS_JWT_SECRET`, `BS_SEED_ADMIN_PASSWORD`, `BS_REVENUECAT_WEBHOOK_SECRET`.
       Set `BS_CORS_ORIGINS` to the admin portal origin as a JSON list.
 - [ ] **2.4** `chmod 600 ~/babyshark/.env`
@@ -113,22 +97,22 @@ it in GitHub under Settings → Actions → Runners.
       ```bash
       nproc && free -h && df -h / && docker ps --format '{{.Names}}'
       uname -m                                   # aarch64
-      docker network inspect wedding-rsvp_default > /dev/null && echo "yalla-v network ok"
+      cat ~/babyshark/.env | grep -c CHANGE_ME                   # should print 0
       ```
-      You should see the sakura containers and the yalla-v containers, plus the yalla-v network.
+      The stack needs about 1 CPU and 2.5 GB free (`free -h`, "available"). If the VM has less, lower the caps in `.env`.
 
 - [ ] **4.2 Run the deploy.** GitHub → **Actions → Deploy backend → Run workflow** → branch `main`.
       Pushes to `main` that touch `backend/`, the compose file or `ops/` also deploy by themselves.
-      The job: checks ARM64 → checks `.env` and the yalla-v network → copies the code to `~/babyshark`
+      The job: checks ARM64 → checks `.env` → copies the code to `~/babyshark`
       (never `.env`) → `docker compose -p babyshark -f docker-compose.prod.yml up -d --build` → runs
       `seed.py --no-demo` → checks `http://127.0.0.1:8100/health/ready` (the API and Postgres both answer).
 
 - [ ] **4.3 Verify:**
       ```bash
       curl -s http://127.0.0.1:8100/health/ready                # {"status":"ready"}
-      curl -s https://babyshark-api.yalla-v.com/health/ready    # through the yalla-v tunnel
+      curl -s https://babyshark-api.yalla-v.com/health/ready    # through the babyshark tunnel
       docker logs babyshark_backend 2>&1 | head                 # "Refusing to start in production" = a placeholder left in .env
-      docker ps --filter name=babyshark                         # _db, _backend, _worker
+      docker ps --filter name=babyshark                         # _db, _backend, _worker, _tunnel
       ```
 
 ## Part 5 — Backups (once, on the VM)
@@ -158,13 +142,14 @@ docker exec -i babyshark_db pg_restore -U babyshark -d babyshark --clean --if-ex
 | What you see | What to do |
 |---|---|
 | Job waits forever ("Waiting for a runner") | The runner is not Idle. On the VM: `cd ~/actions-runner-babyshark && sudo ./svc.sh status`, then `sudo ./svc.sh start` if stopped. |
-| "wedding-rsvp_default is missing" | Start the yalla-v stack first (`cd ~/wedding-rsvp && docker compose -p wedding-rsvp -f docker-compose.prod.yml up -d`). |
 | "Create ~/babyshark/.env first" | Do part 2. |
 | Health check fails | `docker logs --tail 80 babyshark_backend`. Usually a missing or wrong value in `.env`. |
-| `https://babyshark-api.yalla-v.com` returns 502 | Check the ingress rule (1.2), then the tunnel restart (1.3). Make sure `babyshark_backend` is up. |
+| `https://babyshark-api.yalla-v.com` shows a Cloudflare error | `docker logs babyshark_tunnel`: a wrong token (1.2), or the public hostname's URL isn't `babyshark_backend:8000` (1.3). Make sure `babyshark_backend` is up. |
 | `uname -m` is not `aarch64` | The job stops on purpose. The runner must be on the ARM64 VM. |
 
 ## Notes
+- **Moving servers or growing:** [MOVING_SERVERS.md](MOVING_SERVERS.md). The stack is plain Docker Compose,
+  configured only by `.env`; the tunnel token works on any server, so a move needs no DNS change.
 - The worker is the only process that sends push notifications. It runs a pass every 5 minutes and logs how long each pass took.
 - Production hides `/docs` and `/openapi.json`. Set `BS_EXPOSE_DOCS=true` in `.env` to show them.
 - The API refuses to start in production while `.env` still has a placeholder (JWT secret, webhook secret, admin

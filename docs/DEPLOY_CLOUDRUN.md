@@ -1,7 +1,12 @@
-# Production on Cloud Run + Supabase ($0 at launch)
+# Moving to Cloud Run + Supabase (when the VM is outgrown)
+
+> Production runs on the VM for now ([DEPLOY.md](DEPLOY.md)). This setup is built and tested in CI. Its
+> workflows (`deploy-cloudrun.yml`, `backup-db.yml`) do nothing until their secrets exist. To move, do the
+> steps below, restore a VM backup into Supabase (step 6, "Restore"), then point `API_BASE_URL` (or the
+> yalla-v subdomain) at Cloud Run.
 
 The backend runs on **Google Cloud Run** (scales by itself, free tier) and the database on **Supabase**
-(free Postgres). Pushes go through **Firebase**, in the same Google project. Your Oracle VM is not used.
+(free Postgres). Pushes go through **Firebase**, in the same Google project.
 
 ```
 Phone app ─HTTPS─► Cloud Run: babyshark-api (0…4 instances, Frankfurt) ─► Supabase Postgres (Frankfurt, via pooler)

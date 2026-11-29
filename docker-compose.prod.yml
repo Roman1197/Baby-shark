@@ -1,16 +1,20 @@
-# Baby Shark production stack on the Oracle VM (ARM64). Its own Compose project, database, volume
-# and containers. It shares only the Docker network of the yalla-v stack, so yalla-v's Cloudflare
-# tunnel can reach the API. Nothing from the sakura stack is used.
+# Baby Shark production stack. Portable: it runs on any Linux server with Docker (x86 or ARM), and
+# everything server-specific comes from .env (docs/MOVING_SERVERS.md). It has its own Compose project,
+# database, volume, network, containers and Cloudflare tunnel, and uses nothing from other stacks.
 #
-# Public traffic: the yalla-v tunnel (rsvp_tunnel) routes the API hostname to
-# http://babyshark_backend:8000. That ingress rule lives in ~/.cloudflared/config.yml on the VM (docs/DEPLOY.md).
-# Host ports: only 127.0.0.1:8100, for local checks. Postgres has no host port.
-# Deploy: .github/workflows/deploy-backend.yml, run by the babyshark self-hosted runner on this VM.
+#   cp .env.prod.example .env && nano .env
+#   docker compose -p babyshark -f docker-compose.prod.yml up -d --build
 #
-# Capacity (docs/SCALING.md): API_WORKERS uvicorn processes, each with a pool of
-# BS_DB_POOL_SIZE + BS_DB_MAX_OVERFLOW connections; the worker has its own pool. Postgres allows 150.
-# Every container has a memory and CPU cap so this stack can never starve the other sites on the VM,
-# and logs are rotated so they can't fill the shared disk.
+# Optional parts (COMPOSE_PROFILES in .env, default "db,worker,tunnel"):
+#   db      the built-in Postgres. Leave it out and set BS_DATABASE_URL to use an external or managed database.
+#   worker  push notifications. Exactly one server runs it.
+#   tunnel  Baby Shark's own Cloudflare tunnel (babyshark-api.yalla-v.com). Leave it out if the server has
+#           its own reverse proxy (it can reach the API on API_BIND:API_HOST_PORT).
+# Deploy: .github/workflows/deploy-backend.yml, on the self-hosted runner labelled babyshark-prod.
+#
+# Default budget: 1 CPU and about 2.5 GB of memory in total (docs/SCALING.md: ~100–150k parents).
+# Every container has a cap so this stack can never starve other sites on the same server, and logs are
+# rotated so they can't fill the disk. Raise the caps in .env when the server has room.
 
 name: babyshark
 
@@ -23,19 +27,25 @@ x-logging: &logging
 x-backend: &backend
   build:
     context: ./backend
+  image: ${BABYSHARK_IMAGE:-babyshark-backend:latest}
   restart: always
   env_file:
     - .env
   logging: *logging
+  depends_on: &needs-db
+    postgres:
+      condition: service_healthy
+      required: false # absent when an external database is used
 
 services:
   postgres:
+    profiles: ["db"]
     image: postgres:16-alpine
     container_name: babyshark_db
     restart: always
     environment:
       POSTGRES_USER: babyshark
-      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-} # required with the db profile; Postgres refuses to start without it
       POSTGRES_DB: babyshark
     command:
       - postgres
@@ -55,7 +65,7 @@ services:
       - log_min_duration_statement=500
     shm_size: 256m
     mem_limit: ${DB_MEM_LIMIT:-1g}
-    cpus: ${DB_CPUS:-1.5}
+    cpus: ${DB_CPUS:-1}
     volumes:
       - babyshark_pgdata:/var/lib/postgresql/data
     logging: *logging
@@ -72,22 +82,16 @@ services:
     container_name: babyshark_backend
     environment:
       BS_ENV: prod
-      BS_DATABASE_URL: postgresql+asyncpg://babyshark:${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}@postgres:5432/babyshark
+      BS_DATABASE_URL: ${BS_DATABASE_URL:-postgresql+asyncpg://babyshark:${POSTGRES_PASSWORD:-}@postgres:5432/babyshark}
     command: >-
       sh -c "alembic upgrade head &&
       exec uvicorn app.main:app --host 0.0.0.0 --port 8000
-      --workers $${API_WORKERS:-3} --proxy-headers --forwarded-allow-ips='*'
+      --workers $${API_WORKERS:-2} --proxy-headers --forwarded-allow-ips='*'
       --no-access-log --timeout-keep-alive 30"
     ports:
-      - "127.0.0.1:8100:8000"
-    mem_limit: ${API_MEM_LIMIT:-1g}
-    cpus: ${API_CPUS:-2}
-    networks:
-      - default
-      - tunnel
-    depends_on:
-      postgres:
-        condition: service_healthy
+      - "${API_BIND:-127.0.0.1}:${API_HOST_PORT:-8100}:8000"
+    mem_limit: ${API_MEM_LIMIT:-768m}
+    cpus: ${API_CPUS:-1}
     healthcheck:
       test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health/ready', timeout=4)"]
       interval: 15s
@@ -98,26 +102,38 @@ services:
   # Push notifications and trial reminders (FCM). A pass every 5 minutes. Exactly one of these.
   worker:
     <<: *backend
+    profiles: ["worker"]
     container_name: babyshark_worker
     environment:
       BS_ENV: prod
-      BS_DATABASE_URL: postgresql+asyncpg://babyshark:${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}@postgres:5432/babyshark
+      BS_DATABASE_URL: ${BS_DATABASE_URL:-postgresql+asyncpg://babyshark:${POSTGRES_PASSWORD:-}@postgres:5432/babyshark}
       # One connection per parallel delivery, plus a few for the batch queries.
       BS_DB_POOL_SIZE: ${BS_WORKER_CONCURRENCY:-32}
       BS_DB_MAX_OVERFLOW: "6"
     command: python -m app.worker --every 5
-    mem_limit: ${WORKER_MEM_LIMIT:-512m}
-    cpus: ${WORKER_CPUS:-1}
+    mem_limit: ${WORKER_MEM_LIMIT:-384m}
+    cpus: ${WORKER_CPUS:-0.5}
     depends_on:
+      <<: *needs-db
       backend:
         condition: service_healthy
 
-networks:
-  # The yalla-v stack's network (its Compose project is "wedding-rsvp"). Bring yalla-v up first.
-  # Set TUNNEL_NETWORK in .env if that project name ever changes.
+  # Baby Shark's own Cloudflare tunnel (outbound only, no ports). The same token works on any server, so
+  # moving servers needs no DNS change: start the stack on the new one, stop it on the old one.
   tunnel:
-    name: ${TUNNEL_NETWORK:-wedding-rsvp_default}
-    external: true
+    profiles: ["tunnel"]
+    image: cloudflare/cloudflared:latest
+    container_name: babyshark_tunnel
+    restart: always
+    command: tunnel --no-autoupdate run
+    environment:
+      TUNNEL_TOKEN: ${BABYSHARK_TUNNEL_TOKEN:-}
+    mem_limit: 128m
+    cpus: 0.25
+    logging: *logging
+    depends_on:
+      backend:
+        condition: service_healthy
 
 volumes:
   babyshark_pgdata:
