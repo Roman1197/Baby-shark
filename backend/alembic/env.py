@@ -6,7 +6,7 @@ from sqlalchemy.ext.asyncio import create_async_engine
 
 from app import models  # noqa: F401  (registers tables on Base.metadata)
 from app.config import get_settings
-from app.db import Base
+from app.db import Base, connect_args
 
 config = context.config
 if config.config_file_name:
@@ -28,7 +28,11 @@ def _do_run(connection) -> None:
 
 
 async def run_migrations_online() -> None:
-    engine = create_async_engine(get_settings().database_url)
+    s = get_settings()
+    # Migrations run on a session connection (Supabase session pooler or direct), not the transaction pooler.
+    url = s.migration_database_url or s.database_url
+    args = connect_args(s.model_copy(update={"db_transaction_pooler": False})) if s.migration_database_url else connect_args(s)
+    engine = create_async_engine(url, connect_args=args)
     async with engine.connect() as conn:
         await conn.run_sync(_do_run)
     await engine.dispose()

@@ -37,6 +37,8 @@ class Settings(BaseSettings):
     firebase_credentials_path: str | None = Field(
         None, validation_alias=AliasChoices("FIREBASE_CREDENTIALS_PATH", "BS_FIREBASE_CREDENTIALS_PATH")
     )
+    # On Google Cloud (Cloud Run) in the Firebase project itself: use the runtime service account, no key file.
+    firebase_use_adc: bool = False
 
     # RevenueCat REST API secret key (server only; never ship it in the app) and the entitlement that
     # unlocks the full plan. Without the key, POST /me/subscription/sync just returns the stored state.
@@ -53,6 +55,14 @@ class Settings(BaseSettings):
     db_max_overflow: int = 10
     db_pool_timeout_seconds: int = 10
     db_pool_pre_ping: bool = False
+    # Behind a transaction pooler (Supabase Supavisor port 6543, PgBouncer): no prepared-statement cache and
+    # a unique name per statement, because consecutive statements may run on different server connections.
+    db_transaction_pooler: bool = False
+    # TLS to the database (required by Supabase and most hosted Postgres).
+    db_ssl: bool = False
+    # Migrations need a session connection: Supabase's session pooler (port 5432) or a direct URL.
+    # Empty means use database_url.
+    migration_database_url: str = ""
     # Shared curriculum content (weeks, steps, exercises, milestones) is kept in memory for this long.
     # Admin edits clear it at once in the process that made them; other processes pick it up within this time.
     content_cache_seconds: int = 60

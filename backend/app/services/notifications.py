@@ -64,12 +64,12 @@ def get_push_sender() -> PushSender:
     from app.config import get_settings
 
     s = get_settings()
-    if s.firebase_credentials_json or s.firebase_credentials_path:
+    if s.firebase_credentials_json or s.firebase_credentials_path or s.firebase_use_adc:
         from app.services.fcm import FirebasePushSender
 
         return FirebasePushSender(
             credentials_json=s.firebase_credentials_json, credentials_path=s.firebase_credentials_path,
-            max_parallel=max(1, s.worker_concurrency),
+            use_adc=s.firebase_use_adc, max_parallel=max(1, s.worker_concurrency),
         )
-    log.warning("No FIREBASE_CREDENTIALS_JSON/PATH set: push notifications are only logged")
+    log.warning("No FIREBASE_CREDENTIALS_JSON/PATH or BS_FIREBASE_USE_ADC set: push notifications are only logged")
     return LoggingSender()

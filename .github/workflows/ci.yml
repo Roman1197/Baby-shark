@@ -111,6 +111,58 @@ jobs:
         if: failure()
         run: tail -n 100 /tmp/api.log
 
+  # The backend behind a transaction-mode connection pooler, like Supabase's Supavisor (port 6543) in
+  # production: the whole test suite and a short load test go through PgBouncer with BS_DB_TRANSACTION_POOLER.
+  pooler:
+    needs: backend
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_USER: babyshark
+          POSTGRES_PASSWORD: babyshark
+          POSTGRES_DB: babyshark
+        ports: ["5432:5432"]
+        options: --health-cmd "pg_isready -U babyshark" --health-interval 5s --health-retries 10
+    env:
+      BS_TEST_DATABASE_URL: "postgresql+asyncpg://babyshark:babyshark@127.0.0.1:6432/babyshark"
+      BS_DATABASE_URL: "postgresql+asyncpg://babyshark:babyshark@127.0.0.1:6432/babyshark"
+      BS_MIGRATION_DATABASE_URL: "postgresql+asyncpg://babyshark:babyshark@127.0.0.1:5432/babyshark"
+      BS_DB_TRANSACTION_POOLER: "true"
+      BS_JWT_SECRET: "ci-pooler-test-secret-that-is-long-enough-0000"
+      BS_AUTH_RATE_LIMIT_PER_MINUTE: "0"
+    defaults:
+      run: { working-directory: backend }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -r requirements.txt
+      - name: Start PgBouncer (transaction mode) on :6432
+        run: |
+          docker run -d --name pgbouncer --network host \
+            -e DATABASE_URL="postgres://babyshark:babyshark@127.0.0.1:5432/babyshark" \
+            -e POOL_MODE=transaction -e AUTH_TYPE=scram-sha-256 -e LISTEN_PORT=6432 \
+            -e MAX_CLIENT_CONN=500 -e DEFAULT_POOL_SIZE=10 \
+            edoburu/pgbouncer:latest
+          for i in $(seq 1 30); do pg_isready -h 127.0.0.1 -p 6432 && exit 0; sleep 1; done
+          docker logs pgbouncer; exit 1
+      - name: Migrate (session URL) and seed (through the pooler)
+        run: alembic upgrade head && python seed.py --no-demo
+      - name: Load test through the pooler (100 parents, 30 s)
+        run: |
+          nohup uvicorn app.main:app --host 127.0.0.1 --port 8000 --workers 2 --no-access-log > /tmp/api.log 2>&1 &
+          for i in $(seq 1 30); do curl -sf http://127.0.0.1:8000/health/ready && break; sleep 1; done
+          echo "### Through a transaction pooler (PgBouncer)" >> "$GITHUB_STEP_SUMMARY"
+          python ../tools/load/loadtest.py --users 100 --duration 30 --ramp 5 --think 1 --markdown "$GITHUB_STEP_SUMMARY"
+          pkill -f "uvicorn app.main:app" || true
+      - name: Tests through the pooler
+        run: pytest -q
+      - name: Logs on failure
+        if: failure()
+        run: tail -n 80 /tmp/api.log || true; docker logs pgbouncer 2>&1 | tail -n 40
+
   admin-web:
     runs-on: ubuntu-latest
     defaults:

@@ -19,7 +19,8 @@ APP_NAME = "babyshark"
 
 class FirebasePushSender:
     def __init__(
-        self, *, credentials_json: str | None = None, credentials_path: str | None = None, max_parallel: int = 32
+        self, *, credentials_json: str | None = None, credentials_path: str | None = None, use_adc: bool = False,
+        max_parallel: int = 32,
     ) -> None:
         import firebase_admin
         from firebase_admin import credentials
@@ -28,6 +29,8 @@ class FirebasePushSender:
             cred = credentials.Certificate(json.loads(credentials_json))
         elif credentials_path:
             cred = credentials.Certificate(credentials_path)
+        elif use_adc:  # Cloud Run's own service account (it needs the Firebase Cloud Messaging API Admin role)
+            cred = credentials.ApplicationDefault()
         else:
             raise ValueError("Set FIREBASE_CREDENTIALS_JSON or FIREBASE_CREDENTIALS_PATH")
         try:

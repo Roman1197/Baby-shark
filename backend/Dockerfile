@@ -1,4 +1,4 @@
-# Baby Shark API + worker image. Built by docker-compose.prod.yml (context: ./backend).
+# Baby Shark API + worker image. Used by Cloud Run (deploy-cloudrun.yml) and docker-compose.prod.yml.
 FROM python:3.12-slim
 
 ENV PYTHONDONTWRITEBYTECODE=1 \
@@ -18,4 +18,6 @@ USER app
 
 EXPOSE 8000
 
-CMD ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000"]
+# Cloud Run sets $PORT and scales by adding instances, so one process per instance by default.
+# docker-compose.prod.yml (VM) overrides this command.
+CMD ["sh", "-c", "exec uvicorn app.main:app --host 0.0.0.0 --port ${PORT:-8000} --workers ${API_WORKERS:-1} --proxy-headers --forwarded-allow-ips='*' --no-access-log --timeout-keep-alive 30"]
