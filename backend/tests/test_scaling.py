@@ -7,6 +7,15 @@ import pytest
 pytest.importorskip("fastapi")
 
 
+@pytest.fixture
+def clean_env(monkeypatch):
+    """Settings built in a test must not pick up BS_* variables from the CI job running it."""
+    import os
+
+    for k in [k for k in os.environ if k.startswith("BS_")]:
+        monkeypatch.delenv(k)
+
+
 # ------------------------------------------------------------------ rate limiter
 def test_sliding_window_limits_and_recovers():
     from app.services.rate_limit import SlidingWindowLimiter
@@ -76,7 +85,7 @@ def test_etag_skips_non_json_and_errors():
 
 
 # ------------------------------------------------------------------ production guard
-def test_production_problems_flag_dev_defaults():
+def test_production_problems_flag_dev_defaults(clean_env):
     from app.config import Settings
 
     dev = Settings(_env_file=None)
@@ -114,7 +123,7 @@ def test_content_cache_ttl_and_invalidate(monkeypatch):
 
 
 # ------------------------------------------------------------------ hosted Postgres options
-def test_connect_args_for_transaction_pooler_and_ssl():
+def test_connect_args_for_transaction_pooler_and_ssl(clean_env):
     from app.config import Settings
     from app.db import connect_args
 
