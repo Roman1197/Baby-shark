@@ -84,7 +84,7 @@ def env():
 
 
 def _parent(call, email, days_old=17):
-    token = call("POST", "/auth/register", json={"email": email, "password": "password123"}).json()["access_token"]
+    token = call("POST", "/auth/register", json={"email": email, "password": "Sunshine2026"}).json()["access_token"]
     birth = (date.today() - timedelta(days=days_old)).isoformat()
     baby = call("POST", "/me/babies", token, json={"name": "Noa", "birth_date": birth}).json()
     return token, baby

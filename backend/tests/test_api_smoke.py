@@ -51,7 +51,7 @@ def client():
 
 
 def test_parent_flow(client):
-    r = client("POST", "/auth/register", json={"email": "p@example.com", "password": "password123"})
+    r = client("POST", "/auth/register", json={"email": "p@example.com", "password": "Sunshine2026"})
     assert r.status_code == 201
     token = r.json()["access_token"]
 

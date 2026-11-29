@@ -136,9 +136,9 @@ flowchart LR
 
 ### auth
 
-- **endpoint**: `POST /auth/register`, `POST /auth/login`, `POST /auth/refresh`
-- **schema**: `RegisterRequest`, `LoginRequest`, `RefreshRequest`, `TokenPair`
-- **table**: `users`
+- **endpoint**: `POST /auth/register`, `POST /auth/login`, `POST /auth/refresh`, `POST /auth/password/forgot`, `POST /auth/password/reset`
+- **schema**: `RegisterRequest`, `LoginRequest`, `RefreshRequest`, `ForgotPasswordRequest`, `ResetPasswordRequest`, `TokenPair`
+- **table**: `users`, `password_reset_codes`
 - **ts_type**: `TokenPair`
 - **kt_dto**: `RegisterRequest`, `LoginRequest`, `RefreshRequest`, `TokenPair`
 - **screen**: `LoginPage`, `OnboardingFlow`
@@ -152,8 +152,14 @@ flowchart LR
   endpoint_POST__auth_login --> feature_auth
   endpoint_POST__auth_refresh["POST /auth/refresh"]
   endpoint_POST__auth_refresh --> feature_auth
+  endpoint_POST__auth_password_forgot["POST /auth/password/forgot"]
+  endpoint_POST__auth_password_forgot --> feature_auth
+  endpoint_POST__auth_password_reset["POST /auth/password/reset"]
+  endpoint_POST__auth_password_reset --> feature_auth
   table_users[("users")]
   feature_auth --> table_users
+  table_password_reset_codes[("password_reset_codes")]
+  feature_auth --> table_password_reset_codes
   screen_LoginPage[/"LoginPage"/]
   feature_auth --> screen_LoginPage
   screen_OnboardingFlow[/"OnboardingFlow"/]
@@ -435,12 +441,12 @@ flowchart LR
 | deep_link_route | 2 |
 | domain_rule | 7 |
 | domain_rule_mirror | 1 |
-| endpoint | 42 |
+| endpoint | 44 |
 | event | 4 |
 | feature | 12 |
 | kt_dto | 27 |
-| schema | 52 |
+| schema | 54 |
 | screen | 18 |
-| table | 16 |
+| table | 17 |
 | ts_type | 18 |
-| links | 282 |
+| links | 289 |

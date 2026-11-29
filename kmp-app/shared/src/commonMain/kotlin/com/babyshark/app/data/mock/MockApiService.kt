@@ -4,6 +4,7 @@ import com.babyshark.app.billing.BillingService
 import com.babyshark.app.billing.Plan
 import com.babyshark.app.billing.PurchaseResult
 import com.babyshark.app.data.api.ApiException
+import com.babyshark.app.domain.PasswordPolicy
 import com.babyshark.app.data.api.ApiService
 import com.babyshark.app.data.api.AppJson
 import com.babyshark.app.data.dto.*
@@ -36,6 +37,9 @@ import kotlinx.serialization.Serializable
  * - Text is localized like the API: the current app language (the Accept-Language the real client sends),
  *   falling back to English per field.
  */
+/** The code demo mode accepts for password recovery (no e-mail is sent in demo mode). */
+const val DEMO_RESET_CODE = "123456"
+
 class MockApiService(private val store: MockStore, private val latencyMs: Long = 250) : ApiService {
 
     @Serializable
@@ -116,15 +120,25 @@ class MockApiService(private val store: MockStore, private val latencyMs: Long =
     // ------------------------------------------------------------------ auth
     override suspend fun register(email: String, password: String): TokenPair = tx(write = true) { s ->
         val e = email.trim().lowercase()
-        if (password.length < 8) throw ApiException.Http(422, "Password must be at least 8 characters")
-        if (e in s.users) throw ApiException.Http(409, "An account with this email already exists")
+        if (!PasswordPolicy.acceptable(password, e)) throw ApiException.WeakPassword()
+        if (e in s.users) throw ApiException.EmailTaken()
         s.copy(users = s.users + (e to password), currentEmail = e) to token(e)
     }
 
     override suspend fun login(email: String, password: String): TokenPair = tx(write = true) { s ->
         val e = email.trim().lowercase()
-        if (s.users[e] != password) throw ApiException.Http(401, "Email or password is incorrect")
+        if (s.users[e] != password) throw ApiException.WrongCredentials()
         s.copy(currentEmail = e) to token(e)
+    }
+
+    override suspend fun forgotPassword(email: String) = tx { s -> s to Unit }
+
+    override suspend fun resetPassword(email: String, code: String, newPassword: String) = tx(write = true) { s ->
+        val e = email.trim().lowercase()
+        // Demo mode sends no e-mail; any account accepts the demo code.
+        if (s.users[e] == null || code != DEMO_RESET_CODE) throw ApiException.InvalidCode()
+        if (!PasswordPolicy.acceptable(newPassword, e)) throw ApiException.WeakPassword()
+        s.copy(users = s.users + (e to newPassword)) to Unit
     }
 
     // ------------------------------------------------------------------ profile

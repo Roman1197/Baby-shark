@@ -33,6 +33,7 @@ data class Strings(
     val coversFirstYear: String, val startWithWeek: String, val trustTitle: String, val trust1: String, val trust2: String,
     val trust3: String, val trustDisclaimer: String, val welcomeBack: String, val savePlan: String, val accountSubtitle: String,
     val email: String, val password8: String, val newHereCreate: String, val haveAccount: String, val buildingPlan: String,
+    val pwRuleLength: String, val pwRuleLetterDigit: String, val pwRuleNotGuessable: String, val errWrongCredentials: String, val errEmailTaken: String, val errWeakPassword: String, val errInvalidCode: String, val forgotPassword: String, val recoverTitle: String, val recoverSubtitle: String, val sendCode: String, val codeSentHint: String, val codeLabel: String, val newPasswordLabel: String, val saveNewPassword: String, val passwordChanged: String, val backToSignIn: String,
     val editDetails: String,
     // age validation
     val ageFuture: String, val ageDueBeforeBirth: String, val ageGestRange: String, val ageNeedDue: String,

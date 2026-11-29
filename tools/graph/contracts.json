@@ -37,16 +37,21 @@
       "endpoints": [
         "POST /auth/register",
         "POST /auth/login",
-        "POST /auth/refresh"
+        "POST /auth/refresh",
+        "POST /auth/password/forgot",
+        "POST /auth/password/reset"
       ],
       "schemas": [
         "RegisterRequest",
         "LoginRequest",
         "RefreshRequest",
+        "ForgotPasswordRequest",
+        "ResetPasswordRequest",
         "TokenPair"
       ],
       "tables": [
-        "users"
+        "users",
+        "password_reset_codes"
       ],
       "ts_types": [
         "TokenPair"

@@ -43,7 +43,7 @@ def call():
 
 
 def _parent(call, email):
-    token = call("POST", "/auth/register", json={"email": email, "password": "password123"}).json()["access_token"]
+    token = call("POST", "/auth/register", json={"email": email, "password": "Sunshine2026"}).json()["access_token"]
     uid = call("GET", "/me/subscription", token).json()["app_user_id"]
     return token, uid
 
@@ -155,7 +155,7 @@ def test_simultaneous_signups_with_one_email_give_201_and_409(call):
 
     async def both():
         async with httpx.AsyncClient(transport=httpx.ASGITransport(app=app), base_url="http://t") as c:
-            body = {"email": "twice@example.com", "password": "password123"}
+            body = {"email": "twice@example.com", "password": "Sunshine2026"}
             return await asyncio.gather(c.post("/auth/register", json=body), c.post("/auth/register", json=body))
 
     codes = sorted(r.status_code for r in call.loop.run_until_complete(both()))

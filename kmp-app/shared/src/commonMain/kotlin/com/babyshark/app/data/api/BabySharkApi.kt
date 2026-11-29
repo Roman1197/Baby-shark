@@ -40,6 +40,13 @@ sealed class ApiException(message: String) : Exception(message) {
     class Unauthorized : ApiException(I18n.strings.errSignInAgain)
     class PaymentRequired(msg: String) : ApiException(msg)
     class Http(val code: Int, msg: String) : ApiException(msg)
+    /** Sign-in with an e-mail and password that do not match. */
+    class WrongCredentials : ApiException(I18n.strings.errWrongCredentials)
+    class EmailTaken : ApiException(I18n.strings.errEmailTaken)
+    /** The server refused the password under the strength rules (the form shows which ones). */
+    class WeakPassword : ApiException(I18n.strings.errWeakPassword)
+    /** A recovery code that is wrong, used, or expired. */
+    class InvalidCode : ApiException(I18n.strings.errInvalidCode)
 
     /** Worth retrying later (offline, server hiccup, rate limit, sign-in to renew), not a rejection. */
     val isTemporary: Boolean
@@ -100,7 +107,8 @@ class BabySharkApi(baseUrl: String, engineClient: HttpClient, private val tokens
         expectSuccess = false
     }
 
-    private suspend inline fun <reified T> call(block: () -> HttpResponse): T {
+    /** [authFlow]: sign-in, sign-up and recovery, where 401 and 400 mean a wrong password or code, not a dead session. */
+    private suspend inline fun <reified T> call(authFlow: Boolean = false, block: () -> HttpResponse): T {
         val res = try {
             block()
         } catch (e: CancellationException) {
@@ -110,7 +118,7 @@ class BabySharkApi(baseUrl: String, engineClient: HttpClient, private val tokens
             throw ApiException.Offline()
         }
         if (res.status.isSuccess()) return if (T::class == Unit::class) Unit as T else res.body()
-        throw errorFor(res)
+        throw errorFor(res, authFlow)
     }
 
     /** Like [call] but returns the raw body, used for responses stored in the offline cache. */
@@ -126,14 +134,24 @@ class BabySharkApi(baseUrl: String, engineClient: HttpClient, private val tokens
         throw errorFor(res)
     }
 
-    private suspend fun errorFor(res: HttpResponse): ApiException {
-        val detail = parseDetail(res.bodyAsText())
+    private suspend fun errorFor(res: HttpResponse, authFlow: Boolean): ApiException {
+        val body = res.bodyAsText()
+        val detail = parseDetail(body)
         return when (res.status.value) {
-            401 -> ApiException.Unauthorized()
+            401 -> if (authFlow) ApiException.WrongCredentials() else ApiException.Unauthorized()
+            400 -> if (authFlow) ApiException.InvalidCode()
+                   else ApiException.Http(400, detail ?: I18n.strings.f(I18n.strings.errWithCode, "code" to 400))
             402 -> ApiException.PaymentRequired(detail ?: I18n.strings.partOfFullPlan)
+            409 -> ApiException.EmailTaken()
+            422 -> if (isWeakPassword(body)) ApiException.WeakPassword()
+                   else ApiException.Http(422, detail ?: I18n.strings.f(I18n.strings.errWithCode, "code" to 422))
             else -> ApiException.Http(res.status.value, detail ?: I18n.strings.f(I18n.strings.errWithCode, "code" to res.status.value))
         }
     }
+
+    private fun isWeakPassword(text: String): Boolean = runCatching {
+        AppJson.parseToJsonElement(text).jsonObject["detail"]?.jsonObject?.get("code")?.jsonPrimitive?.content == "weak_password"
+    }.getOrDefault(false)
 
     private fun parseDetail(text: String): String? = runCatching {
         when (val d = AppJson.parseToJsonElement(text).jsonObject["detail"]) {
@@ -145,10 +163,16 @@ class BabySharkApi(baseUrl: String, engineClient: HttpClient, private val tokens
 
     // ---- auth
     override suspend fun register(email: String, password: String): TokenPair =
-        call { client.post("auth/register") { setBody(RegisterRequest(email, password)) } }
+        call(authFlow = true) { client.post("auth/register") { setBody(RegisterRequest(email, password)) } }
 
     override suspend fun login(email: String, password: String): TokenPair =
-        call { client.post("auth/login") { setBody(LoginRequest(email, password)) } }
+        call(authFlow = true) { client.post("auth/login") { setBody(LoginRequest(email, password)) } }
+
+    override suspend fun forgotPassword(email: String): Unit =
+        call { client.post("auth/password/forgot") { setBody(ForgotPasswordRequest(email)) } }
+
+    override suspend fun resetPassword(email: String, code: String, newPassword: String): Unit =
+        call(authFlow = true) { client.post("auth/password/reset") { setBody(ResetPasswordRequest(email, code, newPassword)) } }
 
     // ---- me
     override suspend fun babies(): List<Baby> = call { client.get("me/babies") }

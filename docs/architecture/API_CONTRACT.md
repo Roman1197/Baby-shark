@@ -25,6 +25,9 @@ The live OpenAPI schema is at `GET /docs` and `GET /openapi.json` on the backend
 | Area | Method and path | Notes |
 |---|---|---|
 | Auth | `POST /auth/register`, `POST /auth/login`, `POST /auth/refresh` | Returns `TokenPair` with `role` |
+| Auth (added) | `POST /auth/password/forgot` | `{email}` → 202 `{status: sent}` whatever the e-mail. Mails a 6-digit code (15 min) |
+| Auth (added) | `POST /auth/password/reset` | `{email, code, new_password}` → 204. Wrong or expired code → 400. Weak password → 422 `{code: weak_password, reasons}` and the code is kept. 5 wrong codes stop a code |
+| Auth (rules) | `POST /auth/register`, `POST /auth/password/reset` | Password rules in `app/domain/password.py`: 10+ characters, letters and digits, not a common password, not containing the e-mail name. Failures → 422 with `reasons` |
 | Profile | `GET /me/babies`, `POST /me/babies`, `PATCH /me/babies/{baby_id}` | `BabyOut.age` is computed server-side |
 | Profile (added) | `GET /me/subscription`, `PUT /me/devices` | Premium status. `PUT /me/devices` is the older token registration; it also feeds `device_push_tokens` |
 | Push | `POST /notifications/devices/register` | `{platform: android\|ios, fcm_token, device_id?, locale}`. Idempotent upsert; a new token for the same `device_id` retires the old one |

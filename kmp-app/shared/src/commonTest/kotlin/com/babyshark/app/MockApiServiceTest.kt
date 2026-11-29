@@ -39,7 +39,7 @@ class MockApiServiceTest {
     @Test fun fullFlowWithPaywallAndPersistence() = runTest {
         val store = MemoryStore()
         val api = MockApiService(store, latencyMs = 0)
-        api.register("new@example.com", "password123")
+        api.register("new@example.com", "Sunshine2026")
         val baby = api.createBaby(BabyCreate(name = "Ari", birthDate = daysAgo(8), preferredMinutes = 15))
         assertEquals(1, baby.age.activeWeek)
 
@@ -53,7 +53,7 @@ class MockApiServiceTest {
 
         // A new instance over the same store sees the same data (survives app restarts).
         val reopened = MockApiService(store, latencyMs = 0)
-        reopened.login("new@example.com", "password123")
+        reopened.login("new@example.com", "Sunshine2026")
         val roadmap = AppJson.decodeFromString(RoadmapResponse.serializer(), reopened.roadmapJson(baby.id))
         assertEquals(53, roadmap.weeks.size)
         assertEquals(1, roadmap.totalExercisesCompleted)

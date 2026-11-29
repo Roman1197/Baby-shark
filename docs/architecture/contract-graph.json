@@ -283,6 +283,18 @@
       "file": "backend/app/routers/auth.py"
     },
     {
+      "id": "endpoint:POST /auth/password/forgot",
+      "kind": "endpoint",
+      "label": "POST /auth/password/forgot",
+      "file": "backend/app/routers/auth.py"
+    },
+    {
+      "id": "endpoint:POST /auth/password/reset",
+      "kind": "endpoint",
+      "label": "POST /auth/password/reset",
+      "file": "backend/app/routers/auth.py"
+    },
+    {
       "id": "endpoint:POST /auth/refresh",
       "kind": "endpoint",
       "label": "POST /auth/refresh",
@@ -841,6 +853,12 @@
       "file": "backend/app/schemas/admin.py"
     },
     {
+      "id": "schema:ForgotPasswordRequest",
+      "kind": "schema",
+      "label": "ForgotPasswordRequest",
+      "file": "backend/app/schemas/auth.py"
+    },
+    {
       "id": "schema:LoginRequest",
       "kind": "schema",
       "label": "LoginRequest",
@@ -934,6 +952,12 @@
       "id": "schema:RegisterRequest",
       "kind": "schema",
       "label": "RegisterRequest",
+      "file": "backend/app/schemas/auth.py"
+    },
+    {
+      "id": "schema:ResetPasswordRequest",
+      "kind": "schema",
+      "label": "ResetPasswordRequest",
       "file": "backend/app/schemas/auth.py"
     },
     {
@@ -1195,6 +1219,12 @@
       "file": "backend/app/models.py"
     },
     {
+      "id": "table:password_reset_codes",
+      "kind": "table",
+      "label": "password_reset_codes",
+      "file": "backend/app/models.py"
+    },
+    {
       "id": "table:subscription_states",
       "kind": "table",
       "label": "subscription_states",
@@ -1350,6 +1380,16 @@
     },
     {
       "source": "feature:auth",
+      "target": "endpoint:POST /auth/password/forgot",
+      "relation": "exposes"
+    },
+    {
+      "source": "feature:auth",
+      "target": "endpoint:POST /auth/password/reset",
+      "relation": "exposes"
+    },
+    {
+      "source": "feature:auth",
       "target": "schema:RegisterRequest",
       "relation": "uses_schema"
     },
@@ -1365,12 +1405,27 @@
     },
     {
       "source": "feature:auth",
+      "target": "schema:ForgotPasswordRequest",
+      "relation": "uses_schema"
+    },
+    {
+      "source": "feature:auth",
+      "target": "schema:ResetPasswordRequest",
+      "relation": "uses_schema"
+    },
+    {
+      "source": "feature:auth",
       "target": "schema:TokenPair",
       "relation": "uses_schema"
     },
     {
       "source": "feature:auth",
       "target": "table:users",
+      "relation": "reads_writes"
+    },
+    {
+      "source": "feature:auth",
+      "target": "table:password_reset_codes",
       "relation": "reads_writes"
     },
     {
@@ -2646,6 +2701,16 @@
     {
       "source": "client:kmp-app",
       "target": "endpoint:POST /auth/login",
+      "relation": "calls"
+    },
+    {
+      "source": "client:kmp-app",
+      "target": "endpoint:POST /auth/password/forgot",
+      "relation": "calls"
+    },
+    {
+      "source": "client:kmp-app",
+      "target": "endpoint:POST /auth/password/reset",
       "relation": "calls"
     },
     {

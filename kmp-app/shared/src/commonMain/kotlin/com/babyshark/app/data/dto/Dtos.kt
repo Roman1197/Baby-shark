@@ -41,6 +41,12 @@ enum class WeekStatus {
 @Serializable data class RegisterRequest(val email: String, val password: String)
 @Serializable data class LoginRequest(val email: String, val password: String)
 @Serializable data class RefreshRequest(@SerialName("refresh_token") val refreshToken: String)
+@Serializable data class ForgotPasswordRequest(val email: String)
+@Serializable data class ResetPasswordRequest(
+    val email: String,
+    val code: String,
+    @SerialName("new_password") val newPassword: String,
+)
 
 @Serializable
 data class TokenPair(

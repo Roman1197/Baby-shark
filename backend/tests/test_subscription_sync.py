@@ -40,7 +40,7 @@ def call():
 def test_sync(call, monkeypatch):
     from app.services import revenuecat_client
 
-    token = call("POST", "/auth/register", json={"email": "buyer@example.com", "password": "password123"}).json()["access_token"]
+    token = call("POST", "/auth/register", json={"email": "buyer@example.com", "password": "Sunshine2026"}).json()["access_token"]
     sub = call("GET", "/me/subscription", token).json()
     assert sub["has_premium"] is False and sub["app_user_id"].isdigit()
     app_user_id = sub["app_user_id"]

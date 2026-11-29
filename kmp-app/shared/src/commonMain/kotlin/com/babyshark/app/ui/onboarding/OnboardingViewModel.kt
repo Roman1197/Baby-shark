@@ -5,6 +5,8 @@ import androidx.lifecycle.viewModelScope
 import com.babyshark.app.data.dto.BabyCreate
 import com.babyshark.app.data.repository.AppRepository
 import com.babyshark.app.domain.AgeCalculator
+import com.babyshark.app.domain.PasswordPolicy
+import com.babyshark.app.i18n.I18n
 import com.babyshark.app.ui.common.userMessage
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.delay
@@ -20,6 +22,9 @@ import kotlinx.datetime.TimeZone
 import kotlinx.datetime.todayIn
 
 enum class OnboardingStep { WELCOME, BABY, GOAL, CHALLENGE, TIME, TRUST, ACCOUNT, ASSEMBLY }
+
+/** Password recovery inside the account step: first the e-mail, then the code and the new password. */
+enum class RecoveryStage { EMAIL, CODE }
 
 // Keys are sent to the API; display text comes from Strings (goal(), challenge(), budget()).
 val GOAL_KEYS = listOf("daily_play", "fussiness_leaps", "milestones", "rhythm_sleep")
@@ -39,6 +44,10 @@ data class OnboardingState(
     val email: String = "",
     val password: String = "",
     val hasAccount: Boolean = false,
+    val recovery: RecoveryStage? = null,
+    val code: String = "",
+    val newPassword: String = "",
+    val notice: String? = null, // e.g. "password changed" after a recovery
     val assemblyProgress: Int = 0, // completed ASSEMBLY_STEPS
     val busy: Boolean = false,
     val error: String? = null,
@@ -54,7 +63,9 @@ data class OnboardingState(
             OnboardingStep.BABY -> babyName.isNotBlank() && agePreview is AgeCalculator.Result.Ok
             OnboardingStep.GOAL -> goal != null
             OnboardingStep.CHALLENGE -> challenge != null
-            OnboardingStep.ACCOUNT -> email.contains('@') && password.length >= 8
+            // Sign-in only needs a password; sign-up must pass the same strength rules as the server.
+            OnboardingStep.ACCOUNT -> email.contains('@') &&
+                (hasAccount && password.isNotEmpty() || PasswordPolicy.acceptable(password, email))
             else -> true
         }
 }
@@ -86,6 +97,43 @@ class OnboardingViewModel(private val repo: AppRepository) : ViewModel() {
     }
 
     fun retryAssembly() = assemble()
+
+    fun startRecovery() = _state.update { it.copy(recovery = RecoveryStage.EMAIL, error = null, notice = null) }
+
+    fun cancelRecovery() = _state.update {
+        it.copy(recovery = null, code = "", newPassword = "", error = null)
+    }
+
+    fun requestCode() = viewModelScope.launch {
+        _state.update { it.copy(busy = true, error = null) }
+        try {
+            repo.forgotPassword(_state.value.email.trim())
+            _state.update { it.copy(recovery = RecoveryStage.CODE) }
+        } catch (e: Exception) {
+            if (e is kotlinx.coroutines.CancellationException) throw e
+            _state.update { it.copy(error = e.userMessage()) }
+        } finally {
+            _state.update { it.copy(busy = false) }
+        }
+    }
+
+    fun resetPassword() = viewModelScope.launch {
+        val s = _state.value
+        _state.update { it.copy(busy = true, error = null) }
+        try {
+            repo.resetPassword(s.email.trim(), s.code, s.newPassword)
+            // The new password is set; the parent signs in with it on the normal account form.
+            _state.update {
+                it.copy(recovery = null, code = "", newPassword = "", password = "", hasAccount = true,
+                    notice = I18n.strings.passwordChanged)
+            }
+        } catch (e: Exception) {
+            if (e is kotlinx.coroutines.CancellationException) throw e
+            _state.update { it.copy(error = e.userMessage()) }
+        } finally {
+            _state.update { it.copy(busy = false) }
+        }
+    }
 
     private fun assemble() = viewModelScope.launch {
         val s = _state.value

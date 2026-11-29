@@ -51,6 +51,19 @@ class User(Base):
     babies: Mapped[list[Baby]] = relationship(back_populates="user", cascade="all, delete-orphan")
 
 
+class PasswordResetCode(Base):
+    """A one-time 6-digit code e-mailed for password recovery. Only an HMAC of the code is stored."""
+
+    __tablename__ = "password_reset_codes"
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    user_id: Mapped[int] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"), index=True)
+    code_hash: Mapped[str] = mapped_column(String(64))
+    expires_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
+    attempts: Mapped[int] = mapped_column(default=0)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
+
+
 class Baby(Base):
     __tablename__ = "babies"
     __table_args__ = (CheckConstraint("preferred_minutes IN (5, 10, 15)", name="ck_babies_minutes"),)

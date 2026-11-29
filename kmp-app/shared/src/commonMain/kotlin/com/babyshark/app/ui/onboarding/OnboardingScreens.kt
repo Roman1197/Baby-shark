@@ -21,6 +21,7 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.unit.dp
 import com.babyshark.app.domain.AgeCalculator
+import com.babyshark.app.domain.PasswordPolicy
 import com.babyshark.app.i18n.LocalStrings
 import kotlinx.datetime.Instant
 import kotlinx.datetime.LocalDate
@@ -70,7 +71,8 @@ fun OnboardingFlow(vm: OnboardingViewModel, onFinished: (babyName: String, week:
             }
         }
 
-        if (s.step != OnboardingStep.ASSEMBLY) {
+        // The recovery form has its own buttons, so the step button is hidden while it is open.
+        if (s.step != OnboardingStep.ASSEMBLY && s.recovery == null) {
             Button(onClick = vm::next, enabled = s.canContinue, modifier = Modifier.fillMaxWidth().height(52.dp)) {
                 Text(if (s.step == OnboardingStep.WELCOME) t.letsBegin else t.continueLabel)
             }
@@ -206,8 +208,13 @@ private fun Trust() {
 @Composable
 private fun Account(s: OnboardingState, vm: OnboardingViewModel) {
     val t = LocalStrings.current
+    if (s.recovery != null) {
+        Recovery(s, vm)
+        return
+    }
     Heading(if (s.hasAccount) t.welcomeBack else t.f(t.savePlan, "name" to s.babyName.ifBlank { t.yourBaby }),
         t.accountSubtitle)
+    s.notice?.let { Text(it, color = MaterialTheme.colorScheme.primary) }
     OutlinedTextField(
         value = s.email, onValueChange = { v -> vm.edit { copy(email = v) } }, label = { Text(t.email) },
         singleLine = true, keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Email), modifier = Modifier.fillMaxWidth(),
@@ -217,9 +224,74 @@ private fun Account(s: OnboardingState, vm: OnboardingViewModel) {
         singleLine = true, visualTransformation = PasswordVisualTransformation(),
         keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password), modifier = Modifier.fillMaxWidth(),
     )
+    if (!s.hasAccount && s.password.isNotEmpty()) PasswordRules(s.password, s.email)
     TextButton(onClick = { vm.edit { copy(hasAccount = !hasAccount) } }) {
         Text(if (s.hasAccount) t.newHereCreate else t.haveAccount)
     }
+    if (s.hasAccount) {
+        TextButton(onClick = vm::startRecovery) { Text(t.forgotPassword) }
+    }
+}
+
+/** Live checklist of the password rules. The server enforces the same rules (backend/app/domain/password.py). */
+@Composable
+private fun PasswordRules(password: String, email: String) {
+    val t = LocalStrings.current
+    val unmet = PasswordPolicy.unmet(password, email)
+    Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+        listOf(
+            PasswordPolicy.Rule.LENGTH to t.pwRuleLength,
+            PasswordPolicy.Rule.LETTER_AND_DIGIT to t.pwRuleLetterDigit,
+            PasswordPolicy.Rule.NOT_GUESSABLE to t.pwRuleNotGuessable,
+        ).forEach { (rule, label) ->
+            val ok = rule !in unmet
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Icon(
+                    if (ok) Icons.Filled.CheckCircle else Icons.Outlined.RadioButtonUnchecked, null,
+                    tint = if (ok) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.outline,
+                )
+                Spacer(Modifier.width(8.dp))
+                Text(label, style = MaterialTheme.typography.bodySmall)
+            }
+        }
+    }
+}
+
+/** E-mail a code, then enter it with a new password. */
+@Composable
+private fun Recovery(s: OnboardingState, vm: OnboardingViewModel) {
+    val t = LocalStrings.current
+    Heading(t.recoverTitle, t.recoverSubtitle)
+    if (s.recovery == RecoveryStage.EMAIL) {
+        OutlinedTextField(
+            value = s.email, onValueChange = { v -> vm.edit { copy(email = v) } }, label = { Text(t.email) },
+            singleLine = true, keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Email), modifier = Modifier.fillMaxWidth(),
+        )
+        Button(onClick = vm::requestCode, enabled = s.email.contains('@') && !s.busy, modifier = Modifier.fillMaxWidth()) {
+            Text(t.sendCode)
+        }
+    } else {
+        Text(t.f(t.codeSentHint, "email" to s.email), color = MaterialTheme.colorScheme.onSurfaceVariant)
+        OutlinedTextField(
+            value = s.code, onValueChange = { v -> vm.edit { copy(code = v.filter(Char::isDigit).take(6)) } },
+            label = { Text(t.codeLabel) }, singleLine = true,
+            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number), modifier = Modifier.fillMaxWidth(),
+        )
+        OutlinedTextField(
+            value = s.newPassword, onValueChange = { v -> vm.edit { copy(newPassword = v) } },
+            label = { Text(t.newPasswordLabel) }, singleLine = true, visualTransformation = PasswordVisualTransformation(),
+            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password), modifier = Modifier.fillMaxWidth(),
+        )
+        PasswordRules(s.newPassword, s.email)
+        Button(
+            onClick = vm::resetPassword,
+            enabled = s.code.length == 6 && PasswordPolicy.acceptable(s.newPassword, s.email) && !s.busy,
+            modifier = Modifier.fillMaxWidth(),
+        ) { Text(t.saveNewPassword) }
+        TextButton(onClick = vm::requestCode, enabled = !s.busy) { Text(t.sendCode) }
+    }
+    s.error?.let { Text(it, color = MaterialTheme.colorScheme.error) }
+    TextButton(onClick = vm::cancelRecovery) { Text(t.backToSignIn) }
 }
 
 @Composable

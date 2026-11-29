@@ -26,6 +26,17 @@ class Settings(BaseSettings):
     media_public_base_url: str = "http://localhost:9000/babyshark-media"
     upload_url_ttl_seconds: int = 900
 
+    # Password recovery e-mail (SMTP, e.g. Gmail app password, SES, Resend, Brevo). Empty host = codes are
+    # not e-mailed: in dev they are logged, in production the recovery step fails until SMTP is set.
+    smtp_host: str = ""
+    smtp_port: int = 587
+    smtp_username: str = ""
+    smtp_password: str = ""
+    smtp_from: str = "Baby Shark <no-reply@yalla-v.com>"
+    # How long a recovery code works, and how many wrong tries one code allows.
+    password_reset_minutes: int = 15
+    password_reset_max_attempts: int = 5
+
     # RevenueCat webhook shared secret (Authorization header value)
     revenuecat_webhook_secret: str = "change-me"
 

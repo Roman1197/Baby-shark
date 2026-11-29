@@ -44,6 +44,8 @@ class AppRepository(
 
     suspend fun register(email: String, password: String) = api.register(email, password).also { save(it) }
     suspend fun login(email: String, password: String) = api.login(email, password).also { save(it) }
+    suspend fun forgotPassword(email: String) = api.forgotPassword(email)
+    suspend fun resetPassword(email: String, code: String, newPassword: String) = api.resetPassword(email, code, newPassword)
     private suspend fun save(p: TokenPair) = tokens.saveTokens(p.accessToken, p.refreshToken)
 
     suspend fun signOut() {

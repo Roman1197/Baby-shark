@@ -4,10 +4,20 @@ from fastapi import APIRouter, HTTPException, Request, status
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy import select
 
+from app.config import get_settings
 from app.deps import SessionDep
+from app.domain.password import password_problems
 from app.models import User
-from app.schemas.auth import LoginRequest, RefreshRequest, RegisterRequest, TokenPair
+from app.schemas.auth import (
+    ForgotPasswordRequest,
+    LoginRequest,
+    RefreshRequest,
+    RegisterRequest,
+    ResetPasswordRequest,
+    TokenPair,
+)
 from app.security import TokenError, create_token, decode_token, hash_password, verify_password
+from app.services import password_recovery
 from app.services.rate_limit import check_auth_attempt
 
 router = APIRouter(prefix="/auth", tags=["auth"])
@@ -25,6 +35,7 @@ def _pair(user: User) -> TokenPair:
 async def register(body: RegisterRequest, request: Request, session: SessionDep) -> TokenPair:
     email = body.email.lower()
     check_auth_attempt(request, email)
+    _require_strong_password(body.password, email)
     if await session.scalar(select(User).where(User.email == email)):
         raise HTTPException(status.HTTP_409_CONFLICT, "An account with this email already exists")
     # scrypt takes ~50 ms of CPU and releases the GIL: run it off the event loop so other requests keep flowing.
@@ -40,6 +51,15 @@ async def register(body: RegisterRequest, request: Request, session: SessionDep)
     return _pair(user)
 
 
+def _require_strong_password(password: str, email: str) -> None:
+    problems = password_problems(password, email)
+    if problems:
+        raise HTTPException(
+            status.HTTP_422_UNPROCESSABLE_ENTITY,
+            detail={"code": "weak_password", "reasons": problems},
+        )
+
+
 @router.post("/login", response_model=TokenPair)
 async def login(body: LoginRequest, request: Request, session: SessionDep) -> TokenPair:
     check_auth_attempt(request, body.email)
@@ -47,6 +67,29 @@ async def login(body: LoginRequest, request: Request, session: SessionDep) -> To
     if user is None or not await asyncio.to_thread(verify_password, body.password, user.password_hash):
         raise HTTPException(status.HTTP_401_UNAUTHORIZED, "Email or password is incorrect")
     return _pair(user)
+
+
+@router.post("/password/forgot", status_code=status.HTTP_202_ACCEPTED)
+async def forgot_password(body: ForgotPasswordRequest, request: Request, session: SessionDep) -> dict[str, str]:
+    """E-mail a reset code. Always answers the same way, so it cannot reveal which e-mails have accounts."""
+    email = body.email.lower()
+    check_auth_attempt(request, email)
+    user = await session.scalar(select(User).where(User.email == email))
+    if user is not None:
+        await password_recovery.request_code(session, user)
+    return {"status": "sent"}
+
+
+@router.post("/password/reset", status_code=status.HTTP_204_NO_CONTENT)
+async def reset_password(body: ResetPasswordRequest, request: Request, session: SessionDep) -> None:
+    email = body.email.lower()
+    check_auth_attempt(request, email)
+    _require_strong_password(body.new_password, email)  # checked first, so a weak try does not use up the code
+    user = await session.scalar(select(User).where(User.email == email))
+    if user is None or not await password_recovery.consume_code(session, user, body.code):
+        raise HTTPException(status.HTTP_400_BAD_REQUEST, "The code is wrong or has expired")
+    user.password_hash = await asyncio.to_thread(hash_password, body.new_password)
+    await session.commit()
 
 
 @router.post("/refresh", response_model=TokenPair)

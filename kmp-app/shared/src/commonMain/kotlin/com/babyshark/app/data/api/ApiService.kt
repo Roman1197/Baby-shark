@@ -10,6 +10,8 @@ import com.babyshark.app.data.dto.*
 interface ApiService {
     suspend fun register(email: String, password: String): TokenPair
     suspend fun login(email: String, password: String): TokenPair
+    suspend fun forgotPassword(email: String)
+    suspend fun resetPassword(email: String, code: String, newPassword: String)
 
     suspend fun babies(): List<Baby>
     suspend fun createBaby(body: BabyCreate): Baby

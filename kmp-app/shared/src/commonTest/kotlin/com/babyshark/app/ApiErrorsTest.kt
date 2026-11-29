@@ -15,6 +15,12 @@ class ApiErrorsTest {
     }
 
     @Test
+    fun wrongCredentialsAndCodesAreRejectionsNotRetried() {
+        listOf(ApiException.WrongCredentials(), ApiException.EmailTaken(), ApiException.WeakPassword(), ApiException.InvalidCode())
+            .forEach { assertFalse(it.isTemporary, it::class.simpleName) }
+    }
+
+    @Test
     fun rejectionsAreNot() {
         assertFalse(ApiException.PaymentRequired("locked").isTemporary)
         listOf(400, 403, 404, 409, 422).forEach { assertFalse(ApiException.Http(it, "x").isTemporary, "code $it") }
