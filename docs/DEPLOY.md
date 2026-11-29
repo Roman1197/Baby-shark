@@ -1,4 +1,7 @@
-# Deploying the Baby Shark API to production
+# Deploying the Baby Shark API on the Oracle VM (alternative)
+
+> **Production now runs on Cloud Run + Supabase: see [DEPLOY_CLOUDRUN.md](DEPLOY_CLOUDRUN.md).** This page is for
+> running the same stack on the VM instead. Its deploy workflow is manual-only (Actions → Deploy backend (VM, manual)).
 
 The Baby Shark backend runs on the Oracle VM (ARM64) as its own Compose project, `babyshark`, with its own
 Postgres, worker and volume. Public traffic goes through the **existing yalla-v Cloudflare tunnel**, which

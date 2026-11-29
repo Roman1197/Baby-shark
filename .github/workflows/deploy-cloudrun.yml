@@ -1,0 +1,149 @@
+name: Deploy to Cloud Run
+
+# Builds the backend image and deploys it to Google Cloud Run (docs/DEPLOY_CLOUDRUN.md):
+#   babyshark-migrate  Cloud Run job, runs backend/release.sh (migrations + idempotent seed) before each release
+#   babyshark-api      Cloud Run service, the API (scales 0..MAX_INSTANCES)
+#   babyshark-worker   Cloud Run job, one push-notification pass; Cloud Scheduler runs it every 15 minutes
+# It does nothing until the repository has the secret GCP_SA_KEY, the secret CLOUD_RUN_ENV_YAML and the
+# variable GCP_PROJECT_ID.
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "backend/**"
+      - ".github/workflows/deploy-cloudrun.yml"
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-cloudrun
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+env:
+  PROJECT: ${{ vars.GCP_PROJECT_ID }}
+  REGION: ${{ vars.GCP_REGION || 'europe-west3' }}
+  MAX_INSTANCES: ${{ vars.CLOUD_RUN_MAX_INSTANCES || '4' }}
+  REPO: babyshark
+  SERVICE: babyshark-api
+  RUNTIME_SA_NAME: babyshark-run
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Check Google Cloud is set up
+        id: gate
+        env:
+          KEY: ${{ secrets.GCP_SA_KEY }}
+          ENV_YAML: ${{ secrets.CLOUD_RUN_ENV_YAML }}
+        run: |
+          if [ -z "$KEY" ] || [ -z "$ENV_YAML" ] || [ -z "$PROJECT" ]; then
+            echo "::notice::Cloud Run deploy skipped: add GCP_SA_KEY, CLOUD_RUN_ENV_YAML and GCP_PROJECT_ID (docs/DEPLOY_CLOUDRUN.md)."
+            echo "ready=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "ready=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - uses: actions/checkout@v4
+        if: steps.gate.outputs.ready == 'true'
+
+      - uses: google-github-actions/auth@v2
+        if: steps.gate.outputs.ready == 'true'
+        with:
+          credentials_json: ${{ secrets.GCP_SA_KEY }}
+
+      - uses: google-github-actions/setup-gcloud@v2
+        if: steps.gate.outputs.ready == 'true'
+
+      - name: Image registry (created once, keeps only the 3 newest images to stay in the free 0.5 GB)
+        if: steps.gate.outputs.ready == 'true'
+        run: |
+          gcloud artifacts repositories describe "$REPO" --location "$REGION" --project "$PROJECT" > /dev/null 2>&1 \
+            || gcloud artifacts repositories create "$REPO" --repository-format docker --location "$REGION" --project "$PROJECT"
+          cat > /tmp/cleanup.json <<'JSON'
+          [
+            {"name": "keep-newest", "action": {"type": "Keep"}, "mostRecentVersions": {"keepCount": 3}},
+            {"name": "delete-rest", "action": {"type": "Delete"}, "condition": {"tagState": "any"}}
+          ]
+          JSON
+          gcloud artifacts repositories set-cleanup-policies "$REPO" --location "$REGION" --project "$PROJECT" \
+            --policy /tmp/cleanup.json --no-dry-run
+
+      - name: Build and push the image
+        if: steps.gate.outputs.ready == 'true'
+        run: |
+          IMAGE="$REGION-docker.pkg.dev/$PROJECT/$REPO/api:${GITHUB_SHA::12}"
+          gcloud auth configure-docker "$REGION-docker.pkg.dev" --quiet
+          docker build -t "$IMAGE" backend
+          docker push "$IMAGE"
+          echo "IMAGE=$IMAGE" >> "$GITHUB_ENV"
+          echo "RUNTIME_SA=$RUNTIME_SA_NAME@$PROJECT.iam.gserviceaccount.com" >> "$GITHUB_ENV"
+
+      - name: Runtime settings (from the CLOUD_RUN_ENV_YAML secret, never printed)
+        if: steps.gate.outputs.ready == 'true'
+        env:
+          ENV_YAML: ${{ secrets.CLOUD_RUN_ENV_YAML }}
+        run: |
+          umask 077
+          printf '%s\n' "$ENV_YAML" > /tmp/env.yaml
+          grep -q '^BS_ENV: *"\?prod' /tmp/env.yaml || { echo "CLOUD_RUN_ENV_YAML must contain BS_ENV: prod"; exit 1; }
+
+      - name: Migrate and seed (job babyshark-migrate)
+        if: steps.gate.outputs.ready == 'true'
+        run: |
+          gcloud run jobs deploy babyshark-migrate --image "$IMAGE" --region "$REGION" --project "$PROJECT" \
+            --service-account "$RUNTIME_SA" --env-vars-file /tmp/env.yaml \
+            --command sh --args release.sh \
+            --cpu 1 --memory 512Mi --max-retries 0 --task-timeout 600 \
+            --execute-now --wait
+
+      - name: Deploy the API (service babyshark-api)
+        if: steps.gate.outputs.ready == 'true'
+        run: |
+          gcloud run deploy "$SERVICE" --image "$IMAGE" --region "$REGION" --project "$PROJECT" \
+            --service-account "$RUNTIME_SA" --env-vars-file /tmp/env.yaml \
+            --port 8000 --cpu 1 --memory 512Mi --concurrency 80 \
+            --min-instances 0 --max-instances "$MAX_INSTANCES" --timeout 60 \
+            --allow-unauthenticated --quiet
+          URL="$(gcloud run services describe "$SERVICE" --region "$REGION" --project "$PROJECT" --format 'value(status.url)')"
+          echo "API_URL=$URL" >> "$GITHUB_ENV"
+
+      - name: Deploy the push worker (job babyshark-worker, every 15 minutes)
+        if: steps.gate.outputs.ready == 'true'
+        run: |
+          gcloud run jobs deploy babyshark-worker --image "$IMAGE" --region "$REGION" --project "$PROJECT" \
+            --service-account "$RUNTIME_SA" --env-vars-file /tmp/env.yaml \
+            --command python --args=-m,app.worker,--once \
+            --cpu 1 --memory 512Mi --max-retries 0 --task-timeout 900
+          RUN_URI="https://run.googleapis.com/v2/projects/$PROJECT/locations/$REGION/jobs/babyshark-worker:run"
+          if gcloud scheduler jobs describe babyshark-worker-15m --location "$REGION" --project "$PROJECT" > /dev/null 2>&1; then
+            echo "scheduler job exists"
+          else
+            gcloud scheduler jobs create http babyshark-worker-15m --location "$REGION" --project "$PROJECT" \
+              --schedule "*/15 * * * *" --time-zone "UTC" --http-method POST --uri "$RUN_URI" \
+              --oauth-service-account-email "$RUNTIME_SA"
+          fi
+
+      - name: Health check
+        if: steps.gate.outputs.ready == 'true'
+        run: |
+          for i in $(seq 1 20); do
+            code=$(curl -s -o /dev/null -w '%{http_code}' "$API_URL/health/ready" || true)
+            if [ "$code" = "200" ]; then
+              echo "API ready at $API_URL"
+              echo "### Deployed: $API_URL" >> "$GITHUB_STEP_SUMMARY"
+              echo "Set the repository variable API_BASE_URL to this URL to build the app against it." >> "$GITHUB_STEP_SUMMARY"
+              exit 0
+            fi
+            sleep 3
+          done
+          echo "Not ready. Logs: gcloud run services logs read $SERVICE --region $REGION --project $PROJECT --limit 50"
+          exit 1
+
+      - name: Remove the runtime settings file
+        if: always()
+        run: rm -f /tmp/env.yaml

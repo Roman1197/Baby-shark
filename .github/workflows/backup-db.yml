@@ -1,0 +1,58 @@
+name: Backup database
+
+# Nightly pg_dump of the production database (Supabase's free plan has no backups), encrypted with a passphrase
+# and kept as a workflow artifact for 14 days. Needs the secrets BACKUP_DATABASE_URL (Supabase session pooler,
+# libpq form: postgresql://USER:PASSWORD@HOST:5432/postgres?sslmode=require) and BACKUP_PASSPHRASE.
+# Restore steps: docs/DEPLOY_CLOUDRUN.md, "Backups".
+
+on:
+  schedule:
+    - cron: "30 1 * * *" # 01:30 UTC, the quietest hour for parents in Israel and Europe
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  backup:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Check secrets
+        id: gate
+        env:
+          URL: ${{ secrets.BACKUP_DATABASE_URL }}
+          PASS: ${{ secrets.BACKUP_PASSPHRASE }}
+        run: |
+          if [ -z "$URL" ] || [ -z "$PASS" ]; then
+            echo "::notice::Backup skipped: add BACKUP_DATABASE_URL and BACKUP_PASSPHRASE (docs/DEPLOY_CLOUDRUN.md)."
+            echo "ready=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "ready=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Dump, check and encrypt
+        if: steps.gate.outputs.ready == 'true'
+        env:
+          URL: ${{ secrets.BACKUP_DATABASE_URL }}
+          PASS: ${{ secrets.BACKUP_PASSPHRASE }}
+        run: |
+          set -euo pipefail
+          umask 077
+          STAMP="$(date -u +%Y%m%d_%H%M)"
+          echo "STAMP=$STAMP" >> "$GITHUB_ENV"
+          # Only the app's schema; pg_dump 17 reads older servers too.
+          docker run --rm -e URL="$URL" postgres:17-alpine sh -c 'pg_dump "$URL" --schema=public --no-owner --no-privileges -Fc' > /tmp/db.dump
+          docker run --rm -i postgres:17-alpine pg_restore --list < /tmp/db.dump > /tmp/toc.txt
+          echo "tables: $(grep -c ' TABLE DATA ' /tmp/toc.txt), size: $(du -h /tmp/db.dump | cut -f1)"
+          gpg --batch --yes --pinentry-mode loopback --passphrase "$PASS" --symmetric --cipher-algo AES256 \
+            -o "/tmp/babyshark_$STAMP.dump.gpg" /tmp/db.dump
+          rm -f /tmp/db.dump
+
+      - uses: actions/upload-artifact@v4
+        if: steps.gate.outputs.ready == 'true'
+        with:
+          name: babyshark-db-${{ env.STAMP }}
+          path: /tmp/babyshark_${{ env.STAMP }}.dump.gpg
+          retention-days: 14
+          if-no-files-found: error

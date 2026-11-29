@@ -1,18 +1,11 @@
-name: Deploy backend
+name: Deploy backend (VM, manual)
 
 # Deploys the Baby Shark API and worker to the Oracle VM. The job runs only on the self-hosted runner
 # registered on that VM with the label babyshark-prod (docs/DEPLOY.md, part 3). Never on GitHub-hosted machines.
 # The server's ~/babyshark/.env is not in git and is never overwritten here.
 
+# Manual only: production runs on Cloud Run now (deploy-cloudrun.yml). Kept for running the stack on the VM.
 on:
-  push:
-    branches: [main]
-    paths:
-      - "backend/**"
-      - "docker-compose.prod.yml"
-      - ".env.prod.example"
-      - ".github/workflows/deploy-backend.yml"
-      - "ops/**"
   workflow_dispatch:
 
 concurrency:

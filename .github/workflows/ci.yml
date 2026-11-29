@@ -138,7 +138,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
-      - run: pip install -r requirements.txt
+      - run: pip install -r requirements-dev.txt
       - name: Start PgBouncer (transaction mode) on :6432
         run: |
           docker run -d --name pgbouncer --network host \
@@ -162,6 +162,19 @@ jobs:
       - name: Logs on failure
         if: failure()
         run: tail -n 80 /tmp/api.log || true; docker logs pgbouncer 2>&1 | tail -n 40
+
+  # The production image (the one Cloud Run runs) builds and serves /health with Cloud Run's $PORT.
+  image:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build -t babyshark-api backend
+      - name: Start it like Cloud Run does
+        run: |
+          docker run -d --name api -e PORT=8080 -p 8080:8080 babyshark-api
+          for i in $(seq 1 30); do curl -sf http://127.0.0.1:8080/health && exit 0; sleep 1; done
+          docker logs api; exit 1
+      - run: docker run --rm babyshark-api sh -c "test -f release.sh && python -c 'import app.worker'"
 
   admin-web:
     runs-on: ubuntu-latest

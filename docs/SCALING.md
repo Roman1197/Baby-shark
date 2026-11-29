@@ -1,7 +1,14 @@
 # Capacity: is it ready for 100,000 parents?
 
-Short answer: **yes, on the current single VM, with headroom**. The numbers behind that are below, and CI
-re-measures them on every push (job `load`, results in the run summary).
+Short answer: **yes**. Production runs on **Cloud Run + Supabase** ([DEPLOY_CLOUDRUN.md](DEPLOY_CLOUDRUN.md)):
+the API adds instances by itself, so the limit is the database plan, not a machine. The numbers below were measured
+per process. CI re-measures them on every push (jobs `load` and `pooler`, results in the run summary).
+
+| Stage | Hosting | Cost |
+|---|---|---|
+| Launch → ~3,000–5,000 active parents | Cloud Run free tier + Supabase Free (500 MB, shared CPU) | **$0** |
+| → ~100,000 parents | Cloud Run (still mostly free) + Supabase Pro (8 GB, dedicated CPU) | about $25–40/month |
+| beyond | raise `CLOUD_RUN_MAX_INSTANCES`, a bigger Supabase compute size | grows with use |
 
 ## 1. How much traffic 100k parents make
 
@@ -29,8 +36,8 @@ only make the peak smaller.
 
 ## 2. What the server can do
 
-Measured in CI on a 4-vCPU GitHub runner that also runs Postgres and the load generator (so the VM, which
-runs neither the load generator nor CI, does at least as well per core):
+Measured in CI on a 4-vCPU GitHub runner that also runs Postgres and the load generator, so a production instance,
+which runs neither, does at least as well per vCPU:
 
 | Measurement (CI run of 29 Nov 2026) | Result |
 |---|---|
@@ -40,8 +47,10 @@ runs neither the load generator nor CI, does at least as well per core):
 | 150 simulated parents (sign-up, Today, ticks, Roadmap, Week) | 247 req/s, p50 17 ms, p95 under 200 ms, **0 errors** |
 | `/health` (HTTP stack alone) | ~6,000 req/s |
 
-Production runs **3 API processes capped at 2 CPUs**, which is about **500–700 req/s**: roughly 10× the
-design peak, and about 3× the old "everyone at 09:00" worst case.
+On Cloud Run each instance (1 vCPU, 80 requests at a time) does roughly 250–300 req/s, and up to
+`CLOUD_RUN_MAX_INSTANCES` (default 4) of them start as needed: about **1,000 req/s**, over 15× the design peak.
+On the Supabase free plan the shared database CPU will run out before that, so upgrade it when its CPU graph
+stays high (Supabase → Reports).
 
 What made it that fast (this release):
 
@@ -66,42 +75,43 @@ What made it that fast (this release):
 
 ## 4. Database
 
-- Postgres 16, `max_connections=150`. Connections in use at most: API 3 × (10 + 10) + worker 38 + one-off seed ≈ 110.
+- Postgres on Supabase, reached through its transaction pooler (port 6543). Connections from the app at most:
+  4 instances × (5 + 5) + worker 10 = 50, well within the pooler's limit.
 - Every per-request query is by primary key or an indexed `baby_id` / `user_id` (unique constraints double as
   indexes). No new indexes were needed.
 - Size at 100k parents: users and babies ≈ 50 MB; completions (≈ 3 a day per active parent for a year) ≈ 40M
-  rows ≈ 4–5 GB in the first year. Fine on the VM disk. **Watch `df -h`**: the disk is shared with the other sites.
-- Nightly `pg_dump` backups (`ops/backup-db.sh`). Copy them off the VM.
+  rows ≈ 4–5 GB in the first year. That's why the free 500 MB lasts to ~3,000–5,000 active parents and Supabase Pro (8 GB)
+  covers the first 100k.
+- Nightly encrypted `pg_dump` (`backup-db.yml`, kept 14 days). Supabase Pro adds its own daily backups.
 
-## 5. Protecting the other sites on the VM
+## 5. Cost safety
 
-Every Baby Shark container has a memory and CPU cap (`API_MEM_LIMIT`, `API_CPUS`, …) and rotating logs
-(5 × 20 MB each). Under any load, Baby Shark slows down itself; it cannot starve sakuramma.com or yalla-v.
+`CLOUD_RUN_MAX_INSTANCES` (default 4) caps how far the API can scale, and so the bill. A $1 budget alert emails you
+before any real cost. On the VM alternative, every container has a memory and CPU cap, so it can't starve the other sites.
 
 ## 6. What to watch, and when to grow
 
 | Signal | Where | Act when |
 |---|---|---|
 | `GET /health/ready` | uptime monitor (e.g. UptimeRobot, free) | any failure |
-| API CPU | `docker stats babyshark_backend` | steadily above ~70% of `API_CPUS` |
-| Slow queries | `docker logs babyshark_db` (logs queries over 500 ms) | any repeat offender |
-| Worker pass time | `docker logs babyshark_worker` ("worker pass: … in N s") | approaching 5 minutes |
-| Disk | `df -h /` | above 70% |
+| API instances and latency | Cloud Run → babyshark-api → Metrics | often at `CLOUD_RUN_MAX_INSTANCES` |
+| Database CPU and size | Supabase → Reports | CPU high for long stretches, size above ~400 MB (free) |
+| Slow queries | Supabase → Query performance | any repeat offender |
+| Worker pass time | Cloud Run → Jobs → babyshark-worker ("worker pass: … in N s") | approaching 15 minutes |
 
 Growth steps, in order of cost:
 
-1. **More API processes or CPUs.** Raise `API_WORKERS` and `API_CPUS` in `.env` (keep the connection total under 150).
-2. **Move Baby Shark to its own VM.** The stack is already isolated (own compose project, database, volume).
-   Copy the volume or restore a dump, and point the tunnel hostname at the new VM.
-3. **Managed Postgres** (or a read replica) if the database becomes the bottleneck. Only the URL changes.
-4. **Redis** for rate limits and the content cache across processes, once there are several VMs.
+1. **Supabase Pro**, the first and usually the only step for a long time. The connection strings stay the same.
+2. **Raise `CLOUD_RUN_MAX_INSTANCES`** (repository variable) and, for no cold starts, add `--min-instances 1`.
+3. **A bigger Supabase compute size** or a read replica, when the database is the bottleneck.
+4. **Redis** (e.g. Upstash, free tier) for rate limits and the content cache across instances, if needed.
 
 ## 7. Re-measuring
 
 - CI job `load` on every push to `main`: cost per request, wrk throughput and latency, and 150 simulated parents.
 - By hand, against any environment that isn't serving real users:
   ```bash
-  python tools/load/loadtest.py --base-url http://127.0.0.1:8100 --users 100 --duration 60
-  python tools/load/wrk_setup.py --base-url http://127.0.0.1:8100 > /tmp/mix.lua && wrk -t2 -c32 -d30s --latency -s /tmp/mix.lua http://127.0.0.1:8100
+  python tools/load/loadtest.py --base-url https://STAGING-URL --users 100 --duration 60
+  python tools/load/wrk_setup.py --base-url https://STAGING-URL > /tmp/mix.lua && wrk -t2 -c32 -d30s --latency -s /tmp/mix.lua https://STAGING-URL
   ```
   Each simulated parent creates a real account, so don't run these against production once real parents are on it.

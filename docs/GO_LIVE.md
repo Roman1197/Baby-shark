@@ -5,38 +5,38 @@ the VM. Work top to bottom. Each line links to the detailed steps.
 
 ## Done in the code
 
-- [x] Production stack: `docker-compose.prod.yml` (API × 3 processes, worker, Postgres, caps, log rotation)
-- [x] Deploy from GitHub on a self-hosted runner: `.github/workflows/deploy-backend.yml`
+- [x] Production on **Cloud Run + Supabase**, $0 at launch: `.github/workflows/deploy-cloudrun.yml` ([DEPLOY_CLOUDRUN.md](DEPLOY_CLOUDRUN.md))
+- [x] Nightly encrypted database backup: `.github/workflows/backup-db.yml`
+- [x] Tested in CI through a transaction pooler (job `pooler`) and as the production image (job `image`)
+- [x] VM alternative kept: `docker-compose.prod.yml`, manual workflow ([DEPLOY.md](DEPLOY.md))
 - [x] Refuses to start with placeholder secrets; API docs hidden in production
 - [x] Sized for 100k parents with ~10× headroom at the 09:00 peak: [SCALING.md](SCALING.md)
 - [x] Phone shows fresh screens from local storage, server stays the source of truth: [DATA_STRATEGY.md](DATA_STRATEGY.md)
 - [x] Login and sign-up rate limits; ETag/304; readiness check `/health/ready`
-- [x] Nightly database backup script: `ops/backup-db.sh`
 - [x] Load test in CI on every push (job `load`)
 - [x] Push notifications (FCM) and store billing (RevenueCat) wired end to end
 
-## Your part — server (once)
+## Your part — hosting (once, ~45 min)
 
-- [ ] Tunnel hostname `babyshark-api.yalla-v.com` and its ingress rule: [DEPLOY.md part 1](DEPLOY.md#part-1--the-yalla-v-tunnel-gets-the-new-hostname)
-- [ ] `~/babyshark/.env` with real secrets: [DEPLOY.md part 2](DEPLOY.md#part-2--server-env-once-on-the-vm)
-- [ ] Runner `babyshark-vm`, label `babyshark-prod`: [DEPLOY.md part 3](DEPLOY.md#part-3--the-github-runner-for-baby-shark-on-the-vm)
-- [ ] First deploy and checks: [DEPLOY.md part 4](DEPLOY.md#part-4--first-deploy)
-- [ ] Backup cron, and a regular copy off the VM: [DEPLOY.md part 5](DEPLOY.md#part-5--backups-once-on-the-vm)
-- [ ] Before the first deploy, check the VM has room: `nproc`, `free -h`, `df -h /`. The caps in `.env`
-      (`API_CPUS`, `API_MEM_LIMIT`, `DB_MEM_LIMIT`, …) must fit next to sakura and yalla-v. See the comments in `.env.prod.example`.
-- [ ] Uptime monitor on `https://babyshark-api.yalla-v.com/health/ready` (e.g. UptimeRobot, free)
+Follow [DEPLOY_CLOUDRUN.md](DEPLOY_CLOUDRUN.md) steps 1–6:
+- [ ] Supabase project in Frankfurt, two connection strings
+- [ ] Firebase/Google project on the Blaze plan, with a **$1 budget alert**
+- [ ] `ops/gcp-setup.sh` in Cloud Shell, which gives you the deploy key
+- [ ] GitHub secrets `GCP_SA_KEY`, `CLOUD_RUN_ENV_YAML`, `BACKUP_DATABASE_URL`, `BACKUP_PASSPHRASE`; variables `GCP_PROJECT_ID`, `GCP_REGION`
+- [ ] Run **Deploy to Cloud Run**, then set the variable `API_BASE_URL` to the address it prints
+- [ ] Uptime monitor on `…/health/ready` (e.g. UptimeRobot, free)
 
 ## Your part — accounts and keys
 
-- [ ] Firebase project → `google-services.json` as the GitHub secret `GOOGLE_SERVICES_JSON`; the service account
-      as `FIREBASE_CREDENTIALS_JSON` in the server `.env`: [RUNNING.md §7](RUNNING.md)
+- [ ] Firebase: `google-services.json` as the GitHub secret `GOOGLE_SERVICES_JSON` ([RUNNING.md §7](RUNNING.md)).
+      The server needs no key on Cloud Run (`BS_FIREBASE_USE_ADC`).
 - [ ] Google Play and App Store subscriptions, RevenueCat `premium` entitlement and webhook; keys in GitHub and
       the server `.env`: [MONETIZATION.md](MONETIZATION.md)
-- [ ] Media storage (Cloudflare R2 or S3) for exercise videos and images, in the server `.env` (`BS_S3_*`)
+- [ ] Media storage (Cloudflare R2 or S3) for exercise videos and images: `BS_S3_*` in `CLOUD_RUN_ENV_YAML`
 
 ## Your part — the app
 
-- [ ] Point release builds at the server: repository variable `API_BASE_URL = https://babyshark-api.yalla-v.com`
+- [ ] Point release builds at the server: repository variable `API_BASE_URL` = the Cloud Run address
       (Settings → Secrets and variables → Actions → Variables). Without it, CI builds the demo app.
 - [ ] Release signing key for Google Play (the CI debug key is for testing only), then an internal-testing track
 - [ ] iOS: add the Swift packages and capabilities in Xcode: `kmp-app/iosApp/README.md`. iOS is not built in CI.
@@ -45,7 +45,7 @@ the VM. Work top to bottom. Each line links to the detailed steps.
 
 ## The day you launch
 
-1. Deploy `main` (Actions → Deploy backend → Run workflow) and check `/health/ready`.
+1. Deploy `main` (Actions → Deploy to Cloud Run → Run workflow) and check `/health/ready`.
 2. Install the release build on your phone. Sign up, add a baby, tick an exercise, buy and restore in sandbox,
    and receive a push (admin → test send).
-3. Watch for the first day: `docker stats`, `docker logs babyshark_backend`, and the worker's pass times.
+3. Watch for the first day: Cloud Run → babyshark-api → Metrics and Logs; Supabase → Reports.
