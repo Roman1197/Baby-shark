@@ -7,10 +7,27 @@ import os
 import pytest
 
 from app.domain.age import MAX_WEEK
-from app.seed_content import WEEKS
-from app.services.curriculum_import import DOMAIN_MAP, exercise_fields, load_curriculum, week_fields
 
 TEST_DB = os.environ.get("BS_TEST_DATABASE_URL")
+
+
+def _importer():
+    # Imported inside the tests: app.db builds its engine on import, and the database tests must set the URL first.
+    from app.services import curriculum_import
+
+    return curriculum_import
+
+
+def load_curriculum():
+    return _importer().load_curriculum()
+
+
+def exercise_fields(ex):
+    return _importer().exercise_fields(ex)
+
+
+def week_fields(w):
+    return _importer().week_fields(w)
 
 
 def test_curriculum_has_weeks_0_to_52_with_2_or_3_exercises_each():
@@ -33,11 +50,14 @@ def test_every_field_fits_the_database_columns():
 
 
 def test_domain_names_are_mapped_to_the_database_values():
+    DOMAIN_MAP = _importer().DOMAIN_MAP
     assert DOMAIN_MAP == {"motor": "motor", "sensory_vision": "sensory",
                           "language_hearing": "language", "social_emotional": "social"}
 
 
 def test_seed_owned_weeks_are_not_in_the_files_to_import():
+    from app.seed_content import WEEKS
+
     assert set(range(5)) <= set(WEEKS)  # the seed owns weeks 0..4
     assert all(w["week_number"] in WEEKS or w["week_number"] >= 5 for w in load_curriculum())
 
