@@ -47,7 +47,11 @@ class PaywallViewModel(
         viewModelScope.launch {
             try {
                 val plans = billing.plans()
-                _state.update { it.copy(plans = plans, selected = plans.firstOrNull { p -> p.isAnnual }?.id ?: plans.firstOrNull()?.id, loading = false) }
+                // An empty list means the store has no offering yet (see docs/MONETIZATION.md): say so, do not fail silently.
+                _state.update {
+                    it.copy(plans = plans, selected = plans.firstOrNull { p -> p.isAnnual }?.id ?: plans.firstOrNull()?.id,
+                        loading = false, message = if (plans.isEmpty()) I18n.strings.plansError else null)
+                }
             } catch (e: Exception) {
                 if (e is kotlinx.coroutines.CancellationException) throw e
                 _state.update { it.copy(loading = false, message = I18n.strings.plansError) }
@@ -58,7 +62,11 @@ class PaywallViewModel(
     fun select(id: String) = _state.update { it.copy(selected = id, message = null) }
 
     fun purchase() {
-        val id = _state.value.selected ?: return
+        val id = _state.value.selected
+        if (id == null) {
+            _state.update { it.copy(message = I18n.strings.plansError) }
+            return
+        }
         perform { billing.purchase(id) }
     }
 
