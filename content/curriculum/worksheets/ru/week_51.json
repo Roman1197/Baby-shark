@@ -6,15 +6,15 @@
   "week": {
     "week_title": {
       "en": "Week 51: More Steps & First Words",
-      "translation": ""
+      "translation": "Неделя 51: Больше шагов и первые слова"
     },
     "developmental_stage_summary": {
       "en": "Many babies are taking more independent steps or walking short distances. They may say one or more words with meaning and understand many more. They enjoy showing you things and sharing interests.",
-      "translation": ""
+      "translation": "Многие малыши делают всё больше самостоятельных шагов или проходят небольшие расстояния. Они могут осознанно произносить одно или несколько слов и понимать гораздо больше. Им нравится показывать вам предметы и делиться своими интересами."
     },
     "why_this_week_matters": {
       "en": "More walking practice builds strength and balance. First words and sharing attention are key communication milestones, and showing you things builds social connection.",
-      "translation": ""
+      "translation": "Больше практики в ходьбе развивает силу и равновесие. Первые слова и разделённое внимание — важные этапы развития речи и общения, а желание показывать вам предметы укрепляет социальную связь."
     }
   },
   "exercises": [
@@ -22,19 +22,19 @@
       "exercise_id": "w51_walk_to_target",
       "title": {
         "en": "Walk to the Target",
-        "translation": ""
+        "translation": "Идём к цели"
       },
       "purpose_and_benefits": {
         "en": "Walking toward a target builds balance, coordination and endurance, and the motivation to move independently. Falling and getting up is part of learning.",
-        "translation": ""
+        "translation": "Ходьба к цели развивает равновесие, координацию и выносливость, а также мотивацию двигаться самостоятельно. Падения и подъёмы — естественная часть обучения."
       },
       "why_important_this_week": {
         "en": "In Week 51 many babies are walking short distances. Practising now builds strength and confidence for longer walks.",
-        "translation": ""
+        "translation": "На 51-й неделе многие малыши уже проходят небольшие расстояния. Практика сейчас развивает силу и уверенность для более долгих прогулок."
       },
       "what_to_watch_for": {
         "en": "Good signs: walking several steps, getting up after falls, enjoying it. Clear the area and pad sharp corners.",
-        "translation": ""
+        "translation": "Хорошие признаки: малыш делает несколько шагов, встаёт после падений и получает удовольствие от процесса. Освободите пространство и закройте мягкими накладками острые углы."
       },
       "materials_needed": {
         "en": [
@@ -42,8 +42,8 @@
           "Favourite toy or person as a target"
         ],
         "translation": [
-          "",
-          ""
+          "Свободный мягкий пол",
+          "Любимая игрушка или близкий человек в качестве цели"
         ]
       },
       "step_by_step_instructions": {
@@ -54,10 +54,10 @@
           "Celebrate their effort, not just success."
         ],
         "translation": [
-          "",
-          "",
-          "",
-          ""
+          "Положите игрушку или сядьте на небольшом расстоянии от малыша (1–2 метра).",
+          "Побуждайте ребёнка идти к вам или к игрушке.",
+          "Позволяйте малышу падать и подниматься самостоятельно, если он может сделать это сам.",
+          "Хвалите за старания, а не только за результат."
         ]
       }
     },
@@ -65,26 +65,26 @@
       "exercise_id": "w51_word_expansion",
       "title": {
         "en": "Expand Their Words",
-        "translation": ""
+        "translation": "Расширяем словарный запас"
       },
       "purpose_and_benefits": {
         "en": "Expanding your baby's words models slightly more complex language without correcting them. It builds vocabulary and the foundations of combining words.",
-        "translation": ""
+        "translation": "Расширяя слова малыша, вы показываете пример чуть более сложной речи, не поправляя его. Это обогащает словарный запас и закладывает основу для объединения слов во фразы."
       },
       "why_important_this_week": {
         "en": "In Week 51 many babies are saying first words. Expanding now supports vocabulary growth into the second year.",
-        "translation": ""
+        "translation": "На 51-й неделе многие малыши произносят свои первые слова. Расширение речи сейчас поддерживает рост словарного запаса на втором году жизни."
       },
       "what_to_watch_for": {
         "en": "Good signs: new word attempts, imitation, babbling. Don't correct; just model.",
-        "translation": ""
+        "translation": "Хорошие признаки: попытки произносить новые слова, подражание, лепет. Не поправляйте ребёнка — просто подавайте правильный речевой пример."
       },
       "materials_needed": {
         "en": [
           "None"
         ],
         "translation": [
-          ""
+          "Не требуются"
         ]
       },
       "step_by_step_instructions": {
@@ -95,10 +95,10 @@
           "Keep it natural and positive."
         ],
         "translation": [
-          "",
-          "",
-          "",
-          ""
+          "Когда малыш произносит слово или похожий на слово звук, чётко повторите его.",
+          "Добавьте ещё одно слово: если ребёнок говорит «мяч», скажите «Большой мяч!»",
+          "Сделайте паузу, чтобы дать малышу возможность ответить.",
+          "Общайтесь естественно и доброжелательно."
         ]
       }
     },
@@ -106,26 +106,26 @@
       "exercise_id": "w51_show_and_share",
       "title": {
         "en": "Show and Share",
-        "translation": ""
+        "translation": "Покажи и поделись"
       },
       "purpose_and_benefits": {
         "en": "Showing objects to share interest (joint attention) is an important social and communication milestone. Responding builds connection and vocabulary.",
-        "translation": ""
+        "translation": "Демонстрация предметов, чтобы поделиться интересом (совместное внимание), — важный этап социального и речевого развития. Ваш отклик укрепляет эмоциональную связь и расширяет словарный запас."
       },
       "why_important_this_week": {
         "en": "In Week 51 babies often show things to share interest. Responding warmly now strengthens social communication.",
-        "translation": ""
+        "translation": "На 51-й неделе малыши часто показывают предметы, чтобы разделить интерес. Тёплый отклик сейчас укрепляет навыки социального общения."
       },
       "what_to_watch_for": {
         "en": "Good signs: holding things up to show you, looking between you and the object. If your baby doesn't share attention by 12–15 months, mention it to your pediatrician.",
-        "translation": ""
+        "translation": "Хорошие признаки: малыш поднимает предметы, чтобы показать их вам, переводит взгляд между вами и предметом. Если к 12–15 месяцам ребёнок не проявляет совместного внимания, сообщите об этом педиатру."
       },
       "materials_needed": {
         "en": [
           "Toys"
         ],
         "translation": [
-          ""
+          "Игрушки"
         ]
       },
       "step_by_step_instructions": {
@@ -136,10 +136,10 @@
           "Show them something too, and take turns."
         ],
         "translation": [
-          "",
-          "",
-          "",
-          ""
+          "Когда малыш поднимает игрушку, чтобы показать её вам, откликнитесь с интересом: «Ух ты, машинка!»",
+          "Прокомментируйте то, что ребёнок вам показывает.",
+          "Задавайте простые вопросы: «Что делает машинка?»",
+          "Покажите малышу что-нибудь в ответ и играйте по очереди."
         ]
       }
     }
