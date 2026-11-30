@@ -102,5 +102,5 @@ val StringsEn = Strings(
     recoverSubtitle = "We'll e-mail you a 6-digit code.", sendCode = "Send code",
     codeSentHint = "Enter the code we sent to {email}.", codeLabel = "6-digit code",
     newPasswordLabel = "New password", saveNewPassword = "Save new password",
-    passwordChanged = "Your password is changed. Sign in with it.", backToSignIn = "Back to sign in",
+    passwordChanged = "Your password is changed. Sign in with it.", backToSignIn = "Back to sign in", leaveTitle = "Leave Baby Shark?", leaveMessage = "Do you want to close the app?", leaveAction = "Leave", stayAction = "Stay",
 )

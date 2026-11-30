@@ -14,6 +14,7 @@ import androidx.compose.material.icons.filled.WbSunny
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.backhandling.BackHandler
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.compose.ui.platform.LocalLayoutDirection
@@ -67,16 +68,20 @@ sealed interface Route {
 /**
  * @param onSignedInWithBaby called once the parent reaches the main screens; Android asks for the
  *   notification permission there, so it isn't asked before the parent has seen the app.
+ * @param onExit closes the app; called only after the parent confirms they want to leave.
  */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun App(graph: AppGraph, onSignedInWithBaby: () -> Unit = {}) {
+fun App(graph: AppGraph, onSignedInWithBaby: () -> Unit = {}, onExit: () -> Unit = {}) {
     val repo = graph.repository
     val stack = remember { mutableStateListOf<Route>(Route.Splash) }
     var tab by remember { mutableStateOf(Tab.TODAY) }
     var babyId by remember { mutableStateOf<Long?>(null) }
     var refreshKey by remember { mutableStateOf(0) } // bumps when returning to tabs, so the data reloads
     val snackbar = remember { SnackbarHostState() }
+    var confirmLeave by remember { mutableStateOf(false) }
+    val onboardingVm = viewModel { OnboardingViewModel(repo) }
+    val onboardingState by onboardingVm.state.collectAsState()
 
     fun resetTo(r: Route) { stack.clear(); stack.add(r) }
     fun push(r: Route) { stack.add(r) }
@@ -105,6 +110,18 @@ fun App(graph: AppGraph, onSignedInWithBaby: () -> Unit = {}) {
     val setLanguage: (AppLanguage?) -> Unit = { l -> scope.launch { graph.tokens.saveLanguage(l?.code) } }
     val yourBaby = strings.yourBaby.replaceFirstChar { it.uppercase() }
 
+    // Android back: go to the previous screen, one step at a time. Only when there is none does it ask
+    // whether to leave the app.
+    BackHandler {
+        val current = stack.last()
+        when {
+            stack.size > 1 -> pop()
+            current == Route.Onboarding && onboardingState.step.ordinal > 0 && !onboardingState.busy -> onboardingVm.back()
+            current == Route.Main && tab != Tab.TODAY -> tab = Tab.TODAY
+            else -> confirmLeave = true
+        }
+    }
+
     // Push: send the FCM token to the backend once signed in, and again when it or the language changes.
     val pushToken by PushTokens.current.collectAsState()
     LaunchedEffect(pushToken, babyId, lang) {
@@ -129,7 +146,7 @@ fun App(graph: AppGraph, onSignedInWithBaby: () -> Unit = {}) {
                 Route.Splash -> Box(Modifier.fillMaxSize(), contentAlignment = androidx.compose.ui.Alignment.Center) {
                     com.babyshark.app.ui.common.AppLogo(size = 160.dp)
                 }
-                Route.Onboarding -> OnboardingFlow(viewModel { OnboardingViewModel(repo) }) { name, week ->
+                Route.Onboarding -> OnboardingFlow(onboardingVm) { name, week ->
                     babyId = null // re-read below
                     resetTo(Route.Paywall(name, week))
                 }
@@ -210,6 +227,13 @@ fun App(graph: AppGraph, onSignedInWithBaby: () -> Unit = {}) {
                     }
                 }
             }
+            if (confirmLeave) AlertDialog(
+                onDismissRequest = { confirmLeave = false },
+                title = { Text(strings.leaveTitle) },
+                text = { Text(strings.leaveMessage) },
+                confirmButton = { TextButton(onClick = onExit) { Text(strings.leaveAction) } },
+                dismissButton = { TextButton(onClick = { confirmLeave = false }) { Text(strings.stayAction) } },
+            )
         }
     }
     }

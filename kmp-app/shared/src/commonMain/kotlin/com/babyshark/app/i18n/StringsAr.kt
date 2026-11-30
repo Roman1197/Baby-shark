@@ -105,5 +105,5 @@ val StringsAr = Strings(
     recoverSubtitle = "سنرسل إليك رمزاً من 6 أرقام عبر البريد الإلكتروني.", sendCode = "إرسال الرمز",
     codeSentHint = "أدخل الرمز الذي أرسلناه إلى {email}.", codeLabel = "الرمز المكوّن من 6 أرقام",
     newPasswordLabel = "كلمة المرور الجديدة", saveNewPassword = "حفظ كلمة المرور الجديدة",
-    passwordChanged = "تم تغيير كلمة المرور. سجّل الدخول بها.", backToSignIn = "العودة إلى تسجيل الدخول",
+    passwordChanged = "تم تغيير كلمة المرور. سجّل الدخول بها.", backToSignIn = "العودة إلى تسجيل الدخول", leaveTitle = "هل تريد الخروج من Baby Shark؟", leaveMessage = "هل تريد إغلاق التطبيق؟", leaveAction = "خروج", stayAction = "البقاء",
 )

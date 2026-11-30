@@ -103,5 +103,5 @@ val StringsRu = Strings(
     sendCode = "Отправить код", codeSentHint = "Введите код, который мы отправили на {email}.",
     codeLabel = "Код из 6 цифр", newPasswordLabel = "Новый пароль",
     saveNewPassword = "Сохранить новый пароль", passwordChanged = "Пароль изменён. Войдите с ним.",
-    backToSignIn = "Назад ко входу",
+    backToSignIn = "Назад ко входу", leaveTitle = "Выйти из Baby Shark?", leaveMessage = "Закрыть приложение?", leaveAction = "Выйти", stayAction = "Остаться",
 )
