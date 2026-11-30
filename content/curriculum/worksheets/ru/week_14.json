@@ -1,0 +1,151 @@
+{
+  "how_to": "Fill every \"translation\" field. Keep list lengths and order. Keep numbers and durations. Keep the safety meaning exact. Then run: python tools/i18n/worksheets.py collect",
+  "locale": "ru",
+  "language": "Russian",
+  "week_number": 14,
+  "week": {
+    "week_title": {
+      "en": "Week 14: Toys at the Middle & Gentle Assisted Rolling",
+      "translation": ""
+    },
+    "developmental_stage_summary": {
+      "en": "Your baby can often bring both hands together at the chest and may hold a toy there to look at it. Many babies begin rocking onto their side or rolling from tummy to back by accident. Vocal play now includes squeals, raspberries and varied pitch.",
+      "translation": ""
+    },
+    "why_this_week_matters": {
+      "en": "Bringing a toy to the middle of the chest combines vision, both hands and the mouth, which is the core of early object exploration. Guiding rolls from the hips teaches the twisting body movement (rotation) used for rolling and many later transitions.",
+      "translation": ""
+    }
+  },
+  "exercises": [
+    {
+      "exercise_id": "w14_chest_toy_hold",
+      "title": {
+        "en": "Hold-It-at-the-Middle Play",
+        "translation": ""
+      },
+      "purpose_and_benefits": {
+        "en": "Holding a toy with both hands at the midline builds bilateral coordination and strengthens the chest and shoulder muscles. Looking at the toy while holding it links vision with touch, so your baby learns how objects look and feel at once.",
+        "translation": ""
+      },
+      "why_important_this_week": {
+        "en": "In Week 14 hands-to-midline is emerging as a key milestone. Practising with toys now strengthens it, preparing for passing toys from hand to hand around Weeks 21–24.",
+        "translation": ""
+      },
+      "what_to_watch_for": {
+        "en": "Good signs: both hands on the toy, looking at it, bringing it to the mouth. Use light, safe toys that won't hurt if dropped on the face.",
+        "translation": ""
+      },
+      "materials_needed": {
+        "en": [
+          "Light rattle or soft block"
+        ],
+        "translation": [
+          ""
+        ]
+      },
+      "step_by_step_instructions": {
+        "en": [
+          "Lay your baby on their back.",
+          "Place a light toy on their chest at the midline, or hand it to them there.",
+          "Encourage them to hold it with both hands and look at it.",
+          "Gently guide both hands onto the toy if only one is holding it.",
+          "Repeat with 2–3 different toys."
+        ],
+        "translation": [
+          "",
+          "",
+          "",
+          "",
+          ""
+        ]
+      }
+    },
+    {
+      "exercise_id": "w14_assisted_roll_hip_lead",
+      "title": {
+        "en": "Gentle Assisted Roll (Hip-Led)",
+        "translation": ""
+      },
+      "purpose_and_benefits": {
+        "en": "Leading the roll from the hip teaches segmental rolling, where the hips and shoulders turn one after the other. This develops trunk rotation, oblique muscles and body awareness, and it's safer and more natural than pulling the arms.",
+        "translation": ""
+      },
+      "why_important_this_week": {
+        "en": "In Week 14 your baby is strong enough to help with rolling but may not yet have worked out the movement. Gentle guided rolls now help them discover the pattern before independent rolling usually appears between Weeks 16 and 24.",
+        "translation": ""
+      },
+      "what_to_watch_for": {
+        "en": "Good signs: turning the head toward the toy, helping with the roll, pushing up after landing on the tummy. Never pull on the arms. Stop if they resist or become upset.",
+        "translation": ""
+      },
+      "materials_needed": {
+        "en": [
+          "Play mat",
+          "Toy"
+        ],
+        "translation": [
+          "",
+          ""
+        ]
+      },
+      "step_by_step_instructions": {
+        "en": [
+          "Lay your baby on their back. Place a toy to one side so they turn their head toward it.",
+          "Gently bend their opposite knee and bring it across their body toward the toy side.",
+          "Guide slowly from the hip so their body follows, first onto their side, then onto their tummy.",
+          "Let them do as much of the movement as they can; help only as needed.",
+          "Practise 2–3 times each way, then rest."
+        ],
+        "translation": [
+          "",
+          "",
+          "",
+          "",
+          ""
+        ]
+      }
+    },
+    {
+      "exercise_id": "w14_raspberry_sound_play",
+      "title": {
+        "en": "Raspberry & Lip Sound Play",
+        "translation": ""
+      },
+      "purpose_and_benefits": {
+        "en": "Raspberries and lip sounds build strength and coordination in the lips, tongue and jaw, the same muscles used for consonants like 'm', 'b' and 'p'. Copying games also strengthen imitation and turn-taking.",
+        "translation": ""
+      },
+      "why_important_this_week": {
+        "en": "In Week 14 many babies discover blowing raspberries. Encouraging lip sounds now exercises the speech muscles just before consonant babbling ('ba-ba', 'ma-ma') emerges around Weeks 21–28.",
+        "translation": ""
+      },
+      "what_to_watch_for": {
+        "en": "Good signs: watching your lips, trying raspberries, squeals, laughter. Some babies dribble a lot during this play, which is perfectly normal.",
+        "translation": ""
+      },
+      "materials_needed": {
+        "en": [
+          "None"
+        ],
+        "translation": [
+          ""
+        ]
+      },
+      "step_by_step_instructions": {
+        "en": [
+          "Face your baby and blow a gentle raspberry with your lips.",
+          "Pause and wait for them to try it back.",
+          "Try other lip sounds: 'mmm', 'bub-bub', lip pops.",
+          "Celebrate any attempt with a smile and copy it back."
+        ],
+        "translation": [
+          "",
+          "",
+          "",
+          ""
+        ]
+      }
+    }
+  ]
+}

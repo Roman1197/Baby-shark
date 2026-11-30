@@ -1,0 +1,154 @@
+{
+  "how_to": "Fill every \"translation\" field. Keep list lengths and order. Keep numbers and durations. Keep the safety meaning exact. Then run: python tools/i18n/worksheets.py collect",
+  "locale": "he",
+  "language": "Hebrew",
+  "week_number": 11,
+  "week": {
+    "week_title": {
+      "en": "Week 11: Reaching in Tummy Time & Pitch Play",
+      "translation": "שבוע 11: הושטה בזמן בטן ומשחק בגבהי קול"
+    },
+    "developmental_stage_summary": {
+      "en": "Your baby is becoming more interactive: smiling readily, cooing in longer strings, and beginning to explore the range of their own voice. In tummy time, many babies can shift weight slightly while propped on the forearms.",
+      "translation": "התינוק הופך להיות פעיל יותר ויותר: מחייך בקלות, משמיע הברות ברצף ארוך יותר, ומתחיל לחקור את טווח הקול שלו. בזמן בטן רבים מהתינוקות יכולים להעביר משקל מעט בזמן שהם נשענים על האמות."
+    },
+    "why_this_week_matters": {
+      "en": "Shifting weight onto one arm so the other can reach is the next step in tummy time. Exploring textures with the whole hand builds tactile skill, and playing with high and low sounds develops vocal control and the musical patterns of speech.",
+      "translation": "העברת משקל לזרוע אחת כדי שהשנייה תוכל להושיט היא הצעד הבא בזמן בטן. חקירת מרקמים בכף היד כולה בונה מיומנות מישושית, ומשחק בצלילים גבוהים ונמוכים מפתח שליטה קולית ודפוסים מוזיקליים של דיבור."
+    }
+  },
+  "exercises": [
+    {
+      "exercise_id": "w11_tummy_reach_shift",
+      "title": {
+        "en": "Tummy-Time Weight Shift & Reach",
+        "translation": "העברת משקל והושטה בזמן בטן"
+      },
+      "purpose_and_benefits": {
+        "en": "Shifting weight to one side while keeping the head up builds dynamic shoulder stability and trunk control. The free arm practises reaching in a weight-bearing position, the exact combination used later for pivoting, crawling and pulling to stand.",
+        "translation": "העברת משקל לצד אחד תוך שמירת הראש למעלה בונה יציבות דינמית בכתף ושליטה בגו. הזרוע החופשית מתרגלת הושטה בתנוחת נשיאת משקל, בדיוק השילוב שמשמש בהמשך לסיבוב, לזחילה ולמשיכה לעמידה."
+      },
+      "why_important_this_week": {
+        "en": "In Week 11 forearm propping is more stable, so your baby can begin to take weight off one arm. Encouraging reach-and-shift now prepares for pivoting in a circle and reaching across the midline in Weeks 17–28.",
+        "translation": "בשבוע 11 העמידה על האמות יציבה יותר, כך שהתינוק יכול להתחיל להוריד משקל מזרוע אחת. עידוד להושטה ולהעברת משקל עכשיו מכין לסיבוב במעגל ולהושטה מעבר לאמצע בשבועות 17–28."
+      },
+      "what_to_watch_for": {
+        "en": "Good signs: weight moving onto one forearm, a hand lifting toward the toy, head staying up. Keep the toy within reach so they experience success. Awake and supervised only.",
+        "translation": "סימנים טובים: המשקל עובר לאמה אחת, יד מורמת לעבר הצעצוע, הראש נשאר למעלה. שמרו את הצעצוע בהישג ידו כדי שיחווה הצלחה. רק כשהתינוק ער ואתם לידו. לשינה, השכיבו את התינוק תמיד על הגב."
+      },
+      "materials_needed": {
+        "en": [
+          "Play mat",
+          "Toy"
+        ],
+        "translation": [
+          "מזרן משחק",
+          "צעצוע"
+        ]
+      },
+      "step_by_step_instructions": {
+        "en": [
+          "Place your baby in forearm-prop tummy time.",
+          "Hold a toy slightly to one side, just within reach.",
+          "Wait as they shift weight onto one forearm and try to reach with the other hand.",
+          "Let them touch or bat the toy, then offer it on the other side.",
+          "Keep the session to about 5 minutes with breaks."
+        ],
+        "translation": [
+          "הניחו את התינוק בזמן בטן על האמות.",
+          "החזיקו צעצוע מעט לצד אחד, בהישג ידו בלבד.",
+          "חכו בזמן שהוא מעביר משקל לאמה אחת וינסה להושיט יד עם השנייה.",
+          "הניחו לו לגעת בצעצוע או להכות בו, ואז הציעו אותו בצד השני.",
+          "שמרו על ההפעלה של כ־5 דקות עם הפסקות."
+        ]
+      },
+      "must_include_in_what_to_watch_for": "רק כשהתינוק ער ואתם לידו. לשינה, השכיבו את התינוק תמיד על הגב."
+    },
+    {
+      "exercise_id": "w11_fabric_basket_explore",
+      "title": {
+        "en": "Fabric Basket Exploration",
+        "translation": "חקירת בדים מסל"
+      },
+      "purpose_and_benefits": {
+        "en": "Grabbing and pulling soft fabric strengthens grip and wrist movements, while varied textures and colours develop tactile and visual discrimination. Pulling something toward themselves also introduces the idea of acting on objects.",
+        "translation": "אחיזה ומשיכה של בד רך מחזקות את האחיזה ואת תנועות פרק כף היד, ומרקמים וצבעים מגוונים מפתחים הבחנה מישושית וחזותית. משיכת דבר לעבר עצמו גם מציגה את הרעיון של פעולה על חפצים."
+      },
+      "why_important_this_week": {
+        "en": "In Week 11 hands are opening more and your baby is starting to grab objects placed nearby. Large, soft fabrics are easy to grasp and safe to explore, giving early grasping practice before toys like rings and rattles in Weeks 13–16.",
+        "translation": "בשבוע 11 הידיים נפתחות יותר, והתינוק מתחיל לתפוס חפצים שמונחים בקרבתו. בדים גדולים ורכים קלים לתפיסה ובטוחים לחקירה, ומעניקים תרגול אחיזה מוקדם לפני צעצועים כמו טבעות ורעשנים בשבועות 13–16."
+      },
+      "what_to_watch_for": {
+        "en": "Good signs: grabbing, pulling, bringing fabric toward the mouth, focused attention. Supervise closely and never leave fabrics where they could cover the face during sleep.",
+        "translation": "סימנים טובים: תופס, מושך, מביא את הבד לפה, קשב ממוקד. השגיחו מקרוב ואל תשאירו בדים במקום שעלולים לכסות את הפנים בזמן שינה."
+      },
+      "materials_needed": {
+        "en": [
+          "Small basket",
+          "3–4 clean fabric squares of different textures and colours (at least 30 cm wide)"
+        ],
+        "translation": [
+          "סל קטן",
+          "3–4 ריבועי בד נקיים בטקסטורות וצבעים שונים (לפחות 30 ס״מ רוחב)"
+        ]
+      },
+      "step_by_step_instructions": {
+        "en": [
+          "Sit your baby supported in your lap or in a reclined position.",
+          "Hold up one fabric square at a time for them to look at.",
+          "Brush it over their open hands and let them grab and pull it.",
+          "Describe the colour and feel: 'Red and soft.'",
+          "Collect all the fabrics afterwards and keep them away from the cot."
+        ],
+        "translation": [
+          "הושיבו את התינוק נתמך על הברכיים שלכם, או במצב מוטה לאחור.",
+          "הרימו ריבוע בד אחד בכל פעם כדי שיביט בו.",
+          "העבירו אותו על כפות הידיים הפתוחות והניחו לו לתפוס ולמשוך.",
+          "תארו את הצבע והמרקם: 'אדום ורך.'",
+          "אחר כך אספו את כל הבדים ושמרו אותם הרחק מהעריסה."
+        ]
+      }
+    },
+    {
+      "exercise_id": "w11_pitch_play",
+      "title": {
+        "en": "High and Low Pitch Play",
+        "translation": "משחק בגבהי קול גבוהים ונמוכים"
+      },
+      "purpose_and_benefits": {
+        "en": "Varying pitch exaggerates the melody of speech, which helps babies separate words and recognise emotional tone. Imitating and varying sounds encourages vocal play, exercising the larynx, breath control and listening.",
+        "translation": "שינוי גובה הקול מגביר את המנגינה של הדיבור, מה שעוזר לתינוקות להפריד מילים ולזהות גוון רגשי. חיקוי וגיוון של צלילים מעודדים משחק קולי, מאמנים את מיתרי הקול, שליטה בנשימה והקשבה."
+      },
+      "why_important_this_week": {
+        "en": "In Week 11 your baby is experimenting with their voice and becoming more aware of how sounds change. Pitch play now supports the transition from simple coos to the varied vocal play and laughter of Weeks 12–16.",
+        "translation": "בשבוע 11 התינוק מתנסה בקולו ומתחיל להבין איך צלילים משתנים. משחק בגובה הקול עכשיו תומך במעבר מהמיה פשוטה למשחק קולי מגוון וצחוק בשבועות 12–16."
+      },
+      "what_to_watch_for": {
+        "en": "Good signs: watching your mouth, responding with sounds, smiles or squeals. If your baby makes very few sounds or doesn't seem to respond to voices, mention it to your pediatrician.",
+        "translation": "סימנים טובים: מסתכל על הפה שלכם, מגיב בצלילים, חיוכים או צווחות שמחה. אם התינוק משמיע מעט מאוד צלילים או נראה שאינו מגיב לקולות, ספרו על כך לרופא/ת הילדים."
+      },
+      "materials_needed": {
+        "en": [
+          "None"
+        ],
+        "translation": [
+          "אין"
+        ]
+      },
+      "step_by_step_instructions": {
+        "en": [
+          "Hold your baby face-to-face.",
+          "Make a long sound that slides from low to high ('oooOOOH') and then high to low.",
+          "Pause and wait for them to respond with their own sound.",
+          "Copy any sound they make, and try sliding its pitch up or down."
+        ],
+        "translation": [
+          "החזיקו את התינוק פנים מול פנים.",
+          "השמיעו צליל ארוך שעולה מנמוך לגבוה ('אוּוּוּ-אִיִיי') ואז יורד מגבוה לנמוך.",
+          "עצרו וחכו שיגיב בצליל משלו.",
+          "חקו כל צליל שהוא משמיע, ונסו להעלות או להוריד את גובהו."
+        ]
+      }
+    }
+  ]
+}

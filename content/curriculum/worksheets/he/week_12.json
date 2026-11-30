@@ -1,0 +1,154 @@
+{
+  "how_to": "Fill every \"translation\" field. Keep list lengths and order. Keep numbers and durations. Keep the safety meaning exact. Then run: python tools/i18n/worksheets.py collect",
+  "locale": "he",
+  "language": "Hebrew",
+  "week_number": 12,
+  "week": {
+    "week_title": {
+      "en": "Week 12: Steady Head Control, Two-Handed Batting & First Laughs",
+      "translation": "שבוע 12: שליטת ראש יציבה, מכות בשתי ידיים וצחוק ראשון"
+    },
+    "developmental_stage_summary": {
+      "en": "Around three months, most babies can hold their head steady when supported upright and lift the head and chest in tummy time. Hands come together more often, toys are batted and grasped briefly, and the first laughs may appear.",
+      "translation": "בסביבות גיל שלושה חודשים רוב התינוקות יכולים להחזיק את הראש יציב כשהם מוחזקים זקופים, ולהרים את הראש והחזה בזמן בטן. הידיים נפגשות לעיתים קרובות יותר, צעצועים נחבטים ונתפסים לרגע, ויתכן שהצחוק הראשון מופיע."
+    },
+    "why_this_week_matters": {
+      "en": "Three months marks the end of the 'fourth trimester'. Consolidating head control, eye–hand coordination and playful social interaction now sets up rolling, reaching and two-handed play in the coming weeks.",
+      "translation": "שלושה חודשים מסמנים את סוף 'הרבעון הרביעי' של ההריון. ביסוס שליטת הראש, תיאום עין-יד והאינטראקציה החברתית המשחקית עכשיו מכין להתהפכות, להושטה ולמשחק בשתי ידיים בשבועות הבאים."
+    }
+  },
+  "exercises": [
+    {
+      "exercise_id": "w12_tummy_circle_toys",
+      "title": {
+        "en": "Tummy-Time Toy Circle",
+        "translation": "מעגל צעצועים בזמן בטן"
+      },
+      "purpose_and_benefits": {
+        "en": "Turning to different toys while propped builds strength and endurance in the neck, shoulders and back, and practises weight shifting in multiple directions. It also combines visual attention with body movement, which is essential for pivoting and rolling.",
+        "translation": "הפניית הראש לצעצועים שונים בזמן שהוא נשען בונה כוח וסיבולת בצוואר, בכתפיים ובגב, ומתרגלת העברת משקל לכמה כיוונים. זה גם משלב תשומת לב חזותית עם תנועת הגוף, וזה חיוני להתהפכות ולסיבוב."
+      },
+      "why_important_this_week": {
+        "en": "In Week 12 your baby can typically hold their head steadily in tummy time. Adding direction changes now develops the rotation and weight-shifting control needed for rolling (from around Weeks 16–24) and pivoting (Weeks 25–28).",
+        "translation": "בשבוע 12 התינוק בדרך כלל יכול להחזיק את הראש יציב בזמן בטן. הוספת שינויי כיוון עכשיו מפתחת את שליטת הסיבוב והעברת המשקל הנדרשות להתהפכות (החל משבועות 16–24) ולסיבוב במקום (שבועות 25–28)."
+      },
+      "what_to_watch_for": {
+        "en": "Good signs: head up for longer, turning to each toy, reaching. Awake and supervised only. If your baby still strongly prefers turning to one side or can't lift their head in tummy time by three months, ask your pediatrician.",
+        "translation": "סימנים טובים: ראש למעלה לזמן ארוך יותר, מסתובב לכל צעצוע, מושיט יד. רק כשהתינוק ער ואתם לידו. לשינה, השכיבו את התינוק תמיד על הגב. אם התינוק עדיין מעדיף בבירור להסתובב לצד אחד, או אינו מרים את הראש בזמן בטן עד גיל שלושה חודשים, שאלו את רופא/ת הילדים."
+      },
+      "materials_needed": {
+        "en": [
+          "Play mat",
+          "3–4 toys"
+        ],
+        "translation": [
+          "מזרן משחק",
+          "3–4 צעצועים"
+        ]
+      },
+      "step_by_step_instructions": {
+        "en": [
+          "Place your baby on their tummy, propped on the forearms.",
+          "Arrange 3–4 toys in a semicircle in front of them at different angles.",
+          "Draw attention to one toy at a time by tapping or shaking it.",
+          "Let them turn their head and shift their weight to look at or reach for each toy.",
+          "Aim for about 5–6 minutes, with rests on their back as needed."
+        ],
+        "translation": [
+          "הניחו את התינוק על הבטן, נשען על האמות.",
+          "סדרו 3–4 צעצועים בחצי מעגל מולו, בזוויות שונות.",
+          "משכו את תשומת ליבו לצעצוע אחד בכל פעם, בהקשה או בהנעה.",
+          "הניחו לו להסתובב ולהעביר משקל כדי להסתכל על כל צעצוע או להושיט אליו יד.",
+          "כוונו לכ־5–6 דקות, עם הפסקות על הגב לפי הצורך."
+        ]
+      },
+      "must_include_in_what_to_watch_for": "רק כשהתינוק ער ואתם לידו. לשינה, השכיבו את התינוק תמיד על הגב."
+    },
+    {
+      "exercise_id": "w12_two_hand_bat_grasp",
+      "title": {
+        "en": "Two-Handed Batting & Grasp",
+        "translation": "הכאה בשתי ידיים ואחיזה"
+      },
+      "purpose_and_benefits": {
+        "en": "Reaching with both hands at the midline uses bilateral coordination, eye–hand coordination and shoulder control. Brief grasping strengthens the hand muscles and turns reflexive gripping into intentional holding, and mouthing provides rich sensory information about objects.",
+        "translation": "הושטה בשתי ידיים במרכז הגוף משתמשת בתיאום דו-צדדי, בתיאום עין-יד ובשליטת הכתף. אחיזה קצרה מחזקת את שרירי היד והופכת את אחיזת הרפלקס לאחיזה מכוונת, וליקוק מספק מידע חושי עשיר על חפצים."
+      },
+      "why_important_this_week": {
+        "en": "In Week 12 hands come together at the midline more often and batting is becoming more accurate. Offering toys at the midline now encourages the purposeful two-handed reaching and grasping typical of Weeks 13–20.",
+        "translation": "בשבוע 12 הידיים נפגשות במרכז הגוף לעיתים קרובות יותר, והכאה נעשית מדויקת יותר. הצעת צעצועים במרכז עכשיו מעודדת את ההושטה והאחיזה המכוונות בשתי ידיים, המאפיינות את שבועות 13–20."
+      },
+      "what_to_watch_for": {
+        "en": "Good signs: both arms reaching, brief grasp, bringing the toy toward the mouth. Use toys that are clean, lightweight and too large to swallow.",
+        "translation": "סימנים טובים: שתי הזרועות מושטות, אחיזה קצרה, מביא את הצעצוע לפה. השתמשו בצעצועים נקיים, קלים וגדולים מכדי לבלוע."
+      },
+      "materials_needed": {
+        "en": [
+          "Lightweight rattle or soft ring toy"
+        ],
+        "translation": [
+          "רעשן קל או צעצוע טבעת רך"
+        ]
+      },
+      "step_by_step_instructions": {
+        "en": [
+          "Lay your baby on their back or sit them supported in a reclined position.",
+          "Hold a lightweight ring toy above their chest at the midline, within easy reach.",
+          "Wait for them to bat or reach with both hands.",
+          "If they grasp it, let them hold and explore it, including mouthing it, before gently taking it back.",
+          "Repeat a few times, sometimes offering it slightly to the left or right."
+        ],
+        "translation": [
+          "שכבו את התינוק על הגב, או הושיבו אותו נתמך במצב מוטה לאחור.",
+          "החזיקו טבעת רכה קלה מעל החזה, במרכז, בהישג ידו.",
+          "חכו שיכה או יושיט יד בשתי הידיים.",
+          "אם הוא אוחז בטבעת, הניחו לו לאחוז בה ולחקור אותה, כולל ליקוק, ואז החזירו אותה בעדינות.",
+          "חזרו מספר פעמים, ולפעמים הציעו אותה מעט שמאלה או ימינה."
+        ]
+      }
+    },
+    {
+      "exercise_id": "w12_peek_and_name_mirror",
+      "title": {
+        "en": "Mirror Peek-and-Name",
+        "translation": "הצצה בשם במראה"
+      },
+      "purpose_and_benefits": {
+        "en": "This early hide-and-reveal game builds anticipation, attention and joy in shared play. Seeing their reflection reappear supports visual memory and introduces the idea that things can disappear and return, a precursor to object permanence.",
+        "translation": "משחק הסתרה וגילוי מוקדם הזה בונה ציפייה, קשב ושמחה במשחק משותף. ראיית ההשתקפות שלו חוזרת מחזקת זיכרון חזותי ומציגה את הרעיון שדברים יכולים להיעלם ולחזור, מבוא לקבוע של עצמיות החפץ."
+      },
+      "why_important_this_week": {
+        "en": "In Week 12 many babies are on the edge of their first laughs. Gentle surprise games with a predictable rhythm now help laughter emerge, and they prepare for peek-a-boo and hiding games in Weeks 25–32.",
+        "translation": "בשבוע 12 תינוקות רבים נמצאים על סף הצחוק הראשון. משחקי הפתעה עדינים עם קצב צפוי עוזרים לצחוק להופיע, ומכינים למשחקי מחבואים וצופה-שמח בשבועות 25–32."
+      },
+      "what_to_watch_for": {
+        "en": "Good signs: wide eyes, smiles, giggles, kicking with excitement. Keep the reveal gentle and slow. If they startle, go slower and use a softer voice.",
+        "translation": "סימנים טובים: עיניים פקוחות לרווחה, חיוכים, צחקוקים, בעיטות של התרגשות. שמרו על הגילוי עדין ואיטי. אם הוא נבהל, האטו והשתמשו בקול רך יותר."
+      },
+      "materials_needed": {
+        "en": [
+          "Unbreakable mirror",
+          "Soft cloth"
+        ],
+        "translation": [
+          "מראה שאינה נשברת",
+          "מטלית רכה"
+        ]
+      },
+      "step_by_step_instructions": {
+        "en": [
+          "Sit with your baby supported in front of the mirror.",
+          "Hold the cloth over the mirror briefly, then lift it: 'There's [name]!'",
+          "Smile and wait for a reaction; repeat slowly 3–4 times.",
+          "If they laugh, pause and laugh with them before the next round."
+        ],
+        "translation": [
+          "שבו עם התינוק נתמך מול המראה.",
+          "החזיקו את המטלית על המראה לרגע, ואז הרימו אותה: 'הנה [שם]!'",
+          "חייכו וחכו לתגובה; חזרו באיטיות 3–4 פעמים.",
+          "אם הוא צוחק, עצרו וצחקו איתו לפני הסיבוב הבא."
+        ]
+      }
+    }
+  ]
+}

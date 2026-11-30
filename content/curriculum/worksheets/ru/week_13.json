@@ -1,0 +1,155 @@
+{
+  "how_to": "Fill every \"translation\" field. Keep list lengths and order. Keep numbers and durations. Keep the safety meaning exact. Then run: python tools/i18n/worksheets.py collect",
+  "locale": "ru",
+  "language": "Russian",
+  "week_number": 13,
+  "week": {
+    "week_title": {
+      "en": "Week 13: Grasping Rings & Side-Lying Play",
+      "translation": ""
+    },
+    "developmental_stage_summary": {
+      "en": "Your baby is entering a stage of active hand use: reaching, grasping briefly and bringing everything to the mouth. Head control is strong in most positions, and many babies are now laughing or squealing during play. A period of sleep changes or extra clinginess around 3–4 months is common.",
+      "translation": ""
+    },
+    "why_this_week_matters": {
+      "en": "Mouthing and grasping are how babies learn about objects. Side-lying is the 'in-between' position for rolling, letting babies bring both hands together and see them easily. Playful laughter games strengthen emotional connection and attention.",
+      "translation": ""
+    }
+  },
+  "exercises": [
+    {
+      "exercise_id": "w13_ring_grasp_mouth",
+      "title": {
+        "en": "Grasp-and-Mouth Ring Play",
+        "translation": ""
+      },
+      "purpose_and_benefits": {
+        "en": "Grasping a ring builds grip strength in the palm and fingers, and moving it to the mouth practises hand–mouth coordination. Mouthing gives the brain rich sensory information (shape, texture, temperature), an important way babies learn about objects at this age.",
+        "translation": ""
+      },
+      "why_important_this_week": {
+        "en": "In Week 13 hands are opening reliably and reaching is becoming purposeful. Offering an easy-to-grasp ring now turns random swipes into successful grasps, which builds confidence and the hand control needed for transferring objects between hands around Weeks 21–24.",
+        "translation": ""
+      },
+      "what_to_watch_for": {
+        "en": "Good signs: reaching with one or both hands, holding the ring for a few seconds, mouthing. Use only clean, sturdy toys larger than the opening of a toilet-paper tube, with no small parts.",
+        "translation": ""
+      },
+      "materials_needed": {
+        "en": [
+          "Large plastic or silicone teething ring (too big to fit fully in the mouth)",
+          "Play mat"
+        ],
+        "translation": [
+          "",
+          ""
+        ]
+      },
+      "step_by_step_instructions": {
+        "en": [
+          "Lay your baby on their back or sit them reclined and supported.",
+          "Hold the ring at chest height, at the midline, about 20 cm away.",
+          "Wait for them to reach; if needed, touch the ring to the back of their hand to prompt grasping.",
+          "Let them hold it, look at it and bring it to their mouth.",
+          "Offer it to the other hand next time."
+        ],
+        "translation": [
+          "",
+          "",
+          "",
+          "",
+          ""
+        ]
+      }
+    },
+    {
+      "exercise_id": "w13_side_lying_play",
+      "title": {
+        "en": "Side-Lying Play",
+        "translation": ""
+      },
+      "purpose_and_benefits": {
+        "en": "Side-lying lets gravity bring both hands together naturally, supporting midline play, and it works the trunk muscles on the sides of the body (obliques). It's the transition position used in rolling and helps your baby feel how to move between back and tummy.",
+        "translation": ""
+      },
+      "why_important_this_week": {
+        "en": "In Week 13 your baby is starting to bring their hands together and may be close to rolling. Side-lying practice now builds the trunk control and body awareness needed for rolling tummy-to-back around Weeks 16–20.",
+        "translation": ""
+      },
+      "what_to_watch_for": {
+        "en": "Good signs: both hands reaching for the toy, looking at their hands, staying comfortably on their side. Never leave your baby in side-lying unattended, and never use it for sleep.",
+        "translation": ""
+      },
+      "materials_needed": {
+        "en": [
+          "Play mat",
+          "Small rolled blanket for back support",
+          "Toy"
+        ],
+        "translation": [
+          "",
+          "",
+          ""
+        ]
+      },
+      "step_by_step_instructions": {
+        "en": [
+          "Lay your baby on their side on the mat, with the lower arm forward and both knees slightly bent.",
+          "Place a rolled blanket behind their back to keep them from rolling backward.",
+          "Hold a toy in front of their hands so both hands can reach it together.",
+          "After 1–2 minutes, switch to the other side.",
+          "Stay with them the whole time."
+        ],
+        "translation": [
+          "",
+          "",
+          "",
+          "",
+          ""
+        ]
+      }
+    },
+    {
+      "exercise_id": "w13_belly_laugh_games",
+      "title": {
+        "en": "Belly-Laugh Games",
+        "translation": ""
+      },
+      "purpose_and_benefits": {
+        "en": "Laughter is social communication. It shows your baby understands that something is playful and unexpected. Shared laughter releases feel-good hormones, strengthens attachment and builds attention to faces and voices.",
+        "translation": ""
+      },
+      "why_important_this_week": {
+        "en": "In Week 13 many babies laugh out loud for the first time, or more often. Playing laughter games now reinforces this new social skill and shows your baby that play is a two-way exchange, which supports the turn-taking games of the coming months.",
+        "translation": ""
+      },
+      "what_to_watch_for": {
+        "en": "Good signs: laughs, squeals, kicking with excitement. If they look away, frown or cry, the game is too much. Slow down or take a break.",
+        "translation": ""
+      },
+      "materials_needed": {
+        "en": [
+          "None"
+        ],
+        "translation": [
+          ""
+        ]
+      },
+      "step_by_step_instructions": {
+        "en": [
+          "Lie your baby on their back and lean over them face-to-face.",
+          "Try a playful sound, such as a gentle 'boo!', a funny 'whoops' or kissing noises, then pause.",
+          "Watch their reaction. If they laugh, repeat the same thing.",
+          "Keep it gentle and stop while it's still fun."
+        ],
+        "translation": [
+          "",
+          "",
+          "",
+          ""
+        ]
+      }
+    }
+  ]
+}

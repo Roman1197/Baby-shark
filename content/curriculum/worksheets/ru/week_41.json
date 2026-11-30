@@ -1,0 +1,153 @@
+{
+  "how_to": "Fill every \"translation\" field. Keep list lengths and order. Keep numbers and durations. Keep the safety meaning exact. Then run: python tools/i18n/worksheets.py collect",
+  "locale": "ru",
+  "language": "Russian",
+  "week_number": 41,
+  "week": {
+    "week_title": {
+      "en": "Week 41: Cruising Along Furniture & Neat Pincer Grasp",
+      "translation": ""
+    },
+    "developmental_stage_summary": {
+      "en": "Cruising is becoming more confident, and many babies move along the full length of a couch. Fingers are becoming more precise, and the neat pincer grasp (picking up small items with the tips of the thumb and index finger) is emerging. Babies may enjoy simple games of 'where is…?'",
+      "translation": ""
+    },
+    "why_this_week_matters": {
+      "en": "Longer cruising builds walking strength and balance. The neat pincer grasp is a major fine-motor milestone for self-feeding and later skills like drawing, and receptive language games build understanding of object names.",
+      "translation": ""
+    }
+  },
+  "exercises": [
+    {
+      "exercise_id": "w41_couch_cruise_path",
+      "title": {
+        "en": "Couch-Length Cruising",
+        "translation": ""
+      },
+      "purpose_and_benefits": {
+        "en": "Cruising longer distances builds endurance in the hip and leg muscles and improves balance during weight transfer. Turning around at the end adds a rotational challenge that prepares the body for changing direction in walking.",
+        "translation": ""
+      },
+      "why_important_this_week": {
+        "en": "In Week 41 cruising is often more confident. Increasing the distance now builds the endurance and balance for standing alone and taking first independent steps (Weeks 45–52).",
+        "translation": ""
+      },
+      "what_to_watch_for": {
+        "en": "Good signs: cruising further, both directions, turning. Keep furniture stable and remove trip hazards. Barefoot is best.",
+        "translation": ""
+      },
+      "materials_needed": {
+        "en": [
+          "Long, stable couch",
+          "3 toys"
+        ],
+        "translation": [
+          "",
+          ""
+        ]
+      },
+      "step_by_step_instructions": {
+        "en": [
+          "Place three toys spaced out along the couch cushions.",
+          "Help your baby stand at one end.",
+          "Encourage them to cruise along to each toy.",
+          "At the end, encourage them to turn and cruise back.",
+          "Stay close, ready to support at the hips."
+        ],
+        "translation": [
+          "",
+          "",
+          "",
+          "",
+          ""
+        ]
+      }
+    },
+    {
+      "exercise_id": "w41_neat_pincer",
+      "title": {
+        "en": "Fingertip Pick-Up",
+        "translation": ""
+      },
+      "purpose_and_benefits": {
+        "en": "Picking small items out of a small space encourages the tips of the thumb and index finger to work together (neat pincer grasp). This builds precise finger control, hand strength and eye–hand coordination, which are needed for self-feeding and later tool use.",
+        "translation": ""
+      },
+      "why_important_this_week": {
+        "en": "In Week 41 the neat pincer grasp is commonly emerging. The tray cups make the task just hard enough to encourage fingertip use rather than raking, refining a skill that's important for independence.",
+        "translation": ""
+      },
+      "what_to_watch_for": {
+        "en": "Good signs: fingertip pick-ups, concentration, eating independently. Only offer soft or dissolvable foods, cut appropriately, with your baby upright and supervised.",
+        "translation": ""
+      },
+      "materials_needed": {
+        "en": [
+          "Soft, dissolvable baby puffs or soft cooked peas (only if eating solids)",
+          "Ice cube tray or muffin tin"
+        ],
+        "translation": [
+          "",
+          ""
+        ]
+      },
+      "step_by_step_instructions": {
+        "en": [
+          "Seat your baby upright in the high chair.",
+          "Place one puff in each cup of an ice cube tray, which encourages fingertip use.",
+          "Let them pick each one out using thumb and index fingertips.",
+          "Watch closely while they eat."
+        ],
+        "translation": [
+          "",
+          "",
+          "",
+          ""
+        ]
+      }
+    },
+    {
+      "exercise_id": "w41_where_is_game",
+      "title": {
+        "en": "Where Is the Ball?",
+        "translation": ""
+      },
+      "purpose_and_benefits": {
+        "en": "Finding an object from its name alone shows true word understanding (receptive vocabulary), without relying on pointing. It builds listening, memory and the link between words and things.",
+        "translation": ""
+      },
+      "why_important_this_week": {
+        "en": "In Week 41 many babies understand the names of familiar objects. Asking without pointing now tests and strengthens this understanding, which typically grows rapidly before first words.",
+        "translation": ""
+      },
+      "what_to_watch_for": {
+        "en": "Good signs: looking at or touching the right object. If your baby doesn't seem to understand any words by 12 months, mention it to your pediatrician.",
+        "translation": ""
+      },
+      "materials_needed": {
+        "en": [
+          "3 familiar objects"
+        ],
+        "translation": [
+          ""
+        ]
+      },
+      "step_by_step_instructions": {
+        "en": [
+          "Place 3 familiar objects in front of your baby.",
+          "Ask, 'Where is the ball?' without pointing.",
+          "Wait for them to look at or touch it.",
+          "If they don't, point and say 'Here's the ball!'",
+          "Try different objects."
+        ],
+        "translation": [
+          "",
+          "",
+          "",
+          "",
+          ""
+        ]
+      }
+    }
+  ]
+}

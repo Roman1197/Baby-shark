@@ -1,0 +1,152 @@
+{
+  "how_to": "Fill every \"translation\" field. Keep list lengths and order. Keep numbers and durations. Keep the safety meaning exact. Then run: python tools/i18n/worksheets.py collect",
+  "locale": "he",
+  "language": "Hebrew",
+  "week_number": 5,
+  "week": {
+    "week_title": {
+      "en": "Week 5: Awakening Senses & Supported Floor Tummy Time",
+      "translation": "שבוע 5: חושים שנפתחים וזמן בטן בתמיכה"
+    },
+    "developmental_stage_summary": {
+      "en": "Your baby is spending more time awake and alert, taking in faces, voices and light. Many babies start to look toward sounds, and the first social smiles often appear between now and Week 10. Fussiness can peak around Weeks 5–8, which is a normal phase.",
+      "translation": "התינוק מבלה יותר זמן ער ודרוך, קולט פנים, קולות ואור. רבים מתחילים להפנות את המבט לכיוון צלילים, והחיוכים החברתיים הראשונים מופיעים בדרך כלל עד שבוע 10. הבכי עשוי להגיע לשיא בשבועות 5–8, וזו תקופה נורמלית."
+    },
+    "why_this_week_matters": {
+      "en": "As alert time grows, slightly longer and more varied practice becomes possible. Supported floor tummy time builds shoulder strength for forearm propping, sound searching links hearing with head turning, and copying facial movements strengthens the social circuits behind smiling and imitation.",
+      "translation": "ככל שזמן הערנות גדל, אפשר לתרגל יותר ובמגוון רחב יותר. זמן בטן על הרצפה בתמיכה בונה כוח בכתפיים לקראת נשען על האמות, הקשבה לצלילים מחברת שמיעה עם הסיבוב של הראש, וחיקוי תנועות פנים מחזק את המעגלים במוח שאחראים לחיוך ולחיקוי."
+    }
+  },
+  "exercises": [
+    {
+      "exercise_id": "w05_rolled_towel_tummy",
+      "title": {
+        "en": "Tummy Time with a Rolled Towel",
+        "translation": "זמן בטן עם מגבת מגולגלת"
+      },
+      "purpose_and_benefits": {
+        "en": "The towel lifts the chest slightly, so the head starts higher and shoulders are positioned over the elbows. This makes head lifting easier and teaches weight-bearing through the forearms, building neck extensors, shoulder stabilisers and upper back muscles in a more upright, comfortable position.",
+        "translation": "המגבת מרימה מעט את החזה, כך שהראש מתחיל גבוה יותר והכתפיים נמצאות מעל המרפקים. כך קל יותר להרים את הראש, והתינוק לומד להישען על האמות ובונה שרירי צוואר, מייצבי כתף וגב עליון בתנוחה זקופה ונוחה יותר."
+      },
+      "why_important_this_week": {
+        "en": "In Week 5 many babies still find flat floor tummy time frustrating, and frustration shortens sessions. A towel roll gives just enough support to keep tummy time positive and productive while the muscles for forearm propping, expected around Weeks 9–12, develop.",
+        "translation": "בשבוע 5 תינוקות רבים עדיין מתקשים בזמן בטן על הרצפה השטוחה, והתסכול מקצר את הפעילות. גליל של מגבת נותן תמיכה מספקת כדי שזמן הבטן יישאר חיובי ופורה, בזמן שהשרירים לנשען על האמות, הצפוי בשבועות 9–12, מתפתחים."
+      },
+      "what_to_watch_for": {
+        "en": "Good signs: longer head lifts, looking around, forearms pressing into the mat. Watch that the towel stays under the chest, not the tummy or neck. Awake and supervised only; remove the towel when tummy time ends.",
+        "translation": "סימנים טובים: הרמות ראש ארוכות יותר, הסתכלות סביב, לחיצה של האמות על המזרון. שימו לב שהמגבת נשארת מתחת לחזה ולא מתחת לבטן או לצוואר. רק כשהתינוק ער ואתם לידו. לשינה, השכיבו את התינוק תמיד על הגב."
+      },
+      "materials_needed": {
+        "en": [
+          "Small hand towel rolled into a firm tube about 5 cm thick",
+          "Play mat"
+        ],
+        "translation": [
+          "מגבת יד קטנה מגולגלת לגליל הדוק בעובי של כ־5 ס״מ",
+          "מזרן משחק"
+        ]
+      },
+      "step_by_step_instructions": {
+        "en": [
+          "Place the rolled towel crosswise on the mat.",
+          "Lay your baby on their tummy with the towel under their upper chest, just below the armpits, and arms forward over it.",
+          "Get down at eye level and talk, sing or show a contrast card in front of them.",
+          "Stay for 2–4 minutes, or less if they protest.",
+          "Remove the towel and roll them onto their back for a rest."
+        ],
+        "translation": [
+          "הניחו את הגליל המגולגל על המזרן לרוחבו.",
+          "הניחו את התינוק על הבטן כשהמגבת מתחת לחזה העליון, מתחת לבתי השחי, והזרועות קדימה מעליה.",
+          "התכופפו לגובה העיניים ודברו, שירו או הציגו כרטיס ניגודיות מולו.",
+          "הישארו 2–4 דקות, או פחות אם הוא מתנגד.",
+          "הסירו את המגבת והפכו אותו על הגב למנוחה."
+        ]
+      },
+      "must_include_in_what_to_watch_for": "רק כשהתינוק ער ואתם לידו. לשינה, השכיבו את התינוק תמיד על הגב."
+    },
+    {
+      "exercise_id": "w05_rattle_sound_search",
+      "title": {
+        "en": "Rattle Sound Search",
+        "translation": "מחפשים את הרעשן"
+      },
+      "purpose_and_benefits": {
+        "en": "Turning toward a sound (sound localisation) requires the brain to compare tiny differences in timing and loudness between the two ears, then coordinate the neck and eyes. This builds auditory processing and links hearing, vision and head control.",
+        "translation": "הפניית הראש לכיוון צליל (איתור קול) דורשת מהמוח להשוות הבדלים זעירים בתזמון ובעוצמה בין שתי האוזניים, ואז לתאם את הצוואר והעיניים. כך נבנית עיבוד שמיעתי וקישור בין שמיעה, ראייה ושליטה בראש."
+      },
+      "why_important_this_week": {
+        "en": "In Week 5 your baby's head control is improving enough that they can begin to turn toward sounds rather than just startle. Practising now supports the more reliable sound localisation expected by Weeks 8–12.",
+        "translation": "בשבוע 5 שליטת הראש של התינוק משתפרת מספיק כדי שיוכל להתחיל להפנות את הראש לכיוון צלילים, ולא רק להיבהל מהם. תרגול עכשיו תומך באיתור קול אמין יותר הצפוי בשבועות 8–12."
+      },
+      "what_to_watch_for": {
+        "en": "Good signs: stilling, eyes searching, a slow head turn toward the rattle. Use gentle sounds only. If your baby never seems to react to sounds, mention it to your pediatrician.",
+        "translation": "סימנים טובים: השתתקות, עיניים שמחפשות, סיבוב איטי של הראש לכיוון הרעשן. השתמשו רק בצלילים עדינים. אם התינוק כמעט אינו מגיב לצלילים לעולם, ספרו על כך לרופא/ת הילדים."
+      },
+      "materials_needed": {
+        "en": [
+          "Soft rattle"
+        ],
+        "translation": [
+          "רעשן רך"
+        ]
+      },
+      "step_by_step_instructions": {
+        "en": [
+          "Lay your baby on their back during a calm, alert moment.",
+          "Out of their sight, gently shake the rattle about 30 cm to one side of their head.",
+          "Wait up to 5 seconds for them to still or turn toward the sound.",
+          "When they look, bring the rattle into view and smile: 'You found it!'",
+          "Repeat on the other side, then stop."
+        ],
+        "translation": [
+          "שכבו את התינוק על הגב ברגע רגוע וערני.",
+          "מחוץ לשדה הראייה שלו, נענעו בעדינות את הרעשן כ־30 ס״מ מצד אחד של ראשו.",
+          "חכו עד 5 שניות שישתתק או יפנה לכיוון הצליל.",
+          "כשהוא מסתכל, הציגו את הרעשן וחייכו: 'מצאת אותו!'",
+          "חזרו על הצד השני, ואז עצרו."
+        ]
+      }
+    },
+    {
+      "exercise_id": "w05_face_mimic_play",
+      "title": {
+        "en": "Face Mimic Play",
+        "translation": "משחק חיקוי פנים"
+      },
+      "purpose_and_benefits": {
+        "en": "Watching and attempting to copy facial movements engages the brain networks that connect seeing an action with doing it. This supports early imitation, social attention and the back-and-forth emotional exchange that underpins communication and empathy.",
+        "translation": "הצפייה בתנועות פנים וניסיון לחקות אותן מפעילה את רשתות המוח שמקשרות בין ראיית פעולה לביצועה. זה תומך בחיקוי מוקדם, בתשומת לב חברתית ובחילופי רגשות שעליהם נשענים תקשורת ואמפתיה."
+      },
+      "why_important_this_week": {
+        "en": "In Week 5 your baby is focusing on faces for longer and responding with more expressions. Slow, exaggerated expressions now give them clear models during the period when social smiling and imitation are emerging.",
+        "translation": "בשבוע 5 התינוק מתמקד בפנים זמן רב יותר ומגיב בהבעות נוספות. הבעות איטיות ומוגזמות נותנות לו מודלים ברורים בתקופה שבה מתחילים חיוך חברתי וחיקוי."
+      },
+      "what_to_watch_for": {
+        "en": "Good signs: intense watching, mouth movements, tongue movements, smiles. No response is normal too. Keep it playful and brief.",
+        "translation": "סימנים טובים: הסתכלות אינטנסיבית, תנועות של הפה או הלשון, חיוכים. גם היעדר תגובה הוא נורמלי. שמרו על המשחק משעשע וקצר."
+      },
+      "materials_needed": {
+        "en": [
+          "None"
+        ],
+        "translation": [
+          "אין"
+        ]
+      },
+      "step_by_step_instructions": {
+        "en": [
+          "Hold your baby face-to-face about 25 cm away when they're calm and alert.",
+          "Slowly open your mouth wide, or gently stick out your tongue, and hold it for a few seconds.",
+          "Relax your face and wait 10–20 seconds. Babies are slow to respond.",
+          "If they move their mouth or tongue, copy them back with a smile."
+        ],
+        "translation": [
+          "החזיקו את התינוק פנים מול פנים, במרחק של כ־25 ס״מ, כשהוא רגוע וערני.",
+          "פתחו לאט את הפה לרווחה, או הוציאו את הלשון בעדינות, והחזיקו כמה שניות.",
+          "הרפו את הפנים וחכו 10–20 שניות. תינוקות מגיבים לאט.",
+          "אם הוא מזיז את הפה או הלשון, חקו אותו בחזרה עם חיוך."
+        ]
+      }
+    }
+  ]
+}

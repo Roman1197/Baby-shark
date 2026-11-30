@@ -1,0 +1,157 @@
+{
+  "how_to": "Fill every \"translation\" field. Keep list lengths and order. Keep numbers and durations. Keep the safety meaning exact. Then run: python tools/i18n/worksheets.py collect",
+  "locale": "es",
+  "language": "Spanish (neutral, for Spain and Latin America)",
+  "week_number": 25,
+  "week": {
+    "week_title": {
+      "en": "Week 25: Tripod Sitting & Peek-a-Boo",
+      "translation": ""
+    },
+    "developmental_stage_summary": {
+      "en": "Your baby is building the balance to sit by leaning forward on their hands in a 'tripod' position. They may start to pivot in circles on their tummy. Memory is improving, and many babies begin to enjoy peek-a-boo because they're starting to understand that things still exist when they can't see them.",
+      "translation": ""
+    },
+    "why_this_week_matters": {
+      "en": "Tripod sitting is the bridge to independent sitting, which frees the hands for play. Peek-a-boo builds early object permanence and anticipation, and self-touch in the mirror builds body awareness and self-recognition foundations.",
+      "translation": ""
+    }
+  },
+  "exercises": [
+    {
+      "exercise_id": "w25_tripod_sitting",
+      "title": {
+        "en": "Tripod Sitting Balance",
+        "translation": ""
+      },
+      "purpose_and_benefits": {
+        "en": "Tripod sitting builds back strength, balance and protective arm reactions. Leaning on the hands lets babies practise upright sitting while staying stable, and lifting one hand to touch a toy challenges balance further.",
+        "translation": ""
+      },
+      "why_important_this_week": {
+        "en": "In Week 25 many babies can tripod sit briefly. Practising now strengthens the trunk and balance reactions needed for independent sitting, typically emerging around Weeks 26–32.",
+        "translation": ""
+      },
+      "what_to_watch_for": {
+        "en": "Good signs: holding the tripod position, lifting one hand briefly, recovering balance. Stay within arm's reach. Cushions are for soft landings during supervised play only.",
+        "translation": ""
+      },
+      "materials_needed": {
+        "en": [
+          "Play mat",
+          "Cushions around baby",
+          "Toy"
+        ],
+        "translation": [
+          "",
+          "",
+          ""
+        ]
+      },
+      "step_by_step_instructions": {
+        "en": [
+          "Sit your baby on the floor with legs apart in a wide 'V'.",
+          "Place their hands on the floor between their legs so they lean forward slightly in a tripod position.",
+          "Place a toy on the floor in front of them to look at and touch.",
+          "Stay close, ready to support at the hips.",
+          "Practise for a few minutes at a time."
+        ],
+        "translation": [
+          "",
+          "",
+          "",
+          "",
+          ""
+        ]
+      }
+    },
+    {
+      "exercise_id": "w25_tummy_pivot_circle",
+      "title": {
+        "en": "Pivot-in-a-Circle Game",
+        "translation": ""
+      },
+      "purpose_and_benefits": {
+        "en": "Pivoting all the way round uses coordinated arm and leg pushes, weight shifting and planning. It builds the strength and coordination needed for crawling, and teaches babies to move their whole body toward a goal.",
+        "translation": ""
+      },
+      "why_important_this_week": {
+        "en": "In Week 25 pivoting is becoming more purposeful. Encouraging full circles now strengthens the movement patterns used in belly crawling and hands-and-knees crawling from Weeks 33 onward.",
+        "translation": ""
+      },
+      "what_to_watch_for": {
+        "en": "Good signs: turning further each time, reaching toys, persistence. Awake and supervised only. Keep the area clear of small objects.",
+        "translation": ""
+      },
+      "materials_needed": {
+        "en": [
+          "Play mat",
+          "3 toys"
+        ],
+        "translation": [
+          "",
+          ""
+        ]
+      },
+      "step_by_step_instructions": {
+        "en": [
+          "Place your baby on their tummy in the centre of the mat.",
+          "Place toys at different points around them, just out of reach.",
+          "Encourage them to pivot toward one toy, then another.",
+          "Help them with a gentle nudge at the hip if they get stuck.",
+          "Keep it to about 5 minutes."
+        ],
+        "translation": [
+          "",
+          "",
+          "",
+          "",
+          ""
+        ]
+      }
+    },
+    {
+      "exercise_id": "w25_peekaboo_intro",
+      "title": {
+        "en": "Peek-a-Boo & Mirror Touch",
+        "translation": ""
+      },
+      "purpose_and_benefits": {
+        "en": "Peek-a-boo builds object permanence (understanding that things exist when unseen), anticipation and memory, and it's a joyful social game. Mirror touch helps link their body with the image they see, supporting body awareness and early self-recognition.",
+        "translation": ""
+      },
+      "why_important_this_week": {
+        "en": "In Week 25 your baby is starting to understand that hidden things still exist. Peek-a-boo now supports this developing memory and prepares for finding fully hidden toys around Weeks 29–32.",
+        "translation": ""
+      },
+      "what_to_watch_for": {
+        "en": "Good signs: laughing, looking for your face, pulling the cloth, smiling at the mirror. If your baby gets upset when you hide, keep the hiding very short.",
+        "translation": ""
+      },
+      "materials_needed": {
+        "en": [
+          "Soft cloth",
+          "Unbreakable mirror"
+        ],
+        "translation": [
+          "",
+          ""
+        ]
+      },
+      "step_by_step_instructions": {
+        "en": [
+          "Sit facing your baby and hide your face behind the cloth.",
+          "Say 'Where's Mummy/Daddy?', then slowly lower the cloth: 'Peek-a-boo!'",
+          "Repeat a few times, then try hiding a toy under the cloth with a corner showing.",
+          "Finish at the mirror: touch your baby's nose, then point to the nose in the mirror: 'Nose!'"
+        ],
+        "translation": [
+          "",
+          "",
+          "",
+          ""
+        ]
+      }
+    }
+  ]
+}

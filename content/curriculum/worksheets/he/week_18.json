@@ -1,0 +1,153 @@
+{
+  "how_to": "Fill every \"translation\" field. Keep list lengths and order. Keep numbers and durations. Keep the safety meaning exact. Then run: python tools/i18n/worksheets.py collect",
+  "locale": "he",
+  "language": "Hebrew",
+  "week_number": 18,
+  "week": {
+    "week_title": {
+      "en": "Week 18: Belly-to-Back Rolling Cues & Back-and-Forth Play",
+      "translation": ""
+    },
+    "developmental_stage_summary": {
+      "en": "Many babies now roll from tummy to back, sometimes surprising themselves. Grasping is strong, and toys are explored with hands, eyes and mouth. Your baby enjoys simple social routines and may become frustrated when a toy is out of reach.",
+      "translation": ""
+    },
+    "why_this_week_matters": {
+      "en": "Rolling gives babies their first way to change position on their own. Practising both directions builds confidence and symmetry. Simple give-and-take play introduces turn-taking with objects, an early step toward cooperation and communication.",
+      "translation": ""
+    }
+  },
+  "exercises": [
+    {
+      "exercise_id": "w18_belly_to_back_cue",
+      "title": {
+        "en": "Belly-to-Back Rolling Cue",
+        "translation": ""
+      },
+      "purpose_and_benefits": {
+        "en": "Following the toy over the shoulder shifts weight to one side and starts rotation. Tucking the elbow removes the 'block' so the body can roll. This builds the coordination of head, shoulders and trunk needed for independent rolling.",
+        "translation": ""
+      },
+      "why_important_this_week": {
+        "en": "In Week 18 tummy-to-back rolling is commonly emerging. Gentle cues now help your baby find the movement on both sides, supporting balanced development before they start rolling back-to-tummy in Weeks 21–24.",
+        "translation": ""
+      },
+      "what_to_watch_for": {
+        "en": "Good signs: turning to follow the toy, tipping over with little help, looking pleased. Practise only on the floor. Once your baby rolls, always keep a hand on them on raised surfaces like changing tables.",
+        "translation": ""
+      },
+      "materials_needed": {
+        "en": [
+          "Play mat",
+          "Toy"
+        ],
+        "translation": [
+          "",
+          ""
+        ]
+      },
+      "step_by_step_instructions": {
+        "en": [
+          "Place your baby on their tummy, propped on the forearms.",
+          "Move a toy slowly up and over their shoulder, so they turn their head to follow it.",
+          "As they turn, gently tuck the elbow on the same side close to their body to help them tip over.",
+          "Let them roll onto their back, and celebrate.",
+          "Practise toward both sides, 2–3 times each."
+        ],
+        "translation": [
+          "",
+          "",
+          "",
+          "",
+          ""
+        ]
+      }
+    },
+    {
+      "exercise_id": "w18_shake_and_listen_toys",
+      "title": {
+        "en": "Different Sounds, Different Toys",
+        "translation": ""
+      },
+      "purpose_and_benefits": {
+        "en": "Linking specific sounds with specific objects builds auditory discrimination and early categorisation. Hearing a sound word repeated with an action supports the connection between sounds and meaning.",
+        "translation": ""
+      },
+      "why_important_this_week": {
+        "en": "In Week 18 your baby can grasp and shake toys deliberately and is noticing differences between sounds. Pairing sounds with objects and words now strengthens the listening skills that underpin understanding first words.",
+        "translation": ""
+      },
+      "what_to_watch_for": {
+        "en": "Good signs: shaking or squeezing toys to make sounds, looking toward the right toy, babbling. Squeaky toys should be made for babies, without removable squeakers.",
+        "translation": ""
+      },
+      "materials_needed": {
+        "en": [
+          "3 sound toys: rattle, crinkly fabric, soft squeaky toy"
+        ],
+        "translation": [
+          ""
+        ]
+      },
+      "step_by_step_instructions": {
+        "en": [
+          "Sit your baby supported in front of you.",
+          "Make a sound with one toy and name it: 'Crinkle, crinkle!'",
+          "Give the toy to your baby and let them make the sound.",
+          "Introduce the next toy and name its sound.",
+          "See if they look at the right toy when you make its sound again."
+        ],
+        "translation": [
+          "",
+          "",
+          "",
+          "",
+          ""
+        ]
+      }
+    },
+    {
+      "exercise_id": "w18_give_and_take_toy",
+      "title": {
+        "en": "Your Turn, My Turn Toy Game",
+        "translation": ""
+      },
+      "purpose_and_benefits": {
+        "en": "This simple exchange teaches turn-taking, joint attention (both looking at the same toy) and early cooperation. Releasing an object on purpose is also a new fine-motor skill.",
+        "translation": ""
+      },
+      "why_important_this_week": {
+        "en": "In Week 18 your baby is grasping firmly and starting to learn to let go. Turn-taking with objects now builds social routines that lead to back-and-forth games like rolling a ball in Weeks 49–52.",
+        "translation": ""
+      },
+      "what_to_watch_for": {
+        "en": "Good signs: holding out the toy, looking at your face, smiling during the exchange. Most babies can't release on purpose yet, so don't pull the toy away.",
+        "translation": ""
+      },
+      "materials_needed": {
+        "en": [
+          "One easy-to-hold toy"
+        ],
+        "translation": [
+          ""
+        ]
+      },
+      "step_by_step_instructions": {
+        "en": [
+          "Sit facing your baby, who is supported in sitting.",
+          "Hand them a toy: 'Your turn!'",
+          "After a few seconds, hold out your hand: 'My turn?' If they let go, say 'Thank you!'",
+          "Give it back right away: 'Your turn again!'",
+          "If they don't release it, that's fine. Keep it light and playful."
+        ],
+        "translation": [
+          "",
+          "",
+          "",
+          "",
+          ""
+        ]
+      }
+    }
+  ]
+}

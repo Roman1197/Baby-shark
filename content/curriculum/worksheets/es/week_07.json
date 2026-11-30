@@ -1,0 +1,154 @@
+{
+  "how_to": "Fill every \"translation\" field. Keep list lengths and order. Keep numbers and durations. Keep the safety meaning exact. Then run: python tools/i18n/worksheets.py collect",
+  "locale": "es",
+  "language": "Spanish (neutral, for Spain and Latin America)",
+  "week_number": 7,
+  "week": {
+    "week_title": {
+      "en": "Week 7: 180° Tracking & Tummy-Time Toy Lures",
+      "translation": ""
+    },
+    "developmental_stage_summary": {
+      "en": "Your baby's vision is sharper, colours are becoming more distinct, and many babies can now follow a slowly moving object across most of their field of view. Neck strength allows longer head lifts during tummy time.",
+      "translation": ""
+    },
+    "why_this_week_matters": {
+      "en": "Combining tummy time with visual interest makes holding the head up purposeful, which builds endurance. Full-arc tracking consolidates eye coordination, and face-to-face singing deepens social engagement while fussiness may still be high.",
+      "translation": ""
+    }
+  },
+  "exercises": [
+    {
+      "exercise_id": "w07_tummy_time_toy_lure",
+      "title": {
+        "en": "Tummy Time Toy Lure",
+        "translation": ""
+      },
+      "purpose_and_benefits": {
+        "en": "Raising the visual target encourages a higher, longer head lift, strengthening the neck extensors and upper back; head turns in tummy time work the neck rotators and help balance strength on both sides. Visual interest helps babies tolerate longer sessions.",
+        "translation": ""
+      },
+      "why_important_this_week": {
+        "en": "In Week 7 head lifts are longer and vision is sharper, so a toy is now motivating enough to extend tummy time. Building endurance now leads to the forearm propping and steady head control expected around Weeks 9–12.",
+        "translation": ""
+      },
+      "what_to_watch_for": {
+        "en": "Good signs: lifting to 45° or more, following the toy, pushing through the forearms. Enough: face down on the mat, fussing, rubbing eyes. Awake and supervised only.",
+        "translation": ""
+      },
+      "materials_needed": {
+        "en": [
+          "Play mat",
+          "Colourful or high-contrast toy"
+        ],
+        "translation": [
+          "",
+          ""
+        ]
+      },
+      "step_by_step_instructions": {
+        "en": [
+          "Place your baby on their tummy with forearms under the shoulders (use the towel roll if they still need it).",
+          "Hold a toy in front of them at eye level, about 30 cm away.",
+          "Slowly raise the toy a few centimetres so they lift their head to follow it.",
+          "Move it slowly to one side to encourage a head turn, then to the other.",
+          "Keep sessions to 3–5 minutes in total; take breaks on their back as needed."
+        ],
+        "translation": [
+          "",
+          "",
+          "",
+          "",
+          ""
+        ]
+      },
+      "must_include_in_what_to_watch_for": "Solo mientras tu bebé esté despierto y tú estés a su lado. Para dormir, acuesta siempre a tu bebé boca arriba."
+    },
+    {
+      "exercise_id": "w07_180_degree_tracking",
+      "title": {
+        "en": "Full 180° Tracking",
+        "translation": ""
+      },
+      "purpose_and_benefits": {
+        "en": "Full 180° tracking requires smooth pursuit eye movements combined with full head rotation, plus crossing the visual midline. This strengthens visual-motor coordination, neck mobility on both sides and the integration of both halves of the visual field.",
+        "translation": ""
+      },
+      "why_important_this_week": {
+        "en": "In Week 7 many babies can follow a slowly moving object from side to side across the midline. Practising the full arc now consolidates a key 2-month visual milestone and supports even head turning, which also helps prevent flat spots.",
+        "translation": ""
+      },
+      "what_to_watch_for": {
+        "en": "Good signs: smooth following, full head turns in both directions. If your baby always turns their head to one side or struggles to turn the other way, mention it to your pediatrician.",
+        "translation": ""
+      },
+      "materials_needed": {
+        "en": [
+          "Bright toy or your face"
+        ],
+        "translation": [
+          ""
+        ]
+      },
+      "step_by_step_instructions": {
+        "en": [
+          "Lay your baby on their back with their head at the centre.",
+          "Hold the toy about 30 cm above their face until they focus.",
+          "Move it slowly all the way to one side, until it's level with their ear, so they turn their head fully.",
+          "Bring it slowly back across to the other side.",
+          "Do 2–3 full passes, then stop."
+        ],
+        "translation": [
+          "",
+          "",
+          "",
+          "",
+          ""
+        ]
+      }
+    },
+    {
+      "exercise_id": "w07_face_to_face_singing",
+      "title": {
+        "en": "Face-to-Face Singing",
+        "translation": ""
+      },
+      "purpose_and_benefits": {
+        "en": "Singing with pauses builds anticipation, an early form of prediction and memory. Face-to-face engagement strengthens joint attention and emotional attunement, and the rhythm and melody support language processing.",
+        "translation": ""
+      },
+      "why_important_this_week": {
+        "en": "In Week 7 your baby is smiling and watching faces more intently. Predictable song games now let them start to anticipate events, which supports the social games and laughter that typically emerge around Weeks 12–16.",
+        "translation": ""
+      },
+      "what_to_watch_for": {
+        "en": "Good signs: widening eyes before the pause ends, smiles, wriggling with excitement. If they seem overwhelmed, sing more softly and skip the tickle.",
+        "translation": ""
+      },
+      "materials_needed": {
+        "en": [
+          "None"
+        ],
+        "translation": [
+          ""
+        ]
+      },
+      "step_by_step_instructions": {
+        "en": [
+          "Sit with your baby on your lap, facing you, supported against your bent knees.",
+          "Sing a short song slowly with big facial expressions.",
+          "Pause at a predictable spot, such as before the last word, and wait with an expectant smile.",
+          "Finish the line with a gentle tickle or touch.",
+          "Repeat 2–3 times."
+        ],
+        "translation": [
+          "",
+          "",
+          "",
+          "",
+          ""
+        ]
+      }
+    }
+  ]
+}

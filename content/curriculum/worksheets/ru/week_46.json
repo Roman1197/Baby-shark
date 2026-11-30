@@ -1,0 +1,149 @@
+{
+  "how_to": "Fill every \"translation\" field. Keep list lengths and order. Keep numbers and durations. Keep the safety meaning exact. Then run: python tools/i18n/worksheets.py collect",
+  "locale": "ru",
+  "language": "Russian",
+  "week_number": 46,
+  "week": {
+    "week_title": {
+      "en": "Week 46: Push-Toy Walking & Shape Sorting",
+      "translation": ""
+    },
+    "developmental_stage_summary": {
+      "en": "Many babies now walk confidently with a push toy or with one hand held. They are starting to fit simple shapes into a shape sorter. They love turning pages of board books, often several at once.",
+      "translation": ""
+    },
+    "why_this_week_matters": {
+      "en": "Push-toy walking builds the stepping pattern and balance with support, preparing for independent walking. Shape sorting builds problem-solving and fine motor skills, and turning pages builds finger control and love of books.",
+      "translation": ""
+    }
+  },
+  "exercises": [
+    {
+      "exercise_id": "w46_push_toy_walk",
+      "title": {
+        "en": "Push-Toy Walking",
+        "translation": ""
+      },
+      "purpose_and_benefits": {
+        "en": "Walking behind a push toy builds the forward-stepping pattern, leg strength and balance while giving some support. It also builds confidence and planning.",
+        "translation": ""
+      },
+      "why_important_this_week": {
+        "en": "In Week 46 many babies are ready for supported forward walking. Push toys now build the walking pattern and confidence for independent steps (Weeks 48–52).",
+        "translation": ""
+      },
+      "what_to_watch_for": {
+        "en": "Good signs: stepping forward, steering, enjoying it. Use a stable push toy (some have resistance settings). Never use wheeled seated walkers, and always stay close.",
+        "translation": ""
+      },
+      "materials_needed": {
+        "en": [
+          "Sturdy push toy with a wide base (not a seated baby walker)",
+          "Clear, flat floor"
+        ],
+        "translation": [
+          "",
+          ""
+        ]
+      },
+      "step_by_step_instructions": {
+        "en": [
+          "Help your baby stand holding the handle of a sturdy push toy.",
+          "Encourage them to push it forward and walk behind it.",
+          "Walk beside them, ready to steady the toy if it rolls too fast.",
+          "Stay away from stairs, rugs that slip and uneven surfaces.",
+          "Practise for a few minutes at a time."
+        ],
+        "translation": [
+          "",
+          "",
+          "",
+          "",
+          ""
+        ]
+      }
+    },
+    {
+      "exercise_id": "w46_shape_sorter_circle",
+      "title": {
+        "en": "First Shape Sorter",
+        "translation": ""
+      },
+      "purpose_and_benefits": {
+        "en": "Shape sorting requires matching shapes to holes, rotating objects and trial and error. It builds problem-solving, visual perception and fine motor precision.",
+        "translation": ""
+      },
+      "why_important_this_week": {
+        "en": "In Week 46 babies can post objects into holes. Starting with one easy shape now builds success and confidence before adding harder shapes in the second year.",
+        "translation": ""
+      },
+      "what_to_watch_for": {
+        "en": "Good signs: fitting the circle, trying to rotate shapes, persistence. Frustration is normal; help a little, then let them try again.",
+        "translation": ""
+      },
+      "materials_needed": {
+        "en": [
+          "Simple shape sorter (start with just the circle)"
+        ],
+        "translation": [
+          ""
+        ]
+      },
+      "step_by_step_instructions": {
+        "en": [
+          "Start with only the circle shape and its hole.",
+          "Show your baby how it fits in.",
+          "Let them try, turning the shape if needed.",
+          "Add the square when they're ready."
+        ],
+        "translation": [
+          "",
+          "",
+          "",
+          ""
+        ]
+      }
+    },
+    {
+      "exercise_id": "w46_page_turning",
+      "title": {
+        "en": "Turn the Page",
+        "translation": ""
+      },
+      "purpose_and_benefits": {
+        "en": "Turning board book pages builds finger isolation and hand control. Letting babies control the pace builds engagement and love of reading, and naming builds vocabulary.",
+        "translation": ""
+      },
+      "why_important_this_week": {
+        "en": "In Week 46 babies are keen to turn pages. Letting them lead now builds fine motor skills and positive associations with books.",
+        "translation": ""
+      },
+      "what_to_watch_for": {
+        "en": "Good signs: turning pages, pointing, babbling. Turning several pages at once is normal.",
+        "translation": ""
+      },
+      "materials_needed": {
+        "en": [
+          "Sturdy board book"
+        ],
+        "translation": [
+          ""
+        ]
+      },
+      "step_by_step_instructions": {
+        "en": [
+          "Read a board book together.",
+          "Let your baby turn the pages, helping if needed.",
+          "Name one or two things on each page.",
+          "Let them go back and forth to favourite pages."
+        ],
+        "translation": [
+          "",
+          "",
+          "",
+          ""
+        ]
+      }
+    }
+  ]
+}

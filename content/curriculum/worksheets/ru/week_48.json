@@ -1,0 +1,151 @@
+{
+  "how_to": "Fill every \"translation\" field. Keep list lengths and order. Keep numbers and durations. Keep the safety meaning exact. Then run: python tools/i18n/worksheets.py collect",
+  "locale": "ru",
+  "language": "Russian",
+  "week_number": 48,
+  "week": {
+    "week_title": {
+      "en": "Week 48: Standing Balance & Pull-the-Cloth Problem Solving",
+      "translation": ""
+    },
+    "developmental_stage_summary": {
+      "en": "Many babies now stand alone for longer and may bend down to pick something up while holding on. They're solving simple problems, like pulling a cloth to bring a toy closer. Word understanding is growing quickly, and some babies say a few words.",
+      "translation": ""
+    },
+    "why_this_week_matters": {
+      "en": "Standing balance and controlled bending build the strength needed for squatting and walking. Using a tool, such as pulling a cloth to get a toy, is early problem-solving, and labelling everyday things builds vocabulary.",
+      "translation": ""
+    }
+  },
+  "exercises": [
+    {
+      "exercise_id": "w48_stand_reach_down",
+      "title": {
+        "en": "Stand, Bend & Pick Up",
+        "translation": ""
+      },
+      "purpose_and_benefits": {
+        "en": "Bending down and returning to standing builds leg strength, especially the thighs and buttocks, as well as balance and coordination. It's the first step toward squat-to-stand without support.",
+        "translation": ""
+      },
+      "why_important_this_week": {
+        "en": "In Week 48 many babies stand steadily while holding on. Practising bending and returning to standing now builds the strength for squat-to-stand and walking (Weeks 49–52).",
+        "translation": ""
+      },
+      "what_to_watch_for": {
+        "en": "Good signs: bending down, picking up the toy, standing back up. Stay close and keep the floor soft and clear.",
+        "translation": ""
+      },
+      "materials_needed": {
+        "en": [
+          "Stable furniture",
+          "Soft toys on the floor"
+        ],
+        "translation": [
+          "",
+          ""
+        ]
+      },
+      "step_by_step_instructions": {
+        "en": [
+          "While your baby stands holding furniture, place a soft toy on the floor next to their feet.",
+          "Encourage them to bend down, pick it up and stand back up, while holding on with one hand.",
+          "Praise them, then put the toy down again.",
+          "Gradually place toys slightly further away."
+        ],
+        "translation": [
+          "",
+          "",
+          "",
+          ""
+        ]
+      }
+    },
+    {
+      "exercise_id": "w48_pull_cloth_toy",
+      "title": {
+        "en": "Pull the Cloth to Get the Toy",
+        "translation": ""
+      },
+      "purpose_and_benefits": {
+        "en": "Pulling a cloth to get a toy is early tool use and means-end problem-solving: understanding that one action leads to a goal. It builds planning and cause-and-effect thinking.",
+        "translation": ""
+      },
+      "why_important_this_week": {
+        "en": "In Week 48 babies are starting to use objects to reach goals. This game now builds the problem-solving skills behind using tools later in the second year.",
+        "translation": ""
+      },
+      "what_to_watch_for": {
+        "en": "Good signs: pulling the cloth, getting the toy, repeating. If they try to crawl for the toy instead, show them again.",
+        "translation": ""
+      },
+      "materials_needed": {
+        "en": [
+          "Small blanket or cloth",
+          "Toy"
+        ],
+        "translation": [
+          "",
+          ""
+        ]
+      },
+      "step_by_step_instructions": {
+        "en": [
+          "Place a toy on the far end of a cloth, out of your baby's reach.",
+          "Place the near end of the cloth in front of them.",
+          "Show them how pulling the cloth brings the toy closer.",
+          "Let them try.",
+          "Celebrate when they get it."
+        ],
+        "translation": [
+          "",
+          "",
+          "",
+          "",
+          ""
+        ]
+      }
+    },
+    {
+      "exercise_id": "w48_everyday_labels",
+      "title": {
+        "en": "Label Everything",
+        "translation": ""
+      },
+      "purpose_and_benefits": {
+        "en": "Single-word labels make it easy for babies to pick out and learn words. Repetition and pauses encourage them to try saying words themselves.",
+        "translation": ""
+      },
+      "why_important_this_week": {
+        "en": "In Week 48 many babies are close to saying, or already saying, first words. Clear labels now support vocabulary growth.",
+        "translation": ""
+      },
+      "what_to_watch_for": {
+        "en": "Good signs: word attempts, pointing, babbling. If your baby has no words by around 15–18 months, check in with your pediatrician.",
+        "translation": ""
+      },
+      "materials_needed": {
+        "en": [
+          "Everyday objects"
+        ],
+        "translation": [
+          ""
+        ]
+      },
+      "step_by_step_instructions": {
+        "en": [
+          "Throughout the day, name things your baby looks at or touches with one clear word: 'Cup!', 'Shoe!', 'Dog!'",
+          "Repeat the word a couple of times.",
+          "Pause to give them a chance to try the word.",
+          "Celebrate any attempt, even if it's not quite right."
+        ],
+        "translation": [
+          "",
+          "",
+          "",
+          ""
+        ]
+      }
+    }
+  ]
+}

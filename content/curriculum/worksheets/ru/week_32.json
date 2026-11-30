@@ -1,0 +1,151 @@
+{
+  "how_to": "Fill every \"translation\" field. Keep list lengths and order. Keep numbers and durations. Keep the safety meaning exact. Then run: python tools/i18n/worksheets.py collect",
+  "locale": "ru",
+  "language": "Russian",
+  "week_number": 32,
+  "week": {
+    "week_title": {
+      "en": "Week 32: First Forward Movement & Name Response",
+      "translation": ""
+    },
+    "developmental_stage_summary": {
+      "en": "Some babies begin moving forward by belly crawling, commando crawling or crawling on hands and knees. Others are still rocking or pivoting. Most babies respond to their name and to familiar words, and may understand simple routines.",
+      "translation": ""
+    },
+    "why_this_week_matters": {
+      "en": "Moving forward gives babies independence and new opportunities to explore. Responding to their name is a key communication milestone, and simple games build listening and attention.",
+      "translation": ""
+    }
+  },
+  "exercises": [
+    {
+      "exercise_id": "w32_belly_crawl_toy_chase",
+      "title": {
+        "en": "Belly-Crawl Toy Chase",
+        "translation": ""
+      },
+      "purpose_and_benefits": {
+        "en": "Belly crawling (commando crawling) uses alternating arm and leg movements, building coordination, shoulder strength and hip mobility. It also builds motivation and problem-solving for moving toward a goal.",
+        "translation": ""
+      },
+      "why_important_this_week": {
+        "en": "In Week 32 many babies start moving forward. Encouraging forward movement now builds the coordination and strength for hands-and-knees crawling around Weeks 33–40.",
+        "translation": ""
+      },
+      "what_to_watch_for": {
+        "en": "Good signs: pulling with the arms, pushing with the legs, moving forward. Awake and supervised only. Make sure the floor is clear and safe.",
+        "translation": ""
+      },
+      "materials_needed": {
+        "en": [
+          "Play mat",
+          "Favourite toy"
+        ],
+        "translation": [
+          "",
+          ""
+        ]
+      },
+      "step_by_step_instructions": {
+        "en": [
+          "Place your baby on their tummy.",
+          "Place a toy slightly out of reach in front of them.",
+          "Encourage them to move toward it, belly crawling or pushing with the legs.",
+          "Place your hands behind their feet so they can push against them.",
+          "Let them reach the toy and celebrate."
+        ],
+        "translation": [
+          "",
+          "",
+          "",
+          "",
+          ""
+        ]
+      }
+    },
+    {
+      "exercise_id": "w32_responsive_name_game",
+      "title": {
+        "en": "Responsive Name Game",
+        "translation": ""
+      },
+      "purpose_and_benefits": {
+        "en": "Responding to their name across distances builds auditory attention and social connection. It's an important communication milestone.",
+        "translation": ""
+      },
+      "why_important_this_week": {
+        "en": "In Week 32 most babies respond to their name. Practising from different distances now strengthens this skill and helps you notice if there are any hearing concerns.",
+        "translation": ""
+      },
+      "what_to_watch_for": {
+        "en": "Good signs: turning to their name consistently. If your baby rarely responds to their name by 9 months, talk to your pediatrician.",
+        "translation": ""
+      },
+      "materials_needed": {
+        "en": [
+          "None"
+        ],
+        "translation": [
+          ""
+        ]
+      },
+      "step_by_step_instructions": {
+        "en": [
+          "While your baby is playing, call their name from a different spot in the room.",
+          "When they turn, wave and say 'Hi!'",
+          "Try from further away or from another room doorway.",
+          "Always reward their response with a smile."
+        ],
+        "translation": [
+          "",
+          "",
+          "",
+          ""
+        ]
+      }
+    },
+    {
+      "exercise_id": "w32_object_permanence_cups",
+      "title": {
+        "en": "Which Cup? Hiding Game",
+        "translation": ""
+      },
+      "purpose_and_benefits": {
+        "en": "Choosing the right cup requires remembering where the toy went, which builds working memory and object permanence. Lifting cups also builds hand control.",
+        "translation": ""
+      },
+      "why_important_this_week": {
+        "en": "In Week 32 memory is improving rapidly. Simple hiding games now strengthen these skills, which are the foundation of problem-solving and learning.",
+        "translation": ""
+      },
+      "what_to_watch_for": {
+        "en": "Good signs: watching where the toy goes, lifting the right cup. Mistakes are part of learning.",
+        "translation": ""
+      },
+      "materials_needed": {
+        "en": [
+          "2 plastic cups",
+          "Small toy (too big to swallow)"
+        ],
+        "translation": [
+          "",
+          ""
+        ]
+      },
+      "step_by_step_instructions": {
+        "en": [
+          "Show your baby a toy, then hide it under one of two cups while they watch.",
+          "Ask 'Where's the toy?'",
+          "Let them lift a cup to find it.",
+          "If they choose the wrong one, show them where it is and try again."
+        ],
+        "translation": [
+          "",
+          "",
+          "",
+          ""
+        ]
+      }
+    }
+  ]
+}

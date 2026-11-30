@@ -1,0 +1,153 @@
+{
+  "how_to": "Fill every \"translation\" field. Keep list lengths and order. Keep numbers and durations. Keep the safety meaning exact. Then run: python tools/i18n/worksheets.py collect",
+  "locale": "ru",
+  "language": "Russian",
+  "week_number": 38,
+  "week": {
+    "week_title": {
+      "en": "Week 38: Crawling Obstacle Courses & Wave Bye-Bye",
+      "translation": ""
+    },
+    "developmental_stage_summary": {
+      "en": "Your baby may be crawling quickly, pulling to stand and exploring everywhere. They may climb onto low objects. They wave, clap and may start to shake their head for 'no'. Understanding of words keeps growing.",
+      "translation": ""
+    },
+    "why_this_week_matters": {
+      "en": "Obstacle courses build strength, balance and problem-solving. Gesture games build communication skills, and safe exploration supports curiosity and confidence.",
+      "translation": ""
+    }
+  },
+  "exercises": [
+    {
+      "exercise_id": "w38_obstacle_course",
+      "title": {
+        "en": "Mini Obstacle Course",
+        "translation": ""
+      },
+      "purpose_and_benefits": {
+        "en": "Obstacle courses build strength, coordination, balance, motor planning and problem-solving. They also build confidence and spatial awareness.",
+        "translation": ""
+      },
+      "why_important_this_week": {
+        "en": "In Week 38 crawling and pulling to stand are getting stronger. Obstacle courses now build the strength and planning needed for cruising and walking.",
+        "translation": ""
+      },
+      "what_to_watch_for": {
+        "en": "Good signs: crawling over, through and up; persistence; fun. Keep it low and soft, and stay close.",
+        "translation": ""
+      },
+      "materials_needed": {
+        "en": [
+          "Cushions",
+          "Tunnel or box",
+          "Low ottoman",
+          "Toys"
+        ],
+        "translation": [
+          "",
+          "",
+          "",
+          ""
+        ]
+      },
+      "step_by_step_instructions": {
+        "en": [
+          "Set up a simple course: crawl over a cushion, through a tunnel and up to an ottoman.",
+          "Place toys along the way.",
+          "Encourage your baby to go through it, cheering them on.",
+          "Stay close and change the layout to keep it interesting."
+        ],
+        "translation": [
+          "",
+          "",
+          "",
+          ""
+        ]
+      }
+    },
+    {
+      "exercise_id": "w38_gesture_songs",
+      "title": {
+        "en": "Gesture Songs",
+        "translation": ""
+      },
+      "purpose_and_benefits": {
+        "en": "Gesture songs build imitation, memory and communication. Gestures help babies express themselves before they can talk.",
+        "translation": ""
+      },
+      "why_important_this_week": {
+        "en": "In Week 38 babies are imitating more gestures. Gesture songs now strengthen communication and social connection.",
+        "translation": ""
+      },
+      "what_to_watch_for": {
+        "en": "Good signs: imitating gestures, smiling, anticipating. Keep it fun.",
+        "translation": ""
+      },
+      "materials_needed": {
+        "en": [
+          "None"
+        ],
+        "translation": [
+          ""
+        ]
+      },
+      "step_by_step_instructions": {
+        "en": [
+          "Sing songs with simple gestures, like waving, clapping or 'so big' with arms raised.",
+          "Model the gestures slowly.",
+          "Pause and see if your baby does them.",
+          "Celebrate their gestures."
+        ],
+        "translation": [
+          "",
+          "",
+          "",
+          ""
+        ]
+      }
+    },
+    {
+      "exercise_id": "w38_safe_explore_zone",
+      "title": {
+        "en": "Safe Explore Zone",
+        "translation": ""
+      },
+      "purpose_and_benefits": {
+        "en": "Free exploration builds curiosity, problem-solving and sensory processing. Household items offer varied textures, shapes and sounds.",
+        "translation": ""
+      },
+      "why_important_this_week": {
+        "en": "In Week 38 babies are curious and mobile. A safe explore zone now lets them build independence and learn through play.",
+        "translation": ""
+      },
+      "what_to_watch_for": {
+        "en": "Good signs: exploring, choosing items, focused attention. Check for small objects, cords and sharp edges.",
+        "translation": ""
+      },
+      "materials_needed": {
+        "en": [
+          "Baby-proofed area",
+          "Variety of safe household items (wooden spoon, cups, scarves)"
+        ],
+        "translation": [
+          "",
+          ""
+        ]
+      },
+      "step_by_step_instructions": {
+        "en": [
+          "Set up a safe, baby-proofed area.",
+          "Put out a few safe household items.",
+          "Let your baby explore freely while you watch.",
+          "Describe what they're doing: 'You found the spoon!'"
+        ],
+        "translation": [
+          "",
+          "",
+          "",
+          ""
+        ]
+      }
+    }
+  ]
+}

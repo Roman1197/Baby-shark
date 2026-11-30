@@ -1,0 +1,156 @@
+{
+  "how_to": "Fill every \"translation\" field. Keep list lengths and order. Keep numbers and durations. Keep the safety meaning exact. Then run: python tools/i18n/worksheets.py collect",
+  "locale": "he",
+  "language": "Hebrew",
+  "week_number": 8,
+  "week": {
+    "week_title": {
+      "en": "Week 8: Social Smiles & Steady Head Lifting",
+      "translation": "שבוע 8: חיוכים חברתיים והרמת ראש יציבה"
+    },
+    "developmental_stage_summary": {
+      "en": "Around two months, most babies smile at familiar faces, coo, and can lift their head to about 45° during tummy time. They are beginning to look at their hands and may bring them to their mouth. Many families notice a period of extra fussiness around now, which is a common and temporary phase.",
+      "translation": "בסביבות גיל חודשיים רוב התינוקות מחייכים לפנים מוכרות, מהמים, ויכולים להרים את הראש לכ־45° בזמן בטן. הם מתחילים להביט בידיים ויעשויים להביא אותן לפה. הורים רבים מבחינים בתקופה של בכי מוגבר בסביבות הזמן הזה, וזו תקופה נפוצה וזמנית."
+    },
+    "why_this_week_matters": {
+      "en": "Two months is a key consolidation point. Strengthening head lifts now prepares for forearm propping, practising sound localisation sharpens listening, and responsive smile exchanges establish social engagement as a two-way experience.",
+      "translation": "חודשיים הם נקודת ביסוס חשובה. חיזוק הרמות הראש עכשיו מכין לנשען על האמות, תרגול איתור קול מחדד את ההקשבה, ותגובה חזרה לחיוכים הופכת את המעורבות החברתית לחוויה דו-כיוונית."
+    }
+  },
+  "exercises": [
+    {
+      "exercise_id": "w08_head_lift_mirror",
+      "title": {
+        "en": "Tummy Time with a Mirror",
+        "translation": "זמן בטן עם מראה"
+      },
+      "purpose_and_benefits": {
+        "en": "The mirror provides a captivating moving face, which motivates longer and higher head lifts. This builds strength and endurance in the neck and upper back and starts active forearm weight-bearing for shoulder stability.",
+        "translation": "המראה מציגה פנים נעות ומושכות, שמניעות הרמות ראש ארוכות וגבוהות יותר. זה בונה כוח וסיבולת בצוואר ובגב העליון, ומתחיל נשענות פעילה על האמות ליציבות בכתפיים."
+      },
+      "why_important_this_week": {
+        "en": "In Week 8 your baby can typically hold their head up to about 45° during tummy time. A mirror adds motivation at exactly the moment they're strong enough to enjoy the view, building toward steady 90° propping by Weeks 12–16.",
+        "translation": "בשבוע 8 התינוק יכול בדרך כלל להחזיק את הראש עד כ־45° בזמן בטן. מראה מוסיפה מוטיבציה בדיוק ברגע שהוא מספיק חזק כדי ליהנות מהנוף, ובונה לקראת נשענות יציבה ב־90° עד שבועות 12–16."
+      },
+      "what_to_watch_for": {
+        "en": "Good signs: holding the head up, looking at the mirror, smiling at their reflection. Use only a mirror designed for babies. Awake and supervised only.",
+        "translation": "סימנים טובים: החזקת הראש למעלה, הסתכלות במראה, חיוך לעצמו בשתוף. השתמשו רק במראה שנועדה לתינוקות. רק כשהתינוק ער ואתם לידו. לשינה, השכיבו את התינוק תמיד על הגב."
+      },
+      "materials_needed": {
+        "en": [
+          "Unbreakable baby mirror",
+          "Play mat",
+          "Rolled towel (optional)"
+        ],
+        "translation": [
+          "מראה לתינוקות שאינה נשברת",
+          "מזרן משחק",
+          "מגבת מגולגלת (אופציונלי)"
+        ]
+      },
+      "step_by_step_instructions": {
+        "en": [
+          "Stand an unbreakable mirror upright on the mat in front of your baby.",
+          "Place them on their tummy with forearms under the shoulders, facing the mirror.",
+          "Tap the mirror and point: 'Who's that?'",
+          "Lie beside them so they can see both of you in the mirror.",
+          "Aim for up to 5 minutes in total, with rests."
+        ],
+        "translation": [
+          "הציבו מראה שאינה נשברת בזקיפה על המזרן מול התינוק.",
+          "הניחו אותו על הבטן כשהאמות מתחת לכתפיים, פונה למראה.",
+          "הקישו על המראה והצביעו: 'מי זה?'",
+          "שכבו לידו כך שיוכל לראות את שניכם במראה.",
+          "שאפו עד 5 דקות בסך הכל, עם הפסקות."
+        ]
+      },
+      "must_include_in_what_to_watch_for": "רק כשהתינוק ער ואתם לידו. לשינה, השכיבו את התינוק תמיד על הגב."
+    },
+    {
+      "exercise_id": "w08_sound_localization_sides",
+      "title": {
+        "en": "Left, Right, Where's the Sound?",
+        "translation": "שמאל, ימין, מאיפה הקול?"
+      },
+      "purpose_and_benefits": {
+        "en": "Alternating sides and sound types sharpens auditory discrimination (telling sounds apart) and localisation, and strengthens the link between hearing and coordinated head and eye movement.",
+        "translation": "החלפת צדדים וסוגי צלילים מחדדת את ההבחנה השמיעתית (הבחנה בין צלילים) ואת איתור הקול, ומחזקת את הקשר בין שמיעה לתנועה מתואמת של הראש והעיניים."
+      },
+      "why_important_this_week": {
+        "en": "In Week 8 head control is good enough for deliberate turning toward sounds. Varied sounds now refine listening skills at a time when your baby is also beginning to pay attention to differences between speech sounds.",
+        "translation": "בשבוע 8 שליטת הראש טובה מספיק לסיבוב מכוון לעבר צלילים. צלילים מגוונים מחדדים עכשיו את כישורי ההקשבה, בזמן שהתינוק מתחיל לשים לב להבדלים בין צלילי דיבור."
+      },
+      "what_to_watch_for": {
+        "en": "Good signs: quicker turning, looking for the source, smiling when it appears. If your baby rarely responds to sounds, talk to your pediatrician about a hearing check.",
+        "translation": "סימנים טובים: סיבוב מהיר יותר, חיפוש מקור הקול, חיוך כשהוא מופיע. אם התינוק כמעט אינו מגיב לצלילים, דברו עם רופא/ת הילדים על בדיקת שמיעה."
+      },
+      "materials_needed": {
+        "en": [
+          "Soft rattle",
+          "Crinkly fabric or small bell"
+        ],
+        "translation": [
+          "רעשן רך",
+          "בד מרשרש או פעמון קטן"
+        ]
+      },
+      "step_by_step_instructions": {
+        "en": [
+          "Sit your baby supported in your lap or lay them on their back.",
+          "Make a soft sound with the rattle on one side, out of sight, at ear level.",
+          "Wait for them to turn; then show the rattle and smile.",
+          "Switch to the other side with a different sound (crinkle or bell).",
+          "Do 2–3 rounds per side."
+        ],
+        "translation": [
+          "הושיבו את התינוק נתמך על הברכיים, או שכבו אותו על הגב.",
+          "השמיעו צליל רך עם הרעשן מצד אחד, מחוץ לשדה הראייה, בגובה האוזן.",
+          "חכו שיפנה; אז הציגו את הרעשן וחייכו.",
+          "עברו לצד השני עם צליל אחר (רשרוש או פעמון).",
+          "בצעו 2–3 סיבובים לכל צד."
+        ]
+      }
+    },
+    {
+      "exercise_id": "w08_smile_conversation",
+      "title": {
+        "en": "Smile Conversation",
+        "translation": "שיחת חיוכים"
+      },
+      "purpose_and_benefits": {
+        "en": "Responding to your baby's social signals (smiles, looks, sounds), and pausing when they look away, teaches emotional attunement and self-regulation. These exchanges build neural pathways for social communication, trust and emotional resilience.",
+        "translation": "תגובה לאותות החברתיים של התינוק (חיוכים, מבטים, צלילים), והמתנה כשהוא מסיט את המבט, מלמדות התאמה רגשית ו'ויסות עצמי'. החילופים האלה בונים מסלולים במוח לתקשורת חברתית, אמון ועמידות רגשית."
+      },
+      "why_important_this_week": {
+        "en": "In Week 8 social smiles are usually well established. Letting your baby lead now strengthens their sense that they can start and end interactions, an important foundation for confidence and communication.",
+        "translation": "בשבוע 8 החיוכים החברתיים כבר מבוססים בדרך כלל. מתן רשות לתינוק להוביל עכשיו מחזק את התחושה שהוא יכול להתחיל ולסיים אינטראקציות, יסוד חשוב לביטחון עצמי ולתקשורת."
+      },
+      "what_to_watch_for": {
+        "en": "Good signs: repeated smiles, coos, wriggles of delight. Looking away is a healthy break; wait for them to come back to you. If your baby isn't smiling at people by around 2–3 months, mention it at your next check-up.",
+        "translation": "סימנים טובים: חיוכים חוזרים, הברות, רטט של שמחה. הסטת מבט היא הפסקה בריאה; חכו שיחזור אליכם. אם התינוק אינו מחייך לאנשים עד גיל של בערך 2–3 חודשים, ספרו על כך בביקורת הבאה."
+      },
+      "materials_needed": {
+        "en": [
+          "None"
+        ],
+        "translation": [
+          "אין"
+        ]
+      },
+      "step_by_step_instructions": {
+        "en": [
+          "Hold your baby face-to-face when they're happy and alert.",
+          "Smile and talk softly about something simple: 'Look at you, you're smiling!'",
+          "When they smile, smile back and match their energy. When they look away, pause and wait.",
+          "Let them lead: respond to their smiles, coos and looks."
+        ],
+        "translation": [
+          "החזיקו את התינוק פנים מול פנים ברגע שמח וערני.",
+          "חייכו ודברו בשקט על משהו פשוט: 'תראה אותך, אתה מחייך!'",
+          "כשהוא מחייך, חייכו בחזרה והתאימו את האנרגיה שלכם. כשהוא מסיט את המבט, עצרו והמתינו.",
+          "תנו לו להוביל: הגיבו לחיוכים, להברות ולמבטים שלו."
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,154 @@
+{
+  "how_to": "Fill every \"translation\" field. Keep list lengths and order. Keep numbers and durations. Keep the safety meaning exact. Then run: python tools/i18n/worksheets.py collect",
+  "locale": "ru",
+  "language": "Russian",
+  "week_number": 12,
+  "week": {
+    "week_title": {
+      "en": "Week 12: Steady Head Control, Two-Handed Batting & First Laughs",
+      "translation": "Неделя 12: устойчивый контроль головы, удары двумя руками и первый смех"
+    },
+    "developmental_stage_summary": {
+      "en": "Around three months, most babies can hold their head steady when supported upright and lift the head and chest in tummy time. Hands come together more often, toys are batted and grasped briefly, and the first laughs may appear.",
+      "translation": "Примерно к трём месяцам большинство малышей могут устойчиво держать голову, когда их держат вертикально, и поднимать голову и грудь во время времени на животе. Руки чаще сходятся вместе, по игрушкам бьют и на короткое время их хватают, и могут появиться первые смешки."
+    },
+    "why_this_week_matters": {
+      "en": "Three months marks the end of the 'fourth trimester'. Consolidating head control, eye–hand coordination and playful social interaction now sets up rolling, reaching and two-handed play in the coming weeks.",
+      "translation": "Три месяца отмечают конец «четвёртого триместра». Закрепление контроля головы, координации глаз и рук и игрового социального взаимодействия сейчас готовит к переворотам, тянущимся движениям и игре двумя руками в ближайшие недели."
+    }
+  },
+  "exercises": [
+    {
+      "exercise_id": "w12_tummy_circle_toys",
+      "title": {
+        "en": "Tummy-Time Toy Circle",
+        "translation": "Круг игрушек на животе"
+      },
+      "purpose_and_benefits": {
+        "en": "Turning to different toys while propped builds strength and endurance in the neck, shoulders and back, and practises weight shifting in multiple directions. It also combines visual attention with body movement, which is essential for pivoting and rolling.",
+        "translation": "Поворачивание головы к разным игрушкам, опираясь на руки, развивает силу и выносливость шеи, плеч и спины, а также тренирует перенос веса в нескольких направлениях. Это также сочетает зрительное внимание с движением тела, что необходимо для переворотов и поворотов."
+      },
+      "why_important_this_week": {
+        "en": "In Week 12 your baby can typically hold their head steadily in tummy time. Adding direction changes now develops the rotation and weight-shifting control needed for rolling (from around Weeks 16–24) and pivoting (Weeks 25–28).",
+        "translation": "На 12-й неделе малыш обычно может устойчиво держать голову во время времени на животе. Добавление смены направления сейчас развивает контроль поворота и переноса веса, необходимые для переворотов (начиная с 16–24 недель) и разворотов на месте (25–28 недель)."
+      },
+      "what_to_watch_for": {
+        "en": "Good signs: head up for longer, turning to each toy, reaching. Awake and supervised only. If your baby still strongly prefers turning to one side or can't lift their head in tummy time by three months, ask your pediatrician.",
+        "translation": "Хорошие признаки: голова держится дольше, поворачивается к каждой игрушке, тянется. Только пока малыш бодрствует и вы рядом. Для сна всегда укладывайте малыша на спину. Если малыш всё ещё явно предпочитает поворачиваться в одну сторону или не поднимает голову на животе к трём месяцам, спросите педиатра."
+      },
+      "materials_needed": {
+        "en": [
+          "Play mat",
+          "3–4 toys"
+        ],
+        "translation": [
+          "Развивающий коврик",
+          "3–4 игрушки"
+        ]
+      },
+      "step_by_step_instructions": {
+        "en": [
+          "Place your baby on their tummy, propped on the forearms.",
+          "Arrange 3–4 toys in a semicircle in front of them at different angles.",
+          "Draw attention to one toy at a time by tapping or shaking it.",
+          "Let them turn their head and shift their weight to look at or reach for each toy.",
+          "Aim for about 5–6 minutes, with rests on their back as needed."
+        ],
+        "translation": [
+          "Уложите малыша на живот, опираясь на предплечья.",
+          "Расставьте 3–4 игрушки полукругом перед ним под разными углами.",
+          "Привлекайте внимание к одной игрушке за раз, постукивая по ней или покачивая её.",
+          "Дайте ему повернуть голову и перенести вес, чтобы посмотреть на каждую игрушку или потянуться к ней.",
+          "Ориентируйтесь примерно на 5–6 минут, с перерывами на спине по необходимости."
+        ]
+      },
+      "must_include_in_what_to_watch_for": "Только пока малыш бодрствует и вы рядом. Для сна всегда укладывайте малыша на спину."
+    },
+    {
+      "exercise_id": "w12_two_hand_bat_grasp",
+      "title": {
+        "en": "Two-Handed Batting & Grasp",
+        "translation": "Удары и захват двумя руками"
+      },
+      "purpose_and_benefits": {
+        "en": "Reaching with both hands at the midline uses bilateral coordination, eye–hand coordination and shoulder control. Brief grasping strengthens the hand muscles and turns reflexive gripping into intentional holding, and mouthing provides rich sensory information about objects.",
+        "translation": "Тянущийся жест обеими руками у центра тела задействует двустороннюю координацию, координацию глаз и рук и контроль плеч. Короткое схватывание укрепляет мышцы кисти и превращает рефлекторный хват в целенаправленное удержание, а касание губами даёт богатую сенсорную информацию о предметах."
+      },
+      "why_important_this_week": {
+        "en": "In Week 12 hands come together at the midline more often and batting is becoming more accurate. Offering toys at the midline now encourages the purposeful two-handed reaching and grasping typical of Weeks 13–20.",
+        "translation": "На 12-й неделе руки чаще сходятся у центра тела, и удары становятся точнее. Предложение игрушек по центру сейчас поощряет целенаправленное тянущееся движение и хват двумя руками, характерные для 13–20 недель."
+      },
+      "what_to_watch_for": {
+        "en": "Good signs: both arms reaching, brief grasp, bringing the toy toward the mouth. Use toys that are clean, lightweight and too large to swallow.",
+        "translation": "Хорошие признаки: обе руки тянутся, короткий захват, подносит игрушку ко рту. Используйте чистые, лёгкие игрушки, достаточно большие, чтобы их не проглотить."
+      },
+      "materials_needed": {
+        "en": [
+          "Lightweight rattle or soft ring toy"
+        ],
+        "translation": [
+          "Лёгкая погремушка или мягкое кольцо-игрушка"
+        ]
+      },
+      "step_by_step_instructions": {
+        "en": [
+          "Lay your baby on their back or sit them supported in a reclined position.",
+          "Hold a lightweight ring toy above their chest at the midline, within easy reach.",
+          "Wait for them to bat or reach with both hands.",
+          "If they grasp it, let them hold and explore it, including mouthing it, before gently taking it back.",
+          "Repeat a few times, sometimes offering it slightly to the left or right."
+        ],
+        "translation": [
+          "Уложите малыша на спину или посадите его полусидя с поддержкой.",
+          "Держите лёгкое кольцо-игрушку над грудью по центру, в пределах досягаемости.",
+          "Подождите, пока он ударит или потянется обеими руками.",
+          "Если он схватит её, дайте ему подержать и исследовать, включая касание губами, а затем мягко заберите обратно.",
+          "Повторите несколько раз, иногда немного предлагая её слева или справа."
+        ]
+      }
+    },
+    {
+      "exercise_id": "w12_peek_and_name_mirror",
+      "title": {
+        "en": "Mirror Peek-and-Name",
+        "translation": "Выгляни и назови в зеркале"
+      },
+      "purpose_and_benefits": {
+        "en": "This early hide-and-reveal game builds anticipation, attention and joy in shared play. Seeing their reflection reappear supports visual memory and introduces the idea that things can disappear and return, a precursor to object permanence.",
+        "translation": "Эта ранняя игра в прятки и появления развивает ожидание, внимание и радость от совместной игры. Появление отражения снова укрепляет зрительную память и показывает идею, что предметы могут исчезать и возвращаться, что является предшественником постоянства объекта."
+      },
+      "why_important_this_week": {
+        "en": "In Week 12 many babies are on the edge of their first laughs. Gentle surprise games with a predictable rhythm now help laughter emerge, and they prepare for peek-a-boo and hiding games in Weeks 25–32.",
+        "translation": "На 12-й неделе многие малыши находятся на пороге первых смешков. Мягкие игры-сюрпризы с предсказуемым ритмом сейчас помогают смеху появиться и готовят к играм в прятки и «ку-ку» на 25–32 неделях."
+      },
+      "what_to_watch_for": {
+        "en": "Good signs: wide eyes, smiles, giggles, kicking with excitement. Keep the reveal gentle and slow. If they startle, go slower and use a softer voice.",
+        "translation": "Хорошие признаки: широко открытые глаза, улыбки, смешки, подёргивания ногами от восторга. Держите появление мягким и медленным. Если он пугается, двигайтесь медленнее и используйте более тихий голос."
+      },
+      "materials_needed": {
+        "en": [
+          "Unbreakable mirror",
+          "Soft cloth"
+        ],
+        "translation": [
+          "Небьющееся зеркало",
+          "Мягкая тряпочка"
+        ]
+      },
+      "step_by_step_instructions": {
+        "en": [
+          "Sit with your baby supported in front of the mirror.",
+          "Hold the cloth over the mirror briefly, then lift it: 'There's [name]!'",
+          "Smile and wait for a reaction; repeat slowly 3–4 times.",
+          "If they laugh, pause and laugh with them before the next round."
+        ],
+        "translation": [
+          "Посадите малыша, поддерживая, перед зеркалом.",
+          "Ненадолго закройте зеркало тряпочкой, затем поднимите её: «Вот [имя]!»",
+          "Улыбнитесь и подождите реакции; повторите медленно 3–4 раза.",
+          "Если он смеётся, остановитесь и посмейтесь вместе с ним перед следующим кругом."
+        ]
+      }
+    }
+  ]
+}

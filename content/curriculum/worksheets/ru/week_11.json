@@ -1,0 +1,154 @@
+{
+  "how_to": "Fill every \"translation\" field. Keep list lengths and order. Keep numbers and durations. Keep the safety meaning exact. Then run: python tools/i18n/worksheets.py collect",
+  "locale": "ru",
+  "language": "Russian",
+  "week_number": 11,
+  "week": {
+    "week_title": {
+      "en": "Week 11: Reaching in Tummy Time & Pitch Play",
+      "translation": "Неделя 11: тянущиеся руки на животе и игра с высотой звука"
+    },
+    "developmental_stage_summary": {
+      "en": "Your baby is becoming more interactive: smiling readily, cooing in longer strings, and beginning to explore the range of their own voice. In tummy time, many babies can shift weight slightly while propped on the forearms.",
+      "translation": "Ваш малыш становится всё более общительным: охотно улыбается, воркует длиннее и начинает исследовать диапазон своего голоса. Во время времени на животе многие малыши могут немного переносить вес, опираясь на предплечья."
+    },
+    "why_this_week_matters": {
+      "en": "Shifting weight onto one arm so the other can reach is the next step in tummy time. Exploring textures with the whole hand builds tactile skill, and playing with high and low sounds develops vocal control and the musical patterns of speech.",
+      "translation": "Перенос веса на одну руку, чтобы другая могла потянуться, — следующий шаг во время времени на животе. Исследование текстур всей ладонью развивает тактильные навыки, а игра с высокими и низкими звуками развивает контроль голоса и музыкальные узоры речи."
+    }
+  },
+  "exercises": [
+    {
+      "exercise_id": "w11_tummy_reach_shift",
+      "title": {
+        "en": "Tummy-Time Weight Shift & Reach",
+        "translation": "Перенос веса и тянущийся жест на животе"
+      },
+      "purpose_and_benefits": {
+        "en": "Shifting weight to one side while keeping the head up builds dynamic shoulder stability and trunk control. The free arm practises reaching in a weight-bearing position, the exact combination used later for pivoting, crawling and pulling to stand.",
+        "translation": "Перенос веса в одну сторону при удержании головы поднятой развивает динамическую устойчивость плеча и контроль туловища. Свободная рука тренирует тянущийся жест в положении с опорой, именно та комбинация, которая позже используется для поворотов, ползания и подтягивания к стоянию."
+      },
+      "why_important_this_week": {
+        "en": "In Week 11 forearm propping is more stable, so your baby can begin to take weight off one arm. Encouraging reach-and-shift now prepares for pivoting in a circle and reaching across the midline in Weeks 17–28.",
+        "translation": "На 11-й неделе опора на предплечья стабильнее, поэтому малыш может начать снимать вес с одной руки. Поощрение тянущегося жеста и переноса веса сейчас готовит к повороту по кругу и тянущимся движениям через центр на 17–28 неделях."
+      },
+      "what_to_watch_for": {
+        "en": "Good signs: weight moving onto one forearm, a hand lifting toward the toy, head staying up. Keep the toy within reach so they experience success. Awake and supervised only.",
+        "translation": "Хорошие признаки: вес переходит на одно предплечье, рука тянется к игрушке, голова держится. Держите игрушку в пределах досягаемости, чтобы малыш испытывал успех. Только пока малыш бодрствует и вы рядом. Для сна всегда укладывайте малыша на спину."
+      },
+      "materials_needed": {
+        "en": [
+          "Play mat",
+          "Toy"
+        ],
+        "translation": [
+          "Развивающий коврик",
+          "Игрушка"
+        ]
+      },
+      "step_by_step_instructions": {
+        "en": [
+          "Place your baby in forearm-prop tummy time.",
+          "Hold a toy slightly to one side, just within reach.",
+          "Wait as they shift weight onto one forearm and try to reach with the other hand.",
+          "Let them touch or bat the toy, then offer it on the other side.",
+          "Keep the session to about 5 minutes with breaks."
+        ],
+        "translation": [
+          "Положите малыша в позицию на животе с опорой на предплечья.",
+          "Держите игрушку немного в стороне, чуть-чуть в пределах досягаемости.",
+          "Подождите, пока он перенесёт вес на одно предплечье и попытается тянуться другой рукой.",
+          "Дайте ему коснуться игрушки или ударить по ней, затем предложите её с другой стороны.",
+          "Ограничьте занятие примерно 5 минутами с перерывами."
+        ]
+      },
+      "must_include_in_what_to_watch_for": "Только пока малыш бодрствует и вы рядом. Для сна всегда укладывайте малыша на спину."
+    },
+    {
+      "exercise_id": "w11_fabric_basket_explore",
+      "title": {
+        "en": "Fabric Basket Exploration",
+        "translation": "Исследование тканей из корзинки"
+      },
+      "purpose_and_benefits": {
+        "en": "Grabbing and pulling soft fabric strengthens grip and wrist movements, while varied textures and colours develop tactile and visual discrimination. Pulling something toward themselves also introduces the idea of acting on objects.",
+        "translation": "Схватывание и вытягивание мягкой ткани укрепляет хват и движения запястья, а разные текстуры и цвета развивают тактильное и зрительное различение. Вытягивание предмета на себя также знакомит с идеей действия над предметами."
+      },
+      "why_important_this_week": {
+        "en": "In Week 11 hands are opening more and your baby is starting to grab objects placed nearby. Large, soft fabrics are easy to grasp and safe to explore, giving early grasping practice before toys like rings and rattles in Weeks 13–16.",
+        "translation": "На 11-й неделе руки раскрываются всё больше, и малыш начинает хватать предметы, положенные рядом. Крупные мягкие ткани легко схватить и безопасно исследовать, и они дают раннюю практику хвата до погремушек и колец на 13–16 неделях."
+      },
+      "what_to_watch_for": {
+        "en": "Good signs: grabbing, pulling, bringing fabric toward the mouth, focused attention. Supervise closely and never leave fabrics where they could cover the face during sleep.",
+        "translation": "Хорошие признаки: хватает, тянет, подносит ткань ко рту, сосредоточенное внимание. Внимательно следите и никогда не оставляйте ткани там, где они могут закрыть лицо во время сна."
+      },
+      "materials_needed": {
+        "en": [
+          "Small basket",
+          "3–4 clean fabric squares of different textures and colours (at least 30 cm wide)"
+        ],
+        "translation": [
+          "Небольшая корзинка",
+          "3–4 чистых квадрата ткани разной текстуры и цвета (не менее 30 см в ширину)"
+        ]
+      },
+      "step_by_step_instructions": {
+        "en": [
+          "Sit your baby supported in your lap or in a reclined position.",
+          "Hold up one fabric square at a time for them to look at.",
+          "Brush it over their open hands and let them grab and pull it.",
+          "Describe the colour and feel: 'Red and soft.'",
+          "Collect all the fabrics afterwards and keep them away from the cot."
+        ],
+        "translation": [
+          "Посадите малыша, поддерживая на коленях, или в полулежачем положении.",
+          "Показывайте по одному квадрату ткани, чтобы он мог на него посмотреть.",
+          "Проведите тканью по открытым ладоням и дайте ему схватить и потянуть её.",
+          "Опишите цвет и ощущение: «Красная и мягкая».",
+          "После этого соберите все ткани и уберите их подальше от кроватки."
+        ]
+      }
+    },
+    {
+      "exercise_id": "w11_pitch_play",
+      "title": {
+        "en": "High and Low Pitch Play",
+        "translation": "Игра с высокими и низкими звуками"
+      },
+      "purpose_and_benefits": {
+        "en": "Varying pitch exaggerates the melody of speech, which helps babies separate words and recognise emotional tone. Imitating and varying sounds encourages vocal play, exercising the larynx, breath control and listening.",
+        "translation": "Изменение высоты голоса подчёркивает мелодику речи, что помогает малышам выделять слова и распознавать эмоциональную окраску. Подражание и варьирование звуков поощряют голосовую игру, тренируют гортань, контроль дыхания и слушание."
+      },
+      "why_important_this_week": {
+        "en": "In Week 11 your baby is experimenting with their voice and becoming more aware of how sounds change. Pitch play now supports the transition from simple coos to the varied vocal play and laughter of Weeks 12–16.",
+        "translation": "На 11-й неделе малыш экспериментирует со своим голосом и всё больше замечает, как меняются звуки. Игра с высотой звука сейчас поддерживает переход от простого воркования к разнообразной голосовой игре и смеху на 12–16 неделях."
+      },
+      "what_to_watch_for": {
+        "en": "Good signs: watching your mouth, responding with sounds, smiles or squeals. If your baby makes very few sounds or doesn't seem to respond to voices, mention it to your pediatrician.",
+        "translation": "Хорошие признаки: смотрит на ваш рот, отвечает звуками, улыбками или визгом. Если малыш издаёт очень мало звуков или, кажется, не реагирует на голоса, расскажите об этом педиатру."
+      },
+      "materials_needed": {
+        "en": [
+          "None"
+        ],
+        "translation": [
+          "Ничего"
+        ]
+      },
+      "step_by_step_instructions": {
+        "en": [
+          "Hold your baby face-to-face.",
+          "Make a long sound that slides from low to high ('oooOOOH') and then high to low.",
+          "Pause and wait for them to respond with their own sound.",
+          "Copy any sound they make, and try sliding its pitch up or down."
+        ],
+        "translation": [
+          "Держите малыша лицом к лицу.",
+          "Издайте долгий звук, который скользит от низкого к высокому («ооОООо») и затем от высокого к низкому.",
+          "Сделайте паузу и подождите, пока он ответит собственным звуком.",
+          "Повторите любой звук, который он издаёт, и попробуйте поднять или опустить его высоту."
+        ]
+      }
+    }
+  ]
+}

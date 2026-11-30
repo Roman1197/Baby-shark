@@ -1,0 +1,149 @@
+{
+  "how_to": "Fill every \"translation\" field. Keep list lengths and order. Keep numbers and durations. Keep the safety meaning exact. Then run: python tools/i18n/worksheets.py collect",
+  "locale": "es",
+  "language": "Spanish (neutral, for Spain and Latin America)",
+  "week_number": 15,
+  "week": {
+    "week_title": {
+      "en": "Week 15: Reach-and-Grasp & Supported Lap Sitting",
+      "translation": ""
+    },
+    "developmental_stage_summary": {
+      "en": "Reaching is becoming more accurate: your baby can often grab a toy held close by. In supported sitting, their head is steady and they're beginning to use their trunk muscles to stay upright. They're also very interested in what's going on around them.",
+      "translation": ""
+    },
+    "why_this_week_matters": {
+      "en": "Accurate reaching is the bridge between seeing and using objects. Supported sitting on your lap starts training the trunk muscles for balance, and naming the things your baby looks at connects words to objects.",
+      "translation": ""
+    }
+  },
+  "exercises": [
+    {
+      "exercise_id": "w15_reach_grasp_still_toy",
+      "title": {
+        "en": "Reach for a Still Toy",
+        "translation": ""
+      },
+      "purpose_and_benefits": {
+        "en": "Reaching to a still target trains depth perception, arm-path planning and the opening of the hand before contact. These are the building blocks of accurate, efficient grasping. Success builds motivation to keep trying.",
+        "translation": ""
+      },
+      "why_important_this_week": {
+        "en": "In Week 15 your baby's reaches are becoming more direct. A still target is easier than a moving one, so practising now builds accuracy before they reach for moving toys and across their body in Weeks 17–20.",
+        "translation": ""
+      },
+      "what_to_watch_for": {
+        "en": "Good signs: a smooth reach, the hand opening before contact, grasping. Missing is normal, so keep the toy close enough for success.",
+        "translation": ""
+      },
+      "materials_needed": {
+        "en": [
+          "Small soft toy or rattle"
+        ],
+        "translation": [
+          ""
+        ]
+      },
+      "step_by_step_instructions": {
+        "en": [
+          "Sit your baby supported on your lap or reclined against a cushion.",
+          "Hold a toy still within arm's reach in front of them, slightly to one side.",
+          "Wait for them to reach and grasp it. Give them time.",
+          "If they miss, move the toy a little closer.",
+          "Repeat on the other side."
+        ],
+        "translation": [
+          "",
+          "",
+          "",
+          "",
+          ""
+        ]
+      }
+    },
+    {
+      "exercise_id": "w15_lap_sitting_balance",
+      "title": {
+        "en": "Supported Lap Sitting",
+        "translation": ""
+      },
+      "purpose_and_benefits": {
+        "en": "Supporting at the hips makes your baby work their back and tummy muscles to keep the upper body upright. This builds trunk control and balance reactions, which are essential for independent sitting.",
+        "translation": ""
+      },
+      "why_important_this_week": {
+        "en": "In Week 15 head control is solid but the trunk is still developing. Brief supported sitting now strengthens the muscles needed for propped (tripod) sitting around Weeks 21–28.",
+        "translation": ""
+      },
+      "what_to_watch_for": {
+        "en": "Good signs: holding the trunk upright for a few seconds, steady head, looking around. Watch for slumping, which means they're tired. Never leave your baby propped up in sitting unattended.",
+        "translation": ""
+      },
+      "materials_needed": {
+        "en": [
+          "None (your lap)"
+        ],
+        "translation": [
+          ""
+        ]
+      },
+      "step_by_step_instructions": {
+        "en": [
+          "Sit on the floor or a chair and place your baby on your lap facing outward.",
+          "Support them firmly at the hips (not the chest) so they use their own trunk muscles to stay upright.",
+          "Talk to them or show them something interesting in front of them.",
+          "If they lean too far, support them higher at the ribs.",
+          "Keep it to 2–4 minutes; return them to lying when they tire."
+        ],
+        "translation": [
+          "",
+          "",
+          "",
+          "",
+          ""
+        ]
+      }
+    },
+    {
+      "exercise_id": "w15_look_and_name",
+      "title": {
+        "en": "Look-and-Name Walk",
+        "translation": ""
+      },
+      "purpose_and_benefits": {
+        "en": "Naming what your baby is already looking at (following their attention) builds vocabulary much more effectively than naming things they aren't focused on. Pointing introduces the idea of shared attention and gestures.",
+        "translation": ""
+      },
+      "why_important_this_week": {
+        "en": "In Week 15 your baby is curious about the world and spends more time looking around. Labelling what they're interested in now strengthens word–object links that support understanding of words later in the first year.",
+        "translation": ""
+      },
+      "what_to_watch_for": {
+        "en": "Good signs: following your point, looking at the object, babbling. Keep phrases short and repeat key words.",
+        "translation": ""
+      },
+      "materials_needed": {
+        "en": [
+          "None"
+        ],
+        "translation": [
+          ""
+        ]
+      },
+      "step_by_step_instructions": {
+        "en": [
+          "Carry your baby around the house or garden, holding them upright.",
+          "When their gaze lands on something, stop and name it in a simple phrase: 'That's the light. Light.'",
+          "Point to the object as you name it.",
+          "Repeat the word once more before moving on."
+        ],
+        "translation": [
+          "",
+          "",
+          "",
+          ""
+        ]
+      }
+    }
+  ]
+}

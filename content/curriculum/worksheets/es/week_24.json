@@ -1,0 +1,150 @@
+{
+  "how_to": "Fill every \"translation\" field. Keep list lengths and order. Keep numbers and durations. Keep the safety meaning exact. Then run: python tools/i18n/worksheets.py collect",
+  "locale": "es",
+  "language": "Spanish (neutral, for Spain and Latin America)",
+  "week_number": 24,
+  "week": {
+    "week_title": {
+      "en": "Week 24: Name Games & Pivot Preparation",
+      "translation": ""
+    },
+    "developmental_stage_summary": {
+      "en": "Around six months, many babies roll both ways, sit with support, transfer toys between hands and respond to their own name. Some begin to turn in a circle on their tummy to reach toys. Stranger awareness may start to appear.",
+      "translation": ""
+    },
+    "why_this_week_matters": {
+      "en": "Responding to their name is a key social-communication milestone. Turning on the tummy (pivoting) is the first way many babies move toward something they want, a step toward crawling. Banging toys together builds two-handed coordination.",
+      "translation": ""
+    }
+  },
+  "exercises": [
+    {
+      "exercise_id": "w24_name_response_game",
+      "title": {
+        "en": "Where's Baby? Name Game",
+        "translation": ""
+      },
+      "purpose_and_benefits": {
+        "en": "Turning to their name shows your baby is linking a specific sound pattern with themselves. It builds attention, listening and social connection, and it's an important early communication milestone.",
+        "translation": ""
+      },
+      "why_important_this_week": {
+        "en": "In Week 24 many babies start reliably turning to their name. Practising in a playful way now strengthens this response, which typically becomes consistent between Weeks 24 and 36.",
+        "translation": ""
+      },
+      "what_to_watch_for": {
+        "en": "Good signs: turning toward you, smiling, babbling. If your baby rarely responds to their name or to sounds by 9 months, talk to your pediatrician.",
+        "translation": ""
+      },
+      "materials_needed": {
+        "en": [
+          "None"
+        ],
+        "translation": [
+          ""
+        ]
+      },
+      "step_by_step_instructions": {
+        "en": [
+          "While your baby is playing, step slightly to one side and call their name in a warm voice.",
+          "When they turn to you, smile and say 'There you are!'",
+          "Wait a minute, then try from the other side.",
+          "Use their name often throughout the day, always paired with positive attention."
+        ],
+        "translation": [
+          "",
+          "",
+          "",
+          ""
+        ]
+      }
+    },
+    {
+      "exercise_id": "w24_prone_pivot_prep",
+      "title": {
+        "en": "Tummy Pivot Prep",
+        "translation": ""
+      },
+      "purpose_and_benefits": {
+        "en": "Pivoting in a circle uses alternating arm pushes, weight shifting and leg pushes, coordinating the upper and lower body. It builds the strength and coordination needed for crawling and develops spatial awareness.",
+        "translation": ""
+      },
+      "why_important_this_week": {
+        "en": "In Week 24 your baby's arms are strong enough to start turning on the tummy. Encouraging pivoting now prepares for full circles in Weeks 25–28 and crawling from around Weeks 33–40.",
+        "translation": ""
+      },
+      "what_to_watch_for": {
+        "en": "Good signs: turning toward the toy, pushing with arms and legs, persistence. Awake and supervised only. If they get frustrated, move the toy a little closer.",
+        "translation": ""
+      },
+      "materials_needed": {
+        "en": [
+          "Play mat",
+          "Toy"
+        ],
+        "translation": [
+          "",
+          ""
+        ]
+      },
+      "step_by_step_instructions": {
+        "en": [
+          "Place your baby on their tummy, propped on the forearms or hands.",
+          "Move a toy slowly to one side, slightly behind them.",
+          "Encourage them to push with their arms and legs to turn toward it.",
+          "Let them reach the toy, then move it to the other side.",
+          "Keep sessions to about 5 minutes, with rests."
+        ],
+        "translation": [
+          "",
+          "",
+          "",
+          "",
+          ""
+        ]
+      },
+      "must_include_in_what_to_watch_for": "Solo mientras tu bebé esté despierto y tú estés a su lado. Para dormir, acuesta siempre a tu bebé boca arriba."
+    },
+    {
+      "exercise_id": "w24_bang_two_toys",
+      "title": {
+        "en": "Bang Two Toys Together",
+        "translation": ""
+      },
+      "purpose_and_benefits": {
+        "en": "Banging two objects together at the midline requires bilateral coordination (both hands working together), timing and control of grasp. It also reinforces cause and effect and the pleasure of making sounds.",
+        "translation": ""
+      },
+      "why_important_this_week": {
+        "en": "In Week 24 your baby can hold an object in each hand. Encouraging them to bring the hands together now develops the coordination needed for clapping (Weeks 33–36) and for activities like putting objects into containers (Weeks 37–40).",
+        "translation": ""
+      },
+      "what_to_watch_for": {
+        "en": "Good signs: holding two toys, bringing them together, looking pleased with the sound. Choose soft or lightweight blocks to avoid pinched fingers.",
+        "translation": ""
+      },
+      "materials_needed": {
+        "en": [
+          "Two blocks or two plastic cups"
+        ],
+        "translation": [
+          ""
+        ]
+      },
+      "step_by_step_instructions": {
+        "en": [
+          "Sit your baby supported and give them a block in each hand.",
+          "Show them how to bang your two blocks together: 'Bang, bang!'",
+          "Help them bring their blocks together if needed.",
+          "Celebrate the sound and let them experiment."
+        ],
+        "translation": [
+          "",
+          "",
+          "",
+          ""
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,151 @@
+{
+  "how_to": "Fill every \"translation\" field. Keep list lengths and order. Keep numbers and durations. Keep the safety meaning exact. Then run: python tools/i18n/worksheets.py collect",
+  "locale": "ru",
+  "language": "Russian",
+  "week_number": 42,
+  "week": {
+    "week_title": {
+      "en": "Week 42: Stacking Two Blocks & Gap-Crossing",
+      "translation": ""
+    },
+    "developmental_stage_summary": {
+      "en": "Your baby may now let go of furniture briefly or step across a small gap between two pieces of furniture. They're starting to stack one block on another and enjoy watching it fall. They may imitate sounds and say 'mama' or 'dada' with meaning.",
+      "translation": ""
+    },
+    "why_this_week_matters": {
+      "en": "Stepping across gaps builds confidence in brief moments without support, an important step toward independent walking. Stacking builds precise release and planning, and imitation builds speech.",
+      "translation": ""
+    }
+  },
+  "exercises": [
+    {
+      "exercise_id": "w42_gap_crossing",
+      "title": {
+        "en": "Cross the Gap",
+        "translation": ""
+      },
+      "purpose_and_benefits": {
+        "en": "Crossing a gap requires your baby to let go with one hand and take weight briefly on their legs alone, building balance, confidence and planning. It's a key step between cruising and independent walking.",
+        "translation": ""
+      },
+      "why_important_this_week": {
+        "en": "In Week 42 cruising is often confident. Introducing small gaps now encourages brief independent balance, building toward standing alone and first steps (Weeks 45–52).",
+        "translation": ""
+      },
+      "what_to_watch_for": {
+        "en": "Good signs: reaching across, stepping over, balancing briefly. Keep the gap small, surfaces stable and the floor soft.",
+        "translation": ""
+      },
+      "materials_needed": {
+        "en": [
+          "Two stable pieces of furniture (couch and ottoman) about 15–30 cm apart",
+          "Toy"
+        ],
+        "translation": [
+          "",
+          ""
+        ]
+      },
+      "step_by_step_instructions": {
+        "en": [
+          "Place two stable surfaces close together with a small gap.",
+          "Put a toy on the second surface.",
+          "Encourage your baby to cruise to the end and reach or step across to the second surface.",
+          "Keep the gap small at first and stay close.",
+          "Increase the gap slightly as they gain confidence."
+        ],
+        "translation": [
+          "",
+          "",
+          "",
+          "",
+          ""
+        ]
+      }
+    },
+    {
+      "exercise_id": "w42_stack_two_blocks",
+      "title": {
+        "en": "Stack Two Blocks",
+        "translation": ""
+      },
+      "purpose_and_benefits": {
+        "en": "Stacking requires precise placement and controlled release, as well as planning and eye–hand coordination. Knocking towers down teaches cause and effect and is part of the fun.",
+        "translation": ""
+      },
+      "why_important_this_week": {
+        "en": "In Week 42 controlled release is improving. Stacking practice now builds the precision needed for stacking 2 blocks independently (Weeks 43–48) and later for shape sorters and puzzles.",
+        "translation": ""
+      },
+      "what_to_watch_for": {
+        "en": "Good signs: placing a block on top, even if it falls; knocking down with delight. Use large, light blocks.",
+        "translation": ""
+      },
+      "materials_needed": {
+        "en": [
+          "2–4 large, lightweight blocks"
+        ],
+        "translation": [
+          ""
+        ]
+      },
+      "step_by_step_instructions": {
+        "en": [
+          "Sit with your baby at a flat surface.",
+          "Show them how to place one block on top of another: 'Up!'",
+          "Let them knock it down: 'Crash!'",
+          "Hand them a block and encourage them to put it on top of yours.",
+          "Celebrate any attempt, even if it falls."
+        ],
+        "translation": [
+          "",
+          "",
+          "",
+          "",
+          ""
+        ]
+      }
+    },
+    {
+      "exercise_id": "w42_sound_imitation",
+      "title": {
+        "en": "Copy My Sounds",
+        "translation": ""
+      },
+      "purpose_and_benefits": {
+        "en": "Imitating sounds strengthens the connection between hearing and producing sounds, and builds the motor patterns for speech. Animal and vehicle sounds are often easier than words.",
+        "translation": ""
+      },
+      "why_important_this_week": {
+        "en": "In Week 42 babies are imitating more sounds. Practising now builds the speech skills for first words, often appearing between Weeks 44 and 56.",
+        "translation": ""
+      },
+      "what_to_watch_for": {
+        "en": "Good signs: copying sounds, babbling, laughing. If your baby isn't making many sounds by 12 months, talk to your pediatrician.",
+        "translation": ""
+      },
+      "materials_needed": {
+        "en": [
+          "None (or animal toys)"
+        ],
+        "translation": [
+          ""
+        ]
+      },
+      "step_by_step_instructions": {
+        "en": [
+          "Make simple sounds with an animal or object: 'moo', 'baa', 'brrm'.",
+          "Pause and see if your baby copies.",
+          "Copy any sound they make back to them.",
+          "Use the same sounds each time with the same toys."
+        ],
+        "translation": [
+          "",
+          "",
+          "",
+          ""
+        ]
+      }
+    }
+  ]
+}

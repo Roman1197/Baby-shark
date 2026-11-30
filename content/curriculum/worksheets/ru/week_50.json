@@ -1,0 +1,149 @@
+{
+  "how_to": "Fill every \"translation\" field. Keep list lengths and order. Keep numbers and durations. Keep the safety meaning exact. Then run: python tools/i18n/worksheets.py collect",
+  "locale": "ru",
+  "language": "Russian",
+  "week_number": 50,
+  "week": {
+    "week_title": {
+      "en": "Week 50: First Independent Steps & 'All Done'",
+      "translation": ""
+    },
+    "developmental_stage_summary": {
+      "en": "Some babies are now taking their first independent steps, often one or two at a time, while others are still cruising. Both are normal: many babies walk between 9 and 18 months. Babies are using more gestures and signs to communicate.",
+      "translation": ""
+    },
+    "why_this_week_matters": {
+      "en": "First steps are a huge milestone. Practising in a safe, encouraging environment builds confidence. The 'all done' sign helps babies communicate when they're finished, and stacking more blocks builds precision.",
+      "translation": ""
+    }
+  },
+  "exercises": [
+    {
+      "exercise_id": "w50_first_steps_between",
+      "title": {
+        "en": "First Steps Between Two People",
+        "translation": ""
+      },
+      "purpose_and_benefits": {
+        "en": "Stepping between two adults gives babies a short, motivating distance with safety at each end. It builds balance, coordination and confidence for independent walking.",
+        "translation": ""
+      },
+      "why_important_this_week": {
+        "en": "In Week 50 many babies are ready for first steps. Short, encouraging practice now builds confidence and strength for walking independently.",
+        "translation": ""
+      },
+      "what_to_watch_for": {
+        "en": "Good signs: taking 1–3 steps, wide-based steps, arms out for balance. Barefoot is best. If your baby isn't walking by 18 months, talk to your pediatrician.",
+        "translation": ""
+      },
+      "materials_needed": {
+        "en": [
+          "Clear, soft floor",
+          "Two adults"
+        ],
+        "translation": [
+          "",
+          ""
+        ]
+      },
+      "step_by_step_instructions": {
+        "en": [
+          "Kneel facing another adult, about 30–60 cm apart.",
+          "Stand your baby holding one adult's hands and let go when they're steady.",
+          "Encourage them to step to the other adult with arms open.",
+          "Catch them and celebrate!",
+          "Increase the distance slightly as they gain confidence."
+        ],
+        "translation": [
+          "",
+          "",
+          "",
+          "",
+          ""
+        ]
+      }
+    },
+    {
+      "exercise_id": "w50_stack_three",
+      "title": {
+        "en": "Stack Three Blocks",
+        "translation": ""
+      },
+      "purpose_and_benefits": {
+        "en": "Stacking three blocks requires even more precise placement and controlled release. It builds fine motor precision, planning and persistence.",
+        "translation": ""
+      },
+      "why_important_this_week": {
+        "en": "In Week 50 stacking is improving. Building taller towers now builds precision and patience, which support later skills like drawing and dressing.",
+        "translation": ""
+      },
+      "what_to_watch_for": {
+        "en": "Good signs: stacking two or three blocks, persistence after falls. Use large, light blocks.",
+        "translation": ""
+      },
+      "materials_needed": {
+        "en": [
+          "4–5 large, lightweight blocks"
+        ],
+        "translation": [
+          ""
+        ]
+      },
+      "step_by_step_instructions": {
+        "en": [
+          "Show your baby how to stack three blocks.",
+          "Let them try, placing each block carefully.",
+          "Celebrate their tower and let them knock it down.",
+          "Repeat as many times as they like."
+        ],
+        "translation": [
+          "",
+          "",
+          "",
+          ""
+        ]
+      }
+    },
+    {
+      "exercise_id": "w50_sign_all_done",
+      "title": {
+        "en": "Baby Sign: All Done",
+        "translation": ""
+      },
+      "purpose_and_benefits": {
+        "en": "The 'all done' sign helps babies tell you when they're finished, reducing frustration and building communication. Pairing it with the words supports talking.",
+        "translation": ""
+      },
+      "why_important_this_week": {
+        "en": "In Week 50 babies are using more gestures. 'All done' now gives them a way to communicate an important message.",
+        "translation": ""
+      },
+      "what_to_watch_for": {
+        "en": "Good signs: watching, copying the sign, using it to end meals. Signs support speech development.",
+        "translation": ""
+      },
+      "materials_needed": {
+        "en": [
+          "Mealtime or play"
+        ],
+        "translation": [
+          ""
+        ]
+      },
+      "step_by_step_instructions": {
+        "en": [
+          "When your baby finishes eating or playing, say 'All done!' and make the sign: palms facing you, then turn them outward with a little shake.",
+          "Help them make the sign.",
+          "Respond by ending the activity.",
+          "Use it consistently."
+        ],
+        "translation": [
+          "",
+          "",
+          "",
+          ""
+        ]
+      }
+    }
+  ]
+}

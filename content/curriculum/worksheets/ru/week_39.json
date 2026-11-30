@@ -1,0 +1,153 @@
+{
+  "how_to": "Fill every \"translation\" field. Keep list lengths and order. Keep numbers and durations. Keep the safety meaning exact. Then run: python tools/i18n/worksheets.py collect",
+  "locale": "ru",
+  "language": "Russian",
+  "week_number": 39,
+  "week": {
+    "week_title": {
+      "en": "Week 39: Standing at Furniture & Dump-and-Fill",
+      "translation": ""
+    },
+    "developmental_stage_summary": {
+      "en": "Your baby is likely pulling up to stand often and may stand at furniture for longer, sometimes bouncing or shifting weight from foot to foot. They love filling containers and tipping them out again, and they understand simple words like 'no', 'bye-bye' and their own name.",
+      "translation": ""
+    },
+    "why_this_week_matters": {
+      "en": "Standing practice strengthens the legs, hips and ankles and trains balance in the upright position needed for cruising. Filling and dumping builds controlled release and early problem-solving, and simple words with gestures help your baby understand and respond.",
+      "translation": ""
+    }
+  },
+  "exercises": [
+    {
+      "exercise_id": "w39_stand_and_play",
+      "title": {
+        "en": "Stand-and-Play at the Ottoman",
+        "translation": ""
+      },
+      "purpose_and_benefits": {
+        "en": "Standing while playing makes the legs, hips and ankles work continuously to keep balance, and shifting weight to reach trains single-leg stability. Learning to lower down by bending the knees builds controlled eccentric strength and safety, not just strength going up.",
+        "translation": ""
+      },
+      "why_important_this_week": {
+        "en": "In Week 39 many babies can pull up but get 'stuck' standing or drop down with a bump. Practising standing play and safe lowering now builds the balance and confidence needed for sideways cruising, which typically emerges around Weeks 41–44.",
+        "translation": ""
+      },
+      "what_to_watch_for": {
+        "en": "Good signs: standing for longer, shifting weight, reaching with one hand, lowering with bent knees. Make sure furniture is stable and anchored, corners are padded, and the floor is clear. Barefoot gives the best grip and feedback.",
+        "translation": ""
+      },
+      "materials_needed": {
+        "en": [
+          "Low, stable ottoman or couch",
+          "2–3 toys"
+        ],
+        "translation": [
+          "",
+          ""
+        ]
+      },
+      "step_by_step_instructions": {
+        "en": [
+          "Place a few toys on top of a low, stable ottoman.",
+          "Once your baby pulls up, let them stand and play with both hands on the surface.",
+          "Move one toy slightly to the side so they shift weight onto one leg to reach.",
+          "Show them how to bend the knees to sit back down safely, guiding their hips.",
+          "Practise for a few minutes at a time, barefoot."
+        ],
+        "translation": [
+          "",
+          "",
+          "",
+          "",
+          ""
+        ]
+      }
+    },
+    {
+      "exercise_id": "w39_fill_and_dump",
+      "title": {
+        "en": "Fill-and-Dump Basket",
+        "translation": ""
+      },
+      "purpose_and_benefits": {
+        "en": "Taking items out and putting them back in requires controlled grasp and release, eye–hand coordination and early spatial understanding of in, out, full and empty. Varied shapes and textures also add sensory information and early vocabulary.",
+        "translation": ""
+      },
+      "why_important_this_week": {
+        "en": "In Week 39 emptying containers comes naturally, but filling them is harder because it needs precise release. Practising both directions now develops the release control needed for stacking and shape sorting in Weeks 41–48.",
+        "translation": ""
+      },
+      "what_to_watch_for": {
+        "en": "Good signs: pulling items out, putting some back, repeating with delight. All items should be too large to swallow, with no small parts or long cords.",
+        "translation": ""
+      },
+      "materials_needed": {
+        "en": [
+          "Shallow basket or box",
+          "5–6 safe items of different sizes (blocks, soft balls, a wooden spoon, scarves)"
+        ],
+        "translation": [
+          "",
+          ""
+        ]
+      },
+      "step_by_step_instructions": {
+        "en": [
+          "Sit with your baby and put all the items in the basket.",
+          "Let them pull everything out, describing as they go: 'Out comes the ball!'",
+          "Then show them how to put one item back: 'In!'",
+          "Hand them items one at a time to put back in.",
+          "Tip it all out together and start again."
+        ],
+        "translation": [
+          "",
+          "",
+          "",
+          "",
+          ""
+        ]
+      }
+    },
+    {
+      "exercise_id": "w39_no_and_bye_words",
+      "title": {
+        "en": "Gesture-and-Word Pairs",
+        "translation": ""
+      },
+      "purpose_and_benefits": {
+        "en": "Pairing words with gestures gives babies two ways to understand the same idea, which strengthens comprehension and memory. Gestures are also something babies can use themselves before they can say the words, so they reduce frustration.",
+        "translation": ""
+      },
+      "why_important_this_week": {
+        "en": "In Week 39 many babies understand familiar words when they're paired with gestures and routines. Consistent gesture–word pairs now boost understanding and prepare for baby signs and first words in Weeks 49–52.",
+        "translation": ""
+      },
+      "what_to_watch_for": {
+        "en": "Good signs: waving back, lifting arms for 'up', responding to 'no' by pausing. If your baby doesn't use any gestures by 12 months, mention it to your pediatrician.",
+        "translation": ""
+      },
+      "materials_needed": {
+        "en": [
+          "None"
+        ],
+        "translation": [
+          ""
+        ]
+      },
+      "step_by_step_instructions": {
+        "en": [
+          "Pair simple words with clear gestures every time: shake your head for 'no', wave for 'bye-bye', arms up for 'up'.",
+          "Use them in real moments, such as waving bye-bye to a visitor or saying 'up' before lifting.",
+          "Pause after the gesture to see if your baby copies or responds.",
+          "Celebrate any response, whether a look, a wave or a sound."
+        ],
+        "translation": [
+          "",
+          "",
+          "",
+          ""
+        ]
+      }
+    }
+  ]
+}

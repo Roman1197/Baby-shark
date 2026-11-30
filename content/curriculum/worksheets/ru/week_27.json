@@ -1,0 +1,153 @@
+{
+  "how_to": "Fill every \"translation\" field. Keep list lengths and order. Keep numbers and durations. Keep the safety meaning exact. Then run: python tools/i18n/worksheets.py collect",
+  "locale": "ru",
+  "language": "Russian",
+  "week_number": 27,
+  "week": {
+    "week_title": {
+      "en": "Week 27: Pivoting for Toys & Half-Hidden Finds",
+      "translation": ""
+    },
+    "developmental_stage_summary": {
+      "en": "Your baby is likely pivoting on their tummy and may scoot backward before they can go forward. They are starting to search for a toy that's partly hidden, showing growing memory and understanding of objects. Babbling is longer and more varied.",
+      "translation": ""
+    },
+    "why_this_week_matters": {
+      "en": "Purposeful movement toward toys builds strength and problem-solving. Searching for partly hidden objects strengthens memory and object permanence, and longer babble chains prepare for word-like sounds.",
+      "translation": ""
+    }
+  },
+  "exercises": [
+    {
+      "exercise_id": "w27_pivot_to_reach",
+      "title": {
+        "en": "Pivot-to-Reach Challenge",
+        "translation": ""
+      },
+      "purpose_and_benefits": {
+        "en": "Pivoting to toys at wider angles requires stronger arm pushes and bigger weight shifts, building the shoulder strength and body control used for crawling.",
+        "translation": ""
+      },
+      "why_important_this_week": {
+        "en": "In Week 27 pivoting is becoming more confident. Increasing the challenge now builds strength for moving forward on the tummy or hands and knees, often starting around Weeks 33–40.",
+        "translation": ""
+      },
+      "what_to_watch_for": {
+        "en": "Good signs: turning further, persisting, grabbing toys. Awake and supervised only. Backward scooting is normal and is a sign of developing strength.",
+        "translation": ""
+      },
+      "materials_needed": {
+        "en": [
+          "Play mat",
+          "2 favourite toys"
+        ],
+        "translation": [
+          "",
+          ""
+        ]
+      },
+      "step_by_step_instructions": {
+        "en": [
+          "Place your baby on their tummy.",
+          "Place one toy to their side and another slightly behind, just out of reach.",
+          "Encourage them to pivot toward the first toy, then the second.",
+          "Help with a gentle hip nudge only if they get stuck.",
+          "Keep the session to about 5 minutes."
+        ],
+        "translation": [
+          "",
+          "",
+          "",
+          "",
+          ""
+        ]
+      }
+    },
+    {
+      "exercise_id": "w27_half_hidden_toy",
+      "title": {
+        "en": "Find the Half-Hidden Toy",
+        "translation": ""
+      },
+      "purpose_and_benefits": {
+        "en": "Searching for a partly hidden toy builds early object permanence, the understanding that objects still exist when covered. It also practises memory, attention and purposeful hand use.",
+        "translation": ""
+      },
+      "why_important_this_week": {
+        "en": "In Week 27 your baby is beginning to understand that a partly visible toy is still there. Practising now builds toward finding fully hidden toys around Weeks 29–32.",
+        "translation": ""
+      },
+      "what_to_watch_for": {
+        "en": "Good signs: pulling the cloth, looking pleased, repeating. If they lose interest, show more of the toy.",
+        "translation": ""
+      },
+      "materials_needed": {
+        "en": [
+          "Small cloth",
+          "Favourite toy"
+        ],
+        "translation": [
+          "",
+          ""
+        ]
+      },
+      "step_by_step_instructions": {
+        "en": [
+          "Sit your baby supported and show them a toy.",
+          "While they watch, cover the toy with a cloth, leaving part of it visible.",
+          "Ask, 'Where's the toy?' and wait.",
+          "Let them pull the cloth away to find it.",
+          "Celebrate: 'You found it!'"
+        ],
+        "translation": [
+          "",
+          "",
+          "",
+          "",
+          ""
+        ]
+      }
+    },
+    {
+      "exercise_id": "w27_babble_chains",
+      "title": {
+        "en": "Babble Chains",
+        "translation": ""
+      },
+      "purpose_and_benefits": {
+        "en": "Longer syllable chains train breath control and rapid mouth movements. Responding and expanding encourages variety, which is linked to later vocabulary.",
+        "translation": ""
+      },
+      "why_important_this_week": {
+        "en": "In Week 27 babble is longer and more varied. Building on it now supports the move toward word-like sounds later in the year.",
+        "translation": ""
+      },
+      "what_to_watch_for": {
+        "en": "Good signs: long babbles, babbling back. If babbling seems to stop or regress, mention it to your pediatrician.",
+        "translation": ""
+      },
+      "materials_needed": {
+        "en": [
+          "None"
+        ],
+        "translation": [
+          ""
+        ]
+      },
+      "step_by_step_instructions": {
+        "en": [
+          "Sit face-to-face.",
+          "Say longer babble chains slowly: 'ba-ba-ba-ba', 'da-da-da'.",
+          "Pause for your baby's turn.",
+          "Copy their babble, adding one new syllable."
+        ],
+        "translation": [
+          "",
+          "",
+          "",
+          ""
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,153 @@
+{
+  "how_to": "Fill every \"translation\" field. Keep list lengths and order. Keep numbers and durations. Keep the safety meaning exact. Then run: python tools/i18n/worksheets.py collect",
+  "locale": "ru",
+  "language": "Russian",
+  "week_number": 19,
+  "week": {
+    "week_title": {
+      "en": "Week 19: Push-Up Reach & First Books",
+      "translation": ""
+    },
+    "developmental_stage_summary": {
+      "en": "Your baby is stronger in tummy time and may reach for toys while pushing up on one arm. Vision is now close to adult colour perception, and babies enjoy looking at pictures, especially faces and simple objects. Sounds are becoming more varied, with hints of consonants.",
+      "translation": ""
+    },
+    "why_this_week_matters": {
+      "en": "Reaching from a push-up position builds the one-arm stability needed for crawling. Looking at books together builds attention, vocabulary and a lifelong positive association with reading.",
+      "translation": ""
+    }
+  },
+  "exercises": [
+    {
+      "exercise_id": "w19_pushup_reach_toy",
+      "title": {
+        "en": "Push-Up & Reach",
+        "translation": ""
+      },
+      "purpose_and_benefits": {
+        "en": "Reaching from a push-up requires one arm to hold all the upper-body weight while the other moves. This builds dynamic shoulder stability, trunk control and balance in the crawling position.",
+        "translation": ""
+      },
+      "why_important_this_week": {
+        "en": "In Week 19 your baby's arms are strong enough to briefly support the body on one side. Practising reach-and-shift now builds directly toward pivoting (Weeks 25–28) and crawling (Weeks 33–40).",
+        "translation": ""
+      },
+      "what_to_watch_for": {
+        "en": "Good signs: weight shifting, reaching while keeping the head up, grasping the toy. Awake and supervised only. If they collapse, return to forearm-prop reaching.",
+        "translation": ""
+      },
+      "materials_needed": {
+        "en": [
+          "Play mat",
+          "Toy"
+        ],
+        "translation": [
+          "",
+          ""
+        ]
+      },
+      "step_by_step_instructions": {
+        "en": [
+          "Place your baby on their tummy, pushing up on straight or forearm-propped arms.",
+          "Hold a toy in front of them slightly to one side, just within reach.",
+          "Encourage them to shift weight onto one arm and reach with the other.",
+          "Let them grasp the toy, then lower to rest.",
+          "Alternate sides; keep the total to about 5 minutes."
+        ],
+        "translation": [
+          "",
+          "",
+          "",
+          "",
+          ""
+        ]
+      }
+    },
+    {
+      "exercise_id": "w19_cross_body_reach_supine",
+      "title": {
+        "en": "Back-Lying Cross-Body Reach",
+        "translation": ""
+      },
+      "purpose_and_benefits": {
+        "en": "Reaching across the body from lying on the back combines midline crossing with trunk rotation, the first step of rolling from back to tummy. It also strengthens the tummy muscles that lift the shoulders off the floor.",
+        "translation": ""
+      },
+      "why_important_this_week": {
+        "en": "In Week 19 your baby is reaching across the midline more reliably. Placing toys where reaching naturally leads into rotation now sets up back-to-tummy rolling, typically emerging around Weeks 21–24.",
+        "translation": ""
+      },
+      "what_to_watch_for": {
+        "en": "Good signs: reaching across, turning the head and shoulders, starting to roll. Practise only on the floor.",
+        "translation": ""
+      },
+      "materials_needed": {
+        "en": [
+          "Toy"
+        ],
+        "translation": [
+          ""
+        ]
+      },
+      "step_by_step_instructions": {
+        "en": [
+          "Lay your baby on their back.",
+          "Hold a toy above and to one side of their body, about level with their shoulder.",
+          "Encourage them to reach across their body and turn toward it, which may start a roll.",
+          "Let them grasp the toy; if they start to roll, allow it.",
+          "Repeat on both sides."
+        ],
+        "translation": [
+          "",
+          "",
+          "",
+          "",
+          ""
+        ]
+      }
+    },
+    {
+      "exercise_id": "w19_first_board_books",
+      "title": {
+        "en": "First Board Books Together",
+        "translation": ""
+      },
+      "purpose_and_benefits": {
+        "en": "Book sharing builds joint attention, vocabulary and listening, and the warm, close routine creates a positive association with reading. Pointing and naming strengthens the link between pictures, words and objects.",
+        "translation": ""
+      },
+      "why_important_this_week": {
+        "en": "In Week 19 your baby can see colours and details clearly and enjoys looking at pictures. Starting a book routine now, even for just a few minutes, supports language development and attention through the rest of the first year.",
+        "translation": ""
+      },
+      "what_to_watch_for": {
+        "en": "Good signs: looking at pictures, patting the page, babbling, excitement. Chewing books is normal at this age; board books are made for it.",
+        "translation": ""
+      },
+      "materials_needed": {
+        "en": [
+          "Sturdy board book with simple pictures or baby faces"
+        ],
+        "translation": [
+          ""
+        ]
+      },
+      "step_by_step_instructions": {
+        "en": [
+          "Sit with your baby on your lap, holding the book where they can see it clearly.",
+          "Point to one picture at a time and name it with enthusiasm: 'Ball! A red ball.'",
+          "Let them touch, pat and mouth the book.",
+          "Follow their interest. It's fine to stay on one page or skip pages.",
+          "Stop when they lose interest."
+        ],
+        "translation": [
+          "",
+          "",
+          "",
+          "",
+          ""
+        ]
+      }
+    }
+  ]
+}

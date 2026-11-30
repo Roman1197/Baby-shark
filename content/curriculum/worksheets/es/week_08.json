@@ -1,0 +1,156 @@
+{
+  "how_to": "Fill every \"translation\" field. Keep list lengths and order. Keep numbers and durations. Keep the safety meaning exact. Then run: python tools/i18n/worksheets.py collect",
+  "locale": "es",
+  "language": "Spanish (neutral, for Spain and Latin America)",
+  "week_number": 8,
+  "week": {
+    "week_title": {
+      "en": "Week 8: Social Smiles & Steady Head Lifting",
+      "translation": ""
+    },
+    "developmental_stage_summary": {
+      "en": "Around two months, most babies smile at familiar faces, coo, and can lift their head to about 45° during tummy time. They are beginning to look at their hands and may bring them to their mouth. Many families notice a period of extra fussiness around now, which is a common and temporary phase.",
+      "translation": ""
+    },
+    "why_this_week_matters": {
+      "en": "Two months is a key consolidation point. Strengthening head lifts now prepares for forearm propping, practising sound localisation sharpens listening, and responsive smile exchanges establish social engagement as a two-way experience.",
+      "translation": ""
+    }
+  },
+  "exercises": [
+    {
+      "exercise_id": "w08_head_lift_mirror",
+      "title": {
+        "en": "Tummy Time with a Mirror",
+        "translation": ""
+      },
+      "purpose_and_benefits": {
+        "en": "The mirror provides a captivating moving face, which motivates longer and higher head lifts. This builds strength and endurance in the neck and upper back and starts active forearm weight-bearing for shoulder stability.",
+        "translation": ""
+      },
+      "why_important_this_week": {
+        "en": "In Week 8 your baby can typically hold their head up to about 45° during tummy time. A mirror adds motivation at exactly the moment they're strong enough to enjoy the view, building toward steady 90° propping by Weeks 12–16.",
+        "translation": ""
+      },
+      "what_to_watch_for": {
+        "en": "Good signs: holding the head up, looking at the mirror, smiling at their reflection. Use only a mirror designed for babies. Awake and supervised only.",
+        "translation": ""
+      },
+      "materials_needed": {
+        "en": [
+          "Unbreakable baby mirror",
+          "Play mat",
+          "Rolled towel (optional)"
+        ],
+        "translation": [
+          "",
+          "",
+          ""
+        ]
+      },
+      "step_by_step_instructions": {
+        "en": [
+          "Stand an unbreakable mirror upright on the mat in front of your baby.",
+          "Place them on their tummy with forearms under the shoulders, facing the mirror.",
+          "Tap the mirror and point: 'Who's that?'",
+          "Lie beside them so they can see both of you in the mirror.",
+          "Aim for up to 5 minutes in total, with rests."
+        ],
+        "translation": [
+          "",
+          "",
+          "",
+          "",
+          ""
+        ]
+      },
+      "must_include_in_what_to_watch_for": "Solo mientras tu bebé esté despierto y tú estés a su lado. Para dormir, acuesta siempre a tu bebé boca arriba."
+    },
+    {
+      "exercise_id": "w08_sound_localization_sides",
+      "title": {
+        "en": "Left, Right, Where's the Sound?",
+        "translation": ""
+      },
+      "purpose_and_benefits": {
+        "en": "Alternating sides and sound types sharpens auditory discrimination (telling sounds apart) and localisation, and strengthens the link between hearing and coordinated head and eye movement.",
+        "translation": ""
+      },
+      "why_important_this_week": {
+        "en": "In Week 8 head control is good enough for deliberate turning toward sounds. Varied sounds now refine listening skills at a time when your baby is also beginning to pay attention to differences between speech sounds.",
+        "translation": ""
+      },
+      "what_to_watch_for": {
+        "en": "Good signs: quicker turning, looking for the source, smiling when it appears. If your baby rarely responds to sounds, talk to your pediatrician about a hearing check.",
+        "translation": ""
+      },
+      "materials_needed": {
+        "en": [
+          "Soft rattle",
+          "Crinkly fabric or small bell"
+        ],
+        "translation": [
+          "",
+          ""
+        ]
+      },
+      "step_by_step_instructions": {
+        "en": [
+          "Sit your baby supported in your lap or lay them on their back.",
+          "Make a soft sound with the rattle on one side, out of sight, at ear level.",
+          "Wait for them to turn; then show the rattle and smile.",
+          "Switch to the other side with a different sound (crinkle or bell).",
+          "Do 2–3 rounds per side."
+        ],
+        "translation": [
+          "",
+          "",
+          "",
+          "",
+          ""
+        ]
+      }
+    },
+    {
+      "exercise_id": "w08_smile_conversation",
+      "title": {
+        "en": "Smile Conversation",
+        "translation": ""
+      },
+      "purpose_and_benefits": {
+        "en": "Responding to your baby's social signals (smiles, looks, sounds), and pausing when they look away, teaches emotional attunement and self-regulation. These exchanges build neural pathways for social communication, trust and emotional resilience.",
+        "translation": ""
+      },
+      "why_important_this_week": {
+        "en": "In Week 8 social smiles are usually well established. Letting your baby lead now strengthens their sense that they can start and end interactions, an important foundation for confidence and communication.",
+        "translation": ""
+      },
+      "what_to_watch_for": {
+        "en": "Good signs: repeated smiles, coos, wriggles of delight. Looking away is a healthy break; wait for them to come back to you. If your baby isn't smiling at people by around 2–3 months, mention it at your next check-up.",
+        "translation": ""
+      },
+      "materials_needed": {
+        "en": [
+          "None"
+        ],
+        "translation": [
+          ""
+        ]
+      },
+      "step_by_step_instructions": {
+        "en": [
+          "Hold your baby face-to-face when they're happy and alert.",
+          "Smile and talk softly about something simple: 'Look at you, you're smiling!'",
+          "When they smile, smile back and match their energy. When they look away, pause and wait.",
+          "Let them lead: respond to their smiles, coos and looks."
+        ],
+        "translation": [
+          "",
+          "",
+          "",
+          ""
+        ]
+      }
+    }
+  ]
+}

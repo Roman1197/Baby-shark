@@ -1,0 +1,151 @@
+{
+  "how_to": "Fill every \"translation\" field. Keep list lengths and order. Keep numbers and durations. Keep the safety meaning exact. Then run: python tools/i18n/worksheets.py collect",
+  "locale": "es",
+  "language": "Spanish (neutral, for Spain and Latin America)",
+  "week_number": 22,
+  "week": {
+    "week_title": {
+      "en": "Week 22: Hand-to-Hand Transfers & Rolling Both Ways",
+      "translation": ""
+    },
+    "developmental_stage_summary": {
+      "en": "Your baby is learning to pass toys from one hand to the other, a sign that both sides of the brain are working together. Many babies roll in both directions now and may roll to get to toys. Babbling is becoming more frequent and expressive.",
+      "translation": ""
+    },
+    "why_this_week_matters": {
+      "en": "Transferring objects between hands is a key fine-motor milestone that leads to banging two toys together, stacking and feeding. Rolling both ways gives your baby independent movement, and responsive babbling builds language.",
+      "translation": ""
+    }
+  },
+  "exercises": [
+    {
+      "exercise_id": "w22_hand_to_hand_transfer",
+      "title": {
+        "en": "Pass It to the Other Hand",
+        "translation": ""
+      },
+      "purpose_and_benefits": {
+        "en": "Passing a toy between hands requires coordinated grasp and release, bilateral coordination and visual attention. It's an early sign of the two sides of the brain communicating well, and a foundation for manipulating objects.",
+        "translation": ""
+      },
+      "why_important_this_week": {
+        "en": "In Week 22 many babies begin transferring objects between hands. Offering a second toy now gives them a reason to pass the first one over, which speeds up learning this milestone.",
+        "translation": ""
+      },
+      "what_to_watch_for": {
+        "en": "Good signs: passing toys between hands, looking at both hands, holding two toys. Use toys large enough not to be swallowed.",
+        "translation": ""
+      },
+      "materials_needed": {
+        "en": [
+          "2–3 small, easy-to-hold toys (blocks, rings)"
+        ],
+        "translation": [
+          ""
+        ]
+      },
+      "step_by_step_instructions": {
+        "en": [
+          "Sit your baby supported in front of you.",
+          "Give them a toy in one hand.",
+          "Offer a second toy to the same hand, encouraging them to pass the first toy to the other hand.",
+          "Show them how to pass a toy between your own hands, saying 'Pass!'",
+          "Repeat a few times, letting them explore."
+        ],
+        "translation": [
+          "",
+          "",
+          "",
+          "",
+          ""
+        ]
+      }
+    },
+    {
+      "exercise_id": "w22_rolling_both_ways_game",
+      "title": {
+        "en": "Roll-to-Reach Circle Game",
+        "translation": ""
+      },
+      "purpose_and_benefits": {
+        "en": "Rolling in both directions to reach toys builds symmetry, core strength and motor planning, and turns rolling into a way of moving around. It also improves spatial awareness and goal-directed movement.",
+        "translation": ""
+      },
+      "why_important_this_week": {
+        "en": "In Week 22 your baby may roll one way more easily than the other. Encouraging rolls in both directions now builds balanced strength before sitting and pivoting take over in Weeks 25–32.",
+        "translation": ""
+      },
+      "what_to_watch_for": {
+        "en": "Good signs: rolling both ways, reaching after rolling, persistence. If your baby always rolls to one side only, mention it at their next check-up. Keep the area clear and safe.",
+        "translation": ""
+      },
+      "materials_needed": {
+        "en": [
+          "Play mat",
+          "3–4 toys"
+        ],
+        "translation": [
+          "",
+          ""
+        ]
+      },
+      "step_by_step_instructions": {
+        "en": [
+          "Place your baby on their back in the centre of the mat.",
+          "Put toys around them at different distances and directions.",
+          "Encourage them to roll toward a toy, then reach for it.",
+          "Once they get one toy, move another so they roll in the opposite direction.",
+          "Keep the session to about 5 minutes."
+        ],
+        "translation": [
+          "",
+          "",
+          "",
+          "",
+          ""
+        ]
+      }
+    },
+    {
+      "exercise_id": "w22_ma_ma_da_da_echo",
+      "title": {
+        "en": "Babble Echo Conversations",
+        "translation": ""
+      },
+      "purpose_and_benefits": {
+        "en": "Echoing and varying babble encourages your baby to experiment with new sounds and teaches the rhythm of conversation. It also shows them their sounds have an effect, motivating more vocal practice.",
+        "translation": ""
+      },
+      "why_important_this_week": {
+        "en": "In Week 22 babbling is becoming more varied and frequent. Responsive echo conversations now increase the amount and variety of babbling, which is linked to earlier first words around Weeks 40–52.",
+        "translation": ""
+      },
+      "what_to_watch_for": {
+        "en": "Good signs: varied syllables, babbling back, excitement. Babble isn't a 'word' yet, even 'ma-ma'. Enjoy it as practice.",
+        "translation": ""
+      },
+      "materials_needed": {
+        "en": [
+          "None"
+        ],
+        "translation": [
+          ""
+        ]
+      },
+      "step_by_step_instructions": {
+        "en": [
+          "When your baby babbles ('ma-ma', 'da-da', 'ga-ga'), respond immediately with interest.",
+          "Echo their sounds, then add a variation: 'Ma-ma-ma? Ba-ba-ba!'",
+          "Pause and wait for their reply.",
+          "Continue for several turns, keeping it fun."
+        ],
+        "translation": [
+          "",
+          "",
+          "",
+          ""
+        ]
+      }
+    }
+  ]
+}

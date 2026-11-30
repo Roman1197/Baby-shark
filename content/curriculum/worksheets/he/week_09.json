@@ -1,0 +1,157 @@
+{
+  "how_to": "Fill every \"translation\" field. Keep list lengths and order. Keep numbers and durations. Keep the safety meaning exact. Then run: python tools/i18n/worksheets.py collect",
+  "locale": "he",
+  "language": "Hebrew",
+  "week_number": 9,
+  "week": {
+    "week_title": {
+      "en": "Week 9: Forearm Props & First Swipes",
+      "translation": "שבוע 9: עמידה על האמות ומכות ראשונות"
+    },
+    "developmental_stage_summary": {
+      "en": "Your baby's head control is strengthening quickly, and many babies can now push up onto their forearms briefly during tummy time. Arm movements are becoming less reflexive, and swipes at nearby objects begin, still imprecise but increasingly deliberate.",
+      "translation": "שליטת הראש של התינוק מתחזקת במהירות, ורבים מהתינוקות כבר יכולים להרים את עצמם לרגע על האמות בזמן בטן. תנועות הזרועות פחות רפלקסיביות, ומתחילות מכות לעבר חפצים קרובים, עדיין לא מדויקות אבל יותר ויותר מכוונות."
+    },
+    "why_this_week_matters": {
+      "en": "Forearm propping is the first true weight-bearing position and the platform for pushing up, pivoting and crawling. Swiping at toys is the beginning of eye–hand coordination, and open-hand touch helps the hands move from reflexive fists to exploring tools.",
+      "translation": "העמידה על האמות היא עמדת נשיאת המשקל האמיתית הראשונה, והבסיס להרמה, לסיבוב ולזחילה. הכאה בצעצועים היא תחילתה של תיאום עין-יד, ומגע עם כף יד פתוחה עוזר לידיים לעבור מאגרופים רפלקסיביים לחקירת כלים."
+    }
+  },
+  "exercises": [
+    {
+      "exercise_id": "w09_forearm_prop",
+      "title": {
+        "en": "Forearm Prop Practice",
+        "translation": "תרגול עמידה על האמות"
+      },
+      "purpose_and_benefits": {
+        "en": "With elbows under the shoulders, your baby bears weight through the forearms, activating the muscles that stabilise the shoulder blades and upper back. Lifting the chest also engages the back extensors. This stability is essential for reaching while on the tummy, pushing up on straight arms and, later, crawling.",
+        "translation": "כשהמרפקים מתחת לכתפיים, התינוק נושא משקל דרך האמות, ומפעיל את השרירים שמייצבים את עצמות השכמה ואת הגב העליון. הרמת החזה מפעילה גם את מיישרי הגב. היציבות הזאת חיונית להושטת יד בזמן שהוא על הבטן, לדחיפה על זרועות ישרות ובהמשך לזחילה."
+      },
+      "why_important_this_week": {
+        "en": "In Week 9 neck strength is usually enough to keep the head up, so the challenge shifts to the shoulders. Starting forearm propping now, while your baby is motivated by toys, prepares for straight-arm push-ups around Weeks 17–20.",
+        "translation": "בשבוע 9 כוח הצוואר בדרך כלל מספיק כדי להחזיק את הראש, כך שהאתגר עובר לכתפיים. התחלת העמידה על האמות עכשיו, כשהתינוק מונע על ידי צעצועים, מכינה לדחיפה על זרועות ישרות בשבועות 17–20."
+      },
+      "what_to_watch_for": {
+        "en": "Good signs: elbows staying under the shoulders, chest lifting slightly, head steady. Enough: face dropping, arms collapsing, fussing. Awake and supervised only.",
+        "translation": "סימנים טובים: המרפקים נשארים מתחת לכתפיים, החזה מתרומם מעט, הראש יציב. סימנים שמספיק: הפנים צונחות, הזרועות קורסות, מתלונן. רק כשהתינוק ער ואתם לידו. לשינה, השכיבו את התינוק תמיד על הגב."
+      },
+      "materials_needed": {
+        "en": [
+          "Play mat",
+          "Rolled towel (optional)",
+          "Toy"
+        ],
+        "translation": [
+          "מזרן משחק",
+          "מגבת מגולגלת (אופציונלי)",
+          "צעצוע"
+        ]
+      },
+      "step_by_step_instructions": {
+        "en": [
+          "Place your baby on their tummy and position their elbows directly under or slightly in front of their shoulders.",
+          "Place a toy just above eye level in front of them to encourage looking up.",
+          "If their elbows slide back, gently bring them forward again.",
+          "Encourage 30–60 seconds of propping at a time, resting between tries.",
+          "Total tummy time today can be built up toward 15–30 minutes across the day, in short sessions."
+        ],
+        "translation": [
+          "הניחו את התינוק על הבטן ומקמו את המרפקים ישירות מתחת לכתפיים או מעט לפניהן.",
+          "הציבו צעצוע מעל גובה העיניים מולו כדי לעודד הסתכלות למעלה.",
+          "אם המרפקים מחליקים לאחור, החזירו אותם לפנים בעדינות.",
+          "עודדו 30–60 שניות של עמידה בכל פעם, עם מנוחה בין הניסיונות.",
+          "זמן הבטן הכולל היום יכול לגדול בהדרגה לכ־15–30 דקות לאורך היום, בהפעלות קצרות."
+        ]
+      }
+    },
+    {
+      "exercise_id": "w09_batting_hanging_toy",
+      "title": {
+        "en": "Batting at a Hanging Toy",
+        "translation": "הכאה בצעצוע תלוי"
+      },
+      "purpose_and_benefits": {
+        "en": "Batting connects what the eyes see with what the arms do (visual–motor integration). Every accidental hit teaches cause and effect, and repeated swipes gradually refine arm control, shoulder stability and depth perception, which are the building blocks of reaching and grasping.",
+        "translation": "הכאה מחברת בין מה שהעיניים רואות לבין מה שהזרועות עושות (אינטגרציה חזותית-מוטורית). כל פגיעה מקרית מלמדת סיבה ותוצאה, וחבטות חוזרות מדייקות בהדרגה את שליטת הזרוע, יציבות הכתף והערכת העומק, שהם אבני הבניין של הושטה ואחיזה."
+      },
+      "why_important_this_week": {
+        "en": "In Week 9 your baby's arms are moving more freely as early reflexes fade, and vision is sharp enough to judge nearby targets. Batting practice now leads to intentional reaching and grasping around Weeks 14–20.",
+        "translation": "בשבוע 9 הזרועות של התינוק נעות בחופשיות יותר כשהרפלקסים הקודמים דועכים, והראייה חדה מספיק כדי להעריך מטרות קרובות. תרגול הכאה עכשיו מוביל להושטה ואחיזה מכוונות בשבועות 14–20."
+      },
+      "what_to_watch_for": {
+        "en": "Good signs: arm movements toward the toy, kicking with excitement, watching the toy swing. Make sure toys are securely attached, with no long strings or small parts.",
+        "translation": "סימנים טובים: תנועות זרועות לעבר הצעצוע, בעיטות של התרגשות, מסתכל על הצעצוע מתנדנד. ודאו שהצעצועים מחוברים היטב, ללא חוטים ארוכים או חלקים קטנים."
+      },
+      "materials_needed": {
+        "en": [
+          "Baby play gym or a soft toy hung securely from a sturdy frame",
+          "Play mat"
+        ],
+        "translation": [
+          "מתקן משחק לתינוקות או צעצוע רך שתלוי היטב ממסגרת יציבה",
+          "מזרן משחק"
+        ]
+      },
+      "step_by_step_instructions": {
+        "en": [
+          "Lay your baby on their back under the play gym with toys hanging within reach of their hands, about 20–25 cm above the chest.",
+          "Gently tap a toy so it swings and catches their attention.",
+          "Wait and watch as they move their arms. Any contact counts.",
+          "Move the toy slightly closer if they're not reaching it.",
+          "Stay with them; never leave them alone under a gym with strings or ribbons."
+        ],
+        "translation": [
+          "שכבו את התינוק על הגב מתחת למתקן המשחק, כשהצעצועים תלויים בהישג ידו, כ־20–25 ס״מ מעל החזה.",
+          "הקישו בעדינות על צעצוע כך שיתנדנד ויתפוס את תשומת ליבו.",
+          "חכו וצפו כשהוא מזיז את הזרועות. כל מגע נחשב.",
+          "קרבו מעט את הצעצוע אם הוא אינו מושיט אליו יד.",
+          "הישארו לידו; לעולם אל תשאירו אותו לבד מתחת למתקן עם חוטים או סרטים."
+        ]
+      }
+    },
+    {
+      "exercise_id": "w09_texture_open_hand",
+      "title": {
+        "en": "Open-Hand Texture Basket",
+        "translation": "סל מרקמים לכף יד פתוחה"
+      },
+      "purpose_and_benefits": {
+        "en": "Placing textures in an open hand trains tactile discrimination and the sensory–motor loop between touch receptors and finger muscles. It encourages the hand to stay open, which is needed for later voluntary grasping and releasing, and pairing touch with words introduces early vocabulary.",
+        "translation": "הנחת מרקמים בכף יד פתוחה מאמנת הבחנה מישושית ואת מעגל החישה-מוטורית בין קולטני המגע לשרירי האצבעות. זה מעודד את היד להישאר פתוחה, מה שנחוץ לאחיזה ושחרור רצוניים בהמשך, וחיבור המגע למילים מכניס אוצר מילים מוקדם."
+      },
+      "why_important_this_week": {
+        "en": "In Week 9 the grasp reflex is fading, so hands open more readily. Rich, varied touch now helps your baby discover their hands as tools just before purposeful grasping begins.",
+        "translation": "בשבוע 9 רפלקס האחיזה דועך, ולכן הידיים נפתחות בקלות רבה יותר. מגע עשיר ומגוון עכשיו עוזר לתינוק לגלות את ידיו ככלים, ממש לפני שהאחיזה המכוונת מתחילה."
+      },
+      "what_to_watch_for": {
+        "en": "Good signs: fingers moving over the texture, grasping, bringing the hand toward the mouth. Ensure items are clean, too large to swallow and free of loose threads.",
+        "translation": "סימנים טובים: אצבעות שנעות על המרקם, אוחזות, מביאות את היד לפה. ודאו שהפריטים נקיים, גדולים מכדי לבלוע וללא חוטים משוחררים."
+      },
+      "materials_needed": {
+        "en": [
+          "3 clean, safe textures: soft fleece, smooth satin, a bumpy silicone teether"
+        ],
+        "translation": [
+          "3 מרקמים נקיים ובטוחים: פליס רך, סאטן חלק, מוצץ סיליקון עם בליטות"
+        ]
+      },
+      "step_by_step_instructions": {
+        "en": [
+          "Hold your baby semi-reclined in your lap.",
+          "Open their hand by stroking the back of it, then place one texture flat in their palm.",
+          "Gently move their fingers over the surface and name it: 'soft', 'smooth', 'bumpy'.",
+          "Offer each texture to both hands.",
+          "Remove all items afterwards and keep them out of the cot."
+        ],
+        "translation": [
+          "החזיקו את התינוק מוטה מעט לאחור על הברכיים שלכם.",
+          "פתחו את ידו בליטוף על גב כף היד, ואז הניחו מרקם אחד שטוח בכף היד.",
+          "הזיזו בעדינות את אצבעותיו על המשטח ותארו: 'רך', 'חלק', 'מחוספס'.",
+          "הציעו כל מרקם לשתי הידיים.",
+          "לאחר מכן הסירו את כל הפריטים ושמרו אותם הרחק מהעריסה."
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,151 @@
+{
+  "how_to": "Fill every \"translation\" field. Keep list lengths and order. Keep numbers and durations. Keep the safety meaning exact. Then run: python tools/i18n/worksheets.py collect",
+  "locale": "ru",
+  "language": "Russian",
+  "week_number": 17,
+  "week": {
+    "week_title": {
+      "en": "Week 17: Straight-Arm Push-Ups & Reaching Across",
+      "translation": ""
+    },
+    "developmental_stage_summary": {
+      "en": "Your baby is getting stronger through the shoulders and may push up on straight arms during tummy time, lifting the chest well off the floor. Reaching is more accurate, and they're starting to reach across the body to the opposite side. They read your facial expressions with growing interest.",
+      "translation": ""
+    },
+    "why_this_week_matters": {
+      "en": "Straight-arm propping builds the shoulder and arm strength needed for crawling and for catching themselves when they tip over in sitting. Reaching across the midline connects the two sides of the brain, which is important for coordination, and noticing emotions supports social understanding.",
+      "translation": ""
+    }
+  },
+  "exercises": [
+    {
+      "exercise_id": "w17_straight_arm_press",
+      "title": {
+        "en": "Mini Push-Ups on Straight Arms",
+        "translation": ""
+      },
+      "purpose_and_benefits": {
+        "en": "Pushing up on straight arms strengthens the triceps, shoulder stabilisers and upper back, and stretches the front of the hips and trunk. It also prepares the hands for weight-bearing with open palms, which is needed for crawling and for protective reactions in sitting.",
+        "translation": ""
+      },
+      "why_important_this_week": {
+        "en": "In Week 17 many babies are strong enough to start straight-arm pushing. Practising now, while it's fun with a raised toy, builds the strength they'll need for pivoting and crawling from around Weeks 25–36.",
+        "translation": ""
+      },
+      "what_to_watch_for": {
+        "en": "Good signs: arms straightening, chest lifting, open hands on the floor, looking up. Awake and supervised only. Stop if they collapse often or fuss; try again later.",
+        "translation": ""
+      },
+      "materials_needed": {
+        "en": [
+          "Play mat",
+          "Toy or mirror"
+        ],
+        "translation": [
+          "",
+          ""
+        ]
+      },
+      "step_by_step_instructions": {
+        "en": [
+          "Place your baby on their tummy on the floor.",
+          "Hold a toy or mirror slightly higher than usual, so they look up and push higher.",
+          "Encourage them to straighten their arms and lift their chest off the floor.",
+          "If they're struggling, place a hand gently under their chest for light support.",
+          "Keep sessions to about 5 minutes, with rests."
+        ],
+        "translation": [
+          "",
+          "",
+          "",
+          "",
+          ""
+        ]
+      }
+    },
+    {
+      "exercise_id": "w17_reach_across_midline",
+      "title": {
+        "en": "Reach Across the Middle",
+        "translation": ""
+      },
+      "purpose_and_benefits": {
+        "en": "Crossing the body's midline requires the two sides of the brain to communicate. It strengthens bilateral coordination, trunk rotation and visual–motor planning, and it's linked to later skills like crawling, writing and dressing.",
+        "translation": ""
+      },
+      "why_important_this_week": {
+        "en": "In Week 17 reaching is accurate enough to start challenging it. Offering toys to the opposite side now builds the rotation and coordination needed for rolling back to tummy (Weeks 21–24) and for crawling.",
+        "translation": ""
+      },
+      "what_to_watch_for": {
+        "en": "Good signs: reaching across with either hand, turning the trunk slightly, grasping. Expect some reaches with the nearer hand, which is fine. Keep it playful.",
+        "translation": ""
+      },
+      "materials_needed": {
+        "en": [
+          "Two toys"
+        ],
+        "translation": [
+          ""
+        ]
+      },
+      "step_by_step_instructions": {
+        "en": [
+          "Sit your baby supported on your lap, or lay them on their back.",
+          "Hold a toy slightly to their left, so they're likely to reach with the right hand.",
+          "Wait for them to reach across their body to grasp it.",
+          "Then offer a toy to the right, to encourage the left hand to cross over.",
+          "Repeat 3–4 times each side."
+        ],
+        "translation": [
+          "",
+          "",
+          "",
+          "",
+          ""
+        ]
+      }
+    },
+    {
+      "exercise_id": "w17_emotion_faces",
+      "title": {
+        "en": "Name the Feeling Faces",
+        "translation": ""
+      },
+      "purpose_and_benefits": {
+        "en": "Seeing and hearing emotions named builds early emotional awareness and helps the brain link facial expressions to feelings and words. This is the beginning of empathy and emotional vocabulary.",
+        "translation": ""
+      },
+      "why_important_this_week": {
+        "en": "In Week 17 your baby is closely watching your face for emotional cues. Naming clear, positive expressions now supports the emotional reading that becomes 'social referencing' (checking your face for reassurance) around Weeks 36–44.",
+        "translation": ""
+      },
+      "what_to_watch_for": {
+        "en": "Good signs: watching intently, smiling back, copying expressions. Keep expressions gentle; very sad or angry faces can upset babies.",
+        "translation": ""
+      },
+      "materials_needed": {
+        "en": [
+          "None (or a board book with baby faces)"
+        ],
+        "translation": [
+          ""
+        ]
+      },
+      "step_by_step_instructions": {
+        "en": [
+          "Hold your baby face-to-face or show them a book with baby faces.",
+          "Make a clear, slow expression (happy, surprised, sleepy) and name it: 'Happy!'",
+          "Hold it for a few seconds, then relax your face.",
+          "Watch for your baby's response, then show another expression."
+        ],
+        "translation": [
+          "",
+          "",
+          "",
+          ""
+        ]
+      }
+    }
+  ]
+}

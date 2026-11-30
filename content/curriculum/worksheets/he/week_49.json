@@ -1,0 +1,147 @@
+{
+  "how_to": "Fill every \"translation\" field. Keep list lengths and order. Keep numbers and durations. Keep the safety meaning exact. Then run: python tools/i18n/worksheets.py collect",
+  "locale": "he",
+  "language": "Hebrew",
+  "week_number": 49,
+  "week": {
+    "week_title": {
+      "en": "Week 49: Squat-to-Stand & Rolling the Ball",
+      "translation": ""
+    },
+    "developmental_stage_summary": {
+      "en": "Many babies can now squat to pick something up and stand back up without holding on, or are close to it. They enjoy back-and-forth games like rolling a ball. They may use gestures or signs to ask for things.",
+      "translation": ""
+    },
+    "why_this_week_matters": {
+      "en": "Squat-to-stand builds the leg strength and balance needed for independent walking. Back-and-forth ball games build turn-taking and social connection, and baby signs give babies a way to communicate before words.",
+      "translation": ""
+    }
+  },
+  "exercises": [
+    {
+      "exercise_id": "w49_squat_to_stand",
+      "title": {
+        "en": "Squat-to-Stand Practice",
+        "translation": ""
+      },
+      "purpose_and_benefits": {
+        "en": "Squatting and standing without support builds strength in the thighs, buttocks and core, and trains balance through a large range of movement. It's a key skill for walking and play.",
+        "translation": ""
+      },
+      "why_important_this_week": {
+        "en": "In Week 49 many babies are developing squat-to-stand. Practising now builds the strength and balance for walking and for picking things up while walking.",
+        "translation": ""
+      },
+      "what_to_watch_for": {
+        "en": "Good signs: squatting, picking up the toy, standing without support. Stay close and keep the floor clear.",
+        "translation": ""
+      },
+      "materials_needed": {
+        "en": [
+          "Soft toys",
+          "Clear, soft floor"
+        ],
+        "translation": [
+          "",
+          ""
+        ]
+      },
+      "step_by_step_instructions": {
+        "en": [
+          "While your baby is standing, place a toy on the floor in front of them.",
+          "Encourage them to squat down to pick it up and stand back up without holding on.",
+          "Stay close, ready to steady them.",
+          "Repeat a few times."
+        ],
+        "translation": [
+          "",
+          "",
+          "",
+          ""
+        ]
+      }
+    },
+    {
+      "exercise_id": "w49_ball_roll_turns",
+      "title": {
+        "en": "Roll the Ball Back and Forth",
+        "translation": ""
+      },
+      "purpose_and_benefits": {
+        "en": "Rolling a ball back and forth builds turn-taking, joint attention, social connection and eye–hand coordination. It's one of the first true cooperative games.",
+        "translation": ""
+      },
+      "why_important_this_week": {
+        "en": "In Week 49 many babies can roll or push a ball on purpose. Back-and-forth play now builds turn-taking and social skills.",
+        "translation": ""
+      },
+      "what_to_watch_for": {
+        "en": "Good signs: rolling the ball back, waiting for their turn, laughing. Keep the ball soft and the distance short.",
+        "translation": ""
+      },
+      "materials_needed": {
+        "en": [
+          "Soft ball"
+        ],
+        "translation": [
+          ""
+        ]
+      },
+      "step_by_step_instructions": {
+        "en": [
+          "Sit on the floor facing your baby with legs apart.",
+          "Roll the ball to them: 'Your turn!'",
+          "Encourage them to roll or push it back: 'My turn!'",
+          "Celebrate each turn."
+        ],
+        "translation": [
+          "",
+          "",
+          "",
+          ""
+        ]
+      }
+    },
+    {
+      "exercise_id": "w49_sign_more",
+      "title": {
+        "en": "Baby Sign: More",
+        "translation": ""
+      },
+      "purpose_and_benefits": {
+        "en": "Baby signs give babies a way to communicate needs before they can say words, which reduces frustration and supports language development. Signs are always paired with the spoken word.",
+        "translation": ""
+      },
+      "why_important_this_week": {
+        "en": "In Week 49 babies are using gestures to communicate. Introducing 'more' now gives them a useful tool for requesting.",
+        "translation": ""
+      },
+      "what_to_watch_for": {
+        "en": "Good signs: watching your hands, trying the sign, requesting more. Signs do not delay talking; they support it.",
+        "translation": ""
+      },
+      "materials_needed": {
+        "en": [
+          "Snack or toy"
+        ],
+        "translation": [
+          ""
+        ]
+      },
+      "step_by_step_instructions": {
+        "en": [
+          "During snack or play, say 'More?' and make the sign: bring the fingertips of both hands together several times.",
+          "Help your baby make the sign if needed.",
+          "Give more when they sign or try to.",
+          "Use the sign consistently."
+        ],
+        "translation": [
+          "",
+          "",
+          "",
+          ""
+        ]
+      }
+    }
+  ]
+}
