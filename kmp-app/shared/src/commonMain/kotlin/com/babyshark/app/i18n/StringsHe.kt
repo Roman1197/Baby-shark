@@ -102,5 +102,5 @@ val StringsHe = Strings(
     recoverTitle = "איפוס סיסמה", recoverSubtitle = "נשלח לכם במייל קוד בן 6 ספרות.", sendCode = "שלחו קוד",
     codeSentHint = "הזינו את הקוד שנשלח אל {email}.", codeLabel = "קוד בן 6 ספרות",
     newPasswordLabel = "סיסמה חדשה", saveNewPassword = "שמרו סיסמה חדשה",
-    passwordChanged = "הסיסמה שונתה. התחברו איתה.", backToSignIn = "חזרה להתחברות",
+    passwordChanged = "הסיסמה שונתה. התחברו איתה.", backToSignIn = "חזרה להתחברות", leaveTitle = "לצאת מ-Baby Shark?", leaveMessage = "לסגור את האפליקציה?", leaveAction = "יציאה", stayAction = "להישאר",
 )

@@ -54,7 +54,7 @@ class MainActivity : ComponentActivity() {
         // Cold start from a notification tap: the payload is in the launch intent's extras.
         if (savedInstanceState == null) forwardNotification(intent)
         val graph = (application as BabySharkApplication).graph
-        setContent { App(graph, onSignedInWithBaby = ::requestNotificationPermission) }
+        setContent { App(graph, onSignedInWithBaby = ::requestNotificationPermission, onExit = ::finish) }
     }
 
     override fun onResume() {

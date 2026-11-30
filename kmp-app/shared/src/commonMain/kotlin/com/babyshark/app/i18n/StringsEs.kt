@@ -103,5 +103,5 @@ val StringsEs = Strings(
     codeSentHint = "Escribe el código que enviamos a {email}.", codeLabel = "Código de 6 dígitos",
     newPasswordLabel = "Nueva contraseña", saveNewPassword = "Guardar la nueva contraseña",
     passwordChanged = "Contraseña cambiada. Inicia sesión con ella.",
-    backToSignIn = "Volver a iniciar sesión",
+    backToSignIn = "Volver a iniciar sesión", leaveTitle = "¿Salir de Baby Shark?", leaveMessage = "¿Quieres cerrar la aplicación?", leaveAction = "Salir", stayAction = "Quedarme",
 )

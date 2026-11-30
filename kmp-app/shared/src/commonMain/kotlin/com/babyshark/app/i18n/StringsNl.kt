@@ -102,5 +102,5 @@ val StringsNl = Strings(
     recoverSubtitle = "We mailen je een code van 6 cijfers.", sendCode = "Code versturen",
     codeSentHint = "Vul de code in die we naar {email} stuurden.", codeLabel = "Code van 6 cijfers",
     newPasswordLabel = "Nieuw wachtwoord", saveNewPassword = "Nieuw wachtwoord opslaan",
-    passwordChanged = "Je wachtwoord is gewijzigd. Log in ermee.", backToSignIn = "Terug naar inloggen",
+    passwordChanged = "Je wachtwoord is gewijzigd. Log in ermee.", backToSignIn = "Terug naar inloggen", leaveTitle = "Baby Shark verlaten?", leaveMessage = "Wil je de app sluiten?", leaveAction = "Verlaten", stayAction = "Blijven",
 )
