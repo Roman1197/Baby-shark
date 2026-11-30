@@ -199,10 +199,12 @@ fun App(graph: AppGraph, onSignedInWithBaby: () -> Unit = {}, onExit: () -> Unit
                             val unlock = { name: String, w: Int -> push(Route.Paywall(name, w)) }
                             when (route) {
                                 is Route.Exercise -> ExerciseDetailScreen(route.card, route.week, id, repo, snackbar)
-                                is Route.Week -> WeekDetailScreen(
-                                    viewModel(key = "week-$id-${route.number}-$lang") { WeekDetailViewModel(repo, id, route.number) },
-                                    snackbar, openExercise, onUnlock = { unlock(yourBaby, route.number) },
-                                )
+                                is Route.Week -> {
+                                    val weekVm = viewModel(key = "week-$id-${route.number}-$lang") { WeekDetailViewModel(repo, id, route.number) }
+                                    // Back from an exercise, a tick saved there must show here too, so reload.
+                                    LaunchedEffect(refreshKey) { if (refreshKey > 0) weekVm.refresh() }
+                                    WeekDetailScreen(weekVm, snackbar, openExercise, onUnlock = { unlock(yourBaby, route.number) })
+                                }
                                 else -> when (tab) {
                                     Tab.TODAY -> {
                                         val vm = viewModel(key = "today-$id-$lang") { TodayViewModel(repo, id) }
