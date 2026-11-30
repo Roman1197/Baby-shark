@@ -6,15 +6,15 @@
   "week": {
     "week_title": {
       "en": "Week 52: Happy First Birthday: Walking, Words & Play",
-      "translation": ""
+      "translation": "Неделя 52: С первым днём рождения: ходьба, слова и игры"
     },
     "developmental_stage_summary": {
       "en": "At around 12 months, many babies pull to stand, cruise, and may walk a few steps alone. They use gestures like waving and pointing, may say one or more words, and understand simple instructions. Every baby develops at their own pace, so walking and talking can come a little before or after this week.",
-      "translation": ""
+      "translation": "Примерно к 12 месяцам многие малыши подтягиваются, чтобы встать, ходят с опорой вдоль мебели и могут сделать несколько шагов самостоятельно. Они используют жесты, например машут рукой и указывают на предметы, могут говорить одно или несколько слов и понимают простые просьбы. Каждый ребёнок развивается в своём темпе, поэтому ходьба и речь могут появиться немного раньше или позже этой недели."
     },
     "why_this_week_matters": {
       "en": "The first birthday is a time to celebrate how far your baby has come. Continuing to practise walking, communicating and playing together builds on everything they've learned and prepares them for the toddler year ahead.",
-      "translation": ""
+      "translation": "Первый день рождения — это время порадоваться тому, какого прогресса добился ваш малыш. Продолжая практиковать ходьбу, общение и совместные игры, вы опираетесь на всё, чему ребёнок уже научился, и готовите его к следующему году жизни."
     }
   },
   "exercises": [
@@ -22,19 +22,19 @@
       "exercise_id": "w52_walk_and_carry",
       "title": {
         "en": "Walk and Carry",
-        "translation": ""
+        "translation": "Ходим и несём"
       },
       "purpose_and_benefits": {
         "en": "Carrying an object while walking challenges balance and coordination, because the arms can't help with balance. It builds walking confidence and functional skills.",
-        "translation": ""
+        "translation": "Перенос предмета во время ходьбы бросает вызов равновесию и координации, поскольку руки не могут помогать удерживать баланс. Это развивает уверенность при ходьбе и полезные бытовые навыки."
       },
       "why_important_this_week": {
         "en": "In Week 52 many babies are walking or close to it. Carrying toys now builds balance and confidence for toddler walking.",
-        "translation": ""
+        "translation": "На 52-й неделе многие малыши уже ходят или близки к этому. Перенос игрушек сейчас развивает равновесие и уверенность для уверенной ходьбы малыша."
       },
       "what_to_watch_for": {
         "en": "Good signs: carrying while walking or cruising, reaching you. If your baby isn't walking yet, that's okay; carrying while cruising works too.",
-        "translation": ""
+        "translation": "Хорошие признаки: малыш несёт предмет во время ходьбы или передвижения с опорой вдоль мебели и тянется к вам. Если ребёнок ещё не ходит самостоятельно, это нормально — переносить игрушки можно и держась за опору."
       },
       "materials_needed": {
         "en": [
@@ -42,8 +42,8 @@
           "Clear, soft floor"
         ],
         "translation": [
-          "",
-          ""
+          "Лёгкая мягкая игрушка",
+          "Свободный мягкий пол"
         ]
       },
       "step_by_step_instructions": {
@@ -54,10 +54,10 @@
           "Repeat with different toys."
         ],
         "translation": [
-          "",
-          "",
-          "",
-          ""
+          "Побуждайте малыша взять мягкую игрушку и донести её до вас, шагая самостоятельно или передвигаясь с опорой.",
+          "Встаньте на небольшом расстоянии и раскройте объятия.",
+          "Порадуйтесь и похвалите ребёнка, когда он дойдёт.",
+          "Повторите с разными игрушками."
         ]
       }
     },
@@ -65,26 +65,26 @@
       "exercise_id": "w52_simple_instructions",
       "title": {
         "en": "Simple Instruction Games",
-        "translation": ""
+        "translation": "Игры с простыми просьбами"
       },
       "purpose_and_benefits": {
         "en": "Following instructions builds receptive language, memory and cooperation. Reducing gestures shows that understanding words is growing.",
-        "translation": ""
+        "translation": "Выполнение просьб развивает понимание речи, память и умение взаимодействовать. Постепенный отказ от жестов показывает, что понимание слов растёт."
       },
       "why_important_this_week": {
         "en": "In Week 52 many babies follow simple instructions. Practising now builds understanding for more complex instructions in the toddler years.",
-        "translation": ""
+        "translation": "На 52-й неделе многие малыши выполняют простые просьбы. Практика сейчас помогает подготовиться к пониманию более сложных указаний в раннем возрасте."
       },
       "what_to_watch_for": {
         "en": "Good signs: following instructions, enjoying the game. If your baby doesn't seem to understand simple instructions by around 15 months, talk to your pediatrician.",
-        "translation": ""
+        "translation": "Хорошие признаки: малыш выполняет просьбы и радуется игре. Если примерно к 15 месяцам ребёнок, похоже, не понимает простых просьб, обсудите это с педиатром."
       },
       "materials_needed": {
         "en": [
           "Familiar toys"
         ],
         "translation": [
-          ""
+          "Знакомые игрушки"
         ]
       },
       "step_by_step_instructions": {
@@ -95,10 +95,10 @@
           "Gradually reduce gestures as they understand."
         ],
         "translation": [
-          "",
-          "",
-          "",
-          ""
+          "Давайте простые просьбы в одно действие с жестами: «Дай мне мишку», «Положи мяч в коробку».",
+          "Подождите, пока малыш отреагирует.",
+          "При необходимости помогите, затем похвалите.",
+          "Постепенно используйте меньше жестов по мере того, как ребёнок начинает понимать."
         ]
       }
     },
@@ -106,19 +106,19 @@
       "exercise_id": "w52_first_year_celebration",
       "title": {
         "en": "First-Year Celebration Play",
-        "translation": ""
+        "translation": "Игра в честь первого года"
       },
       "purpose_and_benefits": {
         "en": "Revisiting favourite activities and looking at photos supports memory, language and emotional connection. Celebrating builds confidence and joy.",
-        "translation": ""
+        "translation": "Возвращение к любимым занятиям и рассматривание фотографий поддерживают память, речь и эмоциональную связь. Празднование укрепляет уверенность и дарит радость."
       },
       "why_important_this_week": {
         "en": "In Week 52 your baby has reached their first birthday. Celebrating their growth now strengthens your bond and their sense of security.",
-        "translation": ""
+        "translation": "На 52-й неделе ваш малыш отмечает свой первый день рождения. Радость от его взросления сейчас укрепляет вашу связь и чувство защищённости у ребёнка."
       },
       "what_to_watch_for": {
         "en": "Good signs: joy, engagement, babbling about photos. This is a time to enjoy, not to test skills.",
-        "translation": ""
+        "translation": "Хорошие признаки: радость, вовлечённость, лепет при рассматривании фотографий. Это время для удовольствия, а не для проверки навыков."
       },
       "materials_needed": {
         "en": [
@@ -126,8 +126,8 @@
           "Photos from the past year (optional)"
         ],
         "translation": [
-          "",
-          ""
+          "Любимые игрушки и книги",
+          "Фотографии за прошедший год (по желанию)"
         ]
       },
       "step_by_step_instructions": {
@@ -138,10 +138,10 @@
           "Celebrate how much they've grown."
         ],
         "translation": [
-          "",
-          "",
-          "",
-          ""
+          "Уделите особое время любимым играм малыша за прошедший год.",
+          "Посмотрите вместе фотографии и называйте людей и места.",
+          "Спойте любимые песенки ребёнка.",
+          "Порадуйтесь тому, как сильно малыш подрос."
         ]
       }
     }
