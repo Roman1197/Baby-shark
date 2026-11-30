@@ -38,7 +38,8 @@ class I18nTest {
 
     @Test fun languageCodes() {
         assertEquals(AppLanguage.HE, AppLanguage.fromCode("iw"))
-        assertEquals(AppLanguage.DE, AppLanguage.fromCode("de_AT"))
+        assertEquals(AppLanguage.EN, AppLanguage.fromCode("de_AT")) // German is not offered yet
+        assertEquals(listOf(AppLanguage.EN, AppLanguage.HE, AppLanguage.RU, AppLanguage.ES), AppLanguage.available)
         assertEquals(AppLanguage.EN, AppLanguage.fromCode("ja"))
         assertTrue(AppLanguage.HE.isRtl && AppLanguage.AR.isRtl && !AppLanguage.RU.isRtl)
     }

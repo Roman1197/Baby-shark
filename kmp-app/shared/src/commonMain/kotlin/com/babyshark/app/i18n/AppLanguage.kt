@@ -30,11 +30,14 @@ enum class AppLanguage(val code: String, val nativeName: String, val isRtl: Bool
         }
 
     companion object {
-        /** "he-IL", "iw", "pt-BR"… → a supported language, falling back to English. */
+        /** The languages a parent can choose. The others stay in the enum but are not offered yet. */
+        val available: List<AppLanguage> = listOf(EN, HE, RU, ES)
+
+        /** "he-IL", "iw", "pt-BR"… → an available language, falling back to English. */
         fun fromCode(code: String?): AppLanguage {
             val base = code?.trim()?.replace('_', '-')?.substringBefore('-')?.lowercase() ?: return EN
             val normalized = if (base == "iw") "he" else base // older Android devices report Hebrew as "iw"
-            return entries.firstOrNull { it.code == normalized } ?: EN
+            return available.firstOrNull { it.code == normalized } ?: EN
         }
     }
 }
