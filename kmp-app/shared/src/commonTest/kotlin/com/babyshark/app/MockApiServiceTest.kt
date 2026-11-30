@@ -60,10 +60,10 @@ class MockApiServiceTest {
         assertEquals(WeekStatus.CURRENT, roadmap.weeks[1].status)
     }
 
-    @Test fun unpublishedWeekIs404() = runTest {
+    @Test fun unknownWeekIs404() = runTest {
         val api = MockApiService(MemoryStore(), latencyMs = 0)
         api.login(MockApiService.DEMO_EMAIL, MockApiService.DEMO_PASSWORD)
-        val e = assertFailsWith<ApiException.Http> { api.weekJson(1, 30) }
+        val e = assertFailsWith<ApiException.Http> { api.weekJson(1, 99) }
         assertEquals(404, e.code)
     }
 }
