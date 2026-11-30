@@ -301,12 +301,14 @@ jobs:
       #   main    → https://github.com/<repo>/releases/tag/apk-latest   (babyshark-latest.apk)
       #   staging → https://github.com/<repo>/releases/tag/apk-staging  (babyshark-staging.apk)
       - name: Publish the APK to its download page
-        if: github.event_name != 'pull_request' && (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/staging')
+        if: github.event_name != 'pull_request' && (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/staging' || github.event_name == 'workflow_dispatch')
         env:
           GH_TOKEN: ${{ github.token }}
           API_BASE_URL: ${{ inputs.api_base_url || (github.ref_name == 'staging' && vars.API_BASE_URL_STAGING) || vars.API_BASE_URL || 'mock' }}
         run: |
-          if [ "$GITHUB_REF_NAME" = "staging" ]; then TAG=apk-staging; NAME=babyshark-staging.apk; TITLE="Baby Shark APK (staging)"
+          # Demo builds (no server) get their own page so they never replace the real app download.
+          if [ "$API_BASE_URL" = "mock" ]; then TAG=apk-demo; NAME=babyshark-demo.apk; TITLE="Baby Shark APK (demo, no server)"
+          elif [ "$GITHUB_REF_NAME" = "staging" ]; then TAG=apk-staging; NAME=babyshark-staging.apk; TITLE="Baby Shark APK (staging)"
           else TAG=apk-latest; NAME=babyshark-latest.apk; TITLE="Baby Shark APK (latest)"; fi
           cp "$(ls androidApp/build/outputs/apk/debug/*.apk | head -1)" "/tmp/$NAME"
           if [ "$API_BASE_URL" = "mock" ]; then SERVER="demo mode: no server, sample data"; else SERVER="server: $API_BASE_URL"; fi
