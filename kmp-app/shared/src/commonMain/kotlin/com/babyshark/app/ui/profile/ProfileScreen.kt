@@ -208,7 +208,7 @@ private fun LanguagePicker(selected: AppLanguage?, onSelect: (AppLanguage?) -> U
         )
         ExposedDropdownMenu(expanded = open, onDismissRequest = { open = false }) {
             DropdownMenuItem(text = { Text(t.systemLanguage) }, onClick = { open = false; onSelect(null) })
-            AppLanguage.entries.forEach { l ->
+            AppLanguage.available.forEach { l ->
                 DropdownMenuItem(text = { Text(l.nativeName) }, onClick = { open = false; onSelect(l) })
             }
         }
