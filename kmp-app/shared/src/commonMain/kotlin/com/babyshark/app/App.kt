@@ -14,7 +14,6 @@ import androidx.compose.material.icons.filled.WbSunny
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.backhandling.BackHandler
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.compose.ui.platform.LocalLayoutDirection
@@ -26,6 +25,7 @@ import com.babyshark.app.i18n.LocalStrings
 import com.babyshark.app.i18n.Strings
 import com.babyshark.app.i18n.systemLanguageCode
 import com.babyshark.app.ui.common.LoadingView
+import com.babyshark.app.ui.common.PlatformBackHandler
 import com.babyshark.app.ui.onboarding.OnboardingFlow
 import com.babyshark.app.ui.onboarding.OnboardingViewModel
 import com.babyshark.app.ui.onboarding.PaywallScreen
@@ -112,7 +112,7 @@ fun App(graph: AppGraph, onSignedInWithBaby: () -> Unit = {}, onExit: () -> Unit
 
     // Android back: go to the previous screen, one step at a time. Only when there is none does it ask
     // whether to leave the app.
-    BackHandler {
+    PlatformBackHandler {
         val current = stack.last()
         when {
             stack.size > 1 -> pop()
