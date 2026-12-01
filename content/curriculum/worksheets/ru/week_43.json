@@ -6,15 +6,15 @@
   "week": {
     "week_title": {
       "en": "Week 43: Cruising Corners & Posting Play",
-      "translation": ""
+      "translation": "Неделя 43: Передвижение за опору за углами и игры с проталкиванием"
     },
     "developmental_stage_summary": {
       "en": "Your baby may now cruise around corners of furniture and along different surfaces. Finger control is precise enough to push objects through openings. They understand more words, including names of body parts and family members.",
-      "translation": ""
+      "translation": "Теперь малыш может ходить вдоль мебели, огибая углы, и перемещаться вдоль разных поверхностей. Контроль пальцев становится достаточно точным, чтобы проталкивать предметы в отверстия. Ребёнок понимает всё больше слов, включая названия частей тела и имена членов семьи."
     },
     "why_this_week_matters": {
       "en": "Turning corners while cruising builds balance and coordination for changing direction. Posting objects through openings builds precision and problem-solving, and body-part games expand understanding of words.",
-      "translation": ""
+      "translation": "Повороты за углами при передвижении вдоль опоры развивают равновесие и координацию для смены направления. Проталкивание предметов в отверстия развивает точность и умение решать задачи, а игры с частями тела расширяют понимание слов."
     }
   },
   "exercises": [
@@ -22,19 +22,19 @@
       "exercise_id": "w43_cruise_corners",
       "title": {
         "en": "Cruise Around the Corner",
-        "translation": ""
+        "translation": "Шагаем вдоль опоры за угол"
       },
       "purpose_and_benefits": {
         "en": "Turning a corner requires changing direction, rotating the hips and shifting weight in a new pattern. It builds balance, hip control and planning, all needed for walking in real-world spaces.",
-        "translation": ""
+        "translation": "Поворот за угол требует смены направления, поворота бёдер и переноса веса тела по новой траектории. Это развивает равновесие, контроль движений бёдер и планирование — навыки, необходимые для ходьбы в реальном пространстве."
       },
       "why_important_this_week": {
         "en": "In Week 43 cruising is confident on straight paths. Adding corners now builds the coordination needed for turning while walking, which babies use as soon as they take independent steps.",
-        "translation": ""
+        "translation": "На 43-й неделе малыши уверенно передвигаются вдоль опоры по прямой. Повороты за углами сейчас развивают координацию, нужную для поворотов при ходьбе, которая пригодится ребёнку сразу после первых самостоятельных шагов."
       },
       "what_to_watch_for": {
         "en": "Good signs: navigating the corner, changing hand positions, reaching the toy. Ensure furniture is stable and corners padded.",
-        "translation": ""
+        "translation": "Хорошие признаки: малыш проходит угол, перехватывает руки и тянется к игрушке. Убедитесь, что мебель устойчива, а острые углы закрыты мягкими накладками."
       },
       "materials_needed": {
         "en": [
@@ -42,8 +42,8 @@
           "Toy"
         ],
         "translation": [
-          "",
-          ""
+          "Угловой диван или два устойчивых предмета мебели под углом",
+          "Игрушка"
         ]
       },
       "step_by_step_instructions": {
@@ -55,11 +55,11 @@
           "Repeat in the other direction."
         ],
         "translation": [
-          "",
-          "",
-          "",
-          "",
-          ""
+          "Помогите малышу встать с одной стороны углового дивана или мебельного угла.",
+          "Положите игрушку за углом, с другой стороны.",
+          "Побуждайте ребёнка шагать вдоль опоры и обогнуть угол.",
+          "Мягко придерживайте малыша за бёдра, если он замешкается на повороте.",
+          "Повторите в другую сторону."
         ]
       }
     },
@@ -67,19 +67,19 @@
       "exercise_id": "w43_posting_pom_poms",
       "title": {
         "en": "Posting Through a Hole",
-        "translation": ""
+        "translation": "Проталкиваем предметы в отверстие"
       },
       "purpose_and_benefits": {
         "en": "Posting requires aiming, precise release and adjusting the object to fit the hole. It builds fine motor precision, eye–hand coordination and early problem-solving, and seeing items disappear and reappear reinforces object permanence.",
-        "translation": ""
+        "translation": "Проталкивание требует прицеливания, точного разжимания пальцев и подстройки предмета под размер отверстия. Это развивает точность мелкой моторики, зрительно-моторную координацию и раннее умение решать задачи, а исчезновение и повторное появление предметов закрепляет понимание постоянства объектов."
       },
       "why_important_this_week": {
         "en": "In Week 43 precise finger control and release are developing. Posting play now builds toward shape sorters and puzzles in Weeks 45–48.",
-        "translation": ""
+        "translation": "На 43-й неделе развиваются точный контроль пальцев и умение вовремя отпускать предмет. Игры с проталкиванием сейчас готовят ребёнка к сортерам и пазлам на 45–48-й неделях."
       },
       "what_to_watch_for": {
         "en": "Good signs: aiming, pushing through, looking for the items. Use items too large to swallow, and check the hole edges are smooth.",
-        "translation": ""
+        "translation": "Хорошие признаки: малыш целится, проталкивает предметы внутрь и ищет их. Используйте предметы, которые слишком велики, чтобы их можно было проглотить, и проверьте, чтобы края отверстия были гладкими."
       },
       "materials_needed": {
         "en": [
@@ -88,9 +88,9 @@
           "Craft knife (adult use only) to cut a hole in the lid"
         ],
         "translation": [
-          "",
-          "",
-          ""
+          "Пустой контейнер с крышкой",
+          "Крупные помпоны или кубики (больше 4 см)",
+          "Канцелярский нож (только для взрослых), чтобы вырезать отверстие в крышке"
         ]
       },
       "step_by_step_instructions": {
@@ -101,10 +101,10 @@
           "Open the lid to reveal them all, then start again."
         ],
         "translation": [
-          "",
-          "",
-          "",
-          ""
+          "Вырежьте в крышке контейнера отверстие такого размера, чтобы помпоны едва проходили внутрь.",
+          "Покажите малышу, как протолкнуть помпон через отверстие: «Залетел!»",
+          "Дайте ребёнку попробовать.",
+          "Откройте крышку, чтобы показать все предметы внутри, а затем начните сначала."
         ]
       }
     },
@@ -112,26 +112,26 @@
       "exercise_id": "w43_where_is_nose",
       "title": {
         "en": "Where's Your Nose?",
-        "translation": ""
+        "translation": "Где твой носик?"
       },
       "purpose_and_benefits": {
         "en": "Body-part games build receptive vocabulary, body awareness and listening. Pointing to body parts on request shows understanding of words.",
-        "translation": ""
+        "translation": "Игры с частями тела развивают пассивный словарный запас, осознание собственного тела и навык слушания. Указание на части тела по просьбе показывает понимание слов."
       },
       "why_important_this_week": {
         "en": "In Week 43 babies understand more words. Body-part games now build understanding, and many babies begin to point to one or two body parts in the second year.",
-        "translation": ""
+        "translation": "На 43-й неделе малыши понимают больше слов. Игры с частями тела сейчас развивают понимание речи, а на втором году жизни многие дети начинают указывать на одну-две части тела."
       },
       "what_to_watch_for": {
         "en": "Good signs: looking at or touching the right body part, laughing. Keep it playful.",
-        "translation": ""
+        "translation": "Хорошие признаки: малыш смотрит на нужную часть тела или трогает её и смеётся. Сохраняйте лёгкий игровой настрой."
       },
       "materials_needed": {
         "en": [
           "None (or a mirror)"
         ],
         "translation": [
-          ""
+          "Не требуются (или зеркало)"
         ]
       },
       "step_by_step_instructions": {
@@ -142,12 +142,13 @@
           "Over time, wait to see if they point themselves."
         ],
         "translation": [
-          "",
-          "",
-          "",
-          ""
+          "Спросите малыша: «Где твой носик?»",
+          "Укажите на носик ребёнка и скажите: «Вот он!»",
+          "Повторите с животиком, пальчиками на ногах, ушками и ручками.",
+          "Со временем подождите немного — возможно, малыш покажет сам."
         ]
       }
     }
   ]
 }
+
