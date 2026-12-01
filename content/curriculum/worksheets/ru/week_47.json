@@ -6,15 +6,15 @@
   "week": {
     "week_title": {
       "en": "Week 47: One-Hand-Held Walking & Lid Puzzles",
-      "translation": ""
+      "translation": "Неделя 47: Ходьба за одну руку и игры с крышками"
     },
     "developmental_stage_summary": {
       "en": "Your baby may now walk holding just one of your hands and may take a few unsupported steps. They're experimenting with taking lids off and putting them back on, and they enjoy helping with simple tasks like putting toys away.",
-      "translation": ""
+      "translation": "Теперь малыш может ходить, держась только за одну вашу руку, и делать несколько шагов без опоры. Ребёнок пробует снимать крышки и надевать их обратно, а также с удовольствием помогает в простых делах, например убирает игрушки на место."
     },
     "why_this_week_matters": {
       "en": "Walking with one hand held requires more balance, preparing for independent walking. Lid puzzles build problem-solving and hand strength, and tidy-up routines build cooperation and following directions.",
-      "translation": ""
+      "translation": "Ходьба за одну руку требует большего равновесия и готовит к самостоятельной ходьбе. Игры с крышками развивают умение решать задачи и силу кистей, а привычка убирать игрушки развивает готовность сотрудничать и выполнять простые просьбы."
     }
   },
   "exercises": [
@@ -22,26 +22,26 @@
       "exercise_id": "w47_one_hand_walk",
       "title": {
         "en": "Walking with One Hand Held",
-        "translation": ""
+        "translation": "Ходьба за одну руку"
       },
       "purpose_and_benefits": {
         "en": "Walking with one hand held requires more balance and independent weight transfer than two hands. It builds leg strength, balance and confidence for walking alone.",
-        "translation": ""
+        "translation": "Ходьба за одну руку требует большего равновесия и более самостоятельного переноса веса тела, чем ходьба за две руки. Это развивает силу ног, баланс и уверенность для самостоятельной ходьбы."
       },
       "why_important_this_week": {
         "en": "In Week 47 many babies are ready for less support. Practising one-hand walking now builds balance and confidence for first independent steps.",
-        "translation": ""
+        "translation": "На 47-й неделе многие малыши готовы к меньшей поддержке. Практика ходьбы за одну руку сейчас развивает равновесие и уверенность для первых самостоятельных шагов."
       },
       "what_to_watch_for": {
         "en": "Good signs: walking steadily, letting go briefly, confidence. Keep the floor clear and soft.",
-        "translation": ""
+        "translation": "Хорошие признаки: малыш идёт устойчиво, на короткое время отпускает руку и чувствует себя уверенно. Следите, чтобы пол был мягким и свободным от посторонних предметов."
       },
       "materials_needed": {
         "en": [
           "Clear, safe floor space"
         ],
         "translation": [
-          ""
+          "Свободное безопасное пространство на полу"
         ]
       },
       "step_by_step_instructions": {
@@ -52,10 +52,10 @@
           "Walk toward a toy or person to give them a goal."
         ],
         "translation": [
-          "",
-          "",
-          "",
-          ""
+          "Держите малыша за одну руку примерно на уровне его плеча.",
+          "Идите медленно вместе, позволяя ребёнку задавать темп.",
+          "Время от времени меняйте руку.",
+          "Идите в сторону игрушки или близкого человека, чтобы задать ребёнку цель."
         ]
       }
     },
@@ -63,19 +63,19 @@
       "exercise_id": "w47_lid_puzzle",
       "title": {
         "en": "Lid On, Lid Off",
-        "translation": ""
+        "translation": "Открываем и закрываем крышку"
       },
       "purpose_and_benefits": {
         "en": "Taking lids off and putting them on requires problem-solving, hand strength and bilateral coordination. Finding the toy inside reinforces object permanence.",
-        "translation": ""
+        "translation": "Снятие и надевание крышек требуют умения решать задачи, силы кистей и согласованной работы обеих рук. Находя игрушку внутри, малыш закрепляет понимание постоянства предметов."
       },
       "why_important_this_week": {
         "en": "In Week 47 babies are exploring how things work. Lid play now builds problem-solving and hand skills for everyday tasks.",
-        "translation": ""
+        "translation": "На 47-й неделе малыши исследуют, как устроены предметы. Игры с крышками сейчас развивают навык решения задач и моторику рук для повседневных дел."
       },
       "what_to_watch_for": {
         "en": "Good signs: lifting lids, finding the toy, trying to replace the lid. Supervise and use safe containers.",
-        "translation": ""
+        "translation": "Хорошие признаки: малыш поднимает крышки, находит игрушку и пытается закрыть контейнер. Всегда присматривайте за ребёнком и используйте безопасные контейнеры."
       },
       "materials_needed": {
         "en": [
@@ -83,8 +83,8 @@
           "Small toy inside (too large to swallow)"
         ],
         "translation": [
-          "",
-          ""
+          "Пластиковый контейнер с крышкой, которую легко снять",
+          "Небольшая игрушка внутри (достаточно крупная, чтобы её нельзя было проглотить)"
         ]
       },
       "step_by_step_instructions": {
@@ -95,10 +95,10 @@
           "Show them how to put the lid back on."
         ],
         "translation": [
-          "",
-          "",
-          "",
-          ""
+          "Положите игрушку внутрь контейнера и неплотно прикройте крышкой.",
+          "Покажите малышу, как приподнять крышку, чтобы достать игрушку.",
+          "Дайте ребёнку попробовать открыть контейнер самостоятельно.",
+          "Покажите, как надеть крышку обратно."
         ]
       }
     },
@@ -106,19 +106,19 @@
       "exercise_id": "w47_tidy_up_song",
       "title": {
         "en": "Tidy-Up Song",
-        "translation": ""
+        "translation": "Песенка для уборки"
       },
       "purpose_and_benefits": {
         "en": "Tidy-up routines build cooperation, following simple instructions and a sense of contributing. Songs make routines predictable and fun.",
-        "translation": ""
+        "translation": "Привычка убирать игрушки развивает готовность взаимодействовать, умение выполнять простые просьбы и чувство участия в общем деле. Песенки делают повседневные дела понятными и весёлыми."
       },
       "why_important_this_week": {
         "en": "In Week 47 babies enjoy helping and can follow simple directions. Tidy-up routines now build cooperation and independence.",
-        "translation": ""
+        "translation": "На 47-й неделе малышам нравится помогать и они способны выполнять простые указания. Совместная уборка сейчас развивает сотрудничество и самостоятельность."
       },
       "what_to_watch_for": {
         "en": "Good signs: putting toys in the basket, smiling, joining in. Keep expectations low and praise effort.",
-        "translation": ""
+        "translation": "Хорошие признаки: малыш кладёт игрушки в корзину, улыбается и включается в игру. Не предъявляйте завышенных ожиданий и хвалите за старания."
       },
       "materials_needed": {
         "en": [
@@ -126,8 +126,8 @@
           "Toys"
         ],
         "translation": [
-          "",
-          ""
+          "Корзина",
+          "Игрушки"
         ]
       },
       "step_by_step_instructions": {
@@ -138,10 +138,10 @@
           "Make it a daily routine."
         ],
         "translation": [
-          "",
-          "",
-          "",
-          ""
+          "Спойте простую песенку об уборке.",
+          "Подайте малышу игрушку и укажите на корзину: «В корзину!»",
+          "Порадуйтесь и похвалите за каждую убранную игрушку.",
+          "Сделайте это ежедневной привычкой."
         ]
       }
     }
