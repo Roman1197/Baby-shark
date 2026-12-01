@@ -1,0 +1,149 @@
+{
+  "how_to": "Fill every \"translation\" field. Keep list lengths and order. Keep numbers and durations. Keep the safety meaning exact. Then run: python tools/i18n/worksheets.py collect",
+  "locale": "he",
+  "language": "Hebrew",
+  "week_number": 10,
+  "week": {
+    "week_title": {
+      "en": "Week 10: Upright Looking & Mirror Faces",
+      "translation": "שבוע 10: הסתכלות בזקיפה ופנים במראה"
+    },
+    "developmental_stage_summary": {
+      "en": "Your baby's head is much steadier when held upright, and they're increasingly interested in looking around the room. Interest in faces is very strong, including their own reflection, and cooing is becoming more varied.",
+      "translation": "הראש של התינוק יציב הרבה יותר כשהוא מוחזק זקוף, והוא מתעניין יותר ויותר בסביבה שמסביבו. העניין בפנים חזק מאוד, כולל בהשתקפות של עצמו, וההמיה נעשית מגוונת יותר."
+    },
+    "why_this_week_matters": {
+      "en": "Supported upright time strengthens the trunk and neck in a new position and gives a new visual perspective. Mirror play builds social engagement and early self-awareness, and rhythmic songs with movement link sound, body and pattern.",
+      "translation": "זמן זקוף בתמיכה מחזק את הגו והצוואר בתנוחה חדשה, ונותן פרספקטיבה חזותית חדשה. משחק עם מראה בונה מעורבות חברתית והכרה עצמית מוקדמת, ושירים קצביים עם תנועה מחברים בין צליל, גוף ותבנית."
+    }
+  },
+  "exercises": [
+    {
+      "exercise_id": "w10_upright_look_around",
+      "title": {
+        "en": "Supported Upright Look-Around",
+        "translation": "הסתכלות סביב בזקיפה בתמיכה"
+      },
+      "purpose_and_benefits": {
+        "en": "Holding the head steady while the body moves trains the neck and upper trunk muscles in an upright position and challenges the vestibular (balance) system. Looking at varied distances also exercises visual focus, and naming objects adds early language exposure.",
+        "translation": "החזקת הראש יציב בזמן שהגוף זז מאמנת את שרירי הצוואר והגו העליון בתנוחה זקופה, ומאתגרת את מערכת שיווי המשקל (הוסטיבולרית). הסתכלות על מרחקים שונים מאמנת גם מיקוד חזותי, והצמדת שמות לדברים שהוא רואה מוסיפה חשיפה מוקדמת לשפה."
+      },
+      "why_important_this_week": {
+        "en": "In Week 10 head control in upright positions is improving rapidly. Short supported upright time now complements tummy time and prepares for steady head control during supported sitting from Weeks 13–20.",
+        "translation": "בשבוע 10 שליטת הראש בתנוחות זקופות משתפרת במהירות. זמן זקוף קצר עם תמיכה משלים את זמן הבטן ומכין לשליטה יציבה בראש בזמן ישיבה נתמכת בשבועות 13–20."
+      },
+      "what_to_watch_for": {
+        "en": "Good signs: head held steady, eyes scanning, calm interest. Support the head if it bobs or drops; keep movements slow.",
+        "translation": "סימנים טובים: הראש מוחזק יציב, העיניים סורקות, עניין רגוע. תמכו בראש אם הוא מתנדנד או צונח; שמרו על תנועות איטיות."
+      },
+      "materials_needed": {
+        "en": [
+          "None"
+        ],
+        "translation": [
+          "אין"
+        ]
+      },
+      "step_by_step_instructions": {
+        "en": [
+          "Hold your baby upright facing outward, one arm under their bottom and the other across their chest.",
+          "Walk slowly around the room, pausing at interesting things such as a window, a plant or a picture.",
+          "Name what they're looking at.",
+          "Allow them to hold their head up on their own; support the head if it wobbles.",
+          "Stop after 3–4 minutes or if they tire."
+        ],
+        "translation": [
+          "החזיקו את התינוק זקוף כשהוא פונה החוצה, יד אחת מתחת לישבן והשנייה על החזה.",
+          "הסתובבו לאט בחדר, ועצרו ליד דברים מעניינים כמו חלון, צמח או תמונה.",
+          "הגידו בקול מה הוא מסתכל עליו.",
+          "אפשרו לו להחזיק את הראש בעצמו; תמכו בראש אם הוא מתנדנד.",
+          "עצרו אחרי 3–4 דקות או אם הוא מתעייף."
+        ]
+      }
+    },
+    {
+      "exercise_id": "w10_mirror_face_play",
+      "title": {
+        "en": "Mirror Face Play",
+        "translation": "משחק פנים במראה"
+      },
+      "purpose_and_benefits": {
+        "en": "Mirror play combines face processing, social smiling and early body mapping. Watching faces move in sync with their own body lays groundwork for self-recognition (which develops much later), and shared attention on the mirror builds joint attention.",
+        "translation": "משחק מראה משלב עיבוד פנים, חיוך חברתי ומיפוי מוקדם של הגוף. צפייה בפנים שזזות בסנכרון עם הגוף שלו מניחה את היסודות להכרה עצמית (שמתפתחת הרבה יותר מאוחר), והתבוננות משותפת במראה בונה תשומת לב משותפת."
+      },
+      "why_important_this_week": {
+        "en": "In Week 10 your baby loves faces and is very responsive to expressions. Mirrors give them a new, endlessly moving face to study, which strengthens social engagement during a period of rapid social development.",
+        "translation": "בשבוע 10 התינוק אוהב פנים ומגיב מאוד להבעות. המראה נותנת לו פנים חדשות ונעות שאין להן סוף ללמוד מהן, וזה מחזק את המעורבות החברתית בתקופה של התפתחות חברתית מהירה."
+      },
+      "what_to_watch_for": {
+        "en": "Good signs: smiles at the reflection, intent staring, coos. Keep mirror play short and fun; if they turn away, give them a break.",
+        "translation": "סימנים טובים: מחייך להשתקפות, מביט בעוצמה, מביא קולות. שמרו על משחק המראה קצר ומהנה; אם הוא מסיט את המבט, תנו לו הפסקה."
+      },
+      "materials_needed": {
+        "en": [
+          "Unbreakable baby mirror or a wall mirror"
+        ],
+        "translation": [
+          "מראה לתינוקות שאינה נשברת או מראה קיר"
+        ]
+      },
+      "step_by_step_instructions": {
+        "en": [
+          "Sit with your baby in your lap in front of a mirror, so both your faces are visible.",
+          "Point to their reflection: 'There's [name]!' Then point to yours: 'There's Mummy/Daddy!'",
+          "Make slow expressions (smile, surprise) and watch them in the mirror together.",
+          "Gently touch their nose, then point to the nose in the mirror."
+        ],
+        "translation": [
+          "שבו עם התינוק על הברכיים מול מראה, כך ששני הפנים נראים בה.",
+          "הצביעו על ההשתקפות שלו: 'הנה [שם]!'. אחר כך הצביעו על עצמכם: 'הנה אמא/אבא!'",
+          "עשו הבעות איטיות (חיוך, הפתעה) וצפו בהן יחד במראה.",
+          "געו בעדינות באף שלו, ואז הצביעו על האף במראה."
+        ]
+      }
+    },
+    {
+      "exercise_id": "w10_foot_tap_rhythm_song",
+      "title": {
+        "en": "Foot-Tap Rhythm Song",
+        "translation": "שיר קצבי עם הקשה על הרגליים"
+      },
+      "purpose_and_benefits": {
+        "en": "Pairing rhythm with touch helps the brain detect the beat and structure of language, an important pre-reading and speech skill. Feeling the beat on their feet also builds body awareness of the lower limbs, and anticipating the pause supports early memory.",
+        "translation": "שילוב קצב עם מגע עוזר למוח לזהות את הפעימה ואת המבנה של השפה, מיומנות חשובה לפני קריאה ולדיבור. הרגשת הפעימה על כפות הרגליים בונה גם מודעות לגוף בחלק התחתון, וציפייה להפסקה תומכת בזיכרון מוקדם."
+      },
+      "why_important_this_week": {
+        "en": "In Week 10 your baby is starting to anticipate repeated patterns and is becoming more aware of their legs and feet. Rhythm games now support both listening skills and the foot discovery that peaks around Weeks 21–24.",
+        "translation": "בשבוע 10 התינוק מתחיל לצפות לתבניות חוזרות ומודע יותר לרגליים וכפות הרגליים. משחקי קצב תומכים עכשיו גם בכישורי ההקשבה וגם בגילוי הרגליים שמגיע לשיא בשבועות 21–24."
+      },
+      "what_to_watch_for": {
+        "en": "Good signs: kicking with excitement, smiling at the pause, watching your face. If they pull their feet away, switch to clapping your own hands to the beat.",
+        "translation": "סימנים טובים: בועט מהתרגשות, מחייך בהפסקה, מסתכל על הפנים שלכם. אם הוא מושך את הרגליים, עברו להקיש על הידיים שלכם לפי הקצב."
+      },
+      "materials_needed": {
+        "en": [
+          "None"
+        ],
+        "translation": [
+          "אין"
+        ]
+      },
+      "step_by_step_instructions": {
+        "en": [
+          "Lay your baby on their back facing you.",
+          "Sing a simple rhythmic rhyme slowly.",
+          "Gently tap the soles of their feet together, or pat each foot, on the beat.",
+          "Slow down and pause before the last line, then finish with a gentle foot squeeze.",
+          "Repeat once or twice."
+        ],
+        "translation": [
+          "שכבו את התינוק על הגב, כשהוא פונה אליכם.",
+          "שירו חרוזית קצבית פשוטה לאט.",
+          "הקישו בעדינות על כפות הרגליים שלו זו בזו, או טפחו על כל רגל לפי הקצב.",
+          "האטו ועצרו לפני השורה האחרונה, ואז סיימו בלחיצה עדינה על כף הרגל.",
+          "חזרו פעם או פעמיים."
+        ]
+      }
+    }
+  ]
+}

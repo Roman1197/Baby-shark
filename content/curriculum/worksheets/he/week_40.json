@@ -1,0 +1,159 @@
+{
+  "how_to": "Fill every \"translation\" field. Keep list lengths and order. Keep numbers and durations. Keep the safety meaning exact. Then run: python tools/i18n/worksheets.py collect",
+  "locale": "he",
+  "language": "Hebrew",
+  "week_number": 40,
+  "week": {
+    "week_title": {
+      "en": "Week 40: First Side-Steps & Simple Instructions",
+      "translation": ""
+    },
+    "developmental_stage_summary": {
+      "en": "Many babies begin to take sideways steps while holding onto furniture (cruising), often starting with just one or two steps. They may understand simple one-step instructions with a gesture, such as 'Give me the ball.' Some babies say a first word-like sound with meaning.",
+      "translation": ""
+    },
+    "why_this_week_matters": {
+      "en": "Early cruising strengthens the hip muscles that keep the pelvis level during walking, and teaches weight transfer from one leg to the other. Following simple instructions shows growing understanding and builds cooperation.",
+      "translation": ""
+    }
+  },
+  "exercises": [
+    {
+      "exercise_id": "w40_first_cruise_steps",
+      "title": {
+        "en": "First Cruising Steps",
+        "translation": ""
+      },
+      "purpose_and_benefits": {
+        "en": "Sideways stepping strengthens the hip abductors (the muscles on the side of the hips), which keep the pelvis stable during walking. It also trains weight transfer between legs and coordination of the hands and feet moving together.",
+        "translation": ""
+      },
+      "why_important_this_week": {
+        "en": "In Week 40 many babies are standing confidently at furniture. Motivating the first sideways steps now starts cruising, the main way babies practise walking movements before they walk independently, typically between Weeks 44 and 60.",
+        "translation": ""
+      },
+      "what_to_watch_for": {
+        "en": "Good signs: sliding a foot sideways, moving the hands along the couch, reaching the toy. Keep the path clear and the furniture stable. Never use baby walkers with wheels, which are linked to injuries.",
+        "translation": ""
+      },
+      "materials_needed": {
+        "en": [
+          "Low, stable couch or ottoman",
+          "Favourite toy"
+        ],
+        "translation": [
+          "",
+          ""
+        ]
+      },
+      "step_by_step_instructions": {
+        "en": [
+          "Once your baby is standing at the couch, place a toy a short step away along the couch.",
+          "Encourage them to step sideways to reach it: 'Come and get it!'",
+          "Support gently at the hips if they hesitate, but let them move their own feet.",
+          "Move the toy a little further each time, alternating directions.",
+          "Practise for 5 minutes, with sitting breaks."
+        ],
+        "translation": [
+          "",
+          "",
+          "",
+          "",
+          ""
+        ]
+      }
+    },
+    {
+      "exercise_id": "w40_give_me_game",
+      "title": {
+        "en": "Give-Me-the-Ball Game",
+        "translation": ""
+      },
+      "purpose_and_benefits": {
+        "en": "Following a simple instruction combines understanding words, remembering the request and planning an action. It builds receptive language, memory and cooperation, and releasing an object into someone's hand is a precise motor skill.",
+        "translation": ""
+      },
+      "why_important_this_week": {
+        "en": "In Week 40 many babies start to follow simple instructions with a gesture. Practising now strengthens understanding of object names and action words, which later supports following instructions without gestures (Weeks 49–52).",
+        "translation": ""
+      },
+      "what_to_watch_for": {
+        "en": "Good signs: looking at the right object, handing it over, smiling. If they keep it, that's okay; try again later.",
+        "translation": ""
+      },
+      "materials_needed": {
+        "en": [
+          "Ball",
+          "Teddy",
+          "Cup"
+        ],
+        "translation": [
+          "",
+          "",
+          ""
+        ]
+      },
+      "step_by_step_instructions": {
+        "en": [
+          "Sit facing your baby with 2–3 familiar objects between you.",
+          "Hold out your hand and say clearly: 'Give me the ball.'",
+          "Point to the ball if they need help.",
+          "When they hand it to you, say 'Thank you!' and give it back.",
+          "Try another object."
+        ],
+        "translation": [
+          "",
+          "",
+          "",
+          "",
+          ""
+        ]
+      }
+    },
+    {
+      "exercise_id": "w40_cup_drinking_practice",
+      "title": {
+        "en": "Open-Cup Sips",
+        "translation": ""
+      },
+      "purpose_and_benefits": {
+        "en": "Drinking from an open cup builds lip closure and oral motor control, which also support speech sounds. Holding the cup with both hands builds bilateral coordination, and trying things 'by myself' builds early independence and confidence.",
+        "translation": ""
+      },
+      "why_important_this_week": {
+        "en": "In Week 40 many babies have been eating solids for a few months and are keen to do things themselves. Open-cup practice now supports oral motor skills and the move toward self-feeding and independence in the second year.",
+        "translation": ""
+      },
+      "what_to_watch_for": {
+        "en": "Good signs: closing lips on the cup edge, holding it with both hands, swallowing small sips. Offer only small amounts of water with meals. Follow your pediatrician's advice about drinks before 12 months.",
+        "translation": ""
+      },
+      "materials_needed": {
+        "en": [
+          "Small open cup or baby open cup",
+          "A little water (only if your baby is on solids)"
+        ],
+        "translation": [
+          "",
+          ""
+        ]
+      },
+      "step_by_step_instructions": {
+        "en": [
+          "Seat your baby upright in the high chair.",
+          "Put a small amount of water in an open cup.",
+          "Hold the cup to their lips and tip slightly for a small sip, letting them hold it with you.",
+          "Let them try holding it with both hands.",
+          "Expect spills, and celebrate the effort."
+        ],
+        "translation": [
+          "",
+          "",
+          "",
+          "",
+          ""
+        ]
+      }
+    }
+  ]
+}

@@ -24,7 +24,7 @@ from app.models import Baby, DevelopmentWeek, Exercise, Milestone, User, WeekExe
 from app.security import hash_password
 from app.services import content_cache
 from app.seed_content import EXERCISES, MILESTONES, STAGE_BANDS, WEEKS, placeholder_title
-from app.services.curriculum_import import import_curriculum
+from app.services.curriculum_import import apply_translations, import_curriculum
 from app.seed_i18n import (
     exercise_translations,
     milestone_translations,
@@ -132,15 +132,18 @@ async def seed_users(session, demo: bool) -> None:
                              preferred_minutes=10, primary_goal="daily_play"))
 
 
-async def main(demo: bool, publish_curriculum: bool = False) -> None:
+async def main(demo: bool, publish_curriculum: bool = False, translate_curriculum: bool = False) -> None:
     async with SessionLocal() as session:
         await seed_content(session)
         counts = await import_curriculum(session, publish=publish_curriculum)
+        tr_counts = await apply_translations(session) if translate_curriculum else None
         await seed_users(session, demo)
         await session.commit()
     print(f"Seeded weeks 0–{MAX_WEEK} ({len(WEEKS)} rich), {len(EXERCISES)} exercises, {len(MILESTONES)} milestones.")
     print(f"Curriculum: {counts['imported']} weeks imported (published: {publish_curriculum}), "
           f"{counts['kept']} kept as they are, {counts['seed_owned']} owned by the seed.")
+    if tr_counts is not None:
+        print(f"Curriculum translations: {tr_counts['weeks']} week-language sets added.")
 
 
 if __name__ == "__main__":
@@ -148,5 +151,8 @@ if __name__ == "__main__":
     p.add_argument("--no-demo", action="store_true")
     p.add_argument("--publish-curriculum", action="store_true",
                    help="publish the placeholder weeks imported from curriculum_data (only weeks not yet imported)")
+    p.add_argument("--translate-curriculum", action="store_true",
+                   help="add the translations in curriculum_data/i18n to imported weeks (languages already set are kept)")
     args = p.parse_args()
-    asyncio.run(main(demo=not args.no_demo, publish_curriculum=args.publish_curriculum))
+    asyncio.run(main(demo=not args.no_demo, publish_curriculum=args.publish_curriculum,
+                     translate_curriculum=args.translate_curriculum))

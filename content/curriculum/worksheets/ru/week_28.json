@@ -1,0 +1,151 @@
+{
+  "how_to": "Fill every \"translation\" field. Keep list lengths and order. Keep numbers and durations. Keep the safety meaning exact. Then run: python tools/i18n/worksheets.py collect",
+  "locale": "ru",
+  "language": "Russian",
+  "week_number": 28,
+  "week": {
+    "week_title": {
+      "en": "Week 28: Steady Sitting & Two-Handed Exploration",
+      "translation": "Неделя 28: устойчивое сидение и исследование двумя руками"
+    },
+    "developmental_stage_summary": {
+      "en": "Many babies now sit steadily for longer, sometimes without using their hands. They explore toys by turning, shaking, banging and passing them between hands. They may get upset when a familiar person leaves, which is a sign of attachment.",
+      "translation": "Многие малыши теперь сидят устойчиво дольше, иногда уже не опираясь на руки. Они исследуют игрушки, поворачивая, встряхивая, постукивая ими и перекладывая из руки в руку. Малыш может расстраиваться, когда уходит близкий человек — это признак привязанности."
+    },
+    "why_this_week_matters": {
+      "en": "Steady sitting lets babies use both hands freely for exploring. Two-handed play builds coordination, and gentle goodbye routines help babies manage separation.",
+      "translation": "Устойчивое сидение позволяет малышам свободно пользоваться обеими руками для исследования мира. Игры двумя руками развивают координацию, а спокойные ритуалы прощания помогают легче переносить разлуку."
+    }
+  },
+  "exercises": [
+    {
+      "exercise_id": "w28_side_reach_sitting",
+      "title": {
+        "en": "Sideways Reach in Sitting",
+        "translation": "Потягивание в сторону сидя"
+      },
+      "purpose_and_benefits": {
+        "en": "Reaching to the side challenges sideways balance and trunk rotation, and trains the sideways protective reaction, where a hand goes out to the side to stop a fall.",
+        "translation": "Потягивание в сторону тренирует боковое равновесие и поворот корпуса, а также развивает боковую защитную реакцию, когда рука выставляется вбок, чтобы удержать равновесие при падении."
+      },
+      "why_important_this_week": {
+        "en": "In Week 28 forward balance is usually good, and sideways balance is developing. Practising now builds the stability needed to sit independently and move from sitting to crawling.",
+        "translation": "На 28-й неделе равновесие вперёд обычно уже хорошее, а боковое равновесие активно развивается. Практика сейчас укрепляет устойчивость, необходимую для самостоятельного сидения и перехода из положения сидя в ползание."
+      },
+      "what_to_watch_for": {
+        "en": "Good signs: reaching to the side, catching themselves with one hand, returning upright. Stay close and keep hard furniture edges out of the way.",
+        "translation": "Хорошие признаки: малыш тянется в сторону, опирается одной рукой при потере равновесия и возвращается в вертикальное положение. Находитесь рядом и уберите подальше твёрдые углы мебели."
+      },
+      "materials_needed": {
+        "en": [
+          "Play mat",
+          "Toys",
+          "Cushions"
+        ],
+        "translation": [
+          "Игровой коврик",
+          "Игрушки",
+          "Подушки"
+        ]
+      },
+      "step_by_step_instructions": {
+        "en": [
+          "Sit your baby on the mat with cushions around.",
+          "Place toys to their left and right, slightly out of reach.",
+          "Encourage them to reach to the side, then return to sitting.",
+          "Watch for them putting a hand out to catch themselves.",
+          "Stay close and practise for a few minutes."
+        ],
+        "translation": [
+          "Посадите малыша на коврик, разложив вокруг подушки.",
+          "Положите игрушки слева и справа от него, чуть дальше вытянутой руки.",
+          "Побуждайте малыша потянуться в сторону, а затем вернуться в положение сидя.",
+          "Обращайте внимание на то, выставляет ли малыш руку, чтобы удержать равновесие.",
+          "Находитесь рядом и занимайтесь по несколько минут."
+        ]
+      }
+    },
+    {
+      "exercise_id": "w28_explore_turn_shake",
+      "title": {
+        "en": "Turn, Shake, Explore",
+        "translation": "Поворачивай, тряси, изучай"
+      },
+      "purpose_and_benefits": {
+        "en": "Turning and manipulating objects builds wrist rotation, finger control and bilateral coordination. Exploring shapes and weights builds early understanding of object properties.",
+        "translation": "Поворачивание и манипуляции с предметами развивают вращение запястья, контроль пальцев и двустороннюю координацию. Изучение форм и веса формирует раннее понимание свойств предметов."
+      },
+      "why_important_this_week": {
+        "en": "In Week 28 your baby is actively exploring objects with both hands. Offering varied shapes now builds the skills needed for posting, stacking and container play in Weeks 37–44.",
+        "translation": "На 28-й неделе малыш активно исследует предметы обеими руками. Предлагая разные формы сейчас, вы развиваете навыки, которые понадобятся для проталкивания предметов в отверстия, складывания пирамидок и игр с ёмкостями на 37–44-й неделях."
+      },
+      "what_to_watch_for": {
+        "en": "Good signs: turning objects, passing them between hands, focused exploration. Objects should be too large to swallow.",
+        "translation": "Хорошие признаки: малыш поворачивает предметы, перекладывает их из руки в руку, сосредоточенно исследует. Предметы должны быть достаточно крупными, чтобы малыш не мог их проглотить."
+      },
+      "materials_needed": {
+        "en": [
+          "3 safe objects with different shapes (ball, block, ring)"
+        ],
+        "translation": [
+          "3 безопасных предмета разной формы (мячик, кубик, колечко)"
+        ]
+      },
+      "step_by_step_instructions": {
+        "en": [
+          "Sit your baby and offer one object at a time.",
+          "Let them turn it over, shake it, bang it and pass it between hands.",
+          "Describe what they're doing: 'You're turning it!'",
+          "Offer the next object when they lose interest."
+        ],
+        "translation": [
+          "Посадите малыша и давайте по одному предмету за раз.",
+          "Позвольте малышу переворачивать его, трясти, стучать им и перекладывать из руки в руку.",
+          "Описывайте действия малыша: «Ты его поворачиваешь!»",
+          "Предложите следующий предмет, когда малыш потеряет интерес."
+        ]
+      }
+    },
+    {
+      "exercise_id": "w28_goodbye_routine",
+      "title": {
+        "en": "Gentle Goodbye Routine",
+        "translation": "Мягкий ритуал прощания"
+      },
+      "purpose_and_benefits": {
+        "en": "Predictable goodbyes and returns build trust, help your baby learn that you come back, and support emotional regulation during separation. Waving also introduces gestures.",
+        "translation": "Предсказуемые прощания и возвращения укрепляют доверие, помогают малышу понять, что вы вернётесь, и поддерживают эмоциональную саморегуляцию во время разлуки. Махание рукой также знакомит с жестами."
+      },
+      "why_important_this_week": {
+        "en": "In Week 28 many babies begin to show separation anxiety. Gentle, consistent goodbye routines now help them cope with this normal stage, which often peaks around Weeks 36–52.",
+        "translation": "На 28-й неделе у многих малышей начинает проявляться тревога разлуки. Мягкие и последовательные ритуалы прощания сейчас помогают легче пережить этот нормальный этап, пик которого часто приходится примерно на 36–52-ю недели."
+      },
+      "what_to_watch_for": {
+        "en": "Good signs: calming when you return, beginning to watch for your wave. Some crying is normal. Avoid sneaking out, which can increase anxiety.",
+        "translation": "Хорошие признаки: малыш успокаивается при вашем возвращении, начинает следить за вашим жестом прощания. Небольшой плач — это нормально. Не уходите незаметно: это может усилить тревогу."
+      },
+      "materials_needed": {
+        "en": [
+          "None"
+        ],
+        "translation": [
+          "Не требуются"
+        ]
+      },
+      "step_by_step_instructions": {
+        "en": [
+          "When leaving the room, tell your baby calmly: 'I'm going to the kitchen. I'll be back.'",
+          "Wave and say 'Bye-bye!'",
+          "Return after a short time and say 'I'm back!' with a smile.",
+          "Repeat regularly so it becomes predictable."
+        ],
+        "translation": [
+          "Выходя из комнаты, спокойно скажите малышу: «Я пойду на кухню и скоро вернусь».",
+          "Помашите рукой и скажите: «Пока-пока!»",
+          "Вернитесь через короткое время и с улыбкой скажите: «Я вернулся!» (или «Я вернулась!»).",
+          "Повторяйте это регулярно, чтобы ритуал стал предсказуемым."
+        ]
+      }
+    }
+  ]
+}

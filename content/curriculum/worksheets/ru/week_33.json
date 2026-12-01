@@ -1,0 +1,151 @@
+{
+  "how_to": "Fill every \"translation\" field. Keep list lengths and order. Keep numbers and durations. Keep the safety meaning exact. Then run: python tools/i18n/worksheets.py collect",
+  "locale": "ru",
+  "language": "Russian",
+  "week_number": 33,
+  "week": {
+    "week_title": {
+      "en": "Week 33: Crawling Over Soft Obstacles & Raking Grasp",
+      "translation": "Неделя 33: ползание через мягкие препятствия и захват «грабельками»"
+    },
+    "developmental_stage_summary": {
+      "en": "Many babies are now crawling, whether on the belly or on hands and knees, or getting close. They use a raking grasp, sweeping small objects toward them with their fingers. Babies are imitating gestures like waving.",
+      "translation": "Многие малыши теперь ползают — на животе или на четвереньках — либо уже близки к этому. Они используют захват «грабельками», сгребая мелкие предметы пальцами к себе. Малыши подражают жестам, например машут рукой."
+    },
+    "why_this_week_matters": {
+      "en": "Crawling over low, soft obstacles builds strength, balance and body awareness. Raking small objects develops the finger skills that lead to the pincer grasp, and imitating gestures builds communication.",
+      "translation": "Ползание через невысокие мягкие препятствия развивает силу, равновесие и телесное осознание. Сгребание мелких предметов развивает моторику пальцев, которая ведёт к пинцетному захвату, а подражание жестам развивает общение."
+    }
+  },
+  "exercises": [
+    {
+      "exercise_id": "w33_soft_obstacle_crawl",
+      "title": {
+        "en": "Crawl Over Cushions",
+        "translation": "Ползём через подушки"
+      },
+      "purpose_and_benefits": {
+        "en": "Crawling over uneven surfaces challenges balance, strength and coordination. It improves body awareness and planning, and strengthens the shoulders and hips.",
+        "translation": "Ползание по неровным поверхностям бросает вызов равновесию, силе и координации. Оно улучшает телесное осознание и планирование движения, а также укрепляет плечевой пояс и бёдра."
+      },
+      "why_important_this_week": {
+        "en": "In Week 33 many babies are crawling and ready for small challenges. Soft obstacles now build the strength and balance needed for climbing and pulling to stand (Weeks 37–40).",
+        "translation": "На 33-й неделе многие малыши ползают и готовы к небольшим двигательным задачам. Мягкие препятствия сейчас развивают силу и равновесие, необходимые для залезания на возвышения и подтягивания к положению стоя (37–40-я недели)."
+      },
+      "what_to_watch_for": {
+        "en": "Good signs: crawling over the cushion, problem-solving, persistence. Keep cushions low and soft, and stay close.",
+        "translation": "Хорошие признаки: малыш переползает через подушку, ищет решение, проявляет настойчивость. Подушки должны быть низкими и мягкими, а вы — рядом."
+      },
+      "materials_needed": {
+        "en": [
+          "Low, soft cushions or folded blankets",
+          "Toy"
+        ],
+        "translation": [
+          "Низкие мягкие подушки или сложенные пледы",
+          "Игрушка"
+        ]
+      },
+      "step_by_step_instructions": {
+        "en": [
+          "Place a low cushion or folded blanket in front of your baby.",
+          "Put a toy on the other side.",
+          "Encourage them to crawl over the cushion to reach it.",
+          "Stay close to support if they tip.",
+          "Add a second cushion if they enjoy it."
+        ],
+        "translation": [
+          "Положите перед малышом низкую подушку или сложенный плед.",
+          "Поставьте игрушку с другой стороны.",
+          "Побуждайте малыша переползти через подушку, чтобы дотянуться до игрушки.",
+          "Находитесь рядом, чтобы поддержать, если малыш наклонится или потеряет равновесие.",
+          "Добавьте вторую подушку, если малышу нравится игра."
+        ]
+      }
+    },
+    {
+      "exercise_id": "w33_raking_grasp_puffs",
+      "title": {
+        "en": "Raking Grasp Practice",
+        "translation": "Тренировка захвата «грабельками»"
+      },
+      "purpose_and_benefits": {
+        "en": "Raking uses all the fingers to sweep objects, strengthening the hand and preparing for the inferior pincer grasp (thumb and side of the finger). Dissolvable puffs make practice safe and motivating.",
+        "translation": "Захват «грабельками» задействует все пальцы для сгребания предметов, укрепляя кисть и готовя к промежуточному пинцетному захвату (большим пальцем и боковой стороной указательного). Быстрорастворимые кукурузные палочки делают тренировку безопасной и увлекательной."
+      },
+      "why_important_this_week": {
+        "en": "In Week 33 the raking grasp is common. Practising now leads to the inferior pincer grasp around Weeks 36–40 and the neat pincer around Weeks 41–44.",
+        "translation": "На 33-й неделе захват «грабельками» встречается часто. Практика сейчас ведёт к промежуточному пинцетному захвату примерно на 36–40-й неделях и к точному пинцетному захвату примерно на 41–44-й неделях."
+      },
+      "what_to_watch_for": {
+        "en": "Good signs: raking puffs, picking them up, bringing them to the mouth. Only use foods that dissolve easily, always with your baby sitting upright and supervised. If you haven't started solids, use a large, safe toy instead.",
+        "translation": "Хорошие признаки: малыш сгребает палочки, берёт их, подносит ко рту. Используйте только продукты, которые легко растворяются, и всегда сажайте малыша прямо и следите за ним. Если вы ещё не ввели прикорм, вместо еды используйте крупную безопасную игрушку."
+      },
+      "materials_needed": {
+        "en": [
+          "Large dissolvable baby puffs (only if your baby has started solids)",
+          "High chair tray"
+        ],
+        "translation": [
+          "Крупные быстрорастворимые детские палочки (только если малыш уже начал получать прикорм)",
+          "Столик стульчика для кормления"
+        ]
+      },
+      "step_by_step_instructions": {
+        "en": [
+          "Seat your baby upright in a high chair with the tray.",
+          "Place 2–3 large dissolvable puffs on the tray.",
+          "Let them rake the puffs toward themselves with their fingers.",
+          "Watch closely while they pick them up and eat them."
+        ],
+        "translation": [
+          "Посадите малыша прямо в стульчик для кормления со столиком.",
+          "Положите на столик 2–3 крупные быстрорастворимые палочки.",
+          "Дайте малышу сгребать палочки к себе пальчиками.",
+          "Внимательно следите за малышом, пока он берёт их и ест."
+        ]
+      }
+    },
+    {
+      "exercise_id": "w33_wave_imitation",
+      "title": {
+        "en": "Wave Hello & Bye-Bye",
+        "translation": "Машем «Привет» и «Пока-пока»"
+      },
+      "purpose_and_benefits": {
+        "en": "Waving is one of the first gestures babies learn. It builds imitation, social communication and the link between gestures and words.",
+        "translation": "Махание рукой — один из первых жестов, которым учатся малыши. Оно развивает подражание, социальное общение и связь между жестами и словами."
+      },
+      "why_important_this_week": {
+        "en": "In Week 33 many babies start imitating gestures. Practising waving now builds the gesture communication that comes before words.",
+        "translation": "На 33-й неделе многие малыши начинают подражать жестам. Практика махания рукой сейчас развивает жестовое общение, которое предшествует словам."
+      },
+      "what_to_watch_for": {
+        "en": "Good signs: watching your wave, trying to wave back. If your baby doesn't use any gestures by 12 months, mention it to your pediatrician.",
+        "translation": "Хорошие признаки: малыш следит за вашим жестом, пытается помахать в ответ. Если к 12 месяцам малыш не использует никаких жестов, скажите об этом педиатру."
+      },
+      "materials_needed": {
+        "en": [
+          "None"
+        ],
+        "translation": [
+          "Не требуются"
+        ]
+      },
+      "step_by_step_instructions": {
+        "en": [
+          "When greeting or leaving, wave and say 'Hi!' or 'Bye-bye!'",
+          "Encourage your baby to wave by gently moving their hand.",
+          "Celebrate any attempt.",
+          "Use waving with family members, pets and toys."
+        ],
+        "translation": [
+          "При встрече или прощании помашите рукой и скажите: «Привет!» или «Пока-пока!»",
+          "Побуждайте малыша помахать, мягко подвигав его ручкой.",
+          "Радуйтесь любой попытке.",
+          "Машите рукой членам семьи, домашним питомцам и игрушкам."
+        ]
+      }
+    }
+  ]
+}

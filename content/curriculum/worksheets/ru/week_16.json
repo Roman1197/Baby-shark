@@ -1,0 +1,154 @@
+{
+  "how_to": "Fill every \"translation\" field. Keep list lengths and order. Keep numbers and durations. Keep the safety meaning exact. Then run: python tools/i18n/worksheets.py collect",
+  "locale": "ru",
+  "language": "Russian",
+  "week_number": 16,
+  "week": {
+    "week_title": {
+      "en": "Week 16: Rolling Foundations & Cause-and-Effect Sounds",
+      "translation": "Неделя 16: Основы переворотов и причинно-следственные звуки"
+    },
+    "developmental_stage_summary": {
+      "en": "Around four months, many babies roll from tummy to back, hold their head steady without support, push up on their forearms and shake toys deliberately. They respond to voices with coos and laughter and may recognise familiar people from a distance.",
+      "translation": "Около четырёх месяцев многие малыши переворачиваются с живота на спину, уверенно удерживают голову без поддержки, приподнимаются на предплечьях и осознанно трясут игрушки. Они откликаются на голоса гулением и смехом и могут узнавать знакомых людей издалека."
+    },
+    "why_this_week_matters": {
+      "en": "Four months is a milestone checkpoint for head control, rolling foundations and intentional play. Practising side-to-back and tummy-to-back movements builds rolling confidence, and shaking toys teaches cause and effect: I do something, and something happens.",
+      "translation": "Четыре месяца — важный рубеж для контроля головы, подготовки к переворотам и целенаправленной игры. Практика переворотов с боку на спину и с живота на спину развивает уверенность в движениях, а погремушки учат причинно-следственным связям: я делаю движение — и что-то происходит."
+    }
+  },
+  "exercises": [
+    {
+      "exercise_id": "w16_side_to_back_roll",
+      "title": {
+        "en": "Side-to-Back Roll Practice",
+        "translation": "Тренируем переворот с боку на спину"
+      },
+      "purpose_and_benefits": {
+        "en": "Following the toy leads the head and shoulders into rotation, which helps the body roll. This builds neck and trunk control in rotation, the oblique muscles and balance reactions, all needed for independent rolling.",
+        "translation": "Следя за игрушкой, малыш поворачивает голову и плечи, что помогает телу перевернуться. Это развивает контроль шеи и корпуса при повороте, косые мышцы и реакции равновесия — всё, что нужно для самостоятельных переворотов."
+      },
+      "why_important_this_week": {
+        "en": "In Week 16 many babies are ready to roll from their side to their back independently. Practising now builds the movement pattern and confidence for rolling from tummy to back and back to tummy in the coming weeks.",
+        "translation": "На 16-й неделе многие малыши готовы самостоятельно переворачиваться с боку на спину. Практика сейчас формирует рисунок движения и уверенность для переворотов с живота на спину и со спины на живот в ближайшие недели."
+      },
+      "what_to_watch_for": {
+        "en": "Good signs: turning to follow the toy, rolling with little help, looking pleased. Practise only on the floor. Once babies can roll, never leave them on raised surfaces.",
+        "translation": "Хорошие признаки: малыш поворачивается вслед за игрушкой, переворачивается почти без помощи и выглядит довольным. Занимайтесь только на полу. Когда малыш начинает переворачиваться, никогда не оставляйте его на возвышениях."
+      },
+      "materials_needed": {
+        "en": [
+          "Play mat",
+          "Toy"
+        ],
+        "translation": [
+          "Игровой коврик",
+          "Игрушка"
+        ]
+      },
+      "step_by_step_instructions": {
+        "en": [
+          "Lay your baby on their side, with the bottom arm slightly forward.",
+          "Hold a toy above and slightly behind them so they turn their head and shoulders to look.",
+          "Allow them to roll onto their back as they follow the toy.",
+          "Help gently at the hip if they get stuck.",
+          "Repeat on the other side."
+        ],
+        "translation": [
+          "Положите малыша на бок, выведя нижнюю руку слегка вперёд.",
+          "Держите игрушку выше и немного позади ребёнка, чтобы он повернул голову и плечи, глядя на неё.",
+          "Дайте малышу перевернуться на спину, следуя взглядом за игрушкой.",
+          "Мягко помогите за бедро, если малыш застрянет на полпути.",
+          "Повторите на другом боку."
+        ]
+      }
+    },
+    {
+      "exercise_id": "w16_rattle_cause_effect",
+      "title": {
+        "en": "Shake-and-Hear Rattle Game",
+        "translation": "Игра с погремушкой: потряси и послушай"
+      },
+      "purpose_and_benefits": {
+        "en": "Discovering that their own movement makes a sound teaches cause and effect, an early building block of problem-solving. Shaking also strengthens grip, wrist and arm control, and comparing two sounds develops auditory discrimination.",
+        "translation": "Открытие того, что собственное движение вызывает звук, учит причинно-следственным связям — важной основе умения решать задачи. Встряхивание также укрепляет захват и контроль кисти и руки, а сравнение двух звуков развивает слуховое восприятие."
+      },
+      "why_important_this_week": {
+        "en": "In Week 16 grasping is more reliable and arm movements are more deliberate. This is the age when babies start to repeat actions on purpose to make things happen, so rattle play now reinforces the link between action and result.",
+        "translation": "На 16-й неделе захват становится надёжнее, а движения рук — более осознанными. В этом возрасте малыши начинают специально повторять действия ради результата, поэтому игры с погремушкой сейчас закрепляют связь между действием и эффектом."
+      },
+      "what_to_watch_for": {
+        "en": "Good signs: intentional shaking, looking at the rattle after shaking, excitement when the sound happens. Use rattles made for babies, free of small parts.",
+        "translation": "Хорошие признаки: осознанное встряхивание, взгляд на погремушку после движения, оживление при появлении звука. Используйте погремушки для малышей без мелких деталей."
+      },
+      "materials_needed": {
+        "en": [
+          "2 rattles with different sounds",
+          "Soft wrist rattle (optional)"
+        ],
+        "translation": [
+          "2 погремушки с разными звуками",
+          "Мягкая погремушка на запястье (по желанию)"
+        ]
+      },
+      "step_by_step_instructions": {
+        "en": [
+          "Sit your baby supported or lay them on their back.",
+          "Place a rattle in their hand and gently shake their hand once so they hear the sound.",
+          "Let go and wait to see if they shake it themselves.",
+          "Celebrate the sound: 'You did that!'",
+          "Try the second rattle with a different sound."
+        ],
+        "translation": [
+          "Посадите малыша с поддержкой или уложите на спину.",
+          "Вложите погремушку в руку ребёнка и один раз мягко встряхните его ручку, чтобы он услышал звук.",
+          "Отпустите и подождите, попробует ли малыш потрясти погремушку сам.",
+          "Порадуйтесь звуку: «Это ты так сделал!»",
+          "Попробуйте вторую погремушку с другим звуком."
+        ]
+      }
+    },
+    {
+      "exercise_id": "w16_laugh_and_pitch_chat",
+      "title": {
+        "en": "Laugh-and-Pitch Chat",
+        "translation": "Разговор со смехом и разной интонацией"
+      },
+      "purpose_and_benefits": {
+        "en": "Matching your baby's pitch and laughter builds vocal imitation, emotional attunement and listening to tone. These back-and-forth exchanges are among the strongest predictors of later language skills.",
+        "translation": "Подстраиваясь под высоту голоса и смех малыша, вы развиваете звуковое подражание, эмоциональный отклик и умение различать интонацию. Такие живые диалоги — один из самых надёжных показателей будущего развития речи."
+      },
+      "why_important_this_week": {
+        "en": "In Week 16 your baby is laughing and experimenting with loud and soft, high and low sounds. Responding in kind now rewards vocal experimentation, helping your baby move from cooing toward babbling.",
+        "translation": "На 16-й неделе малыш смеётся и пробует громкие и тихие, высокие и низкие звуки. Откликаясь в том же духе сейчас, вы поощряете звуковые эксперименты и помогаете ребёнку перейти от гуления к лепету."
+      },
+      "what_to_watch_for": {
+        "en": "Good signs: squeals, laughs, coos in response, watching your face. If your baby isn't making many sounds or responding to your voice by four months, check in with your pediatrician.",
+        "translation": "Хорошие признаки: радостные визги, смех, гуление в ответ, взгляд на ваше лицо. Если к четырём месяцам малыш издаёт мало звуков или не реагирует на ваш голос, обсудите это с педиатром."
+      },
+      "materials_needed": {
+        "en": [
+          "None"
+        ],
+        "translation": [
+          "Не требуются"
+        ]
+      },
+      "step_by_step_instructions": {
+        "en": [
+          "Hold your baby face-to-face.",
+          "Talk in a playful, sing-song voice, sliding pitch up and down.",
+          "Pause and wait for coos, squeals or laughs, then copy their sound and pitch.",
+          "Add a surprising high 'ooh!' and see if it makes them laugh."
+        ],
+        "translation": [
+          "Держите малыша так, чтобы ваши лица были напротив друг друга.",
+          "Говорите игриво и напевно, меняя высоту голоса вверх и вниз.",
+          "Сделайте паузу и дождитесь гуления, визга или смеха, затем повторите звук и интонацию ребёнка.",
+          "Добавьте неожиданное высокое «у-у-у!» и посмотрите, вызовет ли это смех."
+        ]
+      }
+    }
+  ]
+}
+

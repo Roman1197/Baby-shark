@@ -1,0 +1,151 @@
+{
+  "how_to": "Fill every \"translation\" field. Keep list lengths and order. Keep numbers and durations. Keep the safety meaning exact. Then run: python tools/i18n/worksheets.py collect",
+  "locale": "ru",
+  "language": "Russian",
+  "week_number": 6,
+  "week": {
+    "week_title": {
+      "en": "Week 6: Midline Hands & Wide-Arc Tracking",
+      "translation": "Неделя 6: руки по центру и отслеживание по широкой дуге"
+    },
+    "developmental_stage_summary": {
+      "en": "Many babies smile socially by now or soon, and coo with vowel sounds like 'ooh' and 'aah'. Arms are moving more smoothly, hands may meet near the chest by chance, and both eyes are learning to converge and track together.",
+      "translation": "Многие малыши уже улыбаются социально или скоро начнут, и воркуют гласными звуками вроде «ууу» и «аа». Руки двигаются плавнее, ладони иногда случайно встречаются у груди, а оба глаза учатся сходиться и вместе следить за предметами."
+    },
+    "why_this_week_matters": {
+      "en": "Bringing the hands to the middle of the body (midline) is the foundation for two-handed play, hand-to-mouth self-soothing and later reaching. Wider visual tracking strengthens binocular coordination, and conversational cooing turns sounds into real exchanges.",
+      "translation": "Перемещение рук к центру тела (срединная линия) — основа игры двумя руками, самоуспокоения через рот и последующего хватания. Расширенное зрительное отслеживание укрепляет бинокулярную координацию, а разговор воркованием превращает звуки в настоящий обмен."
+    }
+  },
+  "exercises": [
+    {
+      "exercise_id": "w06_midline_hands_together",
+      "title": {
+        "en": "Hands Together at the Middle",
+        "translation": "Руки вместе по центру"
+      },
+      "purpose_and_benefits": {
+        "en": "Midline activities help integrate the two sides of the body and encourage the arms to move forward against gravity, activating chest and shoulder muscles. Seeing and feeling the hands together builds body awareness and prepares for bringing toys to the mouth and passing objects between hands.",
+        "translation": "Упражнения на срединную линию помогают объединить две стороны тела и побуждают руки двигаться вперёд против силы тяжести, активируя мышцы груди и плеч. Когда малыш видит и чувствует руки вместе, он развивает осознание тела и готовится переносить игрушки в рот и передавать предметы из руки в руку."
+      },
+      "why_important_this_week": {
+        "en": "In Week 6 the startle and fencing reflexes are beginning to quieten, so arms can more easily come to the middle. Practising now supports the hands-together milestone expected around Weeks 10–16 and sets up the reaching of Weeks 14–24.",
+        "translation": "На 6-й неделе рефлексы испуга и «боксёрской стойки» начинают стихать, поэтому руки легче приходят к центру. Тренировки сейчас поддерживают навык «руки вместе», который ожидается на 10–16 неделях, и подготавливают к захвату на 14–24 неделях."
+      },
+      "what_to_watch_for": {
+        "en": "Good signs: watching their hands, hands staying together briefly, bringing hands to the mouth. Never pull their arms; guide them gently.",
+        "translation": "Хорошие признаки: малыш смотрит на свои руки, руки ненадолго остаются вместе, он подносит руки ко рту. Никогда не тяните его за руки; мягко направляйте."
+      },
+      "materials_needed": {
+        "en": [
+          "Play mat"
+        ],
+        "translation": [
+          "Развивающий коврик"
+        ]
+      },
+      "step_by_step_instructions": {
+        "en": [
+          "Lay your baby on their back, or hold them semi-reclined against your bent knees.",
+          "Gently bring both of their hands together at the middle of the chest.",
+          "Help them touch their palms, clap softly once, or hold your finger with both hands.",
+          "Let go and see if they keep their hands near the middle.",
+          "Repeat 4–5 times, then rest."
+        ],
+        "translation": [
+          "Уложите малыша на спину или держите его полусидя, прислонив к своим согнутым коленям.",
+          "Мягко соедините его обе руки у центра груди.",
+          "Помогите ему коснуться ладонями, хлопните мягко один раз или дайте ему держать ваш палец обеими руками.",
+          "Отпустите и посмотрите, сохранит ли он руки ближе к центру.",
+          "Повторите 4–5 раз, затем отдохните."
+        ]
+      }
+    },
+    {
+      "exercise_id": "w06_wide_arc_tracking",
+      "title": {
+        "en": "Wide-Arc Visual Tracking",
+        "translation": "Отслеживание взглядом по широкой дуге"
+      },
+      "purpose_and_benefits": {
+        "en": "Following a target across a wider arc trains smooth pursuit eye movements, combines eye and head movement, and strengthens binocular coordination (both eyes working together), which is essential for depth perception and accurate reaching later.",
+        "translation": "Слежение за целью по более широкой дуге тренирует плавные движения глаз (плавное слежение), сочетает движение глаз и головы и укрепляет бинокулярную координацию (согласованную работу двух глаз), которая необходима для восприятия глубины и точного тянущегося движения позже."
+      },
+      "why_important_this_week": {
+        "en": "In Week 6 both eyes are starting to converge and move together more reliably. Wider arcs now challenge this new coordination, building toward full 180° tracking around Weeks 7–8.",
+        "translation": "На 6-й неделе оба глаза начинают сходиться и двигаться вместе более надёжно. Более широкие дуги сейчас проверяют эту новую координацию и готовят к полному слежению на 180° на 7–8 неделях."
+      },
+      "what_to_watch_for": {
+        "en": "Good signs: smooth following past the midline, head turning with the eyes. If one eye often seems to turn in or out constantly, or tracking doesn't develop over the coming weeks, ask your pediatrician.",
+        "translation": "Хорошие признаки: плавное слежение за предметом через центр, поворот головы вместе с глазами. Если один глаз часто кажется постоянно смотрящим внутрь или наружу, или слежение не развивается в ближайшие недели, обратитесь к педиатру."
+      },
+      "materials_needed": {
+        "en": [
+          "Bright or high-contrast toy"
+        ],
+        "translation": [
+          "Яркая или контрастная игрушка"
+        ]
+      },
+      "step_by_step_instructions": {
+        "en": [
+          "Lay your baby on their back or hold them semi-reclined.",
+          "Hold the toy about 30 cm away at the centre until they focus.",
+          "Move it slowly in a wide arc toward one ear, so they turn their head to follow, then back across to the other side.",
+          "Pause at the middle and at each end.",
+          "Do 3–4 passes, then stop."
+        ],
+        "translation": [
+          "Уложите малыша на спину или держите полусидя.",
+          "Держите игрушку примерно в 30 см в центре, пока он не сфокусируется.",
+          "Медленно ведите её широкой дугой к одному уху, чтобы он поворачивал голову, а затем обратно к другой стороне.",
+          "Останавливайтесь в середине и на каждом краю.",
+          "Сделайте 3–4 прохода, затем остановитесь."
+        ]
+      }
+    },
+    {
+      "exercise_id": "w06_cooing_conversation",
+      "title": {
+        "en": "Cooing Conversation",
+        "translation": "Разговор воркованием"
+      },
+      "purpose_and_benefits": {
+        "en": "Vowel cooing exercises the lips, tongue and breath control used later for speech. Exchanging coos builds conversational turn-taking, attention to mouth movements and the social reward of being understood. These are strong predictors of later language development.",
+        "translation": "Воркование гласными тренирует губы, язык и контроль дыхания, которые позже понадобятся для речи. Обмен воркованием развивает умение чередовать реплики в разговоре, внимание к движениям рта и социальную радость от того, что тебя понимают. Это сильные признаки последующего речевого развития."
+      },
+      "why_important_this_week": {
+        "en": "In Week 6 many babies begin making deliberate cooing sounds. Responding immediately and warmly now tells your baby their voice matters, and it encourages more vocal practice during the window when cooing is developing fastest (Weeks 6–14).",
+        "translation": "На 6-й неделе многие малыши начинают издавать целенаправленные воркующие звуки. Быстрый и тёплый ответ сейчас показывает малышу, что его голос важен, и поощряет дальнейшую голосовую практику в период, когда воркование развивается быстрее всего (6–14 недели)."
+      },
+      "what_to_watch_for": {
+        "en": "Good signs: coos, mouth shapes, wriggles of excitement, smiles. Pauses are part of the conversation, so don't rush to fill them.",
+        "translation": "Хорошие признаки: воркование, формы рта, подёргивания от волнения, улыбки. Паузы — часть разговора, поэтому не спешите их заполнять."
+      },
+      "materials_needed": {
+        "en": [
+          "None"
+        ],
+        "translation": [
+          "Ничего"
+        ]
+      },
+      "step_by_step_instructions": {
+        "en": [
+          "Hold your baby face-to-face during a happy, alert moment.",
+          "Say a long, soft vowel sound: 'Oooh' or 'Aaah'.",
+          "Wait at least 5 seconds with an expectant face.",
+          "When they coo, copy their sound back and add a smile.",
+          "Continue the 'conversation' for a few turns, then let them rest."
+        ],
+        "translation": [
+          "Держите малыша лицом к лицу в радостный, бодрый момент.",
+          "Произнесите длинный мягкий гласный звук: «Ууу» или «Ааа».",
+          "Подождите не менее 5 секунд с выжидающим выражением лица.",
+          "Когда он заворкует, повторите его звук и добавьте улыбку.",
+          "Продолжайте «разговор» несколько реплик, затем дайте ему отдохнуть."
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,153 @@
+{
+  "how_to": "Fill every \"translation\" field. Keep list lengths and order. Keep numbers and durations. Keep the safety meaning exact. Then run: python tools/i18n/worksheets.py collect",
+  "locale": "ru",
+  "language": "Russian",
+  "week_number": 38,
+  "week": {
+    "week_title": {
+      "en": "Week 38: Crawling Obstacle Courses & Wave Bye-Bye",
+      "translation": "Неделя 38: полосы препятствий для ползания и прощание жестом"
+    },
+    "developmental_stage_summary": {
+      "en": "Your baby may be crawling quickly, pulling to stand and exploring everywhere. They may climb onto low objects. They wave, clap and may start to shake their head for 'no'. Understanding of words keeps growing.",
+      "translation": "Малыш может быстро ползать, подтягиваться до положения стоя и исследовать всё вокруг. Он может залезать на невысокие предметы. Малыш машет рукой, хлопает в ладоши и может начинать мотать головой в знак «нет». Понимание слов продолжает расти."
+    },
+    "why_this_week_matters": {
+      "en": "Obstacle courses build strength, balance and problem-solving. Gesture games build communication skills, and safe exploration supports curiosity and confidence.",
+      "translation": "Полосы препятствий развивают силу, равновесие и умение решать задачи. Игры с жестами развивают навыки общения, а безопасное исследование пространства поддерживает любознательность и уверенность."
+    }
+  },
+  "exercises": [
+    {
+      "exercise_id": "w38_obstacle_course",
+      "title": {
+        "en": "Mini Obstacle Course",
+        "translation": "Мини-полоса препятствий"
+      },
+      "purpose_and_benefits": {
+        "en": "Obstacle courses build strength, coordination, balance, motor planning and problem-solving. They also build confidence and spatial awareness.",
+        "translation": "Полосы препятствий развивают силу, координацию, равновесие, двигательное планирование и умение решать задачи. Они также укрепляют уверенность в себе и пространственное восприятие."
+      },
+      "why_important_this_week": {
+        "en": "In Week 38 crawling and pulling to stand are getting stronger. Obstacle courses now build the strength and planning needed for cruising and walking.",
+        "translation": "На 38-й неделе ползание и подтягивание до положения стоя становятся увереннее. Полосы препятствий сейчас развивают силу и планирование движений, необходимые для ходьбы с опорой вдоль мебели и первых шагов."
+      },
+      "what_to_watch_for": {
+        "en": "Good signs: crawling over, through and up; persistence; fun. Keep it low and soft, and stay close.",
+        "translation": "Хорошие признаки: малыш переползает через препятствия, проползает сквозь них и залезает вверх, проявляет настойчивость и радуется. Препятствия должны быть низкими и мягкими, а вы — рядом."
+      },
+      "materials_needed": {
+        "en": [
+          "Cushions",
+          "Tunnel or box",
+          "Low ottoman",
+          "Toys"
+        ],
+        "translation": [
+          "Подушки",
+          "Туннель или коробка",
+          "Низкий пуф",
+          "Игрушки"
+        ]
+      },
+      "step_by_step_instructions": {
+        "en": [
+          "Set up a simple course: crawl over a cushion, through a tunnel and up to an ottoman.",
+          "Place toys along the way.",
+          "Encourage your baby to go through it, cheering them on.",
+          "Stay close and change the layout to keep it interesting."
+        ],
+        "translation": [
+          "Соберите простой маршрут: переползти через подушку, проползти через туннель и забраться на пуф.",
+          "Разложите игрушки по пути.",
+          "Подбадривайте малыша, побуждая пройти весь маршрут.",
+          "Находитесь рядом и меняйте расположение элементов, чтобы игра оставалась интересной."
+        ]
+      }
+    },
+    {
+      "exercise_id": "w38_gesture_songs",
+      "title": {
+        "en": "Gesture Songs",
+        "translation": "Песенки с жестами"
+      },
+      "purpose_and_benefits": {
+        "en": "Gesture songs build imitation, memory and communication. Gestures help babies express themselves before they can talk.",
+        "translation": "Песенки с жестами развивают подражание, память и общение. Жесты помогают малышу выражать мысли и желания ещё до появления слов."
+      },
+      "why_important_this_week": {
+        "en": "In Week 38 babies are imitating more gestures. Gesture songs now strengthen communication and social connection.",
+        "translation": "На 38-й неделе малыши подражают всё большему числу жестов. Песенки с жестами сейчас укрепляют общение и эмоциональную связь."
+      },
+      "what_to_watch_for": {
+        "en": "Good signs: imitating gestures, smiling, anticipating. Keep it fun.",
+        "translation": "Хорошие признаки: малыш повторяет жесты, улыбается, предугадывает движения. Пусть игра остаётся весёлой."
+      },
+      "materials_needed": {
+        "en": [
+          "None"
+        ],
+        "translation": [
+          "Не требуются"
+        ]
+      },
+      "step_by_step_instructions": {
+        "en": [
+          "Sing songs with simple gestures, like waving, clapping or 'so big' with arms raised.",
+          "Model the gestures slowly.",
+          "Pause and see if your baby does them.",
+          "Celebrate their gestures."
+        ],
+        "translation": [
+          "Пойте песенки с простыми жестами, например махание рукой, хлопки или поднятые вверх ручки («вот какой большой!»).",
+          "Показывайте жесты медленно.",
+          "Сделайте паузу и посмотрите, повторит ли их малыш.",
+          "Радуйтесь жестам малыша."
+        ]
+      }
+    },
+    {
+      "exercise_id": "w38_safe_explore_zone",
+      "title": {
+        "en": "Safe Explore Zone",
+        "translation": "Безопасная зона для исследования"
+      },
+      "purpose_and_benefits": {
+        "en": "Free exploration builds curiosity, problem-solving and sensory processing. Household items offer varied textures, shapes and sounds.",
+        "translation": "Свободное исследование развивает любознательность, умение решать задачи и сенсорную обработку. Бытовые предметы дают разные фактуры, формы и звуки."
+      },
+      "why_important_this_week": {
+        "en": "In Week 38 babies are curious and mobile. A safe explore zone now lets them build independence and learn through play.",
+        "translation": "На 38-й неделе малыши очень любопытны и подвижны. Безопасная зона для исследования сейчас позволяет развивать самостоятельность и учиться через игру."
+      },
+      "what_to_watch_for": {
+        "en": "Good signs: exploring, choosing items, focused attention. Check for small objects, cords and sharp edges.",
+        "translation": "Хорошие признаки: малыш изучает предметы, выбирает их, сосредоточенно занимается. Проверьте пространство на наличие мелких деталей, проводов и острых углов."
+      },
+      "materials_needed": {
+        "en": [
+          "Baby-proofed area",
+          "Variety of safe household items (wooden spoon, cups, scarves)"
+        ],
+        "translation": [
+          "Безопасное пространство, подготовленное для малыша",
+          "Набор безопасных бытовых предметов (деревянная ложка, стаканчики, лёгкие шарфы или платочки)"
+        ]
+      },
+      "step_by_step_instructions": {
+        "en": [
+          "Set up a safe, baby-proofed area.",
+          "Put out a few safe household items.",
+          "Let your baby explore freely while you watch.",
+          "Describe what they're doing: 'You found the spoon!'"
+        ],
+        "translation": [
+          "Подготовьте безопасное пространство, защищённое для малыша.",
+          "Разложите несколько безопасных бытовых предметов.",
+          "Дайте малышу свободно исследовать их под вашим наблюдением.",
+          "Описывайте действия малыша: «Ты нашёл ложку!» (или «Ты нашла ложку!»)."
+        ]
+      }
+    }
+  ]
+}

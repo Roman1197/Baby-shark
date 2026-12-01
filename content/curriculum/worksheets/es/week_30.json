@@ -1,0 +1,155 @@
+{
+  "how_to": "Fill every \"translation\" field. Keep list lengths and order. Keep numbers and durations. Keep the safety meaning exact. Then run: python tools/i18n/worksheets.py collect",
+  "locale": "es",
+  "language": "Spanish (neutral, for Spain and Latin America)",
+  "week_number": 30,
+  "week": {
+    "week_title": {
+      "en": "Week 30: Getting onto Hands and Knees",
+      "translation": ""
+    },
+    "developmental_stage_summary": {
+      "en": "Some babies are beginning to push up onto their hands and knees, while others are still working on belly movement or pivoting. Both are normal. Babies are banging toys together and dropping them to see what happens.",
+      "translation": ""
+    },
+    "why_this_week_matters": {
+      "en": "Getting onto hands and knees is the starting position for crawling and builds strength through the shoulders, hips and core. Banging and dropping toys builds coordination and cause-and-effect thinking.",
+      "translation": ""
+    }
+  },
+  "exercises": [
+    {
+      "exercise_id": "w30_hands_knees_position",
+      "title": {
+        "en": "Hands-and-Knees Position Practice",
+        "translation": ""
+      },
+      "purpose_and_benefits": {
+        "en": "The hands-and-knees (quadruped) position strengthens the shoulders, hips and core, and teaches weight-bearing through open hands and knees, which is the base position for crawling.",
+        "translation": ""
+      },
+      "why_important_this_week": {
+        "en": "In Week 30 many babies are close to getting onto hands and knees themselves. Supported practice now builds strength and familiarity with the position before crawling starts, often between Weeks 33 and 40.",
+        "translation": ""
+      },
+      "what_to_watch_for": {
+        "en": "Good signs: holding the position, open palms, looking up. Some babies skip crawling and bottom-shuffle; that's okay. Awake and supervised only.",
+        "translation": ""
+      },
+      "materials_needed": {
+        "en": [
+          "Play mat",
+          "Rolled towel or your leg for support"
+        ],
+        "translation": [
+          "",
+          ""
+        ]
+      },
+      "step_by_step_instructions": {
+        "en": [
+          "Place your baby on their tummy over a rolled towel or your leg, so their chest is supported and their knees are on the floor.",
+          "Place their hands flat on the floor under their shoulders.",
+          "Hold a toy in front to keep their head up.",
+          "Support at the hips if needed so their knees are under the hips.",
+          "Hold for 10–30 seconds, rest and repeat."
+        ],
+        "translation": [
+          "",
+          "",
+          "",
+          "",
+          ""
+        ]
+      }
+    },
+    {
+      "exercise_id": "w30_drop_and_watch",
+      "title": {
+        "en": "Drop-and-Watch Game",
+        "translation": ""
+      },
+      "purpose_and_benefits": {
+        "en": "Dropping objects teaches releasing on purpose, cause and effect, and early understanding of gravity and where things go. Following the falling object builds visual tracking.",
+        "translation": ""
+      },
+      "why_important_this_week": {
+        "en": "In Week 30 babies love dropping things to see what happens. Turning this into a game now builds controlled release, needed for putting objects into containers (Weeks 37–40).",
+        "translation": ""
+      },
+      "what_to_watch_for": {
+        "en": "Good signs: dropping on purpose, looking down to watch, laughing. Use soft objects and expect repetition.",
+        "translation": ""
+      },
+      "materials_needed": {
+        "en": [
+          "Soft ball",
+          "Plastic cup",
+          "High chair tray or floor"
+        ],
+        "translation": [
+          "",
+          "",
+          ""
+        ]
+      },
+      "step_by_step_instructions": {
+        "en": [
+          "Sit your baby in a high chair or supported on the floor.",
+          "Give them a soft ball and let them drop it.",
+          "Say 'Uh-oh! Down!' and point to where it fell.",
+          "Give it back and let them repeat.",
+          "Try dropping it into a cup."
+        ],
+        "translation": [
+          "",
+          "",
+          "",
+          "",
+          ""
+        ]
+      }
+    },
+    {
+      "exercise_id": "w30_name_and_point",
+      "title": {
+        "en": "Name-and-Point Play",
+        "translation": ""
+      },
+      "purpose_and_benefits": {
+        "en": "Pointing and naming build joint attention and receptive vocabulary. Asking 'Where's…?' encourages babies to look at objects when named, an early sign of understanding words.",
+        "translation": ""
+      },
+      "why_important_this_week": {
+        "en": "In Week 30 your baby is beginning to link familiar words with objects. Naming and asking now strengthens word understanding before pointing themselves (Weeks 37–40).",
+        "translation": ""
+      },
+      "what_to_watch_for": {
+        "en": "Good signs: looking at the named object, reaching for it, babbling. Use the same names consistently.",
+        "translation": ""
+      },
+      "materials_needed": {
+        "en": [
+          "Familiar objects (cup, ball, teddy)"
+        ],
+        "translation": [
+          ""
+        ]
+      },
+      "step_by_step_instructions": {
+        "en": [
+          "Place 2–3 familiar objects in front of your baby.",
+          "Point to one and name it: 'Ball!'",
+          "Hand it to them, repeating the name.",
+          "Ask 'Where's the ball?' and see if they look at it."
+        ],
+        "translation": [
+          "",
+          "",
+          "",
+          ""
+        ]
+      }
+    }
+  ]
+}

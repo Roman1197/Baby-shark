@@ -1,0 +1,153 @@
+{
+  "how_to": "Fill every \"translation\" field. Keep list lengths and order. Keep numbers and durations. Keep the safety meaning exact. Then run: python tools/i18n/worksheets.py collect",
+  "locale": "es",
+  "language": "Spanish (neutral, for Spain and Latin America)",
+  "week_number": 21,
+  "week": {
+    "week_title": {
+      "en": "Week 21: Back-to-Belly Rolling & Discovering Feet",
+      "translation": ""
+    },
+    "developmental_stage_summary": {
+      "en": "Your baby's tummy muscles are getting stronger, so they can lift their legs high and may grab their feet. Many babies are working on rolling from back to tummy. Babbling with consonant sounds such as 'ba', 'da' and 'ma' often begins around now.",
+      "translation": ""
+    },
+    "why_this_week_matters": {
+      "en": "Rolling from back to tummy is the first truly independent way to change position and explore. Grabbing the feet strengthens the core and hip flexors and builds body awareness, and consonant babbling is a key step toward first words.",
+      "translation": ""
+    }
+  },
+  "exercises": [
+    {
+      "exercise_id": "w21_back_to_belly_roll",
+      "title": {
+        "en": "Back-to-Belly Rolling Motivation",
+        "translation": ""
+      },
+      "purpose_and_benefits": {
+        "en": "Rolling from back to tummy requires the tummy muscles to lift and rotate the shoulders against gravity, coordinated with the hips. It builds core strength, trunk rotation and motor planning, and it gives your baby a way to reach things they want.",
+        "translation": ""
+      },
+      "why_important_this_week": {
+        "en": "In Week 21 your baby's core strength and reaching across the midline have usually developed enough for back-to-tummy rolling. Motivating them with toys now helps it become a reliable, deliberate movement in both directions.",
+        "translation": ""
+      },
+      "what_to_watch_for": {
+        "en": "Good signs: turning toward the toy, rolling with little help, pushing up after landing. Practise only on the floor. Rolling babies can move quickly; keep floors clear of hazards.",
+        "translation": ""
+      },
+      "materials_needed": {
+        "en": [
+          "Play mat",
+          "Favourite toy"
+        ],
+        "translation": [
+          "",
+          ""
+        ]
+      },
+      "step_by_step_instructions": {
+        "en": [
+          "Lay your baby on their back on the floor.",
+          "Place a toy to one side, just out of reach, so they need to turn to get it.",
+          "Encourage them to reach across and roll. Help by gently bending the top leg across the body if needed.",
+          "Let them roll onto their tummy and reach for the toy.",
+          "Practise toward both sides."
+        ],
+        "translation": [
+          "",
+          "",
+          "",
+          "",
+          ""
+        ]
+      }
+    },
+    {
+      "exercise_id": "w21_feet_grab_play",
+      "title": {
+        "en": "Hands-to-Feet Play",
+        "translation": ""
+      },
+      "purpose_and_benefits": {
+        "en": "Lifting the legs and reaching for the feet strengthens the lower tummy muscles and hip flexors, and improves hip flexibility. Exploring their own feet builds body awareness, a key part of motor planning for sitting, crawling and walking.",
+        "translation": ""
+      },
+      "why_important_this_week": {
+        "en": "In Week 21 many babies discover their feet. Encouraging this play now strengthens the core muscles needed for back-to-tummy rolling and balance in sitting during Weeks 21–32.",
+        "translation": ""
+      },
+      "what_to_watch_for": {
+        "en": "Good signs: grabbing feet, pulling them toward the mouth, laughing. Remove anything with strings or small parts afterwards. Never put foot rattles on a sleeping baby.",
+        "translation": ""
+      },
+      "materials_needed": {
+        "en": [
+          "Brightly coloured socks or foot rattles (optional)"
+        ],
+        "translation": [
+          ""
+        ]
+      },
+      "step_by_step_instructions": {
+        "en": [
+          "Lay your baby on their back.",
+          "Put bright socks or soft foot rattles on their feet to attract attention.",
+          "Gently lift their legs and bring their feet toward their hands.",
+          "Let them grab and explore their feet, including bringing them toward their mouth.",
+          "Remove foot rattles after play."
+        ],
+        "translation": [
+          "",
+          "",
+          "",
+          "",
+          ""
+        ]
+      }
+    },
+    {
+      "exercise_id": "w21_babble_ba_ba",
+      "title": {
+        "en": "Ba-Ba Babble Back",
+        "translation": ""
+      },
+      "purpose_and_benefits": {
+        "en": "Repeated consonant–vowel syllables (canonical babbling) are a crucial step toward first words. Copying games strengthen the mouth movements, auditory feedback and turn-taking needed for speech.",
+        "translation": ""
+      },
+      "why_important_this_week": {
+        "en": "In Week 21 many babies begin canonical babbling. Responding to and modelling babble now supports its development; babies who babble more tend to use words earlier.",
+        "translation": ""
+      },
+      "what_to_watch_for": {
+        "en": "Good signs: repeated syllables, watching your mouth, babbling back. If your baby isn't babbling or responding to sounds by around 9 months, talk to your pediatrician.",
+        "translation": ""
+      },
+      "materials_needed": {
+        "en": [
+          "None"
+        ],
+        "translation": [
+          ""
+        ]
+      },
+      "step_by_step_instructions": {
+        "en": [
+          "Sit face-to-face with your baby.",
+          "Say a simple repeated syllable slowly and clearly: 'ba-ba-ba'.",
+          "Pause and wait for your baby to make sounds.",
+          "When they babble, copy their sounds and smile.",
+          "Try other syllables, such as 'ma-ma', 'da-da' and 'ga-ga'."
+        ],
+        "translation": [
+          "",
+          "",
+          "",
+          "",
+          ""
+        ]
+      }
+    }
+  ]
+}

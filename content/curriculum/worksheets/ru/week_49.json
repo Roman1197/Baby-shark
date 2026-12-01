@@ -1,0 +1,147 @@
+{
+  "how_to": "Fill every \"translation\" field. Keep list lengths and order. Keep numbers and durations. Keep the safety meaning exact. Then run: python tools/i18n/worksheets.py collect",
+  "locale": "ru",
+  "language": "Russian",
+  "week_number": 49,
+  "week": {
+    "week_title": {
+      "en": "Week 49: Squat-to-Stand & Rolling the Ball",
+      "translation": "Неделя 49: Приседания и катание мяча"
+    },
+    "developmental_stage_summary": {
+      "en": "Many babies can now squat to pick something up and stand back up without holding on, or are close to it. They enjoy back-and-forth games like rolling a ball. They may use gestures or signs to ask for things.",
+      "translation": "Многие малыши уже умеют приседать, чтобы поднять предмет, и вставать без опоры или близки к этому. Им нравятся игры туда-обратно, например катание мяча. Они могут использовать жесты или знаки, чтобы попросить о чём-то."
+    },
+    "why_this_week_matters": {
+      "en": "Squat-to-stand builds the leg strength and balance needed for independent walking. Back-and-forth ball games build turn-taking and social connection, and baby signs give babies a way to communicate before words.",
+      "translation": "Приседания со вставанием развивают силу ног и равновесие, необходимые для самостоятельной ходьбы. Игры с перекатыванием мяча развивают умение ждать своей очереди и укрепляют социальную связь, а жесты малышей дают возможность общаться ещё до появления слов."
+    }
+  },
+  "exercises": [
+    {
+      "exercise_id": "w49_squat_to_stand",
+      "title": {
+        "en": "Squat-to-Stand Practice",
+        "translation": "Тренируем приседания и подъём"
+      },
+      "purpose_and_benefits": {
+        "en": "Squatting and standing without support builds strength in the thighs, buttocks and core, and trains balance through a large range of movement. It's a key skill for walking and play.",
+        "translation": "Приседания и вставание без опоры укрепляют мышцы бёдер, ягодиц и корпуса, а также тренируют равновесие на большой амплитуде движений. Это важный навык для ходьбы и игр."
+      },
+      "why_important_this_week": {
+        "en": "In Week 49 many babies are developing squat-to-stand. Practising now builds the strength and balance for walking and for picking things up while walking.",
+        "translation": "На 49-й неделе у многих малышей формируется навык приседаний и подъёма без опоры. Практика сейчас развивает силу и равновесие для ходьбы и подъёма предметов на ходу."
+      },
+      "what_to_watch_for": {
+        "en": "Good signs: squatting, picking up the toy, standing without support. Stay close and keep the floor clear.",
+        "translation": "Хорошие признаки: малыш приседает, поднимает игрушку и встаёт без опоры. Будьте рядом и следите, чтобы на полу не было лишних предметов."
+      },
+      "materials_needed": {
+        "en": [
+          "Soft toys",
+          "Clear, soft floor"
+        ],
+        "translation": [
+          "Мягкие игрушки",
+          "Свободный мягкий пол"
+        ]
+      },
+      "step_by_step_instructions": {
+        "en": [
+          "While your baby is standing, place a toy on the floor in front of them.",
+          "Encourage them to squat down to pick it up and stand back up without holding on.",
+          "Stay close, ready to steady them.",
+          "Repeat a few times."
+        ],
+        "translation": [
+          "Пока малыш стоит, положите игрушку на пол прямо перед ним.",
+          "Побуждайте ребёнка присесть, взять игрушку и снова встать без опоры.",
+          "Будьте рядом и страхуйте, чтобы удержать малыша при необходимости.",
+          "Повторите несколько раз."
+        ]
+      }
+    },
+    {
+      "exercise_id": "w49_ball_roll_turns",
+      "title": {
+        "en": "Roll the Ball Back and Forth",
+        "translation": "Перекатываем мяч друг другу"
+      },
+      "purpose_and_benefits": {
+        "en": "Rolling a ball back and forth builds turn-taking, joint attention, social connection and eye–hand coordination. It's one of the first true cooperative games.",
+        "translation": "Перекатывание мяча друг другу развивает умение действовать по очереди, совместное внимание, социальную связь и зрительно-моторную координацию. Это одна из первых по-настоящему совместных игр."
+      },
+      "why_important_this_week": {
+        "en": "In Week 49 many babies can roll or push a ball on purpose. Back-and-forth play now builds turn-taking and social skills.",
+        "translation": "На 49-й неделе многие малыши умеют намеренно катить или толкать мяч. Игра туда-обратно сейчас развивает умение ждать своей очереди и социальные навыки."
+      },
+      "what_to_watch_for": {
+        "en": "Good signs: rolling the ball back, waiting for their turn, laughing. Keep the ball soft and the distance short.",
+        "translation": "Хорошие признаки: малыш катит мяч обратно, ждёт своей очереди и смеётся. Используйте мягкий мяч и держите небольшую дистанцию."
+      },
+      "materials_needed": {
+        "en": [
+          "Soft ball"
+        ],
+        "translation": [
+          "Мягкий мяч"
+        ]
+      },
+      "step_by_step_instructions": {
+        "en": [
+          "Sit on the floor facing your baby with legs apart.",
+          "Roll the ball to them: 'Your turn!'",
+          "Encourage them to roll or push it back: 'My turn!'",
+          "Celebrate each turn."
+        ],
+        "translation": [
+          "Сядьте на пол лицом к малышу, разведя ноги в стороны.",
+          "Прокатите мяч к ребёнку: «Твоя очередь!»",
+          "Побуждайте малыша покатить или подтолкнуть мяч обратно: «Моя очередь!»",
+          "Радуйтесь каждому ходу вместе с ребёнком."
+        ]
+      }
+    },
+    {
+      "exercise_id": "w49_sign_more",
+      "title": {
+        "en": "Baby Sign: More",
+        "translation": "Жест малыша: «Ещё»"
+      },
+      "purpose_and_benefits": {
+        "en": "Baby signs give babies a way to communicate needs before they can say words, which reduces frustration and supports language development. Signs are always paired with the spoken word.",
+        "translation": "Жесты малышей дают ребёнку способ сообщить о своих потребностях ещё до того, как он научится говорить слова — это снижает раздражение и поддерживает развитие речи. Жест всегда сопровождается произнесённым словом."
+      },
+      "why_important_this_week": {
+        "en": "In Week 49 babies are using gestures to communicate. Introducing 'more' now gives them a useful tool for requesting.",
+        "translation": "На 49-й неделе малыши используют жесты для общения. Знакомство с жестом «ещё» сейчас даёт ребёнку удобный способ попросить продолжения или добавки."
+      },
+      "what_to_watch_for": {
+        "en": "Good signs: watching your hands, trying the sign, requesting more. Signs do not delay talking; they support it.",
+        "translation": "Хорошие признаки: малыш следит за вашими руками, пытается повторить жест и просит «ещё». Жесты не задерживают развитие речи, а поддерживают его."
+      },
+      "materials_needed": {
+        "en": [
+          "Snack or toy"
+        ],
+        "translation": [
+          "Перекус или игрушка"
+        ]
+      },
+      "step_by_step_instructions": {
+        "en": [
+          "During snack or play, say 'More?' and make the sign: bring the fingertips of both hands together several times.",
+          "Help your baby make the sign if needed.",
+          "Give more when they sign or try to.",
+          "Use the sign consistently."
+        ],
+        "translation": [
+          "Во время перекуса или игры спросите «Ещё?» и покажите жест: несколько раз соедините кончики пальцев обеих рук.",
+          "При необходимости помогите малышу выполнить этот жест.",
+          "Дайте ещё, когда ребёнок показывает жест или пытается это сделать.",
+          "Используйте жест последовательно."
+        ]
+      }
+    }
+  ]
+}

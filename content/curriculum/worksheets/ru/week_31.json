@@ -1,0 +1,149 @@
+{
+  "how_to": "Fill every \"translation\" field. Keep list lengths and order. Keep numbers and durations. Keep the safety meaning exact. Then run: python tools/i18n/worksheets.py collect",
+  "locale": "ru",
+  "language": "Russian",
+  "week_number": 31,
+  "week": {
+    "week_title": {
+      "en": "Week 31: Rocking on Hands and Knees & Bilateral Banging",
+      "translation": "Неделя 31: раскачивания на четвереньках и постукивание двумя руками"
+    },
+    "developmental_stage_summary": {
+      "en": "Many babies now rock back and forth on hands and knees, a sign that crawling may be coming. They bang two objects together deliberately and may imitate simple actions. Stranger wariness may be more noticeable.",
+      "translation": "Многие малыши теперь раскачиваются вперёд-назад на четвереньках — это знак того, что ползание может быть уже близко. Они целенаправленно стучат двумя предметами друг о друга и могут подражать простым действиям. Настороженность к незнакомцам может стать заметнее."
+    },
+    "why_this_week_matters": {
+      "en": "Rocking builds the strength and balance needed to move forward. Banging two objects together builds coordination and timing, and gentle exposure to new people helps babies feel safe with others.",
+      "translation": "Раскачивания развивают силу и равновесие, необходимые для движения вперёд. Постукивание двумя предметами друг о друга развивает координацию и чувство ритма, а бережное знакомство с новыми людьми помогает малышу чувствовать себя в безопасности рядом с другими."
+    }
+  },
+  "exercises": [
+    {
+      "exercise_id": "w31_hands_knees_rocking",
+      "title": {
+        "en": "Hands-and-Knees Rocking",
+        "translation": "Раскачивания на четвереньках"
+      },
+      "purpose_and_benefits": {
+        "en": "Rocking on hands and knees strengthens the shoulders, hips and core and trains the balance system for weight shifting. It prepares the body for alternating arm and leg movements in crawling.",
+        "translation": "Раскачивания на четвереньках укрепляют мышцы плечевого пояса, бёдер и центра тела и тренируют вестибулярную систему при переносе веса. Это готовит тело к поочерёдным движениям рук и ног при ползании."
+      },
+      "why_important_this_week": {
+        "en": "In Week 31 many babies rock on hands and knees before crawling. Encouraging rocking now helps build the strength and balance for crawling, often starting around Weeks 33–40.",
+        "translation": "На 31-й неделе многие малыши раскачиваются на четвереньках перед тем, как поползти. Поддержка таких раскачиваний сейчас помогает развить силу и равновесие для ползания, которое часто начинается примерно на 33–40-й неделях."
+      },
+      "what_to_watch_for": {
+        "en": "Good signs: rocking forward and back, reaching for the toy. Some babies move straight to crawling or bottom-shuffling; that's okay. Awake and supervised only.",
+        "translation": "Хорошие признаки: раскачивания вперёд и назад, попытки дотянуться до игрушки. Некоторые малыши сразу переходят к ползанию или передвигаются сидя на попе — это нормально. Только пока малыш бодрствует и вы рядом."
+      },
+      "materials_needed": {
+        "en": [
+          "Play mat",
+          "Toy"
+        ],
+        "translation": [
+          "Игровой коврик",
+          "Игрушка"
+        ]
+      },
+      "step_by_step_instructions": {
+        "en": [
+          "Help your baby onto hands and knees, or wait until they get there.",
+          "Place a toy just in front of them, slightly out of reach.",
+          "Encourage gentle rocking forward and back by placing your hands on their hips and moving very slightly.",
+          "Let them rock on their own if they can.",
+          "Keep it short, 1–2 minutes at a time."
+        ],
+        "translation": [
+          "Помогите малышу встать на четвереньки или дождитесь, пока он сам примет это положение.",
+          "Положите игрушку прямо перед ним, чуть дальше вытянутой руки.",
+          "Побуждайте к плавным раскачиваниям вперёд и назад, положив руки малышу на бёдра и слегка покачивая их.",
+          "Дайте малышу раскачиваться самостоятельно, если он умеет.",
+          "Делайте упражнение недолго — по 1–2 минуты за подход."
+        ]
+      }
+    },
+    {
+      "exercise_id": "w31_bang_blocks_together",
+      "title": {
+        "en": "Bang-Bang Blocks",
+        "translation": "Кубики «Тук-тук»"
+      },
+      "purpose_and_benefits": {
+        "en": "Banging two blocks together builds bilateral coordination, timing and imitation, and strengthens grip. Imitating rhythms supports attention and memory.",
+        "translation": "Постукивание двумя кубиками друг о друга развивает двустороннюю координацию, чувство ритма и подражание, а также укрепляет хват. Повторение ритмов поддерживает внимание и память."
+      },
+      "why_important_this_week": {
+        "en": "In Week 31 babies are more deliberate in banging objects together. Practising and copying rhythms now prepares for clapping, stacking and imitation games in Weeks 33–44.",
+        "translation": "На 31-й неделе малыши стучат предметами друг о друга более осознанно. Тренировка и повторение ритмов сейчас готовят к хлопкам в ладоши, складыванию пирамидок и играм с подражанием на 33–44-й неделях."
+      },
+      "what_to_watch_for": {
+        "en": "Good signs: banging on purpose, copying rhythm, smiling. Supervise to avoid pinched fingers.",
+        "translation": "Хорошие признаки: малыш стучит намеренно, повторяет ритм, улыбается. Следите за игрой, чтобы малыш не прищемил пальчики."
+      },
+      "materials_needed": {
+        "en": [
+          "Two wooden or plastic blocks"
+        ],
+        "translation": [
+          "Два деревянных или пластиковых кубика"
+        ]
+      },
+      "step_by_step_instructions": {
+        "en": [
+          "Sit your baby and give them a block in each hand.",
+          "Show them how to bang your blocks together slowly.",
+          "Encourage them to copy.",
+          "Try different rhythms (slow, fast) and see if they imitate."
+        ],
+        "translation": [
+          "Посадите малыша и дайте ему по кубику в каждую руку.",
+          "Медленно покажите, как постучать вашими кубиками друг о друга.",
+          "Побуждайте малыша повторить действие.",
+          "Попробуйте разные ритмы (медленный, быстрый) и посмотрите, будет ли малыш подражать."
+        ]
+      }
+    },
+    {
+      "exercise_id": "w31_new_face_warmup",
+      "title": {
+        "en": "Slow Warm-Up to New Faces",
+        "translation": "Плавное привыкание к новым людям"
+      },
+      "purpose_and_benefits": {
+        "en": "Seeing you relaxed with someone new helps your baby feel safe (social referencing). Letting them warm up at their own pace supports emotional regulation and trust.",
+        "translation": "Видя, что вы спокойно и доброжелательно общаетесь с новым человеком, малыш чувствует себя в безопасности (социальная референция). Возможность привыкнуть в своём темпе поддерживает эмоциональную саморегуляцию и доверие."
+      },
+      "why_important_this_week": {
+        "en": "In Week 31 many babies become wary of strangers, a sign of healthy attachment. Gentle introductions now help them build confidence with new people.",
+        "translation": "На 31-й неделе многие малыши начинают настороженно относиться к незнакомцам — это признак здоровой привязанности. Бережные знакомства сейчас помогают малышу обрести уверенность при общении с новыми людьми."
+      },
+      "what_to_watch_for": {
+        "en": "Good signs: watching the visitor, relaxing, smiling. Clinging is normal. Never force interaction.",
+        "translation": "Хорошие признаки: малыш наблюдает за гостем, расслабляется, улыбается. Цепляться за вас — это нормально. Никогда не принуждайте малыша к общению."
+      },
+      "materials_needed": {
+        "en": [
+          "None"
+        ],
+        "translation": [
+          "Не требуются"
+        ]
+      },
+      "step_by_step_instructions": {
+        "en": [
+          "When meeting someone new, hold your baby and greet the person warmly yourself first.",
+          "Let your baby watch you interact from your arms.",
+          "Ask the visitor to smile and talk softly without reaching for the baby straight away.",
+          "Let your baby choose when to engage."
+        ],
+        "translation": [
+          "При встрече с новым человеком возьмите малыша на руки и сначала сами тепло поздоровайтесь с гостем.",
+          "Дайте малышу понаблюдать за вашим общением с ваших рук.",
+          "Попросите гостя улыбаться и говорить тихо, не тянусь к малышу сразу.",
+          "Позвольте малышу самому выбрать момент, когда пойти на контакт."
+        ]
+      }
+    }
+  ]
+}

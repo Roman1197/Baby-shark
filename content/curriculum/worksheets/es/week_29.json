@@ -1,0 +1,153 @@
+{
+  "how_to": "Fill every \"translation\" field. Keep list lengths and order. Keep numbers and durations. Keep the safety meaning exact. Then run: python tools/i18n/worksheets.py collect",
+  "locale": "es",
+  "language": "Spanish (neutral, for Spain and Latin America)",
+  "week_number": 29,
+  "week": {
+    "week_title": {
+      "en": "Week 29: Independent Sitting & Fully Hidden Toys",
+      "translation": ""
+    },
+    "developmental_stage_summary": {
+      "en": "Many babies now sit without hand support for a minute or more and can twist to reach toys. They're beginning to search for toys that are completely hidden, a major step in memory and understanding. They may respond to 'no' and to familiar words.",
+      "translation": ""
+    },
+    "why_this_week_matters": {
+      "en": "Independent sitting frees the hands and lets babies explore from a stable base. Finding fully hidden objects shows that memory is maturing, and simple word routines build understanding.",
+      "translation": ""
+    }
+  },
+  "exercises": [
+    {
+      "exercise_id": "w29_sit_reach_recover",
+      "title": {
+        "en": "Sit, Reach & Recover",
+        "translation": ""
+      },
+      "purpose_and_benefits": {
+        "en": "Twisting and reaching while sitting builds trunk rotation, core strength and balance recovery, and teaches babies to shift weight safely. These skills are needed to move from sitting to crawling and back.",
+        "translation": ""
+      },
+      "why_important_this_week": {
+        "en": "In Week 29 independent sitting is often emerging. Reaching in different directions now strengthens the balance needed for transitions between sitting and crawling around Weeks 33–40.",
+        "translation": ""
+      },
+      "what_to_watch_for": {
+        "en": "Good signs: twisting, reaching and recovering without falling. Keep the area clear, and stay within reach.",
+        "translation": ""
+      },
+      "materials_needed": {
+        "en": [
+          "Play mat",
+          "Toys"
+        ],
+        "translation": [
+          "",
+          ""
+        ]
+      },
+      "step_by_step_instructions": {
+        "en": [
+          "Sit your baby on the mat without support (stay close).",
+          "Place toys around them in different directions, including slightly behind.",
+          "Encourage them to twist and reach, then return to sitting.",
+          "Praise recovery after wobbles.",
+          "Practise for 5 minutes."
+        ],
+        "translation": [
+          "",
+          "",
+          "",
+          "",
+          ""
+        ]
+      }
+    },
+    {
+      "exercise_id": "w29_fully_hidden_toy",
+      "title": {
+        "en": "Hide It All the Way",
+        "translation": ""
+      },
+      "purpose_and_benefits": {
+        "en": "Searching for a fully hidden toy shows object permanence, the understanding that things exist even when out of sight. It strengthens working memory and attention.",
+        "translation": ""
+      },
+      "why_important_this_week": {
+        "en": "In Week 29 many babies begin to search for fully hidden objects. Practising now strengthens this cognitive milestone, which underpins problem-solving and understanding that people come back.",
+        "translation": ""
+      },
+      "what_to_watch_for": {
+        "en": "Good signs: lifting the cloth, looking for the toy, persistence. If they don't search yet, go back to half-hiding.",
+        "translation": ""
+      },
+      "materials_needed": {
+        "en": [
+          "Small cloth",
+          "Toy"
+        ],
+        "translation": [
+          "",
+          ""
+        ]
+      },
+      "step_by_step_instructions": {
+        "en": [
+          "Sit with your baby and show them a favourite toy.",
+          "While they watch, cover the toy completely with the cloth.",
+          "Ask 'Where did it go?' and wait.",
+          "Let them lift the cloth; if they don't, lift a corner to help.",
+          "Celebrate and repeat."
+        ],
+        "translation": [
+          "",
+          "",
+          "",
+          "",
+          ""
+        ]
+      }
+    },
+    {
+      "exercise_id": "w29_word_routine_understanding",
+      "title": {
+        "en": "Everyday Word Routines",
+        "translation": ""
+      },
+      "purpose_and_benefits": {
+        "en": "Consistent words paired with routines and objects help babies understand words before they can say them (receptive language). This builds memory and comprehension.",
+        "translation": ""
+      },
+      "why_important_this_week": {
+        "en": "In Week 29 many babies begin to recognise familiar words in context. Using consistent routine words now builds the understanding that later leads to first spoken words.",
+        "translation": ""
+      },
+      "what_to_watch_for": {
+        "en": "Good signs: looking at the right object, lifting arms for 'up', excitement for 'bath'. Understanding grows gradually.",
+        "translation": ""
+      },
+      "materials_needed": {
+        "en": [
+          "None"
+        ],
+        "translation": [
+          ""
+        ]
+      },
+      "step_by_step_instructions": {
+        "en": [
+          "Use the same short words for daily routines: 'bath', 'milk', 'up', 'night-night'.",
+          "Say the word clearly before each routine and show a related object or gesture.",
+          "Pause to see if they react, such as looking at the bath or lifting their arms for 'up'.",
+          "Praise their response."
+        ],
+        "translation": [
+          "",
+          "",
+          "",
+          ""
+        ]
+      }
+    }
+  ]
+}

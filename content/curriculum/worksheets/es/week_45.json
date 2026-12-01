@@ -1,0 +1,151 @@
+{
+  "how_to": "Fill every \"translation\" field. Keep list lengths and order. Keep numbers and durations. Keep the safety meaning exact. Then run: python tools/i18n/worksheets.py collect",
+  "locale": "es",
+  "language": "Spanish (neutral, for Spain and Latin America)",
+  "week_number": 45,
+  "week": {
+    "week_title": {
+      "en": "Week 45: Hands-Free Standing & Nesting Cups",
+      "translation": ""
+    },
+    "developmental_stage_summary": {
+      "en": "Many babies now stand alone for a few seconds without holding on, often surprising themselves. They enjoy nesting cups, fitting objects inside one another. They may engage in simple pretend play, like feeding a teddy.",
+      "translation": ""
+    },
+    "why_this_week_matters": {
+      "en": "Standing alone builds balance and confidence, the final step before walking. Nesting cups build problem-solving and size understanding, and pretend play builds imagination and social understanding.",
+      "translation": ""
+    }
+  },
+  "exercises": [
+    {
+      "exercise_id": "w45_hands_free_stand",
+      "title": {
+        "en": "Hands-Free Standing Moments",
+        "translation": ""
+      },
+      "purpose_and_benefits": {
+        "en": "Standing without support builds balance reactions in the ankles, knees and hips, and strengthens the core. Holding a toy distracts from fear and encourages independence.",
+        "translation": ""
+      },
+      "why_important_this_week": {
+        "en": "In Week 45 many babies can stand alone briefly. Practising now builds the balance needed for first independent steps (Weeks 48–52).",
+        "translation": ""
+      },
+      "what_to_watch_for": {
+        "en": "Good signs: standing for a few seconds, recovering balance, sitting down safely. Clear the area and stay close.",
+        "translation": ""
+      },
+      "materials_needed": {
+        "en": [
+          "Stable furniture",
+          "Toy"
+        ],
+        "translation": [
+          "",
+          ""
+        ]
+      },
+      "step_by_step_instructions": {
+        "en": [
+          "When your baby is standing at furniture, hand them a toy so both hands are busy.",
+          "Encourage them to stand holding the toy without holding on.",
+          "Count slowly: 'One, two, three!'",
+          "Stay close, ready to catch.",
+          "Practise a few times a day."
+        ],
+        "translation": [
+          "",
+          "",
+          "",
+          "",
+          ""
+        ]
+      }
+    },
+    {
+      "exercise_id": "w45_nesting_cups",
+      "title": {
+        "en": "Nesting Cups",
+        "translation": ""
+      },
+      "purpose_and_benefits": {
+        "en": "Nesting requires understanding size relationships, planning and trial and error. It builds problem-solving, fine motor control and size vocabulary.",
+        "translation": ""
+      },
+      "why_important_this_week": {
+        "en": "In Week 45 babies are starting to understand size. Nesting play now builds the problem-solving skills for shape sorters and puzzles.",
+        "translation": ""
+      },
+      "what_to_watch_for": {
+        "en": "Good signs: fitting cups together, trying different cups, persistence. Mistakes are part of learning.",
+        "translation": ""
+      },
+      "materials_needed": {
+        "en": [
+          "Set of 3–4 nesting cups"
+        ],
+        "translation": [
+          ""
+        ]
+      },
+      "step_by_step_instructions": {
+        "en": [
+          "Show your baby how the small cup fits inside the big cup.",
+          "Let them try with two cups first.",
+          "Add a third cup as they get the idea.",
+          "Describe sizes: 'Big cup, small cup.'"
+        ],
+        "translation": [
+          "",
+          "",
+          "",
+          ""
+        ]
+      }
+    },
+    {
+      "exercise_id": "w45_pretend_feed_teddy",
+      "title": {
+        "en": "Feed the Teddy",
+        "translation": ""
+      },
+      "purpose_and_benefits": {
+        "en": "Simple pretend play builds imagination, imitation and understanding of others' needs (early empathy). It also builds vocabulary.",
+        "translation": ""
+      },
+      "why_important_this_week": {
+        "en": "In Week 45 many babies begin simple pretend play. Encouraging it now supports social and cognitive development.",
+        "translation": ""
+      },
+      "what_to_watch_for": {
+        "en": "Good signs: copying feeding, smiling, babbling to the teddy. Keep it short and fun.",
+        "translation": ""
+      },
+      "materials_needed": {
+        "en": [
+          "Teddy",
+          "Toy spoon and cup"
+        ],
+        "translation": [
+          "",
+          ""
+        ]
+      },
+      "step_by_step_instructions": {
+        "en": [
+          "Show your baby how to 'feed' the teddy with a spoon: 'Yum!'",
+          "Hand them the spoon and encourage them to try.",
+          "Pretend the teddy is happy: 'Teddy says thank you!'",
+          "Let them lead the play."
+        ],
+        "translation": [
+          "",
+          "",
+          "",
+          ""
+        ]
+      }
+    }
+  ]
+}

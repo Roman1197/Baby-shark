@@ -1,0 +1,154 @@
+{
+  "how_to": "Fill every \"translation\" field. Keep list lengths and order. Keep numbers and durations. Keep the safety meaning exact. Then run: python tools/i18n/worksheets.py collect",
+  "locale": "ru",
+  "language": "Russian",
+  "week_number": 21,
+  "week": {
+    "week_title": {
+      "en": "Week 21: Back-to-Belly Rolling & Discovering Feet",
+      "translation": "Неделя 21: Переворот со спины на живот и знакомство со стопами"
+    },
+    "developmental_stage_summary": {
+      "en": "Your baby's tummy muscles are getting stronger, so they can lift their legs high and may grab their feet. Many babies are working on rolling from back to tummy. Babbling with consonant sounds such as 'ba', 'da' and 'ma' often begins around now.",
+      "translation": "Мышцы живота малыша становятся крепче, поэтому ребёнок может высоко поднимать ноги и дотягиваться до стоп. Многие малыши осваивают переворот со спины на живот. Примерно в это время часто начинается лепет со слогами и согласными звуками вроде «ба», «да» и «ма»."
+    },
+    "why_this_week_matters": {
+      "en": "Rolling from back to tummy is the first truly independent way to change position and explore. Grabbing the feet strengthens the core and hip flexors and builds body awareness, and consonant babbling is a key step toward first words.",
+      "translation": "Переворот со спины на живот — это первый по-настоящему самостоятельный способ менять положение тела и исследовать мир. Захват стоп укрепляет мышцы центра тела и сгибатели бедра, а также развивает чувство тела, а слоговый лепет становится важным шагом к первым словам."
+    }
+  },
+  "exercises": [
+    {
+      "exercise_id": "w21_back_to_belly_roll",
+      "title": {
+        "en": "Back-to-Belly Rolling Motivation",
+        "translation": "Побуждаем к перевороту со спины на живот"
+      },
+      "purpose_and_benefits": {
+        "en": "Rolling from back to tummy requires the tummy muscles to lift and rotate the shoulders against gravity, coordinated with the hips. It builds core strength, trunk rotation and motor planning, and it gives your baby a way to reach things they want.",
+        "translation": "Переворот со спины на живот требует от мышц живота приподнимать и поворачивать плечи вопреки силе тяжести в согласовании с бёдрами. Это укрепляет мышцы центра тела, развивает скручивание корпуса и двигательное планирование, а также даёт малышу возможность добраться до желаемого предмета."
+      },
+      "why_important_this_week": {
+        "en": "In Week 21 your baby's core strength and reaching across the midline have usually developed enough for back-to-tummy rolling. Motivating them with toys now helps it become a reliable, deliberate movement in both directions.",
+        "translation": "На 21-й неделе сила мышц центра тела и умение тянуться через среднюю линию тела обычно уже достаточно развиты для переворота со спины на живот. Мотивация с помощью игрушек сейчас помогает сделать это движение уверенным и осознанным в обе стороны."
+      },
+      "what_to_watch_for": {
+        "en": "Good signs: turning toward the toy, rolling with little help, pushing up after landing. Practise only on the floor. Rolling babies can move quickly; keep floors clear of hazards.",
+        "translation": "Хорошие признаки: малыш поворачивается к игрушке, переворачивается почти без помощи и приподнимается после перехода на живот. Занимайтесь только на полу. Малыши, которые умеют переворачиваться, могут перемещаться быстро — следите, чтобы на полу не было опасных предметов."
+      },
+      "materials_needed": {
+        "en": [
+          "Play mat",
+          "Favourite toy"
+        ],
+        "translation": [
+          "Игровой коврик",
+          "Любимая игрушка"
+        ]
+      },
+      "step_by_step_instructions": {
+        "en": [
+          "Lay your baby on their back on the floor.",
+          "Place a toy to one side, just out of reach, so they need to turn to get it.",
+          "Encourage them to reach across and roll. Help by gently bending the top leg across the body if needed.",
+          "Let them roll onto their tummy and reach for the toy.",
+          "Practise toward both sides."
+        ],
+        "translation": [
+          "Положите малыша на спину на пол.",
+          "Положите игрушку сбоку чуть вне досягаемости, чтобы ребёнку пришлось повернуться за ней.",
+          "Побуждайте малыша потянуться через корпус и перевернуться. При необходимости помогите, мягко переведя верхнюю ногу через корпус.",
+          "Дайте малышу перевернуться на живот и потянуться к игрушке.",
+          "Потренируйтесь в обе стороны."
+        ]
+      }
+    },
+    {
+      "exercise_id": "w21_feet_grab_play",
+      "title": {
+        "en": "Hands-to-Feet Play",
+        "translation": "Игра «Ручки тянутся к ножкам»"
+      },
+      "purpose_and_benefits": {
+        "en": "Lifting the legs and reaching for the feet strengthens the lower tummy muscles and hip flexors, and improves hip flexibility. Exploring their own feet builds body awareness, a key part of motor planning for sitting, crawling and walking.",
+        "translation": "Подъём ног и тяга к стопам укрепляют нижние мышцы живота и сгибатели бедра, а также улучшают подвижность в тазобедренных суставах. Исследование собственных стоп развивает чувство тела — важную основу двигательного планирования для сидения, ползания и ходьбы."
+      },
+      "why_important_this_week": {
+        "en": "In Week 21 many babies discover their feet. Encouraging this play now strengthens the core muscles needed for back-to-tummy rolling and balance in sitting during Weeks 21–32.",
+        "translation": "На 21-й неделе многие малыши открывают для себя свои стопы. Поддержка этой игры сейчас укрепляет мышцы центра тела, нужные для переворотов со спины на живот и удержания равновесия сидя на 21–32-й неделях."
+      },
+      "what_to_watch_for": {
+        "en": "Good signs: grabbing feet, pulling them toward the mouth, laughing. Remove anything with strings or small parts afterwards. Never put foot rattles on a sleeping baby.",
+        "translation": "Хорошие признаки: малыш захватывает стопы, тянет их ко рту, смеётся. После игры снимите всё, что имеет шнурки или мелкие детали. Никогда не надевайте погремушки на ножки спящему ребёнку."
+      },
+      "materials_needed": {
+        "en": [
+          "Brightly coloured socks or foot rattles (optional)"
+        ],
+        "translation": [
+          "Яркие носочки или мягкие погремушки на ножки (по желанию)"
+        ]
+      },
+      "step_by_step_instructions": {
+        "en": [
+          "Lay your baby on their back.",
+          "Put bright socks or soft foot rattles on their feet to attract attention.",
+          "Gently lift their legs and bring their feet toward their hands.",
+          "Let them grab and explore their feet, including bringing them toward their mouth.",
+          "Remove foot rattles after play."
+        ],
+        "translation": [
+          "Положите малыша на спину.",
+          "Наденьте на ножки яркие носочки или мягкие погремушки, чтобы привлечь внимание ребёнка.",
+          "Мягко приподнимите ножки и подведите стопы ближе к ручкам.",
+          "Дайте малышу схватить и исследовать стопы, в том числе подтянуть их ко рту.",
+          "Снимите погремушки с ножек после игры."
+        ]
+      }
+    },
+    {
+      "exercise_id": "w21_babble_ba_ba",
+      "title": {
+        "en": "Ba-Ba Babble Back",
+        "translation": "Лепечем в ответ: «Ба-ба»"
+      },
+      "purpose_and_benefits": {
+        "en": "Repeated consonant–vowel syllables (canonical babbling) are a crucial step toward first words. Copying games strengthen the mouth movements, auditory feedback and turn-taking needed for speech.",
+        "translation": "Повторяющиеся слоги из согласного и гласного звуков (канонический лепет) — важнейший шаг к первым словам. Игры с подражанием укрепляют движения артикуляционного аппарата, слуховой контроль и умение общаться «по очереди», необходимые для речи."
+      },
+      "why_important_this_week": {
+        "en": "In Week 21 many babies begin canonical babbling. Responding to and modelling babble now supports its development; babies who babble more tend to use words earlier.",
+        "translation": "На 21-й неделе многие малыши начинают слоговый лепет. Откликаясь на лепет и подавая пример сейчас, вы поддерживаете его развитие — дети, которые больше лепечут, обычно раньше начинают говорить слова."
+      },
+      "what_to_watch_for": {
+        "en": "Good signs: repeated syllables, watching your mouth, babbling back. If your baby isn't babbling or responding to sounds by around 9 months, talk to your pediatrician.",
+        "translation": "Хорошие признаки: повторяющиеся слоги, взгляд на ваши губы, лепет в ответ. Если примерно к 9 месяцам малыш не лепечет и не реагирует на звуки, обратитесь к педиатру."
+      },
+      "materials_needed": {
+        "en": [
+          "None"
+        ],
+        "translation": [
+          "Не требуются"
+        ]
+      },
+      "step_by_step_instructions": {
+        "en": [
+          "Sit face-to-face with your baby.",
+          "Say a simple repeated syllable slowly and clearly: 'ba-ba-ba'.",
+          "Pause and wait for your baby to make sounds.",
+          "When they babble, copy their sounds and smile.",
+          "Try other syllables, such as 'ma-ma', 'da-da' and 'ga-ga'."
+        ],
+        "translation": [
+          "Сядьте лицом к лицу с малышом.",
+          "Произнесите простой повторяющийся слог медленно и чётко: «ба-ба-ба».",
+          "Сделайте паузу и подождите, пока малыш издаст звуки.",
+          "Когда ребёнок залепечет, повторите его звуки и улыбнитесь.",
+          "Попробуйте другие слоги — например, «ма-ма», «да-да» и «га-га»."
+        ]
+      }
+    }
+  ]
+}
+

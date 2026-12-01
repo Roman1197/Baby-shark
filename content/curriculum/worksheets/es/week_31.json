@@ -1,0 +1,149 @@
+{
+  "how_to": "Fill every \"translation\" field. Keep list lengths and order. Keep numbers and durations. Keep the safety meaning exact. Then run: python tools/i18n/worksheets.py collect",
+  "locale": "es",
+  "language": "Spanish (neutral, for Spain and Latin America)",
+  "week_number": 31,
+  "week": {
+    "week_title": {
+      "en": "Week 31: Rocking on Hands and Knees & Bilateral Banging",
+      "translation": ""
+    },
+    "developmental_stage_summary": {
+      "en": "Many babies now rock back and forth on hands and knees, a sign that crawling may be coming. They bang two objects together deliberately and may imitate simple actions. Stranger wariness may be more noticeable.",
+      "translation": ""
+    },
+    "why_this_week_matters": {
+      "en": "Rocking builds the strength and balance needed to move forward. Banging two objects together builds coordination and timing, and gentle exposure to new people helps babies feel safe with others.",
+      "translation": ""
+    }
+  },
+  "exercises": [
+    {
+      "exercise_id": "w31_hands_knees_rocking",
+      "title": {
+        "en": "Hands-and-Knees Rocking",
+        "translation": ""
+      },
+      "purpose_and_benefits": {
+        "en": "Rocking on hands and knees strengthens the shoulders, hips and core and trains the balance system for weight shifting. It prepares the body for alternating arm and leg movements in crawling.",
+        "translation": ""
+      },
+      "why_important_this_week": {
+        "en": "In Week 31 many babies rock on hands and knees before crawling. Encouraging rocking now helps build the strength and balance for crawling, often starting around Weeks 33–40.",
+        "translation": ""
+      },
+      "what_to_watch_for": {
+        "en": "Good signs: rocking forward and back, reaching for the toy. Some babies move straight to crawling or bottom-shuffling; that's okay. Awake and supervised only.",
+        "translation": ""
+      },
+      "materials_needed": {
+        "en": [
+          "Play mat",
+          "Toy"
+        ],
+        "translation": [
+          "",
+          ""
+        ]
+      },
+      "step_by_step_instructions": {
+        "en": [
+          "Help your baby onto hands and knees, or wait until they get there.",
+          "Place a toy just in front of them, slightly out of reach.",
+          "Encourage gentle rocking forward and back by placing your hands on their hips and moving very slightly.",
+          "Let them rock on their own if they can.",
+          "Keep it short, 1–2 minutes at a time."
+        ],
+        "translation": [
+          "",
+          "",
+          "",
+          "",
+          ""
+        ]
+      }
+    },
+    {
+      "exercise_id": "w31_bang_blocks_together",
+      "title": {
+        "en": "Bang-Bang Blocks",
+        "translation": ""
+      },
+      "purpose_and_benefits": {
+        "en": "Banging two blocks together builds bilateral coordination, timing and imitation, and strengthens grip. Imitating rhythms supports attention and memory.",
+        "translation": ""
+      },
+      "why_important_this_week": {
+        "en": "In Week 31 babies are more deliberate in banging objects together. Practising and copying rhythms now prepares for clapping, stacking and imitation games in Weeks 33–44.",
+        "translation": ""
+      },
+      "what_to_watch_for": {
+        "en": "Good signs: banging on purpose, copying rhythm, smiling. Supervise to avoid pinched fingers.",
+        "translation": ""
+      },
+      "materials_needed": {
+        "en": [
+          "Two wooden or plastic blocks"
+        ],
+        "translation": [
+          ""
+        ]
+      },
+      "step_by_step_instructions": {
+        "en": [
+          "Sit your baby and give them a block in each hand.",
+          "Show them how to bang your blocks together slowly.",
+          "Encourage them to copy.",
+          "Try different rhythms (slow, fast) and see if they imitate."
+        ],
+        "translation": [
+          "",
+          "",
+          "",
+          ""
+        ]
+      }
+    },
+    {
+      "exercise_id": "w31_new_face_warmup",
+      "title": {
+        "en": "Slow Warm-Up to New Faces",
+        "translation": ""
+      },
+      "purpose_and_benefits": {
+        "en": "Seeing you relaxed with someone new helps your baby feel safe (social referencing). Letting them warm up at their own pace supports emotional regulation and trust.",
+        "translation": ""
+      },
+      "why_important_this_week": {
+        "en": "In Week 31 many babies become wary of strangers, a sign of healthy attachment. Gentle introductions now help them build confidence with new people.",
+        "translation": ""
+      },
+      "what_to_watch_for": {
+        "en": "Good signs: watching the visitor, relaxing, smiling. Clinging is normal. Never force interaction.",
+        "translation": ""
+      },
+      "materials_needed": {
+        "en": [
+          "None"
+        ],
+        "translation": [
+          ""
+        ]
+      },
+      "step_by_step_instructions": {
+        "en": [
+          "When meeting someone new, hold your baby and greet the person warmly yourself first.",
+          "Let your baby watch you interact from your arms.",
+          "Ask the visitor to smile and talk softly without reaching for the baby straight away.",
+          "Let your baby choose when to engage."
+        ],
+        "translation": [
+          "",
+          "",
+          "",
+          ""
+        ]
+      }
+    }
+  ]
+}

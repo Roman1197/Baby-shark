@@ -120,3 +120,82 @@ async def import_curriculum(session: AsyncSession, *, publish: bool = False,
     await session.flush()
     content_cache.invalidate()
     return counts
+
+
+# Translated text for the check-in step, which the curriculum files do not translate.
+CHECK_IN_TRANSLATIONS = {
+    "ru": ("Еженедельная отметка", "Как прошла неделя? Отметьте одно, что вашему малышу понравилось."),
+}
+I18N_DIR = DATA_DIR / "i18n"
+
+
+def trim_summary(purpose: str) -> str:
+    """The exercise summary the importer stores (same rule as exercise_fields)."""
+    purpose = purpose.strip()
+    return purpose if len(purpose) <= 300 else purpose[:299].rstrip() + "…"
+
+
+def load_translations(i18n_dir: Path = I18N_DIR) -> dict[str, dict[int, dict[str, Any]]]:
+    """{locale: {week_number: translated week}}, read from curriculum_data/i18n/<locale>/part*.json."""
+    out: dict[str, dict[int, dict[str, Any]]] = {}
+    if not i18n_dir.is_dir():
+        return out
+    for locale_dir in sorted(p for p in i18n_dir.iterdir() if p.is_dir()):
+        weeks: dict[int, dict[str, Any]] = {}
+        for path in sorted(locale_dir.glob("part*.json")):
+            for w in json.loads(path.read_text(encoding="utf-8"))["weeks"]:
+                weeks[w["week_number"]] = w
+        out[locale_dir.name] = weeks
+    return out
+
+
+async def apply_translations(session: AsyncSession, *,
+                            translations: dict[str, dict[int, dict[str, Any]]] | None = None) -> dict[str, int]:
+    """Add translated text to imported weeks, their exercises and steps.
+
+    A language that is already stored for a week, exercise or step is left alone, so admin edits win.
+    Weeks that are not imported yet are skipped; run the import first.
+    """
+    translations = load_translations() if translations is None else translations
+    english = {w["week_number"]: w for w in load_curriculum()}
+    exercises = {e.title: e for e in (await session.scalars(select(Exercise))).all()}
+    counts = {"weeks": 0}
+
+    for locale, by_week in translations.items():
+        for n, tr in sorted(by_week.items()):
+            if n in WEEKS or n not in english:
+                continue
+            week = await session.scalar(select(DevelopmentWeek).where(DevelopmentWeek.week_number == n))
+            if week is None:
+                continue
+            has_exercises = await session.scalar(
+                select(func.count()).select_from(WeekExercise).where(WeekExercise.week_id == week.id))
+            if not has_exercises:
+                continue
+
+            if locale not in (week.translations or {}):
+                week.translations = {**(week.translations or {}), locale: dict(
+                    title=tr["week_title"], summary=tr["developmental_stage_summary"],
+                    parent_guidance=tr["why_this_week_matters"], leap_or_stage_note="")}
+            for en_item, t in zip(english[n]["exercises"], tr["exercises"]):
+                ex = exercises.get(en_item["title"])
+                if ex is not None and locale not in (ex.translations or {}):
+                    ex.translations = {**(ex.translations or {}), locale: dict(
+                        title=t["title"], short_summary=trim_summary(t["purpose_and_benefits"]),
+                        instructions_json=list(t["step_by_step_instructions"]),
+                        what_to_watch_for=t["what_to_watch_for"], materials=list(t["materials_needed"]))}
+            steps = (await session.scalars(select(WeekStep).where(WeekStep.week_id == week.id))).all()
+            for step in steps:
+                if step.step_type == "check_in" and locale in CHECK_IN_TRANSLATIONS and locale not in (step.translations or {}):
+                    title, description = CHECK_IN_TRANSLATIONS[locale]
+                    step.translations = {**(step.translations or {}), locale: dict(title=title, description=description)}
+                elif step.step_type == "activity" and 1 <= step.step_order <= len(tr["exercises"]):
+                    t = tr["exercises"][step.step_order - 1]
+                    if locale not in (step.translations or {}):
+                        step.translations = {**(step.translations or {}), locale: dict(
+                            title=t["title"], description=trim_summary(t["purpose_and_benefits"]))}
+            counts["weeks"] += 1
+
+    await session.flush()
+    content_cache.invalidate()
+    return counts

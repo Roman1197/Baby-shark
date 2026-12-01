@@ -1,0 +1,154 @@
+{
+  "how_to": "Fill every \"translation\" field. Keep list lengths and order. Keep numbers and durations. Keep the safety meaning exact. Then run: python tools/i18n/worksheets.py collect",
+  "locale": "he",
+  "language": "Hebrew",
+  "week_number": 7,
+  "week": {
+    "week_title": {
+      "en": "Week 7: 180° Tracking & Tummy-Time Toy Lures",
+      "translation": "שבוע 7: מעקב של 180° וצעצועים לזמן בטן"
+    },
+    "developmental_stage_summary": {
+      "en": "Your baby's vision is sharper, colours are becoming more distinct, and many babies can now follow a slowly moving object across most of their field of view. Neck strength allows longer head lifts during tummy time.",
+      "translation": "הראייה של התינוק חדה יותר, הצבעים נעשים ברורים יותר, ורבים מהתינוקות יכולים עכשיו לעקוב אחרי חפץ שנע לאט לאורך רוב שדה הראייה. שרירי הצוואר מאפשרים הרמות ראש ארוכות יותר בזמן בטן."
+    },
+    "why_this_week_matters": {
+      "en": "Combining tummy time with visual interest makes holding the head up purposeful, which builds endurance. Full-arc tracking consolidates eye coordination, and face-to-face singing deepens social engagement while fussiness may still be high.",
+      "translation": "שילוב זמן בטן עם עניין חזותי הופך הרמת הראש למשמעותית ובונה סיבולת. מעקב בקשת מלאה מחזק את תיאום העיניים, ושירה פנים מול פנים מעמיקה את המעורבות החברתית בזמן שהרגישות עשויה עדיין להיות גבוהה."
+    }
+  },
+  "exercises": [
+    {
+      "exercise_id": "w07_tummy_time_toy_lure",
+      "title": {
+        "en": "Tummy Time Toy Lure",
+        "translation": "זמן בטן עם צעצוע מושך"
+      },
+      "purpose_and_benefits": {
+        "en": "Raising the visual target encourages a higher, longer head lift, strengthening the neck extensors and upper back; head turns in tummy time work the neck rotators and help balance strength on both sides. Visual interest helps babies tolerate longer sessions.",
+        "translation": "הרמת המטרה החזותית מעודדת הרמת ראש גבוהה וארוכה יותר, ומחזקת את שרירי הפשטה של הצוואר והגב העליון. סיבובי ראש בזמן בטן עובדים את שרירי הסיבוב של הצוואר ועוזרים לאזן כוח בין שני הצדדים. עניין חזותי עוזר לתינוקות לסבול הפעלות ארוכות יותר."
+      },
+      "why_important_this_week": {
+        "en": "In Week 7 head lifts are longer and vision is sharper, so a toy is now motivating enough to extend tummy time. Building endurance now leads to the forearm propping and steady head control expected around Weeks 9–12.",
+        "translation": "בשבוע 7 הרמות הראש ארוכות יותר והראייה חדה יותר, כך שצעצוע כבר מספיק מעניין כדי להאריך את זמן הבטן. בניית סיבולת עכשיו מובילה לנשען על האמות ולשליטה יציבה בראש הצפויה בשבועות 9–12."
+      },
+      "what_to_watch_for": {
+        "en": "Good signs: lifting to 45° or more, following the toy, pushing through the forearms. Enough: face down on the mat, fussing, rubbing eyes. Awake and supervised only.",
+        "translation": "סימנים טובים: הרמה ל־45° או יותר, מעקב אחרי הצעצוע, דחיפה דרך האמות. סימנים שמספיק: שכיבה על הפנים במזרן, מתלונן, שפשוף עיניים. רק כשהתינוק ער ואתם לידו. לשינה, השכיבו את התינוק תמיד על הגב."
+      },
+      "materials_needed": {
+        "en": [
+          "Play mat",
+          "Colourful or high-contrast toy"
+        ],
+        "translation": [
+          "מזרן משחק",
+          "צעצוע צבעוני או בניגודיות גבוהה"
+        ]
+      },
+      "step_by_step_instructions": {
+        "en": [
+          "Place your baby on their tummy with forearms under the shoulders (use the towel roll if they still need it).",
+          "Hold a toy in front of them at eye level, about 30 cm away.",
+          "Slowly raise the toy a few centimetres so they lift their head to follow it.",
+          "Move it slowly to one side to encourage a head turn, then to the other.",
+          "Keep sessions to 3–5 minutes in total; take breaks on their back as needed."
+        ],
+        "translation": [
+          "הניחו את התינוק על הבטן כשהאמות מתחת לכתפיים (השתמשו בגליל המגבת אם עדיין צריך).",
+          "החזיקו צעצוע מולו בגובה העיניים, כ־30 ס״מ.",
+          "הרימו לאט את הצעצוע כמה סנטימטרים כדי שירים את הראש לעקוב אחריו.",
+          "הזיזו אותו לאט לצד אחד כדי לעודד סיבוב ראש, ואז לצד השני.",
+          "שמרו על הפעלות של 3–5 דקות בסך הכל; קחו הפסקות על הגב לפי הצורך."
+        ]
+      },
+      "must_include_in_what_to_watch_for": "רק כשהתינוק ער ואתם לידו. לשינה, השכיבו את התינוק תמיד על הגב."
+    },
+    {
+      "exercise_id": "w07_180_degree_tracking",
+      "title": {
+        "en": "Full 180° Tracking",
+        "translation": "מעקב מלא של 180°"
+      },
+      "purpose_and_benefits": {
+        "en": "Full 180° tracking requires smooth pursuit eye movements combined with full head rotation, plus crossing the visual midline. This strengthens visual-motor coordination, neck mobility on both sides and the integration of both halves of the visual field.",
+        "translation": "מעקב של 180° מלא דורש תנועות עיניים חלקות בשילוב עם סיבוב ראש מלא, וכן חציית המרכז החזותי. זה מחזק את התיאום חזותי-מוטורי, את הניידות של הצוואר לשני הצדדים ואת שילוב שני חצאי שדה הראייה."
+      },
+      "why_important_this_week": {
+        "en": "In Week 7 many babies can follow a slowly moving object from side to side across the midline. Practising the full arc now consolidates a key 2-month visual milestone and supports even head turning, which also helps prevent flat spots.",
+        "translation": "בשבוע 7 תינוקות רבים יכולים לעקוב אחרי חפץ שנע לאט מצד לצד וחוצה את המרכז. תרגול הקשת המלאה עכשיו מחזק אבן דרך חזותית של גיל חודשיים, ותומך בסיבוב ראש שווה לשני הצדדים, מה שעוזר גם למנוע שטחיות בגולגולת."
+      },
+      "what_to_watch_for": {
+        "en": "Good signs: smooth following, full head turns in both directions. If your baby always turns their head to one side or struggles to turn the other way, mention it to your pediatrician.",
+        "translation": "סימנים טובים: מעקב חלק, סיבובי ראש מלאים לשני הכיוונים. אם התינוק תמיד מסובב את הראש לצד אחד או מתקשה להסתובב לצד השני, ספרו על כך לרופא/ת הילדים."
+      },
+      "materials_needed": {
+        "en": [
+          "Bright toy or your face"
+        ],
+        "translation": [
+          "צעצוע בהיר או הפנים שלכם"
+        ]
+      },
+      "step_by_step_instructions": {
+        "en": [
+          "Lay your baby on their back with their head at the centre.",
+          "Hold the toy about 30 cm above their face until they focus.",
+          "Move it slowly all the way to one side, until it's level with their ear, so they turn their head fully.",
+          "Bring it slowly back across to the other side.",
+          "Do 2–3 full passes, then stop."
+        ],
+        "translation": [
+          "שכבו את התינוק על הגב כשהראש במרכז.",
+          "החזיקו את הצעצוע כ־30 ס״מ מעל פניו עד שיתמקד בו.",
+          "הזיזו אותו לאט עד הצד האחד, עד שיגיע לגובה האוזן, כך שיסובב את הראש במלואו.",
+          "החזירו לאט לצד השני.",
+          "בצעו 2–3 מעברים מלאים, ואז עצרו."
+        ]
+      }
+    },
+    {
+      "exercise_id": "w07_face_to_face_singing",
+      "title": {
+        "en": "Face-to-Face Singing",
+        "translation": "שירה פנים מול פנים"
+      },
+      "purpose_and_benefits": {
+        "en": "Singing with pauses builds anticipation, an early form of prediction and memory. Face-to-face engagement strengthens joint attention and emotional attunement, and the rhythm and melody support language processing.",
+        "translation": "שירה עם הפסקות בונה ציפייה, סוג מוקדם של חיזוי וזיכרון. מעורבות פנים מול פנים מחזקת תשומת לב משותפת והתאמה רגשית, והקצב והמנגינה תומכים בעיבוד השפה."
+      },
+      "why_important_this_week": {
+        "en": "In Week 7 your baby is smiling and watching faces more intently. Predictable song games now let them start to anticipate events, which supports the social games and laughter that typically emerge around Weeks 12–16.",
+        "translation": "בשבוע 7 התינוק מחייך ומסתכל על פנים בעוצמה רבה יותר. משחקי שירה צפויים מאפשרים לו עכשיו להתחיל לצפות לאירועים, וזה תומך במשחקים החברתיים ובצחוק שמופיעים בדרך כלל בשבועות 12–16."
+      },
+      "what_to_watch_for": {
+        "en": "Good signs: widening eyes before the pause ends, smiles, wriggling with excitement. If they seem overwhelmed, sing more softly and skip the tickle.",
+        "translation": "סימנים טובים: עיניים שמתרחבות לפני סוף ההפסקה, חיוכים, רטט של התרגשות. אם נראה שהוא מוצף, שירו בשקט יותר והשמיטו את הדגדוג."
+      },
+      "materials_needed": {
+        "en": [
+          "None"
+        ],
+        "translation": [
+          "אין"
+        ]
+      },
+      "step_by_step_instructions": {
+        "en": [
+          "Sit with your baby on your lap, facing you, supported against your bent knees.",
+          "Sing a short song slowly with big facial expressions.",
+          "Pause at a predictable spot, such as before the last word, and wait with an expectant smile.",
+          "Finish the line with a gentle tickle or touch.",
+          "Repeat 2–3 times."
+        ],
+        "translation": [
+          "שבו עם התינוק על הברכיים, פנים מול פנים, נתמך על הברכיים הכפופות שלכם.",
+          "שירו שיר קצר לאט עם הבעות פנים גדולות.",
+          "עצרו במקום צפוי, למשל לפני המילה האחרונה, וחכו עם חיוך מצפה.",
+          "סיימו את השורה במגע עדין או בדגדוג קל.",
+          "חזרו 2–3 פעמים."
+        ]
+      }
+    }
+  ]
+}

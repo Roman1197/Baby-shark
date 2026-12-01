@@ -1,0 +1,153 @@
+{
+  "how_to": "Fill every \"translation\" field. Keep list lengths and order. Keep numbers and durations. Keep the safety meaning exact. Then run: python tools/i18n/worksheets.py collect",
+  "locale": "es",
+  "language": "Spanish (neutral, for Spain and Latin America)",
+  "week_number": 43,
+  "week": {
+    "week_title": {
+      "en": "Week 43: Cruising Corners & Posting Play",
+      "translation": ""
+    },
+    "developmental_stage_summary": {
+      "en": "Your baby may now cruise around corners of furniture and along different surfaces. Finger control is precise enough to push objects through openings. They understand more words, including names of body parts and family members.",
+      "translation": ""
+    },
+    "why_this_week_matters": {
+      "en": "Turning corners while cruising builds balance and coordination for changing direction. Posting objects through openings builds precision and problem-solving, and body-part games expand understanding of words.",
+      "translation": ""
+    }
+  },
+  "exercises": [
+    {
+      "exercise_id": "w43_cruise_corners",
+      "title": {
+        "en": "Cruise Around the Corner",
+        "translation": ""
+      },
+      "purpose_and_benefits": {
+        "en": "Turning a corner requires changing direction, rotating the hips and shifting weight in a new pattern. It builds balance, hip control and planning, all needed for walking in real-world spaces.",
+        "translation": ""
+      },
+      "why_important_this_week": {
+        "en": "In Week 43 cruising is confident on straight paths. Adding corners now builds the coordination needed for turning while walking, which babies use as soon as they take independent steps.",
+        "translation": ""
+      },
+      "what_to_watch_for": {
+        "en": "Good signs: navigating the corner, changing hand positions, reaching the toy. Ensure furniture is stable and corners padded.",
+        "translation": ""
+      },
+      "materials_needed": {
+        "en": [
+          "L-shaped couch or two stable furniture pieces at a corner",
+          "Toy"
+        ],
+        "translation": [
+          "",
+          ""
+        ]
+      },
+      "step_by_step_instructions": {
+        "en": [
+          "Help your baby stand at one side of an L-shaped couch or furniture corner.",
+          "Place a toy around the corner, on the other side.",
+          "Encourage them to cruise along and around the corner.",
+          "Support gently at the hips if they hesitate at the turn.",
+          "Repeat in the other direction."
+        ],
+        "translation": [
+          "",
+          "",
+          "",
+          "",
+          ""
+        ]
+      }
+    },
+    {
+      "exercise_id": "w43_posting_pom_poms",
+      "title": {
+        "en": "Posting Through a Hole",
+        "translation": ""
+      },
+      "purpose_and_benefits": {
+        "en": "Posting requires aiming, precise release and adjusting the object to fit the hole. It builds fine motor precision, eye–hand coordination and early problem-solving, and seeing items disappear and reappear reinforces object permanence.",
+        "translation": ""
+      },
+      "why_important_this_week": {
+        "en": "In Week 43 precise finger control and release are developing. Posting play now builds toward shape sorters and puzzles in Weeks 45–48.",
+        "translation": ""
+      },
+      "what_to_watch_for": {
+        "en": "Good signs: aiming, pushing through, looking for the items. Use items too large to swallow, and check the hole edges are smooth.",
+        "translation": ""
+      },
+      "materials_needed": {
+        "en": [
+          "Empty container with a lid",
+          "Large pom-poms or blocks (bigger than 4 cm)",
+          "Craft knife (adult use only) to cut a hole in the lid"
+        ],
+        "translation": [
+          "",
+          "",
+          ""
+        ]
+      },
+      "step_by_step_instructions": {
+        "en": [
+          "Cut a hole in the lid of a container just big enough for the pom-poms to fit through.",
+          "Show your baby how to push a pom-pom through: 'In it goes!'",
+          "Let them try.",
+          "Open the lid to reveal them all, then start again."
+        ],
+        "translation": [
+          "",
+          "",
+          "",
+          ""
+        ]
+      }
+    },
+    {
+      "exercise_id": "w43_where_is_nose",
+      "title": {
+        "en": "Where's Your Nose?",
+        "translation": ""
+      },
+      "purpose_and_benefits": {
+        "en": "Body-part games build receptive vocabulary, body awareness and listening. Pointing to body parts on request shows understanding of words.",
+        "translation": ""
+      },
+      "why_important_this_week": {
+        "en": "In Week 43 babies understand more words. Body-part games now build understanding, and many babies begin to point to one or two body parts in the second year.",
+        "translation": ""
+      },
+      "what_to_watch_for": {
+        "en": "Good signs: looking at or touching the right body part, laughing. Keep it playful.",
+        "translation": ""
+      },
+      "materials_needed": {
+        "en": [
+          "None (or a mirror)"
+        ],
+        "translation": [
+          ""
+        ]
+      },
+      "step_by_step_instructions": {
+        "en": [
+          "Ask your baby, 'Where's your nose?'",
+          "Point to their nose and say 'There it is!'",
+          "Repeat with tummy, toes, ears and hands.",
+          "Over time, wait to see if they point themselves."
+        ],
+        "translation": [
+          "",
+          "",
+          "",
+          ""
+        ]
+      }
+    }
+  ]
+}

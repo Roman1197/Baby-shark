@@ -1,0 +1,155 @@
+{
+  "how_to": "Fill every \"translation\" field. Keep list lengths and order. Keep numbers and durations. Keep the safety meaning exact. Then run: python tools/i18n/worksheets.py collect",
+  "locale": "ru",
+  "language": "Russian",
+  "week_number": 30,
+  "week": {
+    "week_title": {
+      "en": "Week 30: Getting onto Hands and Knees",
+      "translation": "Неделя 30: встаём на четвереньки"
+    },
+    "developmental_stage_summary": {
+      "en": "Some babies are beginning to push up onto their hands and knees, while others are still working on belly movement or pivoting. Both are normal. Babies are banging toys together and dropping them to see what happens.",
+      "translation": "Некоторые малыши начинают приподниматься на четвереньки, а другие пока осваивают перемещения на животе или повороты вокруг своей оси. Оба варианта — норма. Малыши стучат игрушками друг о друга и роняют их, чтобы посмотреть, что произойдёт."
+    },
+    "why_this_week_matters": {
+      "en": "Getting onto hands and knees is the starting position for crawling and builds strength through the shoulders, hips and core. Banging and dropping toys builds coordination and cause-and-effect thinking.",
+      "translation": "Положение на четвереньках — исходная позиция для ползания, которая укрепляет мышцы плечевого пояса, бёдер и центра тела. Постукивание игрушками и сбрасывание их развивают координацию и причинно-следственное мышление."
+    }
+  },
+  "exercises": [
+    {
+      "exercise_id": "w30_hands_knees_position",
+      "title": {
+        "en": "Hands-and-Knees Position Practice",
+        "translation": "Тренировка положения на четвереньках"
+      },
+      "purpose_and_benefits": {
+        "en": "The hands-and-knees (quadruped) position strengthens the shoulders, hips and core, and teaches weight-bearing through open hands and knees, which is the base position for crawling.",
+        "translation": "Положение на четвереньках укрепляет плечевой пояс, бёдра и корпус, а также учит распределять вес на открытые ладони и колени — это базовая поза для ползания."
+      },
+      "why_important_this_week": {
+        "en": "In Week 30 many babies are close to getting onto hands and knees themselves. Supported practice now builds strength and familiarity with the position before crawling starts, often between Weeks 33 and 40.",
+        "translation": "На 30-й неделе многие малыши уже близки к тому, чтобы самостоятельно вставать на четвереньки. Упражнения с поддержкой сейчас развивают силу и помогают привыкнуть к этой позе до начала ползания, которое часто появляется между 33-й и 40-й неделями."
+      },
+      "what_to_watch_for": {
+        "en": "Good signs: holding the position, open palms, looking up. Some babies skip crawling and bottom-shuffle; that's okay. Awake and supervised only.",
+        "translation": "Хорошие признаки: малыш удерживает позу, ладони раскрыты, взгляд направлен вверх. Некоторые малыши пропускают ползание и передвигаются сидя на попе — это тоже нормально. Только пока малыш бодрствует и вы рядом."
+      },
+      "materials_needed": {
+        "en": [
+          "Play mat",
+          "Rolled towel or your leg for support"
+        ],
+        "translation": [
+          "Игровой коврик",
+          "Свёрнутое полотенце или ваша нога для поддержки"
+        ]
+      },
+      "step_by_step_instructions": {
+        "en": [
+          "Place your baby on their tummy over a rolled towel or your leg, so their chest is supported and their knees are on the floor.",
+          "Place their hands flat on the floor under their shoulders.",
+          "Hold a toy in front to keep their head up.",
+          "Support at the hips if needed so their knees are under the hips.",
+          "Hold for 10–30 seconds, rest and repeat."
+        ],
+        "translation": [
+          "Положите малыша животом на свёрнутое полотенце или на вашу ногу так, чтобы грудь опиралась на опору, а колени касались пола.",
+          "Поставьте его ладони на пол строго под плечами.",
+          "Держите игрушку спереди, чтобы малыш поднимал голову.",
+          "При необходимости придерживайте за бёдра, чтобы колени находились под ними.",
+          "Удерживайте позу 10–30 секунд, сделайте перерыв и повторите."
+        ]
+      }
+    },
+    {
+      "exercise_id": "w30_drop_and_watch",
+      "title": {
+        "en": "Drop-and-Watch Game",
+        "translation": "Игра «Урони и посмотри»"
+      },
+      "purpose_and_benefits": {
+        "en": "Dropping objects teaches releasing on purpose, cause and effect, and early understanding of gravity and where things go. Following the falling object builds visual tracking.",
+        "translation": "Сбрасывание предметов учит намеренно разжимать руку и отпускать вещь, знакомит с причинно-следственными связями и формирует раннее понимание силы тяжести и того, куда падают предметы. Слежение взглядом за падающим предметом развивает зрительное прослеживание."
+      },
+      "why_important_this_week": {
+        "en": "In Week 30 babies love dropping things to see what happens. Turning this into a game now builds controlled release, needed for putting objects into containers (Weeks 37–40).",
+        "translation": "На 30-й неделе малышам нравится ронять предметы, чтобы посмотреть, что будет. Превращая это в игру сейчас, вы развиваете умение осознанно отпускать предмет — оно понадобится для складывания вещей в ёмкости (37–40-я недели)."
+      },
+      "what_to_watch_for": {
+        "en": "Good signs: dropping on purpose, looking down to watch, laughing. Use soft objects and expect repetition.",
+        "translation": "Хорошие признаки: малыш роняет предмет специально, смотрит вниз, смеётся. Используйте мягкие предметы и будьте готовы к многократным повторениям."
+      },
+      "materials_needed": {
+        "en": [
+          "Soft ball",
+          "Plastic cup",
+          "High chair tray or floor"
+        ],
+        "translation": [
+          "Мягкий мячик",
+          "Пластиковый стаканчик",
+          "Столик стульчика для кормления или пол"
+        ]
+      },
+      "step_by_step_instructions": {
+        "en": [
+          "Sit your baby in a high chair or supported on the floor.",
+          "Give them a soft ball and let them drop it.",
+          "Say 'Uh-oh! Down!' and point to where it fell.",
+          "Give it back and let them repeat.",
+          "Try dropping it into a cup."
+        ],
+        "translation": [
+          "Посадите малыша в стульчик для кормления или на пол с поддержкой.",
+          "Дайте ему мягкий мячик и позвольте уронить его.",
+          "Скажите: «Ой! Упал! Вниз!» и покажите пальцем туда, куда он упал.",
+          "Верните мячик и дайте малышу повторить.",
+          "Попробуйте опускать мячик в стаканчик."
+        ]
+      }
+    },
+    {
+      "exercise_id": "w30_name_and_point",
+      "title": {
+        "en": "Name-and-Point Play",
+        "translation": "Игра «Назови и покажи»"
+      },
+      "purpose_and_benefits": {
+        "en": "Pointing and naming build joint attention and receptive vocabulary. Asking 'Where's…?' encourages babies to look at objects when named, an early sign of understanding words.",
+        "translation": "Указывание и называние предметов развивают совместное внимание и пассивный словарь. Вопрос «Где…? » побуждает малыша смотреть на названный предмет — это ранний признак понимания слов."
+      },
+      "why_important_this_week": {
+        "en": "In Week 30 your baby is beginning to link familiar words with objects. Naming and asking now strengthens word understanding before pointing themselves (Weeks 37–40).",
+        "translation": "На 30-й неделе малыш начинает связывать знакомые слова с предметами. Называние и вопросы сейчас укрепляют понимание речи до того, как малыш сам начнёт указывать пальцем (37–40-я недели)."
+      },
+      "what_to_watch_for": {
+        "en": "Good signs: looking at the named object, reaching for it, babbling. Use the same names consistently.",
+        "translation": "Хорошие признаки: малыш смотрит на названный предмет, тянется к нему, лепечет. Используйте одни и те же названия последовательно."
+      },
+      "materials_needed": {
+        "en": [
+          "Familiar objects (cup, ball, teddy)"
+        ],
+        "translation": [
+          "Знакомые предметы (чашка, мячик, мишка)"
+        ]
+      },
+      "step_by_step_instructions": {
+        "en": [
+          "Place 2–3 familiar objects in front of your baby.",
+          "Point to one and name it: 'Ball!'",
+          "Hand it to them, repeating the name.",
+          "Ask 'Where's the ball?' and see if they look at it."
+        ],
+        "translation": [
+          "Положите перед малышом 2–3 знакомых предмета.",
+          "Укажите на один из них и назовите его: «Мячик!»",
+          "Передайте предмет малышу, повторяя его название.",
+          "Спросите: «Где мячик?» и посмотрите, посмотрит ли малыш на него."
+        ]
+      }
+    }
+  ]
+}

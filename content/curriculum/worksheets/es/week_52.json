@@ -1,0 +1,149 @@
+{
+  "how_to": "Fill every \"translation\" field. Keep list lengths and order. Keep numbers and durations. Keep the safety meaning exact. Then run: python tools/i18n/worksheets.py collect",
+  "locale": "es",
+  "language": "Spanish (neutral, for Spain and Latin America)",
+  "week_number": 52,
+  "week": {
+    "week_title": {
+      "en": "Week 52: Happy First Birthday: Walking, Words & Play",
+      "translation": ""
+    },
+    "developmental_stage_summary": {
+      "en": "At around 12 months, many babies pull to stand, cruise, and may walk a few steps alone. They use gestures like waving and pointing, may say one or more words, and understand simple instructions. Every baby develops at their own pace, so walking and talking can come a little before or after this week.",
+      "translation": ""
+    },
+    "why_this_week_matters": {
+      "en": "The first birthday is a time to celebrate how far your baby has come. Continuing to practise walking, communicating and playing together builds on everything they've learned and prepares them for the toddler year ahead.",
+      "translation": ""
+    }
+  },
+  "exercises": [
+    {
+      "exercise_id": "w52_walk_and_carry",
+      "title": {
+        "en": "Walk and Carry",
+        "translation": ""
+      },
+      "purpose_and_benefits": {
+        "en": "Carrying an object while walking challenges balance and coordination, because the arms can't help with balance. It builds walking confidence and functional skills.",
+        "translation": ""
+      },
+      "why_important_this_week": {
+        "en": "In Week 52 many babies are walking or close to it. Carrying toys now builds balance and confidence for toddler walking.",
+        "translation": ""
+      },
+      "what_to_watch_for": {
+        "en": "Good signs: carrying while walking or cruising, reaching you. If your baby isn't walking yet, that's okay; carrying while cruising works too.",
+        "translation": ""
+      },
+      "materials_needed": {
+        "en": [
+          "Light, soft toy",
+          "Clear, soft floor"
+        ],
+        "translation": [
+          "",
+          ""
+        ]
+      },
+      "step_by_step_instructions": {
+        "en": [
+          "Encourage your baby to pick up a soft toy and carry it while walking or cruising to you.",
+          "Stand a short distance away with open arms.",
+          "Celebrate when they arrive.",
+          "Repeat with different toys."
+        ],
+        "translation": [
+          "",
+          "",
+          "",
+          ""
+        ]
+      }
+    },
+    {
+      "exercise_id": "w52_simple_instructions",
+      "title": {
+        "en": "Simple Instruction Games",
+        "translation": ""
+      },
+      "purpose_and_benefits": {
+        "en": "Following instructions builds receptive language, memory and cooperation. Reducing gestures shows that understanding words is growing.",
+        "translation": ""
+      },
+      "why_important_this_week": {
+        "en": "In Week 52 many babies follow simple instructions. Practising now builds understanding for more complex instructions in the toddler years.",
+        "translation": ""
+      },
+      "what_to_watch_for": {
+        "en": "Good signs: following instructions, enjoying the game. If your baby doesn't seem to understand simple instructions by around 15 months, talk to your pediatrician.",
+        "translation": ""
+      },
+      "materials_needed": {
+        "en": [
+          "Familiar toys"
+        ],
+        "translation": [
+          ""
+        ]
+      },
+      "step_by_step_instructions": {
+        "en": [
+          "Give simple one-step instructions with gestures: 'Give me the teddy', 'Put the ball in the box.'",
+          "Wait for your baby to respond.",
+          "Help if needed, then praise.",
+          "Gradually reduce gestures as they understand."
+        ],
+        "translation": [
+          "",
+          "",
+          "",
+          ""
+        ]
+      }
+    },
+    {
+      "exercise_id": "w52_first_year_celebration",
+      "title": {
+        "en": "First-Year Celebration Play",
+        "translation": ""
+      },
+      "purpose_and_benefits": {
+        "en": "Revisiting favourite activities and looking at photos supports memory, language and emotional connection. Celebrating builds confidence and joy.",
+        "translation": ""
+      },
+      "why_important_this_week": {
+        "en": "In Week 52 your baby has reached their first birthday. Celebrating their growth now strengthens your bond and their sense of security.",
+        "translation": ""
+      },
+      "what_to_watch_for": {
+        "en": "Good signs: joy, engagement, babbling about photos. This is a time to enjoy, not to test skills.",
+        "translation": ""
+      },
+      "materials_needed": {
+        "en": [
+          "Favourite toys and books",
+          "Photos from the past year (optional)"
+        ],
+        "translation": [
+          "",
+          ""
+        ]
+      },
+      "step_by_step_instructions": {
+        "en": [
+          "Spend some special time playing your baby's favourite games from the past year.",
+          "Look at photos together and name the people and places.",
+          "Sing their favourite songs.",
+          "Celebrate how much they've grown."
+        ],
+        "translation": [
+          "",
+          "",
+          "",
+          ""
+        ]
+      }
+    }
+  ]
+}

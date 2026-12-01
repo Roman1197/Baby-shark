@@ -1,0 +1,149 @@
+{
+  "how_to": "Fill every \"translation\" field. Keep list lengths and order. Keep numbers and durations. Keep the safety meaning exact. Then run: python tools/i18n/worksheets.py collect",
+  "locale": "ru",
+  "language": "Russian",
+  "week_number": 10,
+  "week": {
+    "week_title": {
+      "en": "Week 10: Upright Looking & Mirror Faces",
+      "translation": "Неделя 10: взгляд в вертикальном положении и игра с отражением"
+    },
+    "developmental_stage_summary": {
+      "en": "Your baby's head is much steadier when held upright, and they're increasingly interested in looking around the room. Interest in faces is very strong, including their own reflection, and cooing is becoming more varied.",
+      "translation": "Когда малыша держат вертикально, его голова становится гораздо устойчивее, и он всё больше интересуется окружающей комнатой. Интерес к лицам очень сильный, включая собственное отражение, а воркование становится разнообразнее."
+    },
+    "why_this_week_matters": {
+      "en": "Supported upright time strengthens the trunk and neck in a new position and gives a new visual perspective. Mirror play builds social engagement and early self-awareness, and rhythmic songs with movement link sound, body and pattern.",
+      "translation": "Время в вертикальном положении с поддержкой укрепляет туловище и шею в новой позиции и даёт новую визуальную перспективу. Игра с зеркалом развивает социальное вовлечение и раннее самоосознание, а ритмичные песенки с движениями связывают звук, тело и узор."
+    }
+  },
+  "exercises": [
+    {
+      "exercise_id": "w10_upright_look_around",
+      "title": {
+        "en": "Supported Upright Look-Around",
+        "translation": "Осмотр окружения в вертикальном положении с поддержкой"
+      },
+      "purpose_and_benefits": {
+        "en": "Holding the head steady while the body moves trains the neck and upper trunk muscles in an upright position and challenges the vestibular (balance) system. Looking at varied distances also exercises visual focus, and naming objects adds early language exposure.",
+        "translation": "Удержание головы устойчивой, пока тело движется, тренирует мышцы шеи и верхней части туловища в вертикальном положении и нагружает вестибулярную систему (баланс). Рассматривание предметов на разном расстоянии тренирует зрительную фиксацию, а называние предметов даёт раннее знакомство с языком."
+      },
+      "why_important_this_week": {
+        "en": "In Week 10 head control in upright positions is improving rapidly. Short supported upright time now complements tummy time and prepares for steady head control during supported sitting from Weeks 13–20.",
+        "translation": "На 10-й неделе контроль головы в вертикальных положениях быстро улучшается. Короткое время в вертикальном положении с поддержкой дополняет время на животе и готовит к устойчивому контролю головы при сидении с поддержкой на 13–20 неделях."
+      },
+      "what_to_watch_for": {
+        "en": "Good signs: head held steady, eyes scanning, calm interest. Support the head if it bobs or drops; keep movements slow.",
+        "translation": "Хорошие признаки: голова удерживается устойчиво, глаза обводят пространство, спокойный интерес. Поддерживайте голову, если она качается или опускается; двигайтесь медленно."
+      },
+      "materials_needed": {
+        "en": [
+          "None"
+        ],
+        "translation": [
+          "Ничего"
+        ]
+      },
+      "step_by_step_instructions": {
+        "en": [
+          "Hold your baby upright facing outward, one arm under their bottom and the other across their chest.",
+          "Walk slowly around the room, pausing at interesting things such as a window, a plant or a picture.",
+          "Name what they're looking at.",
+          "Allow them to hold their head up on their own; support the head if it wobbles.",
+          "Stop after 3–4 minutes or if they tire."
+        ],
+        "translation": [
+          "Держите малыша вертикально, лицом наружу, одна рука под попой, другая поперёк груди.",
+          "Медленно пройдитесь по комнате, останавливаясь у интересных вещей, например окна, растения или картины.",
+          "Назовите то, на что он смотрит.",
+          "Позвольте ему держать голову самостоятельно; поддерживайте её, если она покачивается.",
+          "Остановитесь через 3–4 минуты или раньше, если он устал."
+        ]
+      }
+    },
+    {
+      "exercise_id": "w10_mirror_face_play",
+      "title": {
+        "en": "Mirror Face Play",
+        "translation": "Игра с лицом в зеркале"
+      },
+      "purpose_and_benefits": {
+        "en": "Mirror play combines face processing, social smiling and early body mapping. Watching faces move in sync with their own body lays groundwork for self-recognition (which develops much later), and shared attention on the mirror builds joint attention.",
+        "translation": "Игра с зеркалом сочетает обработку лиц, социальную улыбку и раннее картирование тела. Наблюдение за движущимся лицом, синхронным с его телом, закладывает основу самоузнавания (которое развивается гораздо позже), а совместное внимание к зеркалу развивает совместное внимание."
+      },
+      "why_important_this_week": {
+        "en": "In Week 10 your baby loves faces and is very responsive to expressions. Mirrors give them a new, endlessly moving face to study, which strengthens social engagement during a period of rapid social development.",
+        "translation": "На 10-й неделе малыш любит лица и очень чутко реагирует на выражения. Зеркало даёт ему новое, бесконечно движущееся лицо для изучения, что укрепляет социальное вовлечение в период быстрого социального развития."
+      },
+      "what_to_watch_for": {
+        "en": "Good signs: smiles at the reflection, intent staring, coos. Keep mirror play short and fun; if they turn away, give them a break.",
+        "translation": "Хорошие признаки: улыбки отражению, внимательный взгляд, воркование. Держите игру с зеркалом короткой и весёлой; если он отворачивается, дайте ему передышку."
+      },
+      "materials_needed": {
+        "en": [
+          "Unbreakable baby mirror or a wall mirror"
+        ],
+        "translation": [
+          "Небьющееся детское зеркало или настенное зеркало"
+        ]
+      },
+      "step_by_step_instructions": {
+        "en": [
+          "Sit with your baby in your lap in front of a mirror, so both your faces are visible.",
+          "Point to their reflection: 'There's [name]!' Then point to yours: 'There's Mummy/Daddy!'",
+          "Make slow expressions (smile, surprise) and watch them in the mirror together.",
+          "Gently touch their nose, then point to the nose in the mirror."
+        ],
+        "translation": [
+          "Сядьте с малышом на коленях перед зеркалом, чтобы были видны оба ваших лица.",
+          "Покажите на его отражение: «Вот [имя]!». Затем покажите на себя: «Вот мама/папа!»",
+          "Делайте медленные выражения (улыбка, удивление) и смотрите на них вместе в зеркале.",
+          "Осторожно коснитесь его носа, затем покажите на нос в зеркале."
+        ]
+      }
+    },
+    {
+      "exercise_id": "w10_foot_tap_rhythm_song",
+      "title": {
+        "en": "Foot-Tap Rhythm Song",
+        "translation": "Песенка с ритмом и постукиванием по ступням"
+      },
+      "purpose_and_benefits": {
+        "en": "Pairing rhythm with touch helps the brain detect the beat and structure of language, an important pre-reading and speech skill. Feeling the beat on their feet also builds body awareness of the lower limbs, and anticipating the pause supports early memory.",
+        "translation": "Сочетание ритма с прикосновением помогает мозгу распознавать пульс и структуру языка, что важно для подготовки к чтению и речи. Ощущение пульса на ступнях также развивает осознание нижней части тела, а ожидание паузы поддерживает раннюю память."
+      },
+      "why_important_this_week": {
+        "en": "In Week 10 your baby is starting to anticipate repeated patterns and is becoming more aware of their legs and feet. Rhythm games now support both listening skills and the foot discovery that peaks around Weeks 21–24.",
+        "translation": "На 10-й неделе малыш начинает предвидеть повторяющиеся узоры и больше осознаёт свои ноги и ступни. Игры с ритмом сейчас поддерживают и навыки слушания, и открытие ног, которое достигает пика на 21–24 неделях."
+      },
+      "what_to_watch_for": {
+        "en": "Good signs: kicking with excitement, smiling at the pause, watching your face. If they pull their feet away, switch to clapping your own hands to the beat.",
+        "translation": "Хорошие признаки: пинки от восторга, улыбка на паузе, наблюдение за вашим лицом. Если он отдёргивает ноги, перейдите к хлопкам собственными руками в такт."
+      },
+      "materials_needed": {
+        "en": [
+          "None"
+        ],
+        "translation": [
+          "Ничего"
+        ]
+      },
+      "step_by_step_instructions": {
+        "en": [
+          "Lay your baby on their back facing you.",
+          "Sing a simple rhythmic rhyme slowly.",
+          "Gently tap the soles of their feet together, or pat each foot, on the beat.",
+          "Slow down and pause before the last line, then finish with a gentle foot squeeze.",
+          "Repeat once or twice."
+        ],
+        "translation": [
+          "Уложите малыша на спину лицом к себе.",
+          "Медленно пропойте простую ритмичную песенку.",
+          "Мягко постукивайте подошвами его ступней друг о друга или поглаживайте каждую ногу в такт.",
+          "Замедлитесь и сделайте паузу перед последней строчкой, затем закончите мягким сжатием ступни.",
+          "Повторите один-два раза."
+        ]
+      }
+    }
+  ]
+}

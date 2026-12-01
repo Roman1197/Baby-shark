@@ -1,0 +1,149 @@
+{
+  "how_to": "Fill every \"translation\" field. Keep list lengths and order. Keep numbers and durations. Keep the safety meaning exact. Then run: python tools/i18n/worksheets.py collect",
+  "locale": "ru",
+  "language": "Russian",
+  "week_number": 37,
+  "week": {
+    "week_title": {
+      "en": "Week 37: Pulling to Stand & Into the Bowl",
+      "translation": "Неделя 37: подтягиваемся до положения стоя и кладём в миску"
+    },
+    "developmental_stage_summary": {
+      "en": "Many babies now pull themselves up to stand at furniture, and some may stand holding on. They put objects into containers and take them out. They point at things they want and understand simple instructions with gestures.",
+      "translation": "Многие малыши теперь подтягиваются у мебели до положения стоя, а некоторые могут стоять с опорой. Они складывают предметы в ёмкости и достают их обратно. Малыши указывают на то, что им хочется, и понимают простые просьбы в сочетании с жестами."
+    },
+    "why_this_week_matters": {
+      "en": "Pulling to stand builds leg strength and balance for walking. Container play develops release, understanding of 'in' and 'out', and problem-solving, and pointing is a powerful communication tool.",
+      "translation": "Подтягивание до положения стоя развивает силу ног и равновесие для ходьбы. Игры с ёмкостями тренируют умение разжимать руку и отпускать предмет, понимание слов «внутрь» и «наружу» и решение задач, а указательный жест — мощный инструмент общения."
+    }
+  },
+  "exercises": [
+    {
+      "exercise_id": "w37_pull_to_stand",
+      "title": {
+        "en": "Pull to Stand at the Couch",
+        "translation": "Подтягиваемся стоя у дивана"
+      },
+      "purpose_and_benefits": {
+        "en": "Pulling to stand builds leg, hip and core strength, balance and coordination, and gives babies a new perspective. Learning to lower themselves safely is just as important.",
+        "translation": "Подтягивание стоя развивает силу мышц ног, бёдер и корпуса, равновесие и координацию, а также даёт малышу новый взгляд на окружающее. Не менее важно научиться безопасно опускаться вниз."
+      },
+      "why_important_this_week": {
+        "en": "In Week 37 many babies start pulling to stand. Practising now builds strength and confidence for cruising (Weeks 41–44) and standing alone (Weeks 45–48).",
+        "translation": "На 37-й неделе многие малыши начинают подтягиваться до положения стоя. Практика сейчас развивает силу и уверенность для ходьбы с опорой вдоль мебели (41–44-я недели) и стояния без опоры (45–48-я недели)."
+      },
+      "what_to_watch_for": {
+        "en": "Good signs: pulling up, standing with support, lowering safely. Anchor furniture and remove anything they could pull down. Barefoot is best indoors.",
+        "translation": "Хорошие признаки: малыш подтягивается вверх, стоит с опорой, безопасно опускается. Надёжно закрепите мебель и уберите всё, что малыш может стащить на себя. Дома лучше всего заниматься босиком."
+      },
+      "materials_needed": {
+        "en": [
+          "Low, stable couch or ottoman",
+          "Toys on top"
+        ],
+        "translation": [
+          "Низкий устойчивый диван или пуф",
+          "Игрушки сверху"
+        ]
+      },
+      "step_by_step_instructions": {
+        "en": [
+          "Place toys on a low, stable couch.",
+          "Encourage your baby to kneel and then pull up to stand.",
+          "Support at the hips if needed.",
+          "Let them stand and play, then help them lower back down by bending their knees."
+        ],
+        "translation": [
+          "Положите игрушки на низкий устойчивый диван.",
+          "Побуждайте малыша встать на колени, а затем подтянуться до положения стоя.",
+          "При необходимости поддерживайте за бёдра.",
+          "Дайте малышу постоять и поиграть, затем помогите опуститься обратно, согнув колени."
+        ]
+      }
+    },
+    {
+      "exercise_id": "w37_blocks_in_bowl",
+      "title": {
+        "en": "In-the-Bowl, Out-the-Bowl",
+        "translation": "В миску и из миски"
+      },
+      "purpose_and_benefits": {
+        "en": "Putting objects in and taking them out develops controlled release, eye–hand coordination and understanding of space and containment. Hearing 'in' and 'out' builds early concept words.",
+        "translation": "Складывание предметов внутрь и доставание их наружу развивают контролируемое отпускание предмета, зрительно-моторную координацию и понимание пространства и вместимости. Слова «внутрь» и «наружу» помогают усваивать ранние смысловые понятия."
+      },
+      "why_important_this_week": {
+        "en": "In Week 37 babies love container play. Practising now builds the fine motor and cognitive skills for stacking, posting shapes and problem-solving (Weeks 41–48).",
+        "translation": "На 37-й неделе малышам очень нравятся игры с ёмкостями. Практика сейчас развивает мелкую моторику и мышление для складывания пирамидок, проталкивания фигурок и решения задач (41–48-я недели)."
+      },
+      "what_to_watch_for": {
+        "en": "Good signs: dropping blocks in, dumping out, repeating. Use blocks too large to swallow.",
+        "translation": "Хорошие признаки: малыш опускает кубики внутрь, высыпает их, повторяет игру. Кубики должны быть достаточно крупными, чтобы малыш не мог их проглотить."
+      },
+      "materials_needed": {
+        "en": [
+          "Wide bowl",
+          "4–5 large blocks"
+        ],
+        "translation": [
+          "Широкая миска",
+          "4–5 крупных кубиков"
+        ]
+      },
+      "step_by_step_instructions": {
+        "en": [
+          "Show your baby how to drop a block into the bowl: 'In!'",
+          "Let them copy.",
+          "Tip the bowl to dump them out: 'Out!'",
+          "Repeat and let them lead."
+        ],
+        "translation": [
+          "Покажите малышу, как опустить кубик в миску: «Внутрь!» (или «Туда!»).",
+          "Дайте малышу повторить.",
+          "Наклоните миску, чтобы высыпать кубики: «Наружу!» (или «Высыпали!»).",
+          "Повторяйте и дайте малышу задавать ход игры."
+        ]
+      }
+    },
+    {
+      "exercise_id": "w37_point_and_name",
+      "title": {
+        "en": "Point-and-Name Together",
+        "translation": "Указываем и называем вместе"
+      },
+      "purpose_and_benefits": {
+        "en": "Pointing is a key communication milestone: it means 'look at that'. Naming what your baby points at teaches words exactly when they're interested, which strongly supports vocabulary.",
+        "translation": "Указательный жест — важная веха общения: он означает «посмотри туда». Называя то, на что указывает малыш, вы даёте слова именно в момент его интереса, что отлично помогает развитию словарного запаса."
+      },
+      "why_important_this_week": {
+        "en": "In Week 37 many babies begin pointing. Responding to their points now builds joint attention and vocabulary, leading to first words.",
+        "translation": "На 37-й неделе многие малыши начинают указывать пальцем. Откликаясь на указания малыша сейчас, вы развиваете совместное внимание и словарный запас, подготавливая появление первых слов."
+      },
+      "what_to_watch_for": {
+        "en": "Good signs: pointing, looking between you and the object, babbling. If your baby doesn't point or use gestures by 12 months, mention it to your pediatrician.",
+        "translation": "Хорошие признаки: малыш указывает пальцем, переводит взгляд между вами и предметом, лепечет. Если к 12 месяцам малыш не указывает и не использует жесты, скажите об этом педиатру."
+      },
+      "materials_needed": {
+        "en": [
+          "Picture book or objects around the room"
+        ],
+        "translation": [
+          "Книжка с картинками или предметы в комнате"
+        ]
+      },
+      "step_by_step_instructions": {
+        "en": [
+          "Point at an object and name it: 'Dog!'",
+          "Encourage your baby to point by holding out your index finger.",
+          "When they point, name what they're pointing at.",
+          "Follow their pointing; it's their way of starting conversations."
+        ],
+        "translation": [
+          "Укажите на предмет и назовите его: «Собачка!»",
+          "Побуждайте малыша показать пальчиком, вытянув свой указательный палец.",
+          "Когда малыш укажет на что-то, назовите этот предмет.",
+          "Следуйте за указаниями малыша — так он начинает «разговор» с вами."
+        ]
+      }
+    }
+  ]
+}

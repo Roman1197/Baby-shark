@@ -1,0 +1,149 @@
+{
+  "how_to": "Fill every \"translation\" field. Keep list lengths and order. Keep numbers and durations. Keep the safety meaning exact. Then run: python tools/i18n/worksheets.py collect",
+  "locale": "ru",
+  "language": "Russian",
+  "week_number": 36,
+  "week": {
+    "week_title": {
+      "en": "Week 36: Crawling Transitions & Inferior Pincer Grasp",
+      "translation": "Неделя 36: переходы при ползании и промежуточный пинцетный захват"
+    },
+    "developmental_stage_summary": {
+      "en": "Around nine months, many babies crawl, sit without help, move between sitting and crawling, and may pull up to stand. They pick up small objects between the thumb and the side of the index finger. They may look to you for reassurance in new situations.",
+      "translation": "Около девяти месяцев многие малыши ползают, сидят без поддержки, переходят из сидения в ползание и могут подтягиваться до положения стоя. Они берут мелкие предметы большим пальцем и боковой стороной указательного пальца. В новых ситуациях малыш может смотреть на вас за поддержкой."
+    },
+    "why_this_week_matters": {
+      "en": "Nine months is a key checkpoint for movement, fine motor skills and communication. Practising transitions, the pincer grasp and gestures now builds the foundations for standing, self-feeding and first words.",
+      "translation": "Девять месяцев — важный рубеж для развития движения, мелкой моторики и общения. Тренировка переходов, пинцетного захвата и жестов сейчас закладывает основу для стояния, самостоятельной еды и первых слов."
+    }
+  },
+  "exercises": [
+    {
+      "exercise_id": "w36_crawl_to_kneel",
+      "title": {
+        "en": "Crawl-to-Kneel Reach",
+        "translation": "Подползаем, встаём на колени и тянемся"
+      },
+      "purpose_and_benefits": {
+        "en": "Moving into tall kneeling builds hip and core strength and balance, and it's the step before pulling to stand. Reaching up encourages upright posture.",
+        "translation": "Переход в высокое положение на коленях развивает силу мышц бёдер и корпуса, а также равновесие — это шаг перед подтягиванием до положения стоя. Потягивание вверх поддерживает прямую осанку."
+      },
+      "why_important_this_week": {
+        "en": "In Week 36 many babies are getting ready to pull to stand. Kneeling practice now builds strength and balance for pulling to stand (Weeks 37–40).",
+        "translation": "На 36-й неделе многие малыши готовятся подтягиваться до положения стоя. Упражнения на коленях сейчас развивают силу и равновесие для подтягивания стоя (37–40-я недели)."
+      },
+      "what_to_watch_for": {
+        "en": "Good signs: kneeling at the couch, reaching up, balancing. Make sure furniture is stable and anchored, with no sharp corners.",
+        "translation": "Хорошие признаки: малыш стоит на коленях у дивана, тянется вверх, удерживает равновесие. Убедитесь, что мебель устойчива и надёжно закреплена, а острых углов нет."
+      },
+      "materials_needed": {
+        "en": [
+          "Low couch or ottoman",
+          "Toys"
+        ],
+        "translation": [
+          "Низкий диван или пуф",
+          "Игрушки"
+        ]
+      },
+      "step_by_step_instructions": {
+        "en": [
+          "Place a toy on a low couch or ottoman.",
+          "Encourage your baby to crawl over and reach up for it.",
+          "Support them as they move into tall kneeling with hands on the couch.",
+          "Let them play in kneeling for a moment, then lower back down."
+        ],
+        "translation": [
+          "Положите игрушку на низкий диван или пуф.",
+          "Побуждайте малыша подползти и потянуться к ней вверх.",
+          "Поддерживайте малыша, когда он поднимается в высокое положение на коленях, опираясь руками о диван.",
+          "Дайте малышу немного поиграть на коленях, затем помогите опуститься обратно."
+        ]
+      }
+    },
+    {
+      "exercise_id": "w36_inferior_pincer",
+      "title": {
+        "en": "Thumb-and-Finger Pick-Up",
+        "translation": "Берём большим и указательным пальцами"
+      },
+      "purpose_and_benefits": {
+        "en": "Picking up small items between the thumb and the side of the index finger (inferior pincer grasp) builds fine motor control, hand strength and eye–hand coordination. It's also an important self-feeding skill.",
+        "translation": "Захватывание мелких кусочков большим пальцем и боковой стороной указательного (промежуточный пинцетный захват) развивает мелкую моторику, силу кисти и зрительно-моторную координацию. Это также важный навык для самостоятельной еды."
+      },
+      "why_important_this_week": {
+        "en": "In Week 36 many babies use an inferior pincer grasp. Practising now leads to the neat pincer (fingertips) around Weeks 41–44 and supports independent eating.",
+        "translation": "На 36-й неделе многие малыши используют промежуточный пинцетный захват. Практика сейчас ведёт к точному пинцетному захвату (кончиками пальцев) примерно на 41–44-й неделях и помогает учиться есть самостоятельно."
+      },
+      "what_to_watch_for": {
+        "en": "Good signs: using thumb and finger, picking up small pieces. Only offer age-appropriate, dissolvable or soft foods, with your baby upright and supervised.",
+        "translation": "Хорошие признаки: малыш использует большой и указательный пальцы, поднимает мелкие кусочки. Давайте только подходящую по возрасту, быстрорастворимую или мягкую пищу; малыш должен сидеть прямо и находиться под вашим присмотром."
+      },
+      "materials_needed": {
+        "en": [
+          "Large dissolvable baby puffs or soft cooked peas, cut appropriately (only if eating solids)",
+          "High chair tray"
+        ],
+        "translation": [
+          "Крупные быстрорастворимые детские палочки или мягкий варёный горошек подходящего размера (только если малыш уже ест прикорм)",
+          "Столик стульчика для кормления"
+        ]
+      },
+      "step_by_step_instructions": {
+        "en": [
+          "Seat your baby upright in a high chair.",
+          "Place a few puffs on the tray, spread apart.",
+          "Let them pick them up using thumb and finger.",
+          "Watch closely while they eat."
+        ],
+        "translation": [
+          "Посадите малыша прямо в стульчик для кормления.",
+          "Разложите на столике несколько палочек на расстоянии друг от друга.",
+          "Дайте малышу брать их большим и указательным пальцами.",
+          "Внимательно следите за малышом, пока он ест."
+        ]
+      }
+    },
+    {
+      "exercise_id": "w36_social_referencing",
+      "title": {
+        "en": "Check-In Look Game",
+        "translation": "Игра «Посмотри на меня и проверь»"
+      },
+      "purpose_and_benefits": {
+        "en": "Looking to a parent for reassurance (social referencing) shows babies are using your emotions to understand situations. Responding calmly helps them feel safe to explore.",
+        "translation": "Взгляд на родителя за подсказкой и поддержкой (социальная референция) показывает, что малыш ориентируется на ваши эмоции, чтобы понять ситуацию. Спокойная реакция помогает ему чувствовать себя в безопасности при исследовании нового."
+      },
+      "why_important_this_week": {
+        "en": "In Week 36 babies increasingly look to parents in new situations. Encouraging confident exploration now supports emotional security.",
+        "translation": "На 36-й неделе малыши всё чаще смотрят на родителей в новых ситуациях. Поддерживая уверенное исследование мира сейчас, вы укрепляете чувство эмоциональной защищённости."
+      },
+      "what_to_watch_for": {
+        "en": "Good signs: looking at you, then exploring. If they're nervous, give them time.",
+        "translation": "Хорошие признаки: малыш смотрит на вас, а затем начинает исследовать предмет. Если малыш напряжён или робеет, дайте ему время."
+      },
+      "materials_needed": {
+        "en": [
+          "New toy or object"
+        ],
+        "translation": [
+          "Новая игрушка или предмет"
+        ]
+      },
+      "step_by_step_instructions": {
+        "en": [
+          "Introduce a new toy.",
+          "When your baby looks at you, smile and say 'It's okay! Look!'",
+          "Model playing with the toy calmly.",
+          "Let them explore at their own pace."
+        ],
+        "translation": [
+          "Покажите малышу новую игрушку.",
+          "Когда малыш посмотрит на вас, улыбнитесь и скажите: «Всё в порядке! Смотри!»",
+          "Спокойно покажите пример игры с этой игрушкой.",
+          "Дайте малышу изучать её в своём темпе."
+        ]
+      }
+    }
+  ]
+}

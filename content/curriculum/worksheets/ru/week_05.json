@@ -1,0 +1,152 @@
+{
+  "how_to": "Fill every \"translation\" field. Keep list lengths and order. Keep numbers and durations. Keep the safety meaning exact. Then run: python tools/i18n/worksheets.py collect",
+  "locale": "ru",
+  "language": "Russian",
+  "week_number": 5,
+  "week": {
+    "week_title": {
+      "en": "Week 5: Awakening Senses & Supported Floor Tummy Time",
+      "translation": "Неделя 5: пробуждение чувств и время на животе с поддержкой"
+    },
+    "developmental_stage_summary": {
+      "en": "Your baby is spending more time awake and alert, taking in faces, voices and light. Many babies start to look toward sounds, and the first social smiles often appear between now and Week 10. Fussiness can peak around Weeks 5–8, which is a normal phase.",
+      "translation": "Ваш малыш проводит больше времени бодрствующим и внимательным, он впитывает лица, голоса и свет. Многие малыши начинают поворачиваться на звуки, а первые социальные улыбки обычно появляются к 10-й неделе. Беспокойство может усиливаться на 5–8 неделях, и это нормальный период."
+    },
+    "why_this_week_matters": {
+      "en": "As alert time grows, slightly longer and more varied practice becomes possible. Supported floor tummy time builds shoulder strength for forearm propping, sound searching links hearing with head turning, and copying facial movements strengthens the social circuits behind smiling and imitation.",
+      "translation": "По мере роста времени бодрствования становятся возможны более длительные и разнообразные занятия. Время на животе на полу с поддержкой развивает плечевой пояс для опоры на предплечья, поиск звука связывает слух с поворотом головы, а повторение движений лица укрепляет нервные связи, которые лежат в основе улыбки и подражания."
+    }
+  },
+  "exercises": [
+    {
+      "exercise_id": "w05_rolled_towel_tummy",
+      "title": {
+        "en": "Tummy Time with a Rolled Towel",
+        "translation": "Время на животе со свёрнутым полотенцем"
+      },
+      "purpose_and_benefits": {
+        "en": "The towel lifts the chest slightly, so the head starts higher and shoulders are positioned over the elbows. This makes head lifting easier and teaches weight-bearing through the forearms, building neck extensors, shoulder stabilisers and upper back muscles in a more upright, comfortable position.",
+        "translation": "Полотенце немного приподнимает грудь, поэтому голова оказывается выше, а плечи находятся над локтями. Так легче поднимать голову, а малыш учится опираться на предплечья и укрепляет мышцы шеи, стабилизаторы плеч и верхней части спины в более прямом и удобном положении."
+      },
+      "why_important_this_week": {
+        "en": "In Week 5 many babies still find flat floor tummy time frustrating, and frustration shortens sessions. A towel roll gives just enough support to keep tummy time positive and productive while the muscles for forearm propping, expected around Weeks 9–12, develop.",
+        "translation": "На 5-й неделе многим малышам трудно даётся время на плоском полу, а раздражение сокращает занятия. Свёрнутое полотенце даёт достаточную поддержку, чтобы время на животе оставалось приятным и продуктивным, пока мышцы для опоры на предплечья, которая ожидается на 9–12 неделях, развиваются."
+      },
+      "what_to_watch_for": {
+        "en": "Good signs: longer head lifts, looking around, forearms pressing into the mat. Watch that the towel stays under the chest, not the tummy or neck. Awake and supervised only; remove the towel when tummy time ends.",
+        "translation": "Хорошие признаки: более длительный подъём головы, оглядывание, давление предплечьями на коврик. Следите, чтобы полотенце оставалось под грудью, а не под животом или шеей. Только пока малыш бодрствует и вы рядом. Для сна всегда укладывайте малыша на спину."
+      },
+      "materials_needed": {
+        "en": [
+          "Small hand towel rolled into a firm tube about 5 cm thick",
+          "Play mat"
+        ],
+        "translation": [
+          "Маленькое махровое полотенце, свёрнутое в плотный валик толщиной около 5 см",
+          "Развивающий коврик"
+        ]
+      },
+      "step_by_step_instructions": {
+        "en": [
+          "Place the rolled towel crosswise on the mat.",
+          "Lay your baby on their tummy with the towel under their upper chest, just below the armpits, and arms forward over it.",
+          "Get down at eye level and talk, sing or show a contrast card in front of them.",
+          "Stay for 2–4 minutes, or less if they protest.",
+          "Remove the towel and roll them onto their back for a rest."
+        ],
+        "translation": [
+          "Положите свёрнутое полотенце поперёк коврика.",
+          "Уложите малыша на живот так, чтобы полотенце было под верхней частью груди, чуть ниже подмышек, а руки были вытянуты вперёд поверх него.",
+          "Сядьте на уровне глаз, поговорите, спойте или покажите контрастную карточку перед ним.",
+          "Оставайтесь 2–4 минуты или меньше, если он начинает протестовать.",
+          "Уберите полотенце и переверните малыша на спину для отдыха."
+        ]
+      },
+      "must_include_in_what_to_watch_for": "Только пока малыш бодрствует и вы рядом. Для сна всегда укладывайте малыша на спину."
+    },
+    {
+      "exercise_id": "w05_rattle_sound_search",
+      "title": {
+        "en": "Rattle Sound Search",
+        "translation": "Поиск погремушки на звук"
+      },
+      "purpose_and_benefits": {
+        "en": "Turning toward a sound (sound localisation) requires the brain to compare tiny differences in timing and loudness between the two ears, then coordinate the neck and eyes. This builds auditory processing and links hearing, vision and head control.",
+        "translation": "Поворот головы на звук (определение направления звука) требует, чтобы мозг сравнивал крошечные различия во времени и громкости между двумя ушами, а затем координировал движения шеи и глаз. Это развивает слуховую обработку и связывает слух, зрение и контроль головы."
+      },
+      "why_important_this_week": {
+        "en": "In Week 5 your baby's head control is improving enough that they can begin to turn toward sounds rather than just startle. Practising now supports the more reliable sound localisation expected by Weeks 8–12.",
+        "translation": "На 5-й неделе контроль головы малыша улучшается настолько, что он начинает поворачиваться на звуки, а не только вздрагивать. Тренировки сейчас поддерживают более надёжное определение направления звука, которое ожидается к 8–12 неделям."
+      },
+      "what_to_watch_for": {
+        "en": "Good signs: stilling, eyes searching, a slow head turn toward the rattle. Use gentle sounds only. If your baby never seems to react to sounds, mention it to your pediatrician.",
+        "translation": "Хорошие признаки: замирание, поиск глазами, медленный поворот головы к погремушке. Используйте только мягкие звуки. Если малыш никогда, кажется, не реагирует на звуки, расскажите об этом педиатру."
+      },
+      "materials_needed": {
+        "en": [
+          "Soft rattle"
+        ],
+        "translation": [
+          "Мягкая погремушка"
+        ]
+      },
+      "step_by_step_instructions": {
+        "en": [
+          "Lay your baby on their back during a calm, alert moment.",
+          "Out of their sight, gently shake the rattle about 30 cm to one side of their head.",
+          "Wait up to 5 seconds for them to still or turn toward the sound.",
+          "When they look, bring the rattle into view and smile: 'You found it!'",
+          "Repeat on the other side, then stop."
+        ],
+        "translation": [
+          "Уложите малыша на спину в спокойный, бодрый момент.",
+          "Вне поля его зрения мягко потрясите погремушкой примерно в 30 см от одной стороны головы.",
+          "Подождите до 5 секунд, пока он замрёт или повернётся к звуку.",
+          "Когда он посмотрит, покажите погремушку и улыбнитесь: «Нашёл!»",
+          "Повторите с другой стороны и затем остановитесь."
+        ]
+      }
+    },
+    {
+      "exercise_id": "w05_face_mimic_play",
+      "title": {
+        "en": "Face Mimic Play",
+        "translation": "Игра «повтори за мной» с лицом"
+      },
+      "purpose_and_benefits": {
+        "en": "Watching and attempting to copy facial movements engages the brain networks that connect seeing an action with doing it. This supports early imitation, social attention and the back-and-forth emotional exchange that underpins communication and empathy.",
+        "translation": "Наблюдение за движениями лица и попытки повторить их задействуют нейронные сети мозга, которые связывают увиденное действие с его выполнением. Это поддерживает раннее подражание, социальное внимание и эмоциональный обмен, на котором основаны общение и эмпатия."
+      },
+      "why_important_this_week": {
+        "en": "In Week 5 your baby is focusing on faces for longer and responding with more expressions. Slow, exaggerated expressions now give them clear models during the period when social smiling and imitation are emerging.",
+        "translation": "На 5-й неделе малыш дольше смотрит на лица и отвечает большим количеством выражений. Медленные, подчёркнутые выражения сейчас дают ему ясные образцы в период, когда появляются социальная улыбка и подражание."
+      },
+      "what_to_watch_for": {
+        "en": "Good signs: intense watching, mouth movements, tongue movements, smiles. No response is normal too. Keep it playful and brief.",
+        "translation": "Хорошие признаки: внимательное разглядывание, движения рта и языка, улыбки. Отсутствие реакции тоже нормально. Делайте игру весёлой и короткой."
+      },
+      "materials_needed": {
+        "en": [
+          "None"
+        ],
+        "translation": [
+          "Ничего"
+        ]
+      },
+      "step_by_step_instructions": {
+        "en": [
+          "Hold your baby face-to-face about 25 cm away when they're calm and alert.",
+          "Slowly open your mouth wide, or gently stick out your tongue, and hold it for a few seconds.",
+          "Relax your face and wait 10–20 seconds. Babies are slow to respond.",
+          "If they move their mouth or tongue, copy them back with a smile."
+        ],
+        "translation": [
+          "Держите малыша лицом к лицу примерно в 25 см, когда он спокоен и бодр.",
+          "Медленно широко откройте рот или мягко высуньте язык и задержите на несколько секунд.",
+          "Расслабьте лицо и подождите 10–20 секунд. Малыши реагируют медленно.",
+          "Если он двигает ртом или языком, повторите за ним с улыбкой."
+        ]
+      }
+    }
+  ]
+}

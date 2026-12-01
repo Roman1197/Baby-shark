@@ -1,0 +1,152 @@
+{
+  "how_to": "Fill every \"translation\" field. Keep list lengths and order. Keep numbers and durations. Keep the safety meaning exact. Then run: python tools/i18n/worksheets.py collect",
+  "locale": "ru",
+  "language": "Russian",
+  "week_number": 45,
+  "week": {
+    "week_title": {
+      "en": "Week 45: Hands-Free Standing & Nesting Cups",
+      "translation": "Неделя 45: Стояние без опоры и стаканчики-вкладыши"
+    },
+    "developmental_stage_summary": {
+      "en": "Many babies now stand alone for a few seconds without holding on, often surprising themselves. They enjoy nesting cups, fitting objects inside one another. They may engage in simple pretend play, like feeding a teddy.",
+      "translation": "Многие малыши теперь могут стоять самостоятельно несколько секунд, не держась за опору, часто удивляясь самим себе. Им нравится играть со стаканчиками-вкладышами, вставляя предметы один в другой. Они могут включаться в простые сюжетно-ролевые игры, например кормить плюшевого мишку."
+    },
+    "why_this_week_matters": {
+      "en": "Standing alone builds balance and confidence, the final step before walking. Nesting cups build problem-solving and size understanding, and pretend play builds imagination and social understanding.",
+      "translation": "Самостоятельное стояние развивает равновесие и уверенность — это последний шаг перед ходьбой. Игры со стаканчиками-вкладышами учат решать задачи и понимать размеры, а сюжетно-ролевые игры развивают воображение и социальное понимание."
+    }
+  },
+  "exercises": [
+    {
+      "exercise_id": "w45_hands_free_stand",
+      "title": {
+        "en": "Hands-Free Standing Moments",
+        "translation": "Минутки стояния без опоры"
+      },
+      "purpose_and_benefits": {
+        "en": "Standing without support builds balance reactions in the ankles, knees and hips, and strengthens the core. Holding a toy distracts from fear and encourages independence.",
+        "translation": "Стояние без поддержки тренирует реакции равновесия в голеностопных, коленных и тазобедренных суставах и укрепляет мышцы корпуса. Игрушка в руках отвлекает от страха и побуждает к самостоятельности."
+      },
+      "why_important_this_week": {
+        "en": "In Week 45 many babies can stand alone briefly. Practising now builds the balance needed for first independent steps (Weeks 48–52).",
+        "translation": "На 45-й неделе многие малыши уже могут ненадолго стоять самостоятельно. Практика сейчас развивает равновесие, необходимое для первых самостоятельных шагов (48–52-я недели)."
+      },
+      "what_to_watch_for": {
+        "en": "Good signs: standing for a few seconds, recovering balance, sitting down safely. Clear the area and stay close.",
+        "translation": "Хорошие признаки: малыш стоит несколько секунд, восстанавливает равновесие, безопасно опускается в положение сидя. Освободите пространство вокруг и оставайтесь рядом."
+      },
+      "materials_needed": {
+        "en": [
+          "Stable furniture",
+          "Toy"
+        ],
+        "translation": [
+          "Устойчивая мебель",
+          "Игрушка"
+        ]
+      },
+      "step_by_step_instructions": {
+        "en": [
+          "When your baby is standing at furniture, hand them a toy so both hands are busy.",
+          "Encourage them to stand holding the toy without holding on.",
+          "Count slowly: 'One, two, three!'",
+          "Stay close, ready to catch.",
+          "Practise a few times a day."
+        ],
+        "translation": [
+          "Когда малыш стоит у мебели, дайте ему игрушку, чтобы обе руки были заняты.",
+          "Побуждайте ребёнка постоять с игрушкой в руках, не держась за опору.",
+          "Медленно посчитайте: «Раз, два, три!»",
+          "Оставайтесь рядом, готовые подстраховать.",
+          "Тренируйтесь несколько раз в день."
+        ]
+      }
+    },
+    {
+      "exercise_id": "w45_nesting_cups",
+      "title": {
+        "en": "Nesting Cups",
+        "translation": "Стаканчики-вкладыши"
+      },
+      "purpose_and_benefits": {
+        "en": "Nesting requires understanding size relationships, planning and trial and error. It builds problem-solving, fine motor control and size vocabulary.",
+        "translation": "Вкладывание предметов друг в друга требует понимания соотношения размеров, планирования и действий методом проб и ошибок. Это развивает умение решать задачи, мелкую моторику и словарный запас, связанный с размером."
+      },
+      "why_important_this_week": {
+        "en": "In Week 45 babies are starting to understand size. Nesting play now builds the problem-solving skills for shape sorters and puzzles.",
+        "translation": "На 45-й неделе малыши начинают понимать разницу в размерах. Игры со стаканчиками-вкладышами сейчас развивают навыки решения задач, необходимые для сортеров и пазлов."
+      },
+      "what_to_watch_for": {
+        "en": "Good signs: fitting cups together, trying different cups, persistence. Mistakes are part of learning.",
+        "translation": "Хорошие признаки: малыш вставляет стаканчики друг в друга, пробует разные варианты и проявляет настойчивость. Ошибки — естественная часть обучения."
+      },
+      "materials_needed": {
+        "en": [
+          "Set of 3–4 nesting cups"
+        ],
+        "translation": [
+          "Набор из 3–4 стаканчиков-вкладышей"
+        ]
+      },
+      "step_by_step_instructions": {
+        "en": [
+          "Show your baby how the small cup fits inside the big cup.",
+          "Let them try with two cups first.",
+          "Add a third cup as they get the idea.",
+          "Describe sizes: 'Big cup, small cup.'"
+        ],
+        "translation": [
+          "Покажите малышу, как маленький стаканчик помещается внутрь большого.",
+          "Сначала дайте ребёнку попробовать с двумя стаканчиками.",
+          "Добавьте третий стаканчик, когда малыш поймёт принцип.",
+          "Озвучивайте размеры: «Большой стаканчик, маленький стаканчик»."
+        ]
+      }
+    },
+    {
+      "exercise_id": "w45_pretend_feed_teddy",
+      "title": {
+        "en": "Feed the Teddy",
+        "translation": "Покорми мишку"
+      },
+      "purpose_and_benefits": {
+        "en": "Simple pretend play builds imagination, imitation and understanding of others' needs (early empathy). It also builds vocabulary.",
+        "translation": "Простая сюжетно-ролевая игра развивает воображение, подражание и понимание потребностей других (раннюю эмпатию). Она также расширяет словарный запас."
+      },
+      "why_important_this_week": {
+        "en": "In Week 45 many babies begin simple pretend play. Encouraging it now supports social and cognitive development.",
+        "translation": "На 45-й неделе многие малыши начинают осваивать простые сюжетно-ролевые игры. Поддержка таких игр сейчас способствует социальному и когнитивному развитию."
+      },
+      "what_to_watch_for": {
+        "en": "Good signs: copying feeding, smiling, babbling to the teddy. Keep it short and fun.",
+        "translation": "Хорошие признаки: малыш повторяет движения кормления, улыбается, лепечет, обращаясь к мишке. Пусть игра будет недолгой и весёлой."
+      },
+      "materials_needed": {
+        "en": [
+          "Teddy",
+          "Toy spoon and cup"
+        ],
+        "translation": [
+          "Плюшевый мишка",
+          "Игрушечная ложка и чашка"
+        ]
+      },
+      "step_by_step_instructions": {
+        "en": [
+          "Show your baby how to 'feed' the teddy with a spoon: 'Yum!'",
+          "Hand them the spoon and encourage them to try.",
+          "Pretend the teddy is happy: 'Teddy says thank you!'",
+          "Let them lead the play."
+        ],
+        "translation": [
+          "Покажите малышу, как «покормить» мишку с ложечки: «Ам, вкусно!»",
+          "Дайте ребёнку ложку и побуждайте его попробовать самому.",
+          "Сделайте вид, что мишка доволен: «Мишка говорит спасибо!»",
+          "Позвольте малышу самому вести игру."
+        ]
+      }
+    }
+  ]
+}
+

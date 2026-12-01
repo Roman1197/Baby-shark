@@ -1,0 +1,152 @@
+{
+  "how_to": "Fill every \"translation\" field. Keep list lengths and order. Keep numbers and durations. Keep the safety meaning exact. Then run: python tools/i18n/worksheets.py collect",
+  "locale": "es",
+  "language": "Spanish (neutral, for Spain and Latin America)",
+  "week_number": 5,
+  "week": {
+    "week_title": {
+      "en": "Week 5: Awakening Senses & Supported Floor Tummy Time",
+      "translation": ""
+    },
+    "developmental_stage_summary": {
+      "en": "Your baby is spending more time awake and alert, taking in faces, voices and light. Many babies start to look toward sounds, and the first social smiles often appear between now and Week 10. Fussiness can peak around Weeks 5–8, which is a normal phase.",
+      "translation": ""
+    },
+    "why_this_week_matters": {
+      "en": "As alert time grows, slightly longer and more varied practice becomes possible. Supported floor tummy time builds shoulder strength for forearm propping, sound searching links hearing with head turning, and copying facial movements strengthens the social circuits behind smiling and imitation.",
+      "translation": ""
+    }
+  },
+  "exercises": [
+    {
+      "exercise_id": "w05_rolled_towel_tummy",
+      "title": {
+        "en": "Tummy Time with a Rolled Towel",
+        "translation": ""
+      },
+      "purpose_and_benefits": {
+        "en": "The towel lifts the chest slightly, so the head starts higher and shoulders are positioned over the elbows. This makes head lifting easier and teaches weight-bearing through the forearms, building neck extensors, shoulder stabilisers and upper back muscles in a more upright, comfortable position.",
+        "translation": ""
+      },
+      "why_important_this_week": {
+        "en": "In Week 5 many babies still find flat floor tummy time frustrating, and frustration shortens sessions. A towel roll gives just enough support to keep tummy time positive and productive while the muscles for forearm propping, expected around Weeks 9–12, develop.",
+        "translation": ""
+      },
+      "what_to_watch_for": {
+        "en": "Good signs: longer head lifts, looking around, forearms pressing into the mat. Watch that the towel stays under the chest, not the tummy or neck. Awake and supervised only; remove the towel when tummy time ends.",
+        "translation": ""
+      },
+      "materials_needed": {
+        "en": [
+          "Small hand towel rolled into a firm tube about 5 cm thick",
+          "Play mat"
+        ],
+        "translation": [
+          "",
+          ""
+        ]
+      },
+      "step_by_step_instructions": {
+        "en": [
+          "Place the rolled towel crosswise on the mat.",
+          "Lay your baby on their tummy with the towel under their upper chest, just below the armpits, and arms forward over it.",
+          "Get down at eye level and talk, sing or show a contrast card in front of them.",
+          "Stay for 2–4 minutes, or less if they protest.",
+          "Remove the towel and roll them onto their back for a rest."
+        ],
+        "translation": [
+          "",
+          "",
+          "",
+          "",
+          ""
+        ]
+      },
+      "must_include_in_what_to_watch_for": "Solo mientras tu bebé esté despierto y tú estés a su lado. Para dormir, acuesta siempre a tu bebé boca arriba."
+    },
+    {
+      "exercise_id": "w05_rattle_sound_search",
+      "title": {
+        "en": "Rattle Sound Search",
+        "translation": ""
+      },
+      "purpose_and_benefits": {
+        "en": "Turning toward a sound (sound localisation) requires the brain to compare tiny differences in timing and loudness between the two ears, then coordinate the neck and eyes. This builds auditory processing and links hearing, vision and head control.",
+        "translation": ""
+      },
+      "why_important_this_week": {
+        "en": "In Week 5 your baby's head control is improving enough that they can begin to turn toward sounds rather than just startle. Practising now supports the more reliable sound localisation expected by Weeks 8–12.",
+        "translation": ""
+      },
+      "what_to_watch_for": {
+        "en": "Good signs: stilling, eyes searching, a slow head turn toward the rattle. Use gentle sounds only. If your baby never seems to react to sounds, mention it to your pediatrician.",
+        "translation": ""
+      },
+      "materials_needed": {
+        "en": [
+          "Soft rattle"
+        ],
+        "translation": [
+          ""
+        ]
+      },
+      "step_by_step_instructions": {
+        "en": [
+          "Lay your baby on their back during a calm, alert moment.",
+          "Out of their sight, gently shake the rattle about 30 cm to one side of their head.",
+          "Wait up to 5 seconds for them to still or turn toward the sound.",
+          "When they look, bring the rattle into view and smile: 'You found it!'",
+          "Repeat on the other side, then stop."
+        ],
+        "translation": [
+          "",
+          "",
+          "",
+          "",
+          ""
+        ]
+      }
+    },
+    {
+      "exercise_id": "w05_face_mimic_play",
+      "title": {
+        "en": "Face Mimic Play",
+        "translation": ""
+      },
+      "purpose_and_benefits": {
+        "en": "Watching and attempting to copy facial movements engages the brain networks that connect seeing an action with doing it. This supports early imitation, social attention and the back-and-forth emotional exchange that underpins communication and empathy.",
+        "translation": ""
+      },
+      "why_important_this_week": {
+        "en": "In Week 5 your baby is focusing on faces for longer and responding with more expressions. Slow, exaggerated expressions now give them clear models during the period when social smiling and imitation are emerging.",
+        "translation": ""
+      },
+      "what_to_watch_for": {
+        "en": "Good signs: intense watching, mouth movements, tongue movements, smiles. No response is normal too. Keep it playful and brief.",
+        "translation": ""
+      },
+      "materials_needed": {
+        "en": [
+          "None"
+        ],
+        "translation": [
+          ""
+        ]
+      },
+      "step_by_step_instructions": {
+        "en": [
+          "Hold your baby face-to-face about 25 cm away when they're calm and alert.",
+          "Slowly open your mouth wide, or gently stick out your tongue, and hold it for a few seconds.",
+          "Relax your face and wait 10–20 seconds. Babies are slow to respond.",
+          "If they move their mouth or tongue, copy them back with a smile."
+        ],
+        "translation": [
+          "",
+          "",
+          "",
+          ""
+        ]
+      }
+    }
+  ]
+}

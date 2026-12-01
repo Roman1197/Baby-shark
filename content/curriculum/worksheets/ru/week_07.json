@@ -1,0 +1,154 @@
+{
+  "how_to": "Fill every \"translation\" field. Keep list lengths and order. Keep numbers and durations. Keep the safety meaning exact. Then run: python tools/i18n/worksheets.py collect",
+  "locale": "ru",
+  "language": "Russian",
+  "week_number": 7,
+  "week": {
+    "week_title": {
+      "en": "Week 7: 180° Tracking & Tummy-Time Toy Lures",
+      "translation": "Неделя 7: отслеживание на 180° и игрушки для времени на животе"
+    },
+    "developmental_stage_summary": {
+      "en": "Your baby's vision is sharper, colours are becoming more distinct, and many babies can now follow a slowly moving object across most of their field of view. Neck strength allows longer head lifts during tummy time.",
+      "translation": "Зрение вашего малыша становится острее, цвета — более различимыми, и многие малыши уже могут следить за медленно движущимся предметом по большей части поля зрения. Сила шеи позволяет дольше удерживать голову во время времени на животе."
+    },
+    "why_this_week_matters": {
+      "en": "Combining tummy time with visual interest makes holding the head up purposeful, which builds endurance. Full-arc tracking consolidates eye coordination, and face-to-face singing deepens social engagement while fussiness may still be high.",
+      "translation": "Сочетание времени на животе с визуальным интересом делает подъём головы целенаправленным и развивает выносливость. Полное отслеживание по дуге закрепляет координацию глаз, а пение лицом к лицу углубляет социальное вовлечение, хотя беспокойство может ещё быть повышенным."
+    }
+  },
+  "exercises": [
+    {
+      "exercise_id": "w07_tummy_time_toy_lure",
+      "title": {
+        "en": "Tummy Time Toy Lure",
+        "translation": "Время на животе с привлекающей игрушкой"
+      },
+      "purpose_and_benefits": {
+        "en": "Raising the visual target encourages a higher, longer head lift, strengthening the neck extensors and upper back; head turns in tummy time work the neck rotators and help balance strength on both sides. Visual interest helps babies tolerate longer sessions.",
+        "translation": "Подъём визуальной цели побуждает поднимать голову выше и дольше, укрепляя разгибатели шеи и верхней части спины; повороты головы на животе работают с ротаторами шеи и помогают выровнять силу с обеих сторон. Визуальный интерес помогает малышам переносить более длительные занятия."
+      },
+      "why_important_this_week": {
+        "en": "In Week 7 head lifts are longer and vision is sharper, so a toy is now motivating enough to extend tummy time. Building endurance now leads to the forearm propping and steady head control expected around Weeks 9–12.",
+        "translation": "На 7-й неделе подъёмы головы дольше, а зрение острее, поэтому игрушка уже достаточно интересна, чтобы продлить время на животе. Наращивание выносливости сейчас ведёт к опоре на предплечья и устойчивому контролю головы, которые ожидаются на 9–12 неделях."
+      },
+      "what_to_watch_for": {
+        "en": "Good signs: lifting to 45° or more, following the toy, pushing through the forearms. Enough: face down on the mat, fussing, rubbing eyes. Awake and supervised only.",
+        "translation": "Хорошие признаки: подъём до 45° или выше, слежение за игрушкой, опора на предплечья с усилием. Признаки, что достаточно: лежит лицом в коврик, капризничает, трёт глаза. Только пока малыш бодрствует и вы рядом. Для сна всегда укладывайте малыша на спину."
+      },
+      "materials_needed": {
+        "en": [
+          "Play mat",
+          "Colourful or high-contrast toy"
+        ],
+        "translation": [
+          "Развивающий коврик",
+          "Цветная или контрастная игрушка"
+        ]
+      },
+      "step_by_step_instructions": {
+        "en": [
+          "Place your baby on their tummy with forearms under the shoulders (use the towel roll if they still need it).",
+          "Hold a toy in front of them at eye level, about 30 cm away.",
+          "Slowly raise the toy a few centimetres so they lift their head to follow it.",
+          "Move it slowly to one side to encourage a head turn, then to the other.",
+          "Keep sessions to 3–5 minutes in total; take breaks on their back as needed."
+        ],
+        "translation": [
+          "Положите малыша на живот с предплечьями под плечами (используйте валик из полотенца, если ему ещё нужна помощь).",
+          "Держите игрушку перед ним на уровне глаз, примерно в 30 см.",
+          "Медленно приподнимите игрушку на несколько сантиметров, чтобы он поднял голову и следил за ней.",
+          "Медленно переместите её в одну сторону, чтобы он повернул голову, а затем в другую.",
+          "Ограничьтесь 3–5 минутами всего; делайте перерывы на спине по необходимости."
+        ]
+      },
+      "must_include_in_what_to_watch_for": "Только пока малыш бодрствует и вы рядом. Для сна всегда укладывайте малыша на спину."
+    },
+    {
+      "exercise_id": "w07_180_degree_tracking",
+      "title": {
+        "en": "Full 180° Tracking",
+        "translation": "Полное отслеживание на 180°"
+      },
+      "purpose_and_benefits": {
+        "en": "Full 180° tracking requires smooth pursuit eye movements combined with full head rotation, plus crossing the visual midline. This strengthens visual-motor coordination, neck mobility on both sides and the integration of both halves of the visual field.",
+        "translation": "Полное отслеживание на 180° требует плавных движений глаз в сочетании с полным поворотом головы, а также пересечения визуальной срединной линии. Это укрепляет зрительно-моторную координацию, подвижность шеи в обе стороны и объединение обеих половин поля зрения."
+      },
+      "why_important_this_week": {
+        "en": "In Week 7 many babies can follow a slowly moving object from side to side across the midline. Practising the full arc now consolidates a key 2-month visual milestone and supports even head turning, which also helps prevent flat spots.",
+        "translation": "На 7-й неделе многие малыши могут следить за медленно движущимся от одной стороны к другой предметом, пересекая срединную линию. Практика полной дуги сейчас закрепляет визуальную веху двух месяцев и поддерживает ровный поворот головы в обе стороны, что также помогает предотвратить плоские участки на голове."
+      },
+      "what_to_watch_for": {
+        "en": "Good signs: smooth following, full head turns in both directions. If your baby always turns their head to one side or struggles to turn the other way, mention it to your pediatrician.",
+        "translation": "Хорошие признаки: плавное слежение, полные повороты головы в обе стороны. Если малыш всегда поворачивает голову в одну сторону или с трудом поворачивает в другую, расскажите об этом педиатру."
+      },
+      "materials_needed": {
+        "en": [
+          "Bright toy or your face"
+        ],
+        "translation": [
+          "Яркая игрушка или ваше лицо"
+        ]
+      },
+      "step_by_step_instructions": {
+        "en": [
+          "Lay your baby on their back with their head at the centre.",
+          "Hold the toy about 30 cm above their face until they focus.",
+          "Move it slowly all the way to one side, until it's level with their ear, so they turn their head fully.",
+          "Bring it slowly back across to the other side.",
+          "Do 2–3 full passes, then stop."
+        ],
+        "translation": [
+          "Уложите малыша на спину, голова по центру.",
+          "Держите игрушку примерно в 30 см над его лицом, пока он не сфокусируется.",
+          "Медленно переместите её в одну сторону до уровня уха, чтобы он полностью повернул голову.",
+          "Медленно верните её через центр на другую сторону.",
+          "Сделайте 2–3 полных прохода, затем остановитесь."
+        ]
+      }
+    },
+    {
+      "exercise_id": "w07_face_to_face_singing",
+      "title": {
+        "en": "Face-to-Face Singing",
+        "translation": "Пение лицом к лицу"
+      },
+      "purpose_and_benefits": {
+        "en": "Singing with pauses builds anticipation, an early form of prediction and memory. Face-to-face engagement strengthens joint attention and emotional attunement, and the rhythm and melody support language processing.",
+        "translation": "Пение с паузами формирует ожидание, зачаточную форму предсказания и памяти. Вовлечённость лицом к лицу укрепляет совместное внимание и эмоциональную настроенность, а ритм и мелодия поддерживают обработку языка."
+      },
+      "why_important_this_week": {
+        "en": "In Week 7 your baby is smiling and watching faces more intently. Predictable song games now let them start to anticipate events, which supports the social games and laughter that typically emerge around Weeks 12–16.",
+        "translation": "На 7-й неделе малыш чаще улыбается и внимательнее смотрит на лица. Предсказуемые песенные игры теперь позволяют ему начать предвидеть события, что поддерживает социальные игры и смех, которые обычно появляются на 12–16 неделях."
+      },
+      "what_to_watch_for": {
+        "en": "Good signs: widening eyes before the pause ends, smiles, wriggling with excitement. If they seem overwhelmed, sing more softly and skip the tickle.",
+        "translation": "Хорошие признаки: глаза расширяются до окончания паузы, улыбки, подёргивания от волнения. Если он, кажется, перевозбуждён, пойте тише и пропустите щекотку."
+      },
+      "materials_needed": {
+        "en": [
+          "None"
+        ],
+        "translation": [
+          "Ничего"
+        ]
+      },
+      "step_by_step_instructions": {
+        "en": [
+          "Sit with your baby on your lap, facing you, supported against your bent knees.",
+          "Sing a short song slowly with big facial expressions.",
+          "Pause at a predictable spot, such as before the last word, and wait with an expectant smile.",
+          "Finish the line with a gentle tickle or touch.",
+          "Repeat 2–3 times."
+        ],
+        "translation": [
+          "Сядьте с малышом на коленях лицом к себе, поддерживая его согнутыми коленями.",
+          "Медленно спойте короткую песенку с большими выражениями лица.",
+          "Сделайте паузу в предсказуемом месте, например перед последним словом, и подождите с выжидающей улыбкой.",
+          "Закончите строчку мягким прикосновением или щекоткой.",
+          "Повторите 2–3 раза."
+        ]
+      }
+    }
+  ]
+}

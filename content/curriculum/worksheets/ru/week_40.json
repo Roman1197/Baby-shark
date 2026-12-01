@@ -1,0 +1,160 @@
+{
+  "how_to": "Fill every \"translation\" field. Keep list lengths and order. Keep numbers and durations. Keep the safety meaning exact. Then run: python tools/i18n/worksheets.py collect",
+  "locale": "ru",
+  "language": "Russian",
+  "week_number": 40,
+  "week": {
+    "week_title": {
+      "en": "Week 40: First Side-Steps & Simple Instructions",
+      "translation": "Неделя 40: Первые приставные шаги и простые просьбы"
+    },
+    "developmental_stage_summary": {
+      "en": "Many babies begin to take sideways steps while holding onto furniture (cruising), often starting with just one or two steps. They may understand simple one-step instructions with a gesture, such as 'Give me the ball.' Some babies say a first word-like sound with meaning.",
+      "translation": "Многие малыши начинают делать шаги вбок, держась за мебель (ходьба вдоль опоры), часто начиная всего с одного-двух шагов. Они могут понимать простые просьбы в одно действие с жестом, например «Дай мне мячик». Некоторые малыши осознанно произносят первые звуки, похожие на слова."
+    },
+    "why_this_week_matters": {
+      "en": "Early cruising strengthens the hip muscles that keep the pelvis level during walking, and teaches weight transfer from one leg to the other. Following simple instructions shows growing understanding and builds cooperation.",
+      "translation": "Ранняя ходьба вдоль опоры укрепляет мышцы бёдер, которые удерживают таз в ровном положении при ходьбе, и учит переносить вес с одной ноги на другую. Выполнение простых просьб показывает растущее понимание речи и развивает готовность к взаимодействию."
+    }
+  },
+  "exercises": [
+    {
+      "exercise_id": "w40_first_cruise_steps",
+      "title": {
+        "en": "First Cruising Steps",
+        "translation": "Первые шаги вдоль опоры"
+      },
+      "purpose_and_benefits": {
+        "en": "Sideways stepping strengthens the hip abductors (the muscles on the side of the hips), which keep the pelvis stable during walking. It also trains weight transfer between legs and coordination of the hands and feet moving together.",
+        "translation": "Шаги вбок укрепляют отводящие мышцы бедра (мышцы с боковой стороны бёдер), которые удерживают таз в стабильном положении при ходьбе. Это также тренирует перенос веса между ногами и согласованное движение рук и ног."
+      },
+      "why_important_this_week": {
+        "en": "In Week 40 many babies are standing confidently at furniture. Motivating the first sideways steps now starts cruising, the main way babies practise walking movements before they walk independently, typically between Weeks 44 and 60.",
+        "translation": "На 40-й неделе многие малыши уверенно стоят у мебели. Побуждая к первым шагам вбок сейчас, вы запускаете ходьбу вдоль опоры — основной способ тренировать движения для ходьбы до начала самостоятельных шагов, которое обычно приходится на 44–60-ю недели."
+      },
+      "what_to_watch_for": {
+        "en": "Good signs: sliding a foot sideways, moving the hands along the couch, reaching the toy. Keep the path clear and the furniture stable. Never use baby walkers with wheels, which are linked to injuries.",
+        "translation": "Хорошие признаки: малыш приставляет ногу вбок, перебирает руками по дивану и тянется к игрушке. Следите, чтобы путь был свободным, а мебель — устойчивой. Никогда не используйте ходунки на колёсах — они связаны с риском травм."
+      },
+      "materials_needed": {
+        "en": [
+          "Low, stable couch or ottoman",
+          "Favourite toy"
+        ],
+        "translation": [
+          "Низкий устойчивый диван или пуф",
+          "Любимая игрушка"
+        ]
+      },
+      "step_by_step_instructions": {
+        "en": [
+          "Once your baby is standing at the couch, place a toy a short step away along the couch.",
+          "Encourage them to step sideways to reach it: 'Come and get it!'",
+          "Support gently at the hips if they hesitate, but let them move their own feet.",
+          "Move the toy a little further each time, alternating directions.",
+          "Practise for 5 minutes, with sitting breaks."
+        ],
+        "translation": [
+          "Когда малыш встанет у дивана, положите игрушку на расстоянии небольшого шага вдоль дивана.",
+          "Побуждайте ребёнка сделать шаг вбок, чтобы дотянуться до неё: «Иди возьми!»",
+          "Мягко придерживайте малыша за бёдра, если он замешкается, но дайте ему самому переставлять ноги.",
+          "Каждый раз отодвигайте игрушку немного дальше, чередуя направления.",
+          "Занимайтесь по 5 минут, делая перерывы сидя."
+        ]
+      }
+    },
+    {
+      "exercise_id": "w40_give_me_game",
+      "title": {
+        "en": "Give-Me-the-Ball Game",
+        "translation": "Игра «Дай мне мячик»"
+      },
+      "purpose_and_benefits": {
+        "en": "Following a simple instruction combines understanding words, remembering the request and planning an action. It builds receptive language, memory and cooperation, and releasing an object into someone's hand is a precise motor skill.",
+        "translation": "Выполнение простой просьбы сочетает понимание слов, удержание просьбы в памяти и планирование действия. Это развивает пассивную речь, память и умение взаимодействовать, а умение вложить предмет в руку другого человека — точный двигательный навык."
+      },
+      "why_important_this_week": {
+        "en": "In Week 40 many babies start to follow simple instructions with a gesture. Practising now strengthens understanding of object names and action words, which later supports following instructions without gestures (Weeks 49–52).",
+        "translation": "На 40-й неделе многие малыши начинают выполнять простые просьбы с жестом. Практика сейчас укрепляет понимание названий предметов и слов-действий, что позже помогает понимать просьбы без жестов (49–52-я недели)."
+      },
+      "what_to_watch_for": {
+        "en": "Good signs: looking at the right object, handing it over, smiling. If they keep it, that's okay; try again later.",
+        "translation": "Хорошие признаки: малыш смотрит на нужный предмет, передаёт его вам и улыбается. Если ребёнок оставляет предмет себе, это нормально — попробуйте снова позже."
+      },
+      "materials_needed": {
+        "en": [
+          "Ball",
+          "Teddy",
+          "Cup"
+        ],
+        "translation": [
+          "Мячик",
+          "Плюшевый мишка",
+          "Чашка"
+        ]
+      },
+      "step_by_step_instructions": {
+        "en": [
+          "Sit facing your baby with 2–3 familiar objects between you.",
+          "Hold out your hand and say clearly: 'Give me the ball.'",
+          "Point to the ball if they need help.",
+          "When they hand it to you, say 'Thank you!' and give it back.",
+          "Try another object."
+        ],
+        "translation": [
+          "Сядьте напротив малыша, положив между вами 2–3 знакомых предмета.",
+          "Протяните руку и чётко скажите: «Дай мне мячик».",
+          "Укажите на мячик, если ребёнку нужна подсказка.",
+          "Когда малыш отдаст мячик, скажите: «Спасибо!» — и верните его обратно.",
+          "Попробуйте с другим предметом."
+        ]
+      }
+    },
+    {
+      "exercise_id": "w40_cup_drinking_practice",
+      "title": {
+        "en": "Open-Cup Sips",
+        "translation": "Глоточки из открытой чашки"
+      },
+      "purpose_and_benefits": {
+        "en": "Drinking from an open cup builds lip closure and oral motor control, which also support speech sounds. Holding the cup with both hands builds bilateral coordination, and trying things 'by myself' builds early independence and confidence.",
+        "translation": "Питьё из открытой чашки тренирует смыкание губ и артикуляционную моторику, что также поддерживает звукопроизношение. Удерживание чашки обеими руками развивает двустороннюю координацию, а попытки сделать что-то «самому» формируют раннюю самостоятельность и уверенность."
+      },
+      "why_important_this_week": {
+        "en": "In Week 40 many babies have been eating solids for a few months and are keen to do things themselves. Open-cup practice now supports oral motor skills and the move toward self-feeding and independence in the second year.",
+        "translation": "На 40-й неделе многие малыши уже несколько месяцев едят прикорм и стремятся делать многое сами. Тренировка питья из открытой чашки сейчас поддерживает артикуляционную моторику и переход к самостоятельному приёму пищи и независимости на втором году жизни."
+      },
+      "what_to_watch_for": {
+        "en": "Good signs: closing lips on the cup edge, holding it with both hands, swallowing small sips. Offer only small amounts of water with meals. Follow your pediatrician's advice about drinks before 12 months.",
+        "translation": "Хорошие признаки: малыш смыкает губы на краешке чашки, держит её обеими руками и проглатывает небольшие глотки. Предлагайте только небольшие порции воды во время еды. Следуйте рекомендациям педиатра насчёт напитков до 12 месяцев."
+      },
+      "materials_needed": {
+        "en": [
+          "Small open cup or baby open cup",
+          "A little water (only if your baby is on solids)"
+        ],
+        "translation": [
+          "Небольшая открытая чашка или детская открытая чашка",
+          "Немного воды (только если малыш уже получает прикорм)"
+        ]
+      },
+      "step_by_step_instructions": {
+        "en": [
+          "Seat your baby upright in the high chair.",
+          "Put a small amount of water in an open cup.",
+          "Hold the cup to their lips and tip slightly for a small sip, letting them hold it with you.",
+          "Let them try holding it with both hands.",
+          "Expect spills, and celebrate the effort."
+        ],
+        "translation": [
+          "Посадите малыша ровно в стульчике для кормления.",
+          "Налейте в открытую чашку немного воды.",
+          "Поднесите чашку к губам ребёнка и слегка наклоните для маленького глотка, позволяя малышу придерживать её вместе с вами.",
+          "Дайте ребёнку попробовать подержать чашку обеими руками.",
+          "Будьте готовы к пролитой воде и хвалите за старания."
+        ]
+      }
+    }
+  ]
+}
+

@@ -1,0 +1,147 @@
+{
+  "how_to": "Fill every \"translation\" field. Keep list lengths and order. Keep numbers and durations. Keep the safety meaning exact. Then run: python tools/i18n/worksheets.py collect",
+  "locale": "es",
+  "language": "Spanish (neutral, for Spain and Latin America)",
+  "week_number": 44,
+  "week": {
+    "week_title": {
+      "en": "Week 44: Two-Hand-Held Walking & Independent Stacking",
+      "translation": ""
+    },
+    "developmental_stage_summary": {
+      "en": "Many babies now walk when holding both of your hands, and some may let go of furniture for a few seconds. They may stack two blocks on their own. Many babies now say one or two words with meaning, such as 'mama', 'dada' or 'bye'.",
+      "translation": ""
+    },
+    "why_this_week_matters": {
+      "en": "Walking with two hands held builds the forward-stepping pattern and balance for independent walking. Stacking on their own shows improving precision, and books build vocabulary and attention.",
+      "translation": ""
+    }
+  },
+  "exercises": [
+    {
+      "exercise_id": "w44_two_hand_held_walk",
+      "title": {
+        "en": "Walking with Both Hands Held",
+        "translation": ""
+      },
+      "purpose_and_benefits": {
+        "en": "Walking with both hands held lets babies practise forward stepping and weight transfer with balance support. It builds leg strength, coordination and confidence.",
+        "translation": ""
+      },
+      "why_important_this_week": {
+        "en": "In Week 44 many babies are ready to take forward steps with support. Practising now builds the walking pattern and confidence for independent steps, often from around Weeks 48–60.",
+        "translation": ""
+      },
+      "what_to_watch_for": {
+        "en": "Good signs: stepping forward, alternating feet, enjoying it. Keep the floor clear and soft, and avoid pulling the arms up high, which can strain the shoulders.",
+        "translation": ""
+      },
+      "materials_needed": {
+        "en": [
+          "Clear, safe floor space"
+        ],
+        "translation": [
+          ""
+        ]
+      },
+      "step_by_step_instructions": {
+        "en": [
+          "Stand or kneel behind your baby and hold both their hands at shoulder height.",
+          "Encourage them to step forward, letting them set the pace.",
+          "Walk slowly together toward a toy or a family member.",
+          "Keep their hands at or below shoulder height; don't pull them up.",
+          "Practise for a few minutes."
+        ],
+        "translation": [
+          "",
+          "",
+          "",
+          "",
+          ""
+        ]
+      }
+    },
+    {
+      "exercise_id": "w44_independent_stack",
+      "title": {
+        "en": "Stack It Yourself",
+        "translation": ""
+      },
+      "purpose_and_benefits": {
+        "en": "Independent stacking requires precise placement, controlled release and balance judgment. It builds fine motor control, eye–hand coordination and persistence.",
+        "translation": ""
+      },
+      "why_important_this_week": {
+        "en": "In Week 44 many babies can stack two blocks on their own. Letting them try independently now builds confidence and problem-solving.",
+        "translation": ""
+      },
+      "what_to_watch_for": {
+        "en": "Good signs: stacking two blocks, trying again after falls, pride. Use large, light blocks.",
+        "translation": ""
+      },
+      "materials_needed": {
+        "en": [
+          "3–4 large, lightweight blocks"
+        ],
+        "translation": [
+          ""
+        ]
+      },
+      "step_by_step_instructions": {
+        "en": [
+          "Place blocks in front of your baby.",
+          "Encourage them to stack one on another by themselves.",
+          "Give them time; resist helping unless they ask.",
+          "Celebrate success and let them knock it down."
+        ],
+        "translation": [
+          "",
+          "",
+          "",
+          ""
+        ]
+      }
+    },
+    {
+      "exercise_id": "w44_book_point_name",
+      "title": {
+        "en": "Point-and-Name Book Time",
+        "translation": ""
+      },
+      "purpose_and_benefits": {
+        "en": "Asking questions and naming what babies point to builds vocabulary and conversation skills. Pausing gives babies a chance to respond.",
+        "translation": ""
+      },
+      "why_important_this_week": {
+        "en": "In Week 44 babies are pointing more and may say first words. Interactive book reading now builds vocabulary rapidly.",
+        "translation": ""
+      },
+      "what_to_watch_for": {
+        "en": "Good signs: pointing, babbling, word attempts. Follow their lead.",
+        "translation": ""
+      },
+      "materials_needed": {
+        "en": [
+          "Board book with simple pictures"
+        ],
+        "translation": [
+          ""
+        ]
+      },
+      "step_by_step_instructions": {
+        "en": [
+          "Read a board book together.",
+          "Ask 'What's that?' and pause.",
+          "If your baby points, name what they point to.",
+          "If they make a sound, praise it and say the word clearly."
+        ],
+        "translation": [
+          "",
+          "",
+          "",
+          ""
+        ]
+      }
+    }
+  ]
+}

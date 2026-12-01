@@ -1,0 +1,147 @@
+{
+  "how_to": "Fill every \"translation\" field. Keep list lengths and order. Keep numbers and durations. Keep the safety meaning exact. Then run: python tools/i18n/worksheets.py collect",
+  "locale": "es",
+  "language": "Spanish (neutral, for Spain and Latin America)",
+  "week_number": 51,
+  "week": {
+    "week_title": {
+      "en": "Week 51: More Steps & First Words",
+      "translation": ""
+    },
+    "developmental_stage_summary": {
+      "en": "Many babies are taking more independent steps or walking short distances. They may say one or more words with meaning and understand many more. They enjoy showing you things and sharing interests.",
+      "translation": ""
+    },
+    "why_this_week_matters": {
+      "en": "More walking practice builds strength and balance. First words and sharing attention are key communication milestones, and showing you things builds social connection.",
+      "translation": ""
+    }
+  },
+  "exercises": [
+    {
+      "exercise_id": "w51_walk_to_target",
+      "title": {
+        "en": "Walk to the Target",
+        "translation": ""
+      },
+      "purpose_and_benefits": {
+        "en": "Walking toward a target builds balance, coordination and endurance, and the motivation to move independently. Falling and getting up is part of learning.",
+        "translation": ""
+      },
+      "why_important_this_week": {
+        "en": "In Week 51 many babies are walking short distances. Practising now builds strength and confidence for longer walks.",
+        "translation": ""
+      },
+      "what_to_watch_for": {
+        "en": "Good signs: walking several steps, getting up after falls, enjoying it. Clear the area and pad sharp corners.",
+        "translation": ""
+      },
+      "materials_needed": {
+        "en": [
+          "Clear, soft floor",
+          "Favourite toy or person as a target"
+        ],
+        "translation": [
+          "",
+          ""
+        ]
+      },
+      "step_by_step_instructions": {
+        "en": [
+          "Place a toy or sit a short distance away from your baby (1–2 metres).",
+          "Encourage them to walk toward you or the toy.",
+          "Let them fall and get up again on their own if they can.",
+          "Celebrate their effort, not just success."
+        ],
+        "translation": [
+          "",
+          "",
+          "",
+          ""
+        ]
+      }
+    },
+    {
+      "exercise_id": "w51_word_expansion",
+      "title": {
+        "en": "Expand Their Words",
+        "translation": ""
+      },
+      "purpose_and_benefits": {
+        "en": "Expanding your baby's words models slightly more complex language without correcting them. It builds vocabulary and the foundations of combining words.",
+        "translation": ""
+      },
+      "why_important_this_week": {
+        "en": "In Week 51 many babies are saying first words. Expanding now supports vocabulary growth into the second year.",
+        "translation": ""
+      },
+      "what_to_watch_for": {
+        "en": "Good signs: new word attempts, imitation, babbling. Don't correct; just model.",
+        "translation": ""
+      },
+      "materials_needed": {
+        "en": [
+          "None"
+        ],
+        "translation": [
+          ""
+        ]
+      },
+      "step_by_step_instructions": {
+        "en": [
+          "When your baby says a word or word-like sound, repeat it clearly.",
+          "Add one more word: if they say 'ball', say 'Big ball!'",
+          "Pause to let them respond.",
+          "Keep it natural and positive."
+        ],
+        "translation": [
+          "",
+          "",
+          "",
+          ""
+        ]
+      }
+    },
+    {
+      "exercise_id": "w51_show_and_share",
+      "title": {
+        "en": "Show and Share",
+        "translation": ""
+      },
+      "purpose_and_benefits": {
+        "en": "Showing objects to share interest (joint attention) is an important social and communication milestone. Responding builds connection and vocabulary.",
+        "translation": ""
+      },
+      "why_important_this_week": {
+        "en": "In Week 51 babies often show things to share interest. Responding warmly now strengthens social communication.",
+        "translation": ""
+      },
+      "what_to_watch_for": {
+        "en": "Good signs: holding things up to show you, looking between you and the object. If your baby doesn't share attention by 12–15 months, mention it to your pediatrician.",
+        "translation": ""
+      },
+      "materials_needed": {
+        "en": [
+          "Toys"
+        ],
+        "translation": [
+          ""
+        ]
+      },
+      "step_by_step_instructions": {
+        "en": [
+          "When your baby holds up a toy to show you, respond with interest: 'Wow, a car!'",
+          "Comment on what they're showing.",
+          "Ask simple questions: 'What does the car do?'",
+          "Show them something too, and take turns."
+        ],
+        "translation": [
+          "",
+          "",
+          "",
+          ""
+        ]
+      }
+    }
+  ]
+}

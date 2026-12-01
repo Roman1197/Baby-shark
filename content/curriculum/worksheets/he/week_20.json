@@ -1,0 +1,155 @@
+{
+  "how_to": "Fill every \"translation\" field. Keep list lengths and order. Keep numbers and durations. Keep the safety meaning exact. Then run: python tools/i18n/worksheets.py collect",
+  "locale": "he",
+  "language": "Hebrew",
+  "week_number": 20,
+  "week": {
+    "week_title": {
+      "en": "Week 20: Supported Sitting Reach & Cause-and-Effect Discovery",
+      "translation": ""
+    },
+    "developmental_stage_summary": {
+      "en": "Your baby may now sit with light support, propping on their hands for a few seconds. They love making things happen: banging, shaking and dropping toys. They respond to emotions in voices and faces, and may get upset when you leave the room.",
+      "translation": ""
+    },
+    "why_this_week_matters": {
+      "en": "Reaching while sitting challenges balance in a new way. Repeated cause-and-effect play builds early problem-solving, and responding warmly to emotions helps your baby feel secure enough to explore.",
+      "translation": ""
+    }
+  },
+  "exercises": [
+    {
+      "exercise_id": "w20_supported_sitting_reach",
+      "title": {
+        "en": "Supported Sitting Reach",
+        "translation": ""
+      },
+      "purpose_and_benefits": {
+        "en": "Reaching while sitting makes the trunk muscles constantly adjust to stay balanced, building core stability and balance reactions. It also teaches babies to use their hands for play rather than only for support.",
+        "translation": ""
+      },
+      "why_important_this_week": {
+        "en": "In Week 20 many babies can sit briefly with support or by propping on their hands. Reaching practice now strengthens the balance needed for tripod and independent sitting in Weeks 25–32.",
+        "translation": ""
+      },
+      "what_to_watch_for": {
+        "en": "Good signs: reaching without falling, recovering balance, sitting longer. Always stay within arm's reach. Never leave your baby propped on cushions unattended, and never let them sleep in a sitting position.",
+        "translation": ""
+      },
+      "materials_needed": {
+        "en": [
+          "Firm cushion or nursing pillow placed behind and around baby",
+          "Toys"
+        ],
+        "translation": [
+          "",
+          ""
+        ]
+      },
+      "step_by_step_instructions": {
+        "en": [
+          "Sit on the floor and place your baby in sitting between your legs, or with a cushion behind and around them for support.",
+          "Place toys just in front of them, within reach.",
+          "Encourage them to reach for a toy while staying upright.",
+          "Keep your hands close to steady them if they start to tip.",
+          "Practise for up to 5 minutes, then lay them down to rest."
+        ],
+        "translation": [
+          "",
+          "",
+          "",
+          "",
+          ""
+        ]
+      }
+    },
+    {
+      "exercise_id": "w20_bang_and_drop_discovery",
+      "title": {
+        "en": "Bang-and-Drop Discovery",
+        "translation": ""
+      },
+      "purpose_and_benefits": {
+        "en": "Banging and dropping teach cause and effect, how actions create sounds and movement. They also build grip strength, arm control and the beginning of using one object to act on another (early tool use).",
+        "translation": ""
+      },
+      "why_important_this_week": {
+        "en": "In Week 20 your baby is fascinated by making things happen. Simple banging and dropping now supports the problem-solving and object exploration that lead to container play and object permanence in Weeks 29–40.",
+        "translation": ""
+      },
+      "what_to_watch_for": {
+        "en": "Good signs: intentional banging, watching what happens, repeating. Expect noise and dropped items. It's all part of the learning.",
+        "translation": ""
+      },
+      "materials_needed": {
+        "en": [
+          "Plastic cup or container",
+          "Wooden spoon",
+          "Soft ball"
+        ],
+        "translation": [
+          "",
+          "",
+          ""
+        ]
+      },
+      "step_by_step_instructions": {
+        "en": [
+          "Sit your baby supported in a high chair or on the floor with a tray or mat in front.",
+          "Show them how to bang the spoon gently on the cup and make a sound.",
+          "Let them try, and comment: 'Bang, bang!'",
+          "Drop a soft ball into the cup and show them it's inside.",
+          "Let them explore by banging, dropping and looking."
+        ],
+        "translation": [
+          "",
+          "",
+          "",
+          "",
+          ""
+        ]
+      }
+    },
+    {
+      "exercise_id": "w20_emotion_mirroring",
+      "title": {
+        "en": "Feelings Mirror",
+        "translation": ""
+      },
+      "purpose_and_benefits": {
+        "en": "Mirroring and naming emotions helps your baby feel understood and begins to build emotional vocabulary and self-regulation. Responsive comfort teaches them that big feelings can be managed with support.",
+        "translation": ""
+      },
+      "why_important_this_week": {
+        "en": "In Week 20 your baby is showing a wider range of emotions, including frustration and early separation awareness. Mirroring and naming feelings now lays the foundation for emotional regulation and secure attachment.",
+        "translation": ""
+      },
+      "what_to_watch_for": {
+        "en": "Good signs: calming when comforted, watching your face, smiling when you share their joy. Comforting is never 'spoiling' at this age.",
+        "translation": ""
+      },
+      "materials_needed": {
+        "en": [
+          "None"
+        ],
+        "translation": [
+          ""
+        ]
+      },
+      "step_by_step_instructions": {
+        "en": [
+          "When your baby shows a feeling (excited, frustrated, happy), reflect it back gently with your face and voice.",
+          "Name it: 'You're excited!' or 'That was frustrating, wasn't it?'",
+          "If they're upset, soften your voice and offer comfort.",
+          "Pause and see how they respond."
+        ],
+        "translation": [
+          "",
+          "",
+          "",
+          ""
+        ]
+      }
+    }
+  ]
+}

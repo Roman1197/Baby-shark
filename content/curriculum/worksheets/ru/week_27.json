@@ -1,0 +1,153 @@
+{
+  "how_to": "Fill every \"translation\" field. Keep list lengths and order. Keep numbers and durations. Keep the safety meaning exact. Then run: python tools/i18n/worksheets.py collect",
+  "locale": "ru",
+  "language": "Russian",
+  "week_number": 27,
+  "week": {
+    "week_title": {
+      "en": "Week 27: Pivoting for Toys & Half-Hidden Finds",
+      "translation": "Неделя 27: повороты к игрушкам и поиск полуспрятанных предметов"
+    },
+    "developmental_stage_summary": {
+      "en": "Your baby is likely pivoting on their tummy and may scoot backward before they can go forward. They are starting to search for a toy that's partly hidden, showing growing memory and understanding of objects. Babbling is longer and more varied.",
+      "translation": "Малыш, вероятно, уже поворачивается на животе и может отталкиваться назад раньше, чем начнёт двигаться вперёд. Он начинает искать частично спрятанную игрушку — это говорит о развитии памяти и понимании свойств предметов. Лепет становится длиннее и разнообразнее."
+    },
+    "why_this_week_matters": {
+      "en": "Purposeful movement toward toys builds strength and problem-solving. Searching for partly hidden objects strengthens memory and object permanence, and longer babble chains prepare for word-like sounds.",
+      "translation": "Целенаправленное движение к игрушкам развивает силу и умение решать задачи. Поиск частично спрятанных предметов укрепляет память и понимание постоянства предметов, а более длинные цепочки лепета готовят к появлению звуков, похожих на слова."
+    }
+  },
+  "exercises": [
+    {
+      "exercise_id": "w27_pivot_to_reach",
+      "title": {
+        "en": "Pivot-to-Reach Challenge",
+        "translation": "Задание «Повернись и дотянись»"
+      },
+      "purpose_and_benefits": {
+        "en": "Pivoting to toys at wider angles requires stronger arm pushes and bigger weight shifts, building the shoulder strength and body control used for crawling.",
+        "translation": "Повороты к игрушкам под более широкими углами требуют более сильных отталкиваний руками и более заметного переноса веса, развивая силу плечевого пояса и контроль тела, необходимые для ползания."
+      },
+      "why_important_this_week": {
+        "en": "In Week 27 pivoting is becoming more confident. Increasing the challenge now builds strength for moving forward on the tummy or hands and knees, often starting around Weeks 33–40.",
+        "translation": "На 27-й неделе повороты становятся увереннее. Постепенное усложнение сейчас развивает силу для продвижения вперёд на животе или на четвереньках, которое часто начинается примерно на 33–40-й неделях."
+      },
+      "what_to_watch_for": {
+        "en": "Good signs: turning further, persisting, grabbing toys. Awake and supervised only. Backward scooting is normal and is a sign of developing strength.",
+        "translation": "Хорошие признаки: малыш поворачивается дальше, проявляет настойчивость, хватает игрушки. Только пока малыш бодрствует и вы рядом. Движение назад — это нормально и говорит о развитии силы."
+      },
+      "materials_needed": {
+        "en": [
+          "Play mat",
+          "2 favourite toys"
+        ],
+        "translation": [
+          "Игровой коврик",
+          "2 любимые игрушки"
+        ]
+      },
+      "step_by_step_instructions": {
+        "en": [
+          "Place your baby on their tummy.",
+          "Place one toy to their side and another slightly behind, just out of reach.",
+          "Encourage them to pivot toward the first toy, then the second.",
+          "Help with a gentle hip nudge only if they get stuck.",
+          "Keep the session to about 5 minutes."
+        ],
+        "translation": [
+          "Выложите малыша на животик.",
+          "Положите одну игрушку сбоку от него, а вторую — чуть позади, на расстоянии, куда трудно дотянуться без поворота.",
+          "Побуждайте малыша повернуться сначала к первой игрушке, затем ко второй.",
+          "Мягко подтолкните за бедро, чтобы помочь, только если малыш застрял.",
+          "Ограничивайте занятие примерно 5 минутами."
+        ]
+      }
+    },
+    {
+      "exercise_id": "w27_half_hidden_toy",
+      "title": {
+        "en": "Find the Half-Hidden Toy",
+        "translation": "Найди полуспрятанную игрушку"
+      },
+      "purpose_and_benefits": {
+        "en": "Searching for a partly hidden toy builds early object permanence, the understanding that objects still exist when covered. It also practises memory, attention and purposeful hand use.",
+        "translation": "Поиск частично спрятанной игрушки формирует раннее понимание постоянства предметов — осознание того, что вещи продолжают существовать, даже когда они прикрыты. Это также тренирует память, внимание и целенаправленную работу рук."
+      },
+      "why_important_this_week": {
+        "en": "In Week 27 your baby is beginning to understand that a partly visible toy is still there. Practising now builds toward finding fully hidden toys around Weeks 29–32.",
+        "translation": "На 27-й неделе малыш начинает понимать, что частично видимая игрушка по-прежнему на месте. Практика сейчас готовит к поиску полностью спрятанных игрушек примерно на 29–32-й неделях."
+      },
+      "what_to_watch_for": {
+        "en": "Good signs: pulling the cloth, looking pleased, repeating. If they lose interest, show more of the toy.",
+        "translation": "Хорошие признаки: малыш оттягивает ткань, выглядит довольным, повторяет действие. Если малыш теряет интерес, откройте большую часть игрушки."
+      },
+      "materials_needed": {
+        "en": [
+          "Small cloth",
+          "Favourite toy"
+        ],
+        "translation": [
+          "Небольшая ткань",
+          "Любимая игрушка"
+        ]
+      },
+      "step_by_step_instructions": {
+        "en": [
+          "Sit your baby supported and show them a toy.",
+          "While they watch, cover the toy with a cloth, leaving part of it visible.",
+          "Ask, 'Where's the toy?' and wait.",
+          "Let them pull the cloth away to find it.",
+          "Celebrate: 'You found it!'"
+        ],
+        "translation": [
+          "Посадите малыша с поддержкой и покажите ему игрушку.",
+          "Пока малыш смотрит, накройте игрушку тканью так, чтобы часть её оставалась видна.",
+          "Спросите: «Где игрушка?» и подождите.",
+          "Дайте малышу оттянуть ткань, чтобы найти её.",
+          "Порадуйтесь вместе: «Нашёл!» (или «Нашла!»)."
+        ]
+      }
+    },
+    {
+      "exercise_id": "w27_babble_chains",
+      "title": {
+        "en": "Babble Chains",
+        "translation": "Цепочки лепета"
+      },
+      "purpose_and_benefits": {
+        "en": "Longer syllable chains train breath control and rapid mouth movements. Responding and expanding encourages variety, which is linked to later vocabulary.",
+        "translation": "Более длинные слоговые цепочки тренируют контроль дыхания и быстрые движения речевого аппарата. Отклик и добавление новых звуков стимулируют разнообразие, которое связано с последующим развитием словарного запаса."
+      },
+      "why_important_this_week": {
+        "en": "In Week 27 babble is longer and more varied. Building on it now supports the move toward word-like sounds later in the year.",
+        "translation": "На 27-й неделе лепет становится длиннее и разнообразнее. Опираясь на него сейчас, вы поддерживаете переход к звукам, похожим на слова, ближе к концу первого года жизни."
+      },
+      "what_to_watch_for": {
+        "en": "Good signs: long babbles, babbling back. If babbling seems to stop or regress, mention it to your pediatrician.",
+        "translation": "Хорошие признаки: длинные цепочки лепета, лепет в ответ. Если кажется, что лепет прекратился или стал беднее, обязательно скажите об этом педиатру."
+      },
+      "materials_needed": {
+        "en": [
+          "None"
+        ],
+        "translation": [
+          "Не требуются"
+        ]
+      },
+      "step_by_step_instructions": {
+        "en": [
+          "Sit face-to-face.",
+          "Say longer babble chains slowly: 'ba-ba-ba-ba', 'da-da-da'.",
+          "Pause for your baby's turn.",
+          "Copy their babble, adding one new syllable."
+        ],
+        "translation": [
+          "Сядьте лицом к лицу с малышом.",
+          "Медленно произносите более длинные цепочки лепета: «ба-ба-ба-ба», «да-да-да».",
+          "Сделайте паузу, чтобы дать малышу возможность ответить.",
+          "Повторите лепет малыша, добавив один новый слог."
+        ]
+      }
+    }
+  ]
+}

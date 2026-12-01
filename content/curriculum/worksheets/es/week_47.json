@@ -1,0 +1,149 @@
+{
+  "how_to": "Fill every \"translation\" field. Keep list lengths and order. Keep numbers and durations. Keep the safety meaning exact. Then run: python tools/i18n/worksheets.py collect",
+  "locale": "es",
+  "language": "Spanish (neutral, for Spain and Latin America)",
+  "week_number": 47,
+  "week": {
+    "week_title": {
+      "en": "Week 47: One-Hand-Held Walking & Lid Puzzles",
+      "translation": ""
+    },
+    "developmental_stage_summary": {
+      "en": "Your baby may now walk holding just one of your hands and may take a few unsupported steps. They're experimenting with taking lids off and putting them back on, and they enjoy helping with simple tasks like putting toys away.",
+      "translation": ""
+    },
+    "why_this_week_matters": {
+      "en": "Walking with one hand held requires more balance, preparing for independent walking. Lid puzzles build problem-solving and hand strength, and tidy-up routines build cooperation and following directions.",
+      "translation": ""
+    }
+  },
+  "exercises": [
+    {
+      "exercise_id": "w47_one_hand_walk",
+      "title": {
+        "en": "Walking with One Hand Held",
+        "translation": ""
+      },
+      "purpose_and_benefits": {
+        "en": "Walking with one hand held requires more balance and independent weight transfer than two hands. It builds leg strength, balance and confidence for walking alone.",
+        "translation": ""
+      },
+      "why_important_this_week": {
+        "en": "In Week 47 many babies are ready for less support. Practising one-hand walking now builds balance and confidence for first independent steps.",
+        "translation": ""
+      },
+      "what_to_watch_for": {
+        "en": "Good signs: walking steadily, letting go briefly, confidence. Keep the floor clear and soft.",
+        "translation": ""
+      },
+      "materials_needed": {
+        "en": [
+          "Clear, safe floor space"
+        ],
+        "translation": [
+          ""
+        ]
+      },
+      "step_by_step_instructions": {
+        "en": [
+          "Hold one of your baby's hands at about their shoulder height.",
+          "Walk slowly together, letting them set the pace.",
+          "Switch hands now and then.",
+          "Walk toward a toy or person to give them a goal."
+        ],
+        "translation": [
+          "",
+          "",
+          "",
+          ""
+        ]
+      }
+    },
+    {
+      "exercise_id": "w47_lid_puzzle",
+      "title": {
+        "en": "Lid On, Lid Off",
+        "translation": ""
+      },
+      "purpose_and_benefits": {
+        "en": "Taking lids off and putting them on requires problem-solving, hand strength and bilateral coordination. Finding the toy inside reinforces object permanence.",
+        "translation": ""
+      },
+      "why_important_this_week": {
+        "en": "In Week 47 babies are exploring how things work. Lid play now builds problem-solving and hand skills for everyday tasks.",
+        "translation": ""
+      },
+      "what_to_watch_for": {
+        "en": "Good signs: lifting lids, finding the toy, trying to replace the lid. Supervise and use safe containers.",
+        "translation": ""
+      },
+      "materials_needed": {
+        "en": [
+          "Plastic container with an easy-to-remove lid",
+          "Small toy inside (too large to swallow)"
+        ],
+        "translation": [
+          "",
+          ""
+        ]
+      },
+      "step_by_step_instructions": {
+        "en": [
+          "Put a toy inside a container and close the lid loosely.",
+          "Show your baby how to lift the lid to find the toy.",
+          "Let them try opening it.",
+          "Show them how to put the lid back on."
+        ],
+        "translation": [
+          "",
+          "",
+          "",
+          ""
+        ]
+      }
+    },
+    {
+      "exercise_id": "w47_tidy_up_song",
+      "title": {
+        "en": "Tidy-Up Song",
+        "translation": ""
+      },
+      "purpose_and_benefits": {
+        "en": "Tidy-up routines build cooperation, following simple instructions and a sense of contributing. Songs make routines predictable and fun.",
+        "translation": ""
+      },
+      "why_important_this_week": {
+        "en": "In Week 47 babies enjoy helping and can follow simple directions. Tidy-up routines now build cooperation and independence.",
+        "translation": ""
+      },
+      "what_to_watch_for": {
+        "en": "Good signs: putting toys in the basket, smiling, joining in. Keep expectations low and praise effort.",
+        "translation": ""
+      },
+      "materials_needed": {
+        "en": [
+          "Basket",
+          "Toys"
+        ],
+        "translation": [
+          "",
+          ""
+        ]
+      },
+      "step_by_step_instructions": {
+        "en": [
+          "Sing a simple tidy-up song.",
+          "Hand your baby a toy and point to the basket: 'In the basket!'",
+          "Celebrate each toy they put away.",
+          "Make it a daily routine."
+        ],
+        "translation": [
+          "",
+          "",
+          "",
+          ""
+        ]
+      }
+    }
+  ]
+}

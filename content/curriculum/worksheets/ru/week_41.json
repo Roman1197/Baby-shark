@@ -1,0 +1,154 @@
+{
+  "how_to": "Fill every \"translation\" field. Keep list lengths and order. Keep numbers and durations. Keep the safety meaning exact. Then run: python tools/i18n/worksheets.py collect",
+  "locale": "ru",
+  "language": "Russian",
+  "week_number": 41,
+  "week": {
+    "week_title": {
+      "en": "Week 41: Cruising Along Furniture & Neat Pincer Grasp",
+      "translation": "Неделя 41: Ходьба вдоль мебели и точный пинцетный захват"
+    },
+    "developmental_stage_summary": {
+      "en": "Cruising is becoming more confident, and many babies move along the full length of a couch. Fingers are becoming more precise, and the neat pincer grasp (picking up small items with the tips of the thumb and index finger) is emerging. Babies may enjoy simple games of 'where is…?'",
+      "translation": "Ходьба вдоль опоры становится увереннее, и многие малыши проходят вдоль всей длины дивана. Движения пальцев становятся точнее, и формируется точный пинцетный захват — умение брать мелкие предметы подушечками большого и указательного пальцев. Малышам могут нравиться простые игры «Где же…?»"
+    },
+    "why_this_week_matters": {
+      "en": "Longer cruising builds walking strength and balance. The neat pincer grasp is a major fine-motor milestone for self-feeding and later skills like drawing, and receptive language games build understanding of object names.",
+      "translation": "Более долгие прогулки вдоль опоры развивают силу для ходьбы и равновесие. Точный пинцетный захват — важный этап развития мелкой моторики для самостоятельной еды и будущих навыков, таких как рисование, а игры на понимание речи помогают усваивать названия предметов."
+    }
+  },
+  "exercises": [
+    {
+      "exercise_id": "w41_couch_cruise_path",
+      "title": {
+        "en": "Couch-Length Cruising",
+        "translation": "Ходьба вдоль всего дивана"
+      },
+      "purpose_and_benefits": {
+        "en": "Cruising longer distances builds endurance in the hip and leg muscles and improves balance during weight transfer. Turning around at the end adds a rotational challenge that prepares the body for changing direction in walking.",
+        "translation": "Передвижение с опорой на большие расстояния развивает выносливость мышц бёдер и ног и улучшает равновесие при переносе веса тела. Разворот в конце добавляет поворотное движение, которое готовит тело к смене направления при ходьбе."
+      },
+      "why_important_this_week": {
+        "en": "In Week 41 cruising is often more confident. Increasing the distance now builds the endurance and balance for standing alone and taking first independent steps (Weeks 45–52).",
+        "translation": "На 41-й неделе малыши обычно уже увереннее ходят вдоль опоры. Увеличение дистанции сейчас развивает выносливость и равновесие для стояния без опоры и первых самостоятельных шагов (45–52-я недели)."
+      },
+      "what_to_watch_for": {
+        "en": "Good signs: cruising further, both directions, turning. Keep furniture stable and remove trip hazards. Barefoot is best.",
+        "translation": "Хорошие признаки: малыш проходит большее расстояние, двигается в обе стороны и разворачивается. Следите, чтобы мебель была устойчивой, и уберите предметы, о которые можно споткнуться. Лучше всего заниматься босиком."
+      },
+      "materials_needed": {
+        "en": [
+          "Long, stable couch",
+          "3 toys"
+        ],
+        "translation": [
+          "Длинный устойчивый диван",
+          "3 игрушки"
+        ]
+      },
+      "step_by_step_instructions": {
+        "en": [
+          "Place three toys spaced out along the couch cushions.",
+          "Help your baby stand at one end.",
+          "Encourage them to cruise along to each toy.",
+          "At the end, encourage them to turn and cruise back.",
+          "Stay close, ready to support at the hips."
+        ],
+        "translation": [
+          "Разложите три игрушки на некотором расстоянии друг от друга вдоль подушек дивана.",
+          "Помогите малышу встать у одного края.",
+          "Побуждайте ребёнка идти вдоль опоры от одной игрушки к другой.",
+          "Дойдя до конца, побудите малыша развернуться и пойти обратно.",
+          "Оставайтесь рядом и будьте готовы придержать ребёнка за бёдра."
+        ]
+      }
+    },
+    {
+      "exercise_id": "w41_neat_pincer",
+      "title": {
+        "en": "Fingertip Pick-Up",
+        "translation": "Берём кончиками пальцев"
+      },
+      "purpose_and_benefits": {
+        "en": "Picking small items out of a small space encourages the tips of the thumb and index finger to work together (neat pincer grasp). This builds precise finger control, hand strength and eye–hand coordination, which are needed for self-feeding and later tool use.",
+        "translation": "Доставание мелких кусочков из небольших ячеек побуждает подушечки большого и указательного пальцев работать согласованно (точный пинцетный захват). Это развивает точный контроль пальцев, силу кисти и зрительно-моторную координацию, необходимые для самостоятельной еды и будущих навыков работы с инструментами."
+      },
+      "why_important_this_week": {
+        "en": "In Week 41 the neat pincer grasp is commonly emerging. The tray cups make the task just hard enough to encourage fingertip use rather than raking, refining a skill that's important for independence.",
+        "translation": "На 41-й неделе у многих малышей формируется точный пинцетный захват. Ячейки формы делают задачу ровно настолько сложной, чтобы ребёнок использовал кончики пальцев вместо захвата всей ладонью, оттачивая важный для самостоятельности навык."
+      },
+      "what_to_watch_for": {
+        "en": "Good signs: fingertip pick-ups, concentration, eating independently. Only offer soft or dissolvable foods, cut appropriately, with your baby upright and supervised.",
+        "translation": "Хорошие признаки: малыш берёт кусочки кончиками пальцев, концентрируется и ест самостоятельно. Давайте только мягкие или растворимые продукты подходящего размера, посадив малыша ровно и под постоянным присмотром."
+      },
+      "materials_needed": {
+        "en": [
+          "Soft, dissolvable baby puffs or soft cooked peas (only if eating solids)",
+          "Ice cube tray or muffin tin"
+        ],
+        "translation": [
+          "Мягкие растворимые детские снеки-подушечки или мягкий отварной зелёный горошек (только если малыш уже получает прикорм)",
+          "Форма для льда или форма для кексов"
+        ]
+      },
+      "step_by_step_instructions": {
+        "en": [
+          "Seat your baby upright in the high chair.",
+          "Place one puff in each cup of an ice cube tray, which encourages fingertip use.",
+          "Let them pick each one out using thumb and index fingertips.",
+          "Watch closely while they eat."
+        ],
+        "translation": [
+          "Посадите малыша ровно в стульчике для кормления.",
+          "Положите по одному снеку в каждую ячейку формы для льда — это побуждает брать их кончиками пальцев.",
+          "Позвольте ребёнку доставать каждый кусочек подушечками большого и указательного пальцев.",
+          "Внимательно следите за малышом во время еды."
+        ]
+      }
+    },
+    {
+      "exercise_id": "w41_where_is_game",
+      "title": {
+        "en": "Where Is the Ball?",
+        "translation": "Где же мячик?"
+      },
+      "purpose_and_benefits": {
+        "en": "Finding an object from its name alone shows true word understanding (receptive vocabulary), without relying on pointing. It builds listening, memory and the link between words and things.",
+        "translation": "Поиск предмета только по его названию показывает настоящее понимание слов (пассивный словарный запас) без опоры на указательный жест. Это развивает умение слушать, память и связь между словом и предметом."
+      },
+      "why_important_this_week": {
+        "en": "In Week 41 many babies understand the names of familiar objects. Asking without pointing now tests and strengthens this understanding, which typically grows rapidly before first words.",
+        "translation": "На 41-й неделе многие малыши понимают названия знакомых предметов. Вопрос без указательного жеста сейчас проверяет и укрепляет это понимание, которое обычно быстро растёт до появления первых слов."
+      },
+      "what_to_watch_for": {
+        "en": "Good signs: looking at or touching the right object. If your baby doesn't seem to understand any words by 12 months, mention it to your pediatrician.",
+        "translation": "Хорошие признаки: малыш смотрит на нужный предмет или прикасается к нему. Если к 12 месяцам ребёнок, похоже, не понимает ни одного слова, сообщите об этом педиатру."
+      },
+      "materials_needed": {
+        "en": [
+          "3 familiar objects"
+        ],
+        "translation": [
+          "3 знакомых предмета"
+        ]
+      },
+      "step_by_step_instructions": {
+        "en": [
+          "Place 3 familiar objects in front of your baby.",
+          "Ask, 'Where is the ball?' without pointing.",
+          "Wait for them to look at or touch it.",
+          "If they don't, point and say 'Here's the ball!'",
+          "Try different objects."
+        ],
+        "translation": [
+          "Положите перед малышом 3 знакомых предмета.",
+          "Спросите: «Где мячик?» — не указывая на него.",
+          "Подождите, пока ребёнок посмотрит на мячик или дотронется до него.",
+          "Если малыш этого не делает, укажите на мячик и скажите: «Вот мячик!»",
+          "Попробуйте с разными предметами."
+        ]
+      }
+    }
+  ]
+}
+

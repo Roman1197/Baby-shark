@@ -1,0 +1,147 @@
+{
+  "how_to": "Fill every \"translation\" field. Keep list lengths and order. Keep numbers and durations. Keep the safety meaning exact. Then run: python tools/i18n/worksheets.py collect",
+  "locale": "ru",
+  "language": "Russian",
+  "week_number": 35,
+  "week": {
+    "week_title": {
+      "en": "Week 35: Crawling Paths & Poking with One Finger",
+      "translation": "Неделя 35: маршруты для ползания и тыканье одним пальчиком"
+    },
+    "developmental_stage_summary": {
+      "en": "Your baby may now crawl confidently and enjoy exploring. They are starting to isolate the index finger to poke and point at things. They understand more words and can follow simple routines.",
+      "translation": "Малыш может теперь ползать уверенно и с удовольствием исследовать пространство. Он начинает выделять указательный палец, чтобы тыкать и показывать на предметы. Понимание слов растёт, и малыш способен следовать простым повседневным действиям."
+    },
+    "why_this_week_matters": {
+      "en": "Crawling paths build coordination and confidence. Poking with one finger develops finger isolation for the pincer grasp and pointing, and understanding words grows quickly through daily routines.",
+      "translation": "Маршруты для ползания развивают координацию и уверенность. Действия одним пальцем развивают изолированную работу пальцев для пинцетного захвата и указывания, а понимание слов быстро расширяется в повседневных делах."
+    }
+  },
+  "exercises": [
+    {
+      "exercise_id": "w35_crawling_tunnel",
+      "title": {
+        "en": "Crawl-Through Tunnel",
+        "translation": "Ползём через туннель"
+      },
+      "purpose_and_benefits": {
+        "en": "Crawling through a tunnel builds coordination, body awareness and spatial understanding (in, through, out). It's also a fun way to build confidence.",
+        "translation": "Ползание через туннель развивает координацию, телесное осознание и пространственные понятия («внутрь», «насквозь», «наружу»). Это также весёлый способ укрепить уверенность в своих силах."
+      },
+      "why_important_this_week": {
+        "en": "In Week 35 crawling is often confident enough for new challenges. Tunnels now build spatial awareness and motor planning, useful for climbing and exploring.",
+        "translation": "На 35-й неделе ползание часто становится достаточно уверенным для новых задач. Игры с туннелями сейчас развивают пространственное восприятие и двигательное планирование, полезные для залезания и исследования мира."
+      },
+      "what_to_watch_for": {
+        "en": "Good signs: crawling through, peeking, laughing. Some babies are unsure at first; keep it short and fun.",
+        "translation": "Хорошие признаки: малыш проползает насквозь, выглядывает, смеётся. Некоторые малыши поначалу сомневаются — пусть игра будет короткой и весёлой."
+      },
+      "materials_needed": {
+        "en": [
+          "Large cardboard box with both ends open, or a play tunnel",
+          "Toy"
+        ],
+        "translation": [
+          "Большая картонная коробка с открытыми с обеих сторон краями или игровой туннель",
+          "Игрушка"
+        ]
+      },
+      "step_by_step_instructions": {
+        "en": [
+          "Set up a short tunnel with a box or play tunnel.",
+          "Place a toy at the other end.",
+          "Encourage your baby to crawl through, and peek in from the other end.",
+          "Celebrate when they come out."
+        ],
+        "translation": [
+          "Сделайте короткий туннель из коробки или поставьте игровой туннель.",
+          "Положите игрушку с другого конца.",
+          "Побуждайте малыша проползти насквозь и загляните к нему с другого конца.",
+          "Порадуйтесь вместе, когда малыш выберется наружу."
+        ]
+      }
+    },
+    {
+      "exercise_id": "w35_finger_poke_play",
+      "title": {
+        "en": "One-Finger Poke Play",
+        "translation": "Игра «Тыкаем одним пальчиком»"
+      },
+      "purpose_and_benefits": {
+        "en": "Poking with one finger builds index finger isolation, which is essential for the pincer grasp, pointing and later skills like pressing buttons.",
+        "translation": "Нажимание или тыканье одним пальцем развивает изолированное движение указательного пальца — оно необходимо для пинцетного захвата, указывания и таких навыков в будущем, как нажатие кнопок."
+      },
+      "why_important_this_week": {
+        "en": "In Week 35 many babies start isolating their index finger. Poking games now prepare for the neat pincer grasp (Weeks 41–44) and pointing to communicate (Weeks 37–40).",
+        "translation": "На 35-й неделе многие малыши начинают выделять указательный палец. Игры с пальчиковыми нажатиями сейчас готовят к точному пинцетному захвату (41–44-я недели) и к указательному жесту для общения (37–40-я недели)."
+      },
+      "what_to_watch_for": {
+        "en": "Good signs: using one finger, poking repeatedly, curiosity. Supervise closely around small objects.",
+        "translation": "Хорошие признаки: малыш пользуется одним пальцем, повторяет действие, проявляет любопытство. Внимательно следите за малышом рядом с мелкими предметами."
+      },
+      "materials_needed": {
+        "en": [
+          "Muffin tin with soft balls",
+          "Or holes cut in a cardboard box"
+        ],
+        "translation": [
+          "Форма для маффинов с мягкими шариками",
+          "Или коробка из картона с прорезанными отверстиями"
+        ]
+      },
+      "step_by_step_instructions": {
+        "en": [
+          "Show your baby how to poke a soft ball in a muffin tin cup with one finger.",
+          "Let them copy.",
+          "Encourage them to poke the holes in a cardboard box or the buttons on a toy.",
+          "Praise their pokes."
+        ],
+        "translation": [
+          "Покажите малышу, как ткнуть одним пальцем в мягкий шарик в ячейке формы для маффинов.",
+          "Дайте малышу повторить.",
+          "Побуждайте малыша потыкать пальчиком в отверстия картонной коробки или в кнопки на игрушке.",
+          "Хвалите малыша за попытки."
+        ]
+      }
+    },
+    {
+      "exercise_id": "w35_routine_words",
+      "title": {
+        "en": "Daily Routine Narration",
+        "translation": "Проговаривание повседневных дел"
+      },
+      "purpose_and_benefits": {
+        "en": "Narrating routines exposes babies to lots of words in context, building receptive vocabulary. Repetition helps them learn words linked to actions and objects.",
+        "translation": "Проговаривание повседневных дел знакомит малыша со множеством слов по ситуации и расширяет пассивный словарь. Повторения помогают усваивать слова, связанные с действиями и предметами."
+      },
+      "why_important_this_week": {
+        "en": "In Week 35 your baby's understanding of words is growing fast. Narrating routines now gives them many chances to learn words they'll later say.",
+        "translation": "На 35-й неделе понимание слов у малыша быстро растёт. Озвучивая повседневные действия сейчас, вы даёте малышу много возможностей запомнить слова, которые он позже начнёт произносить сам."
+      },
+      "what_to_watch_for": {
+        "en": "Good signs: looking at objects you name, cooperating with routines. Keep it natural and relaxed.",
+        "translation": "Хорошие признаки: малыш смотрит на названные предметы, охотнее включается в повседневные дела. Говорите естественно и непринуждённо."
+      },
+      "materials_needed": {
+        "en": [
+          "None"
+        ],
+        "translation": [
+          "Не требуются"
+        ]
+      },
+      "step_by_step_instructions": {
+        "en": [
+          "During routines (dressing, bath, meals), narrate in short sentences: 'Arm in! Shirt on!'",
+          "Pause and give your baby a chance to respond.",
+          "Repeat key words like 'shoe', 'sock' and 'cup'."
+        ],
+        "translation": [
+          "Во время повседневных дел (одевание, купание, еда) комментируйте происходящее короткими фразами: «Ручка в рукав! Надеваем кофточку!»",
+          "Сделайте паузу и дайте малышу возможность отреагировать.",
+          "Повторяйте ключевые слова, например «ботиночек», «носочек» и «чашка»."
+        ]
+      }
+    }
+  ]
+}
