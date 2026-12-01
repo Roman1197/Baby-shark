@@ -6,15 +6,15 @@
   "week": {
     "week_title": {
       "en": "Week 29: Independent Sitting & Fully Hidden Toys",
-      "translation": ""
+      "translation": "Неделя 29: самостоятельное сидение и полностью спрятанные игрушки"
     },
     "developmental_stage_summary": {
       "en": "Many babies now sit without hand support for a minute or more and can twist to reach toys. They're beginning to search for toys that are completely hidden, a major step in memory and understanding. They may respond to 'no' and to familiar words.",
-      "translation": ""
+      "translation": "Многие малыши теперь сидят без опоры на руки минуту и дольше и умеют поворачиваться корпусом, чтобы дотянуться до игрушек. Они начинают искать полностью спрятанные игрушки — это важный шаг в развитии памяти и понимания мира. Малыш может реагировать на слово «нельзя» и на знакомые слова."
     },
     "why_this_week_matters": {
       "en": "Independent sitting frees the hands and lets babies explore from a stable base. Finding fully hidden objects shows that memory is maturing, and simple word routines build understanding.",
-      "translation": ""
+      "translation": "Самостоятельное сидение освобождает руки и позволяет малышу исследовать мир из устойчивого положения. Поиск полностью спрятанных предметов показывает, что память становится зрелее, а простые речевые ритуалы в быту развивают понимание речи."
     }
   },
   "exercises": [
@@ -22,19 +22,19 @@
       "exercise_id": "w29_sit_reach_recover",
       "title": {
         "en": "Sit, Reach & Recover",
-        "translation": ""
+        "translation": "Сидим, тянемся и удерживаем равновесие"
       },
       "purpose_and_benefits": {
         "en": "Twisting and reaching while sitting builds trunk rotation, core strength and balance recovery, and teaches babies to shift weight safely. These skills are needed to move from sitting to crawling and back.",
-        "translation": ""
+        "translation": "Повороты и потягивания сидя развивают вращение корпуса, силу мышц центра тела и восстановление равновесия, а также учат безопасно переносить вес. Эти навыки нужны для перехода из положения сидя в ползание и обратно."
       },
       "why_important_this_week": {
         "en": "In Week 29 independent sitting is often emerging. Reaching in different directions now strengthens the balance needed for transitions between sitting and crawling around Weeks 33–40.",
-        "translation": ""
+        "translation": "На 29-й неделе самостоятельное сидение часто только формируется. Потягивания в разных направлениях сейчас укрепляют равновесие, необходимое для переходов между сидением и ползанием примерно на 33–40-й неделях."
       },
       "what_to_watch_for": {
         "en": "Good signs: twisting, reaching and recovering without falling. Keep the area clear, and stay within reach.",
-        "translation": ""
+        "translation": "Хорошие признаки: малыш поворачивается корпусом, тянется и восстанавливает равновесие без падения. Уберите вокруг лишние предметы и находитесь на расстоянии вытянутой руки."
       },
       "materials_needed": {
         "en": [
@@ -42,8 +42,8 @@
           "Toys"
         ],
         "translation": [
-          "",
-          ""
+          "Игровой коврик",
+          "Игрушки"
         ]
       },
       "step_by_step_instructions": {
@@ -55,11 +55,11 @@
           "Practise for 5 minutes."
         ],
         "translation": [
-          "",
-          "",
-          "",
-          "",
-          ""
+          "Посадите малыша на коврик без опоры на руки (находитесь рядом).",
+          "Разложите игрушки вокруг него в разных направлениях, в том числе чуть позади.",
+          "Побуждайте малыша повернуться корпусом, потянуться к игрушке и вернуться в положение сидя.",
+          "Хвалите малыша за восстановление равновесия после покачиваний.",
+          "Занимайтесь по 5 минут."
         ]
       }
     },
@@ -67,19 +67,19 @@
       "exercise_id": "w29_fully_hidden_toy",
       "title": {
         "en": "Hide It All the Way",
-        "translation": ""
+        "translation": "Спрячь игрушку полностью"
       },
       "purpose_and_benefits": {
         "en": "Searching for a fully hidden toy shows object permanence, the understanding that things exist even when out of sight. It strengthens working memory and attention.",
-        "translation": ""
+        "translation": "Поиск полностью спрятанной игрушки говорит о развитии понимания постоянства предметов — осознании того, что вещи существуют, даже когда исчезают из поля зрения. Это укрепляет рабочую память и внимание."
       },
       "why_important_this_week": {
         "en": "In Week 29 many babies begin to search for fully hidden objects. Practising now strengthens this cognitive milestone, which underpins problem-solving and understanding that people come back.",
-        "translation": ""
+        "translation": "На 29-й неделе многие малыши начинают искать полностью спрятанные предметы. Практика сейчас закрепляет эту когнитивную веху, которая лежит в основе решения задач и понимания того, что близкие возвращаются."
       },
       "what_to_watch_for": {
         "en": "Good signs: lifting the cloth, looking for the toy, persistence. If they don't search yet, go back to half-hiding.",
-        "translation": ""
+        "translation": "Хорошие признаки: малыш приподнимает ткань, ищет игрушку, проявляет настойчивость. Если малыш пока не ищет, вернитесь к частичному прятанию."
       },
       "materials_needed": {
         "en": [
@@ -87,8 +87,8 @@
           "Toy"
         ],
         "translation": [
-          "",
-          ""
+          "Небольшая ткань",
+          "Игрушка"
         ]
       },
       "step_by_step_instructions": {
@@ -100,11 +100,11 @@
           "Celebrate and repeat."
         ],
         "translation": [
-          "",
-          "",
-          "",
-          "",
-          ""
+          "Сядьте рядом с малышом и покажите ему любимую игрушку.",
+          "Пока малыш смотрит, накройте игрушку тканью полностью.",
+          "Спросите: «Куда она делась?» и подождите.",
+          "Дайте малышу самому приподнять ткань; если он этого не делает, приподнимите уголок, чтобы помочь.",
+          "Порадуйтесь вместе и повторите игру."
         ]
       }
     },
@@ -112,26 +112,26 @@
       "exercise_id": "w29_word_routine_understanding",
       "title": {
         "en": "Everyday Word Routines",
-        "translation": ""
+        "translation": "Повседневные слова в знакомых делах"
       },
       "purpose_and_benefits": {
         "en": "Consistent words paired with routines and objects help babies understand words before they can say them (receptive language). This builds memory and comprehension.",
-        "translation": ""
+        "translation": "Одни и те же слова в сочетании с привычными делами и предметами помогают малышу понимать речь ещё до того, как он начнёт говорить сам (пассивный словарь). Это развивает память и понимание."
       },
       "why_important_this_week": {
         "en": "In Week 29 many babies begin to recognise familiar words in context. Using consistent routine words now builds the understanding that later leads to first spoken words.",
-        "translation": ""
+        "translation": "На 29-й неделе многие малыши начинают узнавать знакомые слова по ситуации. Использование постоянных слов в повседневных делах сейчас формирует понимание речи, которое позже ведёт к первым словам."
       },
       "what_to_watch_for": {
         "en": "Good signs: looking at the right object, lifting arms for 'up', excitement for 'bath'. Understanding grows gradually.",
-        "translation": ""
+        "translation": "Хорошие признаки: малыш смотрит на нужный предмет, тянет ручки вверх при слове «на ручки» или «вверх», оживляется при слове «купаться». Понимание речи развивается постепенно."
       },
       "materials_needed": {
         "en": [
           "None"
         ],
         "translation": [
-          ""
+          "Не требуются"
         ]
       },
       "step_by_step_instructions": {
@@ -142,10 +142,10 @@
           "Praise their response."
         ],
         "translation": [
-          "",
-          "",
-          "",
-          ""
+          "Используйте одни и те же короткие слова для привычных дел: «купаться», «молочко», «на ручки» (или «вверх»), «баю-бай».",
+          "Чётко произносите слово перед каждым действием и показывайте связанный с ним предмет или жест.",
+          "Сделайте паузу и посмотрите на реакцию малыша — например, посмотрит ли он в сторону ванны или поднимет ли ручки.",
+          "Похвалите малыша за реакцию."
         ]
       }
     }
