@@ -6,15 +6,15 @@
   "week": {
     "week_title": {
       "en": "Week 46: Push-Toy Walking & Shape Sorting",
-      "translation": ""
+      "translation": "Неделя 46: Ходьба с каталкой и сортер с формами"
     },
     "developmental_stage_summary": {
       "en": "Many babies now walk confidently with a push toy or with one hand held. They are starting to fit simple shapes into a shape sorter. They love turning pages of board books, often several at once.",
-      "translation": ""
+      "translation": "Многие малыши теперь уверенно ходят с каталкой или держась за одну руку. Они начинают вставлять простые фигуры в сортер. Им нравится листать страницы книг с плотными картонными страницами — часто сразу по несколько штук."
     },
     "why_this_week_matters": {
       "en": "Push-toy walking builds the stepping pattern and balance with support, preparing for independent walking. Shape sorting builds problem-solving and fine motor skills, and turning pages builds finger control and love of books.",
-      "translation": ""
+      "translation": "Ходьба с каталкой формирует шаговый рисунок и развивает равновесие с поддержкой, готовя ребёнка к самостоятельной ходьбе. Сортер развивает умение решать задачи и мелкую моторику, а перелистывание страниц тренирует ловкость пальцев и прививает любовь к книгам."
     }
   },
   "exercises": [
@@ -22,19 +22,19 @@
       "exercise_id": "w46_push_toy_walk",
       "title": {
         "en": "Push-Toy Walking",
-        "translation": ""
+        "translation": "Ходьба с каталкой"
       },
       "purpose_and_benefits": {
         "en": "Walking behind a push toy builds the forward-stepping pattern, leg strength and balance while giving some support. It also builds confidence and planning.",
-        "translation": ""
+        "translation": "Ходьба за каталкой формирует шаговое движение вперёд, укрепляет мышцы ног и развивает равновесие при частичной поддержке. Это также укрепляет уверенность и навык планирования движений."
       },
       "why_important_this_week": {
         "en": "In Week 46 many babies are ready for supported forward walking. Push toys now build the walking pattern and confidence for independent steps (Weeks 48–52).",
-        "translation": ""
+        "translation": "На 46-й неделе многие малыши готовы к ходьбе вперёд с поддержкой. Каталки сейчас формируют шаговый рисунок и уверенность для самостоятельных шагов (48–52-я недели)."
       },
       "what_to_watch_for": {
         "en": "Good signs: stepping forward, steering, enjoying it. Use a stable push toy (some have resistance settings). Never use wheeled seated walkers, and always stay close.",
-        "translation": ""
+        "translation": "Хорошие признаки: малыш шагает вперёд, направляет каталку и получает удовольствие. Используйте устойчивую каталку (у некоторых моделей есть регулировка сопротивления). Никогда не используйте ходунки на колёсах с сиденьем и всегда оставайтесь рядом."
       },
       "materials_needed": {
         "en": [
@@ -42,8 +42,8 @@
           "Clear, flat floor"
         ],
         "translation": [
-          "",
-          ""
+          "Устойчивая каталка с широким основанием (не ходунки с сиденьем)",
+          "Свободный ровный пол"
         ]
       },
       "step_by_step_instructions": {
@@ -55,11 +55,11 @@
           "Practise for a few minutes at a time."
         ],
         "translation": [
-          "",
-          "",
-          "",
-          "",
-          ""
+          "Помогите малышу встать, держась за ручку устойчивой каталки.",
+          "Побуждайте ребёнка толкать каталку вперёд и идти за ней.",
+          "Идите рядом и будьте готовы придержать каталку, если она покатится слишком быстро.",
+          "Держитесь подальше от лестниц, скользящих ковриков и неровных поверхностей.",
+          "Занимайтесь по несколько минут за один подход."
         ]
       }
     },
@@ -67,26 +67,26 @@
       "exercise_id": "w46_shape_sorter_circle",
       "title": {
         "en": "First Shape Sorter",
-        "translation": ""
+        "translation": "Первый сортер"
       },
       "purpose_and_benefits": {
         "en": "Shape sorting requires matching shapes to holes, rotating objects and trial and error. It builds problem-solving, visual perception and fine motor precision.",
-        "translation": ""
+        "translation": "Игра с сортером требует сопоставлять фигуры с отверстиями, поворачивать предметы и действовать методом проб и ошибок. Это развивает умение решать задачи, зрительное восприятие и точность мелкой моторики."
       },
       "why_important_this_week": {
         "en": "In Week 46 babies can post objects into holes. Starting with one easy shape now builds success and confidence before adding harder shapes in the second year.",
-        "translation": ""
+        "translation": "На 46-й неделе малыши умеют проталкивать предметы в отверстия. Начав с одной простой фигуры сейчас, ребёнок получит опыт успеха и уверенность до появления более сложных фигур на втором году жизни."
       },
       "what_to_watch_for": {
         "en": "Good signs: fitting the circle, trying to rotate shapes, persistence. Frustration is normal; help a little, then let them try again.",
-        "translation": ""
+        "translation": "Хорошие признаки: малыш вставляет круг, пытается поворачивать фигуры и проявляет настойчивость. Небольшое раздражение или досада — это нормально: немного помогите, а затем дайте попробовать снова."
       },
       "materials_needed": {
         "en": [
           "Simple shape sorter (start with just the circle)"
         ],
         "translation": [
-          ""
+          "Простой сортер (начните только с круга)"
         ]
       },
       "step_by_step_instructions": {
@@ -97,10 +97,10 @@
           "Add the square when they're ready."
         ],
         "translation": [
-          "",
-          "",
-          "",
-          ""
+          "Начните только с круглой фигуры и соответствующего отверстия.",
+          "Покажите малышу, как фигура проходит внутрь.",
+          "Дайте ребёнку попробовать, при необходимости поворачивая фигуру.",
+          "Добавьте квадрат, когда малыш будет готов."
         ]
       }
     },
@@ -108,26 +108,26 @@
       "exercise_id": "w46_page_turning",
       "title": {
         "en": "Turn the Page",
-        "translation": ""
+        "translation": "Переворачиваем страницу"
       },
       "purpose_and_benefits": {
         "en": "Turning board book pages builds finger isolation and hand control. Letting babies control the pace builds engagement and love of reading, and naming builds vocabulary.",
-        "translation": ""
+        "translation": "Перелистывание страниц плотных книг развивает изолированные движения пальцев и контроль кисти. Когда малыш сам задаёт темп, растут вовлечённость и любовь к чтению, а называние предметов расширяет словарный запас."
       },
       "why_important_this_week": {
         "en": "In Week 46 babies are keen to turn pages. Letting them lead now builds fine motor skills and positive associations with books.",
-        "translation": ""
+        "translation": "На 46-й неделе малышам очень хочется листать страницы. Когда вы даёте ребёнку инициативу сейчас, развиваются мелкая моторика и положительные эмоции от книг."
       },
       "what_to_watch_for": {
         "en": "Good signs: turning pages, pointing, babbling. Turning several pages at once is normal.",
-        "translation": ""
+        "translation": "Хорошие признаки: малыш листает страницы, показывает пальчиком и лепечет. Перелистывать сразу несколько страниц — это нормально."
       },
       "materials_needed": {
         "en": [
           "Sturdy board book"
         ],
         "translation": [
-          ""
+          "Прочная книга с плотными страницами"
         ]
       },
       "step_by_step_instructions": {
@@ -138,12 +138,13 @@
           "Let them go back and forth to favourite pages."
         ],
         "translation": [
-          "",
-          "",
-          "",
-          ""
+          "Читайте вместе книгу с плотными страницами.",
+          "Позвольте малышу перелистывать страницы, помогая при необходимости.",
+          "Называйте один-два предмета на каждой странице.",
+          "Позволяйте ребёнку возвращаться вперёд и назад к любимым страницам."
         ]
       }
     }
   ]
 }
+
