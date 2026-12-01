@@ -6,15 +6,15 @@
   "week": {
     "week_title": {
       "en": "Week 17: Straight-Arm Push-Ups & Reaching Across",
-      "translation": ""
+      "translation": "Неделя 17: Опора на прямые руки и движения за среднюю линию тела"
     },
     "developmental_stage_summary": {
       "en": "Your baby is getting stronger through the shoulders and may push up on straight arms during tummy time, lifting the chest well off the floor. Reaching is more accurate, and they're starting to reach across the body to the opposite side. They read your facial expressions with growing interest.",
-      "translation": ""
+      "translation": "Плечевой пояс малыша становится крепче, и во время бодрствования на животе ребёнок может выпрямлять руки, приподнимая грудь высоко над полом. Движения к игрушкам становятся точнее, и малыш начинает тянуться через среднюю линию тела на противоположную сторону. Он с нарастающим интересом считывает ваши мимические эмоции."
     },
     "why_this_week_matters": {
       "en": "Straight-arm propping builds the shoulder and arm strength needed for crawling and for catching themselves when they tip over in sitting. Reaching across the midline connects the two sides of the brain, which is important for coordination, and noticing emotions supports social understanding.",
-      "translation": ""
+      "translation": "Опора на прямые руки развивает силу плеч и рук, необходимую для ползания и для страховки ладонями при потере равновесия сидя. Движения через среднюю линию тела связывают оба полушария мозга, что важно для координации, а внимание к эмоциям поддерживает социальное понимание."
     }
   },
   "exercises": [
@@ -22,19 +22,19 @@
       "exercise_id": "w17_straight_arm_press",
       "title": {
         "en": "Mini Push-Ups on Straight Arms",
-        "translation": ""
+        "translation": "Мини-отжимания с опорой на прямые руки"
       },
       "purpose_and_benefits": {
         "en": "Pushing up on straight arms strengthens the triceps, shoulder stabilisers and upper back, and stretches the front of the hips and trunk. It also prepares the hands for weight-bearing with open palms, which is needed for crawling and for protective reactions in sitting.",
-        "translation": ""
+        "translation": "Выталкивание корпуса вверх на прямых руках укрепляет трицепсы, стабилизаторы плечевого пояса и верхнюю часть спины, а также мягко растягивает переднюю поверхность бёдер и корпуса. Это также готовит кисти к опоре на открытые ладони, которая нужна для ползания и защитных реакций при падении из положения сидя."
       },
       "why_important_this_week": {
         "en": "In Week 17 many babies are strong enough to start straight-arm pushing. Practising now, while it's fun with a raised toy, builds the strength they'll need for pivoting and crawling from around Weeks 25–36.",
-        "translation": ""
+        "translation": "На 17-й неделе многие малыши уже достаточно сильны, чтобы пробовать выпрямлять руки с опорой. Практика сейчас, пока это легко превратить в игру с приподнятой игрушкой, развивает силу, которая понадобится для поворотов на животе и ползания примерно на 25–36-й неделях."
       },
       "what_to_watch_for": {
         "en": "Good signs: arms straightening, chest lifting, open hands on the floor, looking up. Awake and supervised only. Stop if they collapse often or fuss; try again later.",
-        "translation": ""
+        "translation": "Хорошие признаки: руки выпрямляются, грудь приподнимается, ладони раскрыты на полу, взгляд направлен вверх. Занимайтесь только во время бодрствования и под присмотром. Остановитесь, если малыш часто опускается вниз или капризничает; попробуйте снова позже."
       },
       "materials_needed": {
         "en": [
@@ -42,8 +42,8 @@
           "Toy or mirror"
         ],
         "translation": [
-          "",
-          ""
+          "Игровой коврик",
+          "Игрушка или безопасное зеркальце"
         ]
       },
       "step_by_step_instructions": {
@@ -55,11 +55,11 @@
           "Keep sessions to about 5 minutes, with rests."
         ],
         "translation": [
-          "",
-          "",
-          "",
-          "",
-          ""
+          "Положите малыша на живот на пол.",
+          "Держите игрушку или зеркальце чуть выше обычного, чтобы ребёнок поднимал взгляд и сильнее отталкивался руками.",
+          "Побуждайте малыша выпрямить руки и приподнять грудь над полом.",
+          "Если ребёнку тяжело, мягко подложите ладонь под грудь для лёгкой поддержки.",
+          "Ограничьте занятие примерно 5 минутами, делая перерывы для отдыха."
         ]
       }
     },
@@ -67,26 +67,26 @@
       "exercise_id": "w17_reach_across_midline",
       "title": {
         "en": "Reach Across the Middle",
-        "translation": ""
+        "translation": "Тянемся через среднюю линию"
       },
       "purpose_and_benefits": {
         "en": "Crossing the body's midline requires the two sides of the brain to communicate. It strengthens bilateral coordination, trunk rotation and visual–motor planning, and it's linked to later skills like crawling, writing and dressing.",
-        "translation": ""
+        "translation": "Пересечение средней линии тела требует согласованной работы обоих полушарий мозга. Это укрепляет двустороннюю координацию, скручивание корпуса и зрительно-моторное планирование и связано с будущими навыками — ползанием, письмом и одеванием."
       },
       "why_important_this_week": {
         "en": "In Week 17 reaching is accurate enough to start challenging it. Offering toys to the opposite side now builds the rotation and coordination needed for rolling back to tummy (Weeks 21–24) and for crawling.",
-        "translation": ""
+        "translation": "На 17-й неделе движения рук уже достаточно точные, чтобы постепенно усложнять задачу. Предлагая игрушки на противоположную сторону сейчас, вы развиваете скручивание корпуса и координацию, необходимые для переворотов со спины на живот (21–24-я недели) и для ползания."
       },
       "what_to_watch_for": {
         "en": "Good signs: reaching across with either hand, turning the trunk slightly, grasping. Expect some reaches with the nearer hand, which is fine. Keep it playful.",
-        "translation": ""
+        "translation": "Хорошие признаки: малыш тянется через центр любой рукой, слегка поворачивает корпус и захватывает игрушку. Нормально, если часть движений ребёнок делает ближней рукой — сохраняйте игровой настрой."
       },
       "materials_needed": {
         "en": [
           "Two toys"
         ],
         "translation": [
-          ""
+          "Две игрушки"
         ]
       },
       "step_by_step_instructions": {
@@ -98,11 +98,11 @@
           "Repeat 3–4 times each side."
         ],
         "translation": [
-          "",
-          "",
-          "",
-          "",
-          ""
+          "Посадите малыша с поддержкой к себе на колени или уложите на спину.",
+          "Держите игрушку чуть слева от малыша, чтобы он с большей вероятностью потянулся правой рукой.",
+          "Подождите, пока ребёнок протянет руку через корпус и схватит игрушку.",
+          "Затем предложите игрушку справа, чтобы побудить левую руку пересечь среднюю линию.",
+          "Повторите по 3–4 раза в каждую сторону."
         ]
       }
     },
@@ -110,26 +110,26 @@
       "exercise_id": "w17_emotion_faces",
       "title": {
         "en": "Name the Feeling Faces",
-        "translation": ""
+        "translation": "Называем выражения лица и эмоции"
       },
       "purpose_and_benefits": {
         "en": "Seeing and hearing emotions named builds early emotional awareness and helps the brain link facial expressions to feelings and words. This is the beginning of empathy and emotional vocabulary.",
-        "translation": ""
+        "translation": "Видя эмоции и слыша их названия, малыш формирует раннюю эмоциональную осознанность и помогает мозгу связывать мимику с чувствами и словами. Это начало развития эмпатии и эмоционального словарного запаса."
       },
       "why_important_this_week": {
         "en": "In Week 17 your baby is closely watching your face for emotional cues. Naming clear, positive expressions now supports the emotional reading that becomes 'social referencing' (checking your face for reassurance) around Weeks 36–44.",
-        "translation": ""
+        "translation": "На 17-й неделе малыш внимательно следит за вашим лицом, считывая эмоциональные подсказки. Называя понятные и позитивные выражения лица сейчас, вы поддерживаете умение считывать эмоции, которое примерно на 36–44-й неделях проявляется как ориентация на реакцию взрослого в новой ситуации."
       },
       "what_to_watch_for": {
         "en": "Good signs: watching intently, smiling back, copying expressions. Keep expressions gentle; very sad or angry faces can upset babies.",
-        "translation": ""
+        "translation": "Хорошие признаки: малыш пристально смотрит, улыбается в ответ, повторяет мимику. Сохраняйте мягкую подачу — слишком грустные или сердитые выражения лица могут напугать или расстроить ребёнка."
       },
       "materials_needed": {
         "en": [
           "None (or a board book with baby faces)"
         ],
         "translation": [
-          ""
+          "Не требуются (или книга с плотными страницами и изображениями лиц малышей)"
         ]
       },
       "step_by_step_instructions": {
@@ -140,12 +140,13 @@
           "Watch for your baby's response, then show another expression."
         ],
         "translation": [
-          "",
-          "",
-          "",
-          ""
+          "Держите малыша так, чтобы ваши лица были напротив друг друга, или покажите книгу с лицами малышей.",
+          "Сделайте чёткое, неторопливое выражение лица (радостное, удивлённое, сонное) и назовите его: «Радость!» или «Весело!»",
+          "Задержите выражение на несколько секунд, затем расслабьте лицо.",
+          "Понаблюдайте за реакцией малыша, а затем покажите другое выражение."
         ]
       }
     }
   ]
 }
+
