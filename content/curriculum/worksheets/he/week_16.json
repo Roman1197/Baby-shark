@@ -6,15 +6,15 @@
   "week": {
     "week_title": {
       "en": "Week 16: Rolling Foundations & Cause-and-Effect Sounds",
-      "translation": ""
+      "translation": "שבוע 16: יסודות ההתהפכות וצלילים של סיבה ותוצאה"
     },
     "developmental_stage_summary": {
       "en": "Around four months, many babies roll from tummy to back, hold their head steady without support, push up on their forearms and shake toys deliberately. They respond to voices with coos and laughter and may recognise familiar people from a distance.",
-      "translation": ""
+      "translation": "סביב גיל ארבעה חודשים, תינוקות רבים מתהפכים מהבטן אל הגב, מחזיקים את הראש ביציבות ללא תמיכה, נשענים על האמות ודוחפים את עצמם למעלה, ומנערים צעצועים במכוון. הם מגיבים לקולות בהמיית שמחה ובצחוק ואולי מזהים אנשים מוכרים ממרחק."
     },
     "why_this_week_matters": {
       "en": "Four months is a milestone checkpoint for head control, rolling foundations and intentional play. Practising side-to-back and tummy-to-back movements builds rolling confidence, and shaking toys teaches cause and effect: I do something, and something happens.",
-      "translation": ""
+      "translation": "גיל ארבעה חודשים הוא נקודת ציון חשובה לשליטה בראש, ליסודות ההתהפכות ולמשחק מכוון. תרגול תנועות מהצד אל הגב ומהבטן אל הגב בונה ביטחון בהתהפכות, וניעור צעצועים מלמד סיבה ותוצאה: אני עושה משהו, ומשהו קורה."
     }
   },
   "exercises": [
@@ -22,19 +22,19 @@
       "exercise_id": "w16_side_to_back_roll",
       "title": {
         "en": "Side-to-Back Roll Practice",
-        "translation": ""
+        "translation": "תרגול התהפכות מהצד אל הגב"
       },
       "purpose_and_benefits": {
         "en": "Following the toy leads the head and shoulders into rotation, which helps the body roll. This builds neck and trunk control in rotation, the oblique muscles and balance reactions, all needed for independent rolling.",
-        "translation": ""
+        "translation": "מעקב אחרי הצעצוע מוביל את הראש והכתפיים לסיבוב, מה שעוזר לגוף להתהפך. זה מפתח שליטה בצוואר ובפלג הגוף בסיבוב, את שרירי האלכסון ותגובות שיווי משקל — כולם נחוצים להתהפכות עצמאית."
       },
       "why_important_this_week": {
         "en": "In Week 16 many babies are ready to roll from their side to their back independently. Practising now builds the movement pattern and confidence for rolling from tummy to back and back to tummy in the coming weeks.",
-        "translation": ""
+        "translation": "בשבוע 16 תינוקות רבים מוכנים להתהפך מהצד אל הגב באופן עצמאי. תרגול עכשיו בונה את דפוס התנועה ואת הביטחון להתהפכות מהבטן אל הגב ומהגב אל הבטן בשבועות הקרובים."
       },
       "what_to_watch_for": {
         "en": "Good signs: turning to follow the toy, rolling with little help, looking pleased. Practise only on the floor. Once babies can roll, never leave them on raised surfaces.",
-        "translation": ""
+        "translation": "סימנים טובים: סיבוב כדי לעקוב אחרי הצעצוע, התהפכות בעזרה מועטה, מבע מרוצה. יש לתרגל על הרצפה בלבד. ברגע שתינוקות מסוגלים להתהפך, לעולם אין להשאיר אותם על משטחים מוגבהים."
       },
       "materials_needed": {
         "en": [
@@ -42,8 +42,8 @@
           "Toy"
         ],
         "translation": [
-          "",
-          ""
+          "מזרן פעילות",
+          "צעצוע"
         ]
       },
       "step_by_step_instructions": {
@@ -55,11 +55,11 @@
           "Repeat on the other side."
         ],
         "translation": [
-          "",
-          "",
-          "",
-          "",
-          ""
+          "השכיבו את התינוק על הצד, כשהיד התחתונה מעט קדימה.",
+          "החזיקו צעצוע למעלה ומעט מאחוריו כך שיסובב את הראש והכתפיים כדי להסתכל.",
+          "אפשרו לו להתהפך אל הגב תוך כדי מעקב אחרי הצעצוע.",
+          "עזרו בעדינות באגן אם הוא נתקע.",
+          "חזרו על כך בצד השני."
         ]
       }
     },
@@ -67,19 +67,19 @@
       "exercise_id": "w16_rattle_cause_effect",
       "title": {
         "en": "Shake-and-Hear Rattle Game",
-        "translation": ""
+        "translation": "משחק רעשן: לנער ולשמוע"
       },
       "purpose_and_benefits": {
         "en": "Discovering that their own movement makes a sound teaches cause and effect, an early building block of problem-solving. Shaking also strengthens grip, wrist and arm control, and comparing two sounds develops auditory discrimination.",
-        "translation": ""
+        "translation": "הגילוי שהתנועה של התינוק עצמו מפיקה צליל מלמד סיבה ותוצאה — אבן בניין מוקדמת לפתרון בעיות. ניעור גם מחזק את האחיזה ואת השליטה בפרק כף היד ובזרוע, והשוואה בין שני צלילים מפתחת הבחנה שמיעתית."
       },
       "why_important_this_week": {
         "en": "In Week 16 grasping is more reliable and arm movements are more deliberate. This is the age when babies start to repeat actions on purpose to make things happen, so rattle play now reinforces the link between action and result.",
-        "translation": ""
+        "translation": "בשבוע 16 האחיזה יציבה יותר ותנועות הזרוע מכוונות יותר. זהו הגיל שבו תינוקות מתחילים לחזור על פעולות בכוונה כדי לגרום לדברים לקרות, ולכן משחק ברעשן עכשיו מחזק את הקשר בין פעולה לתוצאה."
       },
       "what_to_watch_for": {
         "en": "Good signs: intentional shaking, looking at the rattle after shaking, excitement when the sound happens. Use rattles made for babies, free of small parts.",
-        "translation": ""
+        "translation": "סימנים טובים: ניעור מכוון, מבט אל הרעשן אחרי הניעור, התלהבות כשהצליל נשמע. יש להשתמש ברעשנים המיועדים לתינוקות, ללא חלקים קטנים."
       },
       "materials_needed": {
         "en": [
@@ -87,8 +87,8 @@
           "Soft wrist rattle (optional)"
         ],
         "translation": [
-          "",
-          ""
+          "2 רעשנים עם צלילים שונים",
+          "רעשן רך לפרק כף היד (אופציונלי)"
         ]
       },
       "step_by_step_instructions": {
@@ -100,11 +100,11 @@
           "Try the second rattle with a different sound."
         ],
         "translation": [
-          "",
-          "",
-          "",
-          "",
-          ""
+          "הושיבו את התינוק עם תמיכה או השכיבו אותו על הגב.",
+          "הניחו רעשן בידו ונערו בעדינות את היד פעם אחת כדי שישמע את הצליל.",
+          "שחררו והמתינו לראות אם ינער אותו בעצמו.",
+          "שמחו על הצליל: \"אתה עשית את זה!\" (או \"את עשית את זה!\")",
+          "נסו את הרעשן השני עם צליל שונה."
         ]
       }
     },
@@ -112,26 +112,26 @@
       "exercise_id": "w16_laugh_and_pitch_chat",
       "title": {
         "en": "Laugh-and-Pitch Chat",
-        "translation": ""
+        "translation": "שיחת צחוק וגובה קול"
       },
       "purpose_and_benefits": {
         "en": "Matching your baby's pitch and laughter builds vocal imitation, emotional attunement and listening to tone. These back-and-forth exchanges are among the strongest predictors of later language skills.",
-        "translation": ""
+        "translation": "התאמת גובה הקול והצחוק לתינוק בונה חיקוי קולי, התכווננות רגשית והקשבה לטון. חילופי התורות הללו הם מהמנבאים החזקים ביותר לכישורי שפה בהמשך."
       },
       "why_important_this_week": {
         "en": "In Week 16 your baby is laughing and experimenting with loud and soft, high and low sounds. Responding in kind now rewards vocal experimentation, helping your baby move from cooing toward babbling.",
-        "translation": ""
+        "translation": "בשבוע 16 התינוק צוחק ומתנסה בצלילים חזקים וחלשים, גבוהים ונמוכים. תגובה דומה עכשיו מתגמלת ניסויים קוליים ועוזרת לתינוק לעבור מהמייה אל מלמול."
       },
       "what_to_watch_for": {
         "en": "Good signs: squeals, laughs, coos in response, watching your face. If your baby isn't making many sounds or responding to your voice by four months, check in with your pediatrician.",
-        "translation": ""
+        "translation": "סימנים טובים: צהלות, צחוק, המיה בתגובה, התבוננות בפנים שלכם. אם התינוק אינו משמיע צלילים רבים או אינו מגיב לקולכם עד גיל ארבעה חודשים, יש להתייעץ עם רופא הילדים."
       },
       "materials_needed": {
         "en": [
           "None"
         ],
         "translation": [
-          ""
+          "אין"
         ]
       },
       "step_by_step_instructions": {
@@ -142,10 +142,10 @@
           "Add a surprising high 'ooh!' and see if it makes them laugh."
         ],
         "translation": [
-          "",
-          "",
-          "",
-          ""
+          "החזיקו את התינוק פנים אל פנים.",
+          "דברו בקול שובבי ומתנגן, תוך העלאה והורדה של גובה הקול.",
+          "עצרו להפסקה והמתינו להמיות, צהלות או צחוק, ואז חקו את הצליל ואת גובה הקול שלהם.",
+          "הוסיפו \"אוה!\" גבוה ומפתיע וראו אם זה גורם לו לצחוק."
         ]
       }
     }
