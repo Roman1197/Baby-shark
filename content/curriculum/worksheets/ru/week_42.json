@@ -6,15 +6,15 @@
   "week": {
     "week_title": {
       "en": "Week 42: Stacking Two Blocks & Gap-Crossing",
-      "translation": ""
+      "translation": "Неделя 42: Башенка из двух кубиков и переход через промежуток"
     },
     "developmental_stage_summary": {
       "en": "Your baby may now let go of furniture briefly or step across a small gap between two pieces of furniture. They're starting to stack one block on another and enjoy watching it fall. They may imitate sounds and say 'mama' or 'dada' with meaning.",
-      "translation": ""
+      "translation": "Теперь малыш может ненадолго отпускать опору или перешагивать через небольшой промежуток между двумя предметами мебели. Ребёнок начинает ставить один кубик на другой и с удовольствием наблюдает, как башенка падает. Он может подражать звукам и осознанно говорить «мама» или «папа»."
     },
     "why_this_week_matters": {
       "en": "Stepping across gaps builds confidence in brief moments without support, an important step toward independent walking. Stacking builds precise release and planning, and imitation builds speech.",
-      "translation": ""
+      "translation": "Перешагивание через промежутки развивает уверенность в короткие моменты без опоры — это важный шаг к самостоятельной ходьбе. Строительство башенок тренирует точное разжимание пальцев и планирование, а подражание развивает речь."
     }
   },
   "exercises": [
@@ -22,19 +22,19 @@
       "exercise_id": "w42_gap_crossing",
       "title": {
         "en": "Cross the Gap",
-        "translation": ""
+        "translation": "Перешагиваем через промежуток"
       },
       "purpose_and_benefits": {
         "en": "Crossing a gap requires your baby to let go with one hand and take weight briefly on their legs alone, building balance, confidence and planning. It's a key step between cruising and independent walking.",
-        "translation": ""
+        "translation": "Чтобы преодолеть промежуток, малышу нужно отпустить опору одной рукой и ненадолго перенести вес только на ноги — это развивает равновесие, уверенность и планирование движений. Это ключевой этап между ходьбой вдоль опоры и самостоятельной ходьбой."
       },
       "why_important_this_week": {
         "en": "In Week 42 cruising is often confident. Introducing small gaps now encourages brief independent balance, building toward standing alone and first steps (Weeks 45–52).",
-        "translation": ""
+        "translation": "На 42-й неделе малыши обычно уже уверенно ходят вдоль опоры. Небольшие промежутки сейчас побуждают ребёнка ненадолго удерживать равновесие самостоятельно, готовя его к стоянию без опоры и первым шагам (45–52-я недели)."
       },
       "what_to_watch_for": {
         "en": "Good signs: reaching across, stepping over, balancing briefly. Keep the gap small, surfaces stable and the floor soft.",
-        "translation": ""
+        "translation": "Хорошие признаки: малыш тянется через промежуток, переступает и ненадолго удерживает равновесие. Делайте промежуток небольшим, а поверхности — устойчивыми, следите, чтобы пол был мягким."
       },
       "materials_needed": {
         "en": [
@@ -42,8 +42,8 @@
           "Toy"
         ],
         "translation": [
-          "",
-          ""
+          "Два устойчивых предмета мебели (диван и пуф) на расстоянии около 15–30 см друг от друга",
+          "Игрушка"
         ]
       },
       "step_by_step_instructions": {
@@ -55,11 +55,11 @@
           "Increase the gap slightly as they gain confidence."
         ],
         "translation": [
-          "",
-          "",
-          "",
-          "",
-          ""
+          "Поставьте две устойчивые поверхности близко друг к другу, оставив небольшой промежуток.",
+          "Положите игрушку на вторую поверхность.",
+          "Побуждайте малыша дойти вдоль опоры до края и дотянуться или перешагнуть на вторую поверхность.",
+          "Сначала оставляйте совсем небольшой промежуток и будьте рядом.",
+          "По мере того как ребёнок обретает уверенность, немного увеличивайте расстояние."
         ]
       }
     },
@@ -67,26 +67,26 @@
       "exercise_id": "w42_stack_two_blocks",
       "title": {
         "en": "Stack Two Blocks",
-        "translation": ""
+        "translation": "Башенка из двух кубиков"
       },
       "purpose_and_benefits": {
         "en": "Stacking requires precise placement and controlled release, as well as planning and eye–hand coordination. Knocking towers down teaches cause and effect and is part of the fun.",
-        "translation": ""
+        "translation": "Складывание кубиков друг на друга требует точного размещения и контролируемого разжимания пальцев, а также планирования и зрительно-моторной координации. Разрушение башенок учит причинно-следственным связям и приносит радость от игры."
       },
       "why_important_this_week": {
         "en": "In Week 42 controlled release is improving. Stacking practice now builds the precision needed for stacking 2 blocks independently (Weeks 43–48) and later for shape sorters and puzzles.",
-        "translation": ""
+        "translation": "На 42-й неделе совершенствуется умение осознанно отпускать предмет. Практика складывания башенок сейчас развивает точность, необходимую для самостоятельного складывания 2 кубиков (43–48-я недели), а позже — для сортеров и пазлов."
       },
       "what_to_watch_for": {
         "en": "Good signs: placing a block on top, even if it falls; knocking down with delight. Use large, light blocks.",
-        "translation": ""
+        "translation": "Хорошие признаки: малыш ставит кубик сверху, даже если тот падает; с восторгом разрушает башенку. Используйте крупные лёгкие кубики."
       },
       "materials_needed": {
         "en": [
           "2–4 large, lightweight blocks"
         ],
         "translation": [
-          ""
+          "2–4 крупных лёгких кубика"
         ]
       },
       "step_by_step_instructions": {
@@ -98,11 +98,11 @@
           "Celebrate any attempt, even if it falls."
         ],
         "translation": [
-          "",
-          "",
-          "",
-          "",
-          ""
+          "Сядьте с малышом у ровной поверхности.",
+          "Покажите, как поставить один кубик на другой: «Вверх!»",
+          "Позвольте ребёнку разрушить башенку: «Бабах!»",
+          "Дайте малышу кубик и побуждайте поставить его сверху на ваш.",
+          "Радуйтесь любой попытке, даже если кубик упал."
         ]
       }
     },
@@ -110,26 +110,26 @@
       "exercise_id": "w42_sound_imitation",
       "title": {
         "en": "Copy My Sounds",
-        "translation": ""
+        "translation": "Повторяем звуки"
       },
       "purpose_and_benefits": {
         "en": "Imitating sounds strengthens the connection between hearing and producing sounds, and builds the motor patterns for speech. Animal and vehicle sounds are often easier than words.",
-        "translation": ""
+        "translation": "Подражание звукам укрепляет связь между слуховым восприятием и воспроизведением звуков, а также формирует двигательные навыки для речи. Звуки животных и транспорта часто даются легче, чем слова."
       },
       "why_important_this_week": {
         "en": "In Week 42 babies are imitating more sounds. Practising now builds the speech skills for first words, often appearing between Weeks 44 and 56.",
-        "translation": ""
+        "translation": "На 42-й неделе малыши подражают всё большему числу звуков. Практика сейчас развивает речевые навыки для первых слов, которые часто появляются между 44-й и 56-й неделями."
       },
       "what_to_watch_for": {
         "en": "Good signs: copying sounds, babbling, laughing. If your baby isn't making many sounds by 12 months, talk to your pediatrician.",
-        "translation": ""
+        "translation": "Хорошие признаки: малыш повторяет звуки, лепечет и смеётся. Если к 12 месяцам ребёнок издаёт мало звуков, обратитесь к педиатру."
       },
       "materials_needed": {
         "en": [
           "None (or animal toys)"
         ],
         "translation": [
-          ""
+          "Не требуются (или фигурки животных)"
         ]
       },
       "step_by_step_instructions": {
@@ -140,12 +140,13 @@
           "Use the same sounds each time with the same toys."
         ],
         "translation": [
-          "",
-          "",
-          "",
-          ""
+          "Издавайте простые звуки, играя с животным или предметом: «му-у», «бе-е», «бр-р-р».",
+          "Сделайте паузу и посмотрите, повторит ли малыш.",
+          "Повторяйте в ответ любые звуки, которые издаёт ребёнок.",
+          "Каждый раз используйте одни и те же звуки для одних и тех же игрушек."
         ]
       }
     }
   ]
 }
+
