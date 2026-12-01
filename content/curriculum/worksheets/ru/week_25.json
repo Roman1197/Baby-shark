@@ -6,15 +6,15 @@
   "week": {
     "week_title": {
       "en": "Week 25: Tripod Sitting & Peek-a-Boo",
-      "translation": ""
+      "translation": "Неделя 25: сидение с опорой на руки и игра в прятки"
     },
     "developmental_stage_summary": {
       "en": "Your baby is building the balance to sit by leaning forward on their hands in a 'tripod' position. They may start to pivot in circles on their tummy. Memory is improving, and many babies begin to enjoy peek-a-boo because they're starting to understand that things still exist when they can't see them.",
-      "translation": ""
+      "translation": "Малыш развивает равновесие для сидения, наклоняясь вперёд с опорой на руки — в так называемой позе «штатива» или «треноги». Он может начать поворачиваться по кругу на животе. Память улучшается, и многим малышам начинает нравиться игра «ку-ку», потому что они начинают понимать: предметы продолжают существовать, даже когда их не видно."
     },
     "why_this_week_matters": {
       "en": "Tripod sitting is the bridge to independent sitting, which frees the hands for play. Peek-a-boo builds early object permanence and anticipation, and self-touch in the mirror builds body awareness and self-recognition foundations.",
-      "translation": ""
+      "translation": "Сидение с опорой на руки — это переходный этап к самостоятельному сидению, который освобождает руки для игры. Игра «ку-ку» формирует раннее понимание постоянства предметов и ожидание, а прикосновения к себе перед зеркалом закладывают основы телесного осознания и раннего узнавания себя."
     }
   },
   "exercises": [
@@ -22,19 +22,19 @@
       "exercise_id": "w25_tripod_sitting",
       "title": {
         "en": "Tripod Sitting Balance",
-        "translation": ""
+        "translation": "Равновесие сидя с опорой на руки"
       },
       "purpose_and_benefits": {
         "en": "Tripod sitting builds back strength, balance and protective arm reactions. Leaning on the hands lets babies practise upright sitting while staying stable, and lifting one hand to touch a toy challenges balance further.",
-        "translation": ""
+        "translation": "Сидение с опорой на руки укрепляет спину, развивает равновесие и защитные реакции рук. Опора на ладони позволяет малышу тренировать вертикальное положение сидя, сохраняя устойчивость, а попытка поднять одну руку и дотянуться до игрушки дополнительно бросает вызов равновесию."
       },
       "why_important_this_week": {
         "en": "In Week 25 many babies can tripod sit briefly. Practising now strengthens the trunk and balance reactions needed for independent sitting, typically emerging around Weeks 26–32.",
-        "translation": ""
+        "translation": "На 25-й неделе многие малыши могут недолго сидеть с опорой на руки. Практика сейчас укрепляет корпус и реакции равновесия, необходимые для самостоятельного сидения, которое обычно появляется примерно на 26–32-й неделях."
       },
       "what_to_watch_for": {
         "en": "Good signs: holding the tripod position, lifting one hand briefly, recovering balance. Stay within arm's reach. Cushions are for soft landings during supervised play only.",
-        "translation": ""
+        "translation": "Хорошие признаки: удержание позы с опорой на руки, кратковременное поднятие одной руки, восстановление равновесия. Находитесь на расстоянии вытянутой руки. Подушки предназначены только для мягкого приземления во время игры под присмотром."
       },
       "materials_needed": {
         "en": [
@@ -43,9 +43,9 @@
           "Toy"
         ],
         "translation": [
-          "",
-          "",
-          ""
+          "Игровой коврик",
+          "Подушки вокруг малыша",
+          "Игрушка"
         ]
       },
       "step_by_step_instructions": {
@@ -57,11 +57,11 @@
           "Practise for a few minutes at a time."
         ],
         "translation": [
-          "",
-          "",
-          "",
-          "",
-          ""
+          "Посадите малыша на пол, разведя ноги широко буквой «V».",
+          "Поставьте его ладони на пол между ног, чтобы он слегка наклонился вперёд в позу с опорой на руки.",
+          "Положите перед малышом на пол игрушку, чтобы он мог её рассмотреть и потрогать.",
+          "Будьте рядом и держитесь наготове, чтобы поддержать за бёдра.",
+          "Занимайтесь по несколько минут за подход."
         ]
       }
     },
@@ -69,19 +69,19 @@
       "exercise_id": "w25_tummy_pivot_circle",
       "title": {
         "en": "Pivot-in-a-Circle Game",
-        "translation": ""
+        "translation": "Игра «Повороты по кругу»"
       },
       "purpose_and_benefits": {
         "en": "Pivoting all the way round uses coordinated arm and leg pushes, weight shifting and planning. It builds the strength and coordination needed for crawling, and teaches babies to move their whole body toward a goal.",
-        "translation": ""
+        "translation": "Повороты по кругу задействуют согласованные отталкивания руками и ногами, перенос веса и планирование движения. Это развивает силу и координацию, необходимые для ползания, и учит малыша перемещать всё тело к цели."
       },
       "why_important_this_week": {
         "en": "In Week 25 pivoting is becoming more purposeful. Encouraging full circles now strengthens the movement patterns used in belly crawling and hands-and-knees crawling from Weeks 33 onward.",
-        "translation": ""
+        "translation": "На 25-й неделе повороты становятся более целенаправленными. Поддержка полных разворотов сейчас закрепляет двигательные шаблоны, которые используются при ползании по-пластунски и на четвереньках начиная с 33-й недели."
       },
       "what_to_watch_for": {
         "en": "Good signs: turning further each time, reaching toys, persistence. Awake and supervised only. Keep the area clear of small objects.",
-        "translation": ""
+        "translation": "Хорошие признаки: малыш поворачивается всё дальше с каждой попыткой, тянется к игрушкам, проявляет настойчивость. Только пока малыш бодрствует и вы рядом. Уберите с площадки все мелкие предметы."
       },
       "materials_needed": {
         "en": [
@@ -89,8 +89,8 @@
           "3 toys"
         ],
         "translation": [
-          "",
-          ""
+          "Игровой коврик",
+          "3 игрушки"
         ]
       },
       "step_by_step_instructions": {
@@ -102,11 +102,11 @@
           "Keep it to about 5 minutes."
         ],
         "translation": [
-          "",
-          "",
-          "",
-          "",
-          ""
+          "Выложите малыша на животик в центр коврика.",
+          "Разложите игрушки в разных местах вокруг него, чуть дальше вытянутой руки.",
+          "Побуждайте малыша повернуться сначала к одной игрушке, затем к другой.",
+          "Если малыш застрял, мягко подтолкните его за бедро, чтобы помочь.",
+          "Ограничивайте игру примерно 5 минутами."
         ]
       }
     },
@@ -114,19 +114,19 @@
       "exercise_id": "w25_peekaboo_intro",
       "title": {
         "en": "Peek-a-Boo & Mirror Touch",
-        "translation": ""
+        "translation": "Игра «Ку-ку» и прикосновения перед зеркалом"
       },
       "purpose_and_benefits": {
         "en": "Peek-a-boo builds object permanence (understanding that things exist when unseen), anticipation and memory, and it's a joyful social game. Mirror touch helps link their body with the image they see, supporting body awareness and early self-recognition.",
-        "translation": ""
+        "translation": "Игра «ку-ку» формирует понимание постоянства предметов (осознание того, что вещи существуют, когда их не видно), ожидание и память, а также дарит радость живого общения. Прикосновения перед зеркалом помогают связать собственное тело с отражением, поддерживая телесное осознание и раннее узнавание себя."
       },
       "why_important_this_week": {
         "en": "In Week 25 your baby is starting to understand that hidden things still exist. Peek-a-boo now supports this developing memory and prepares for finding fully hidden toys around Weeks 29–32.",
-        "translation": ""
+        "translation": "На 25-й неделе малыш начинает понимать, что спрятанные предметы всё равно существуют. Игра «ку-ку» сейчас поддерживает развивающуюся память и готовит к поиску полностью спрятанных игрушек примерно на 29–32-й неделях."
       },
       "what_to_watch_for": {
         "en": "Good signs: laughing, looking for your face, pulling the cloth, smiling at the mirror. If your baby gets upset when you hide, keep the hiding very short.",
-        "translation": ""
+        "translation": "Хорошие признаки: малыш смеётся, ищет ваше лицо, оттягивает ткань, улыбается отражению в зеркале. Если малыш расстраивается, когда вы прячетесь, делайте прятки совсем короткими."
       },
       "materials_needed": {
         "en": [
@@ -134,8 +134,8 @@
           "Unbreakable mirror"
         ],
         "translation": [
-          "",
-          ""
+          "Мягкая ткань",
+          "Небьющееся зеркало"
         ]
       },
       "step_by_step_instructions": {
@@ -146,10 +146,10 @@
           "Finish at the mirror: touch your baby's nose, then point to the nose in the mirror: 'Nose!'"
         ],
         "translation": [
-          "",
-          "",
-          "",
-          ""
+          "Сядьте напротив малыша и закройте лицо тканью.",
+          "Спросите: «Где мама / где папа?», затем медленно опустите ткань: «Ку-ку!»",
+          "Повторите несколько раз, а затем попробуйте спрятать игрушку под тканью так, чтобы был виден уголок.",
+          "Завершите у зеркала: дотроньтесь до носика малыша, а затем укажите на носик в зеркале: «Носик!»"
         ]
       }
     }
