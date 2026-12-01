@@ -6,15 +6,15 @@
   "week": {
     "week_title": {
       "en": "Week 19: Push-Up Reach & First Books",
-      "translation": ""
+      "translation": "Неделя 19: Потягивание за игрушкой с опорой на руку и первые книги"
     },
     "developmental_stage_summary": {
       "en": "Your baby is stronger in tummy time and may reach for toys while pushing up on one arm. Vision is now close to adult colour perception, and babies enjoy looking at pictures, especially faces and simple objects. Sounds are becoming more varied, with hints of consonants.",
-      "translation": ""
+      "translation": "Малыш становится крепче во время бодрствования на животе и может тянуться за игрушками, опираясь на одну руку. Цветовое восприятие уже близко к взрослому, и малышам нравится рассматривать картинки — особенно лица и простые предметы. Звуки становятся разнообразнее, в них появляются первые оттенки согласных."
     },
     "why_this_week_matters": {
       "en": "Reaching from a push-up position builds the one-arm stability needed for crawling. Looking at books together builds attention, vocabulary and a lifelong positive association with reading.",
-      "translation": ""
+      "translation": "Умение тянуться из положения с опорой на руку развивает устойчивость на одной руке, необходимую для ползания. Совместное рассматривание книг тренирует внимание, расширяет словарный запас и формирует тёплое отношение к чтению на долгие годы."
     }
   },
   "exercises": [
@@ -22,19 +22,19 @@
       "exercise_id": "w19_pushup_reach_toy",
       "title": {
         "en": "Push-Up & Reach",
-        "translation": ""
+        "translation": "Опора на руку и потягивание за игрушкой"
       },
       "purpose_and_benefits": {
         "en": "Reaching from a push-up requires one arm to hold all the upper-body weight while the other moves. This builds dynamic shoulder stability, trunk control and balance in the crawling position.",
-        "translation": ""
+        "translation": "Чтобы потянуться за игрушкой из положения с опорой на руки, одна рука должна удерживать весь вес верхней части тела, пока другая двигается. Это развивает динамическую устойчивость плечевого пояса, контроль корпуса и равновесие в положении для ползания."
       },
       "why_important_this_week": {
         "en": "In Week 19 your baby's arms are strong enough to briefly support the body on one side. Practising reach-and-shift now builds directly toward pivoting (Weeks 25–28) and crawling (Weeks 33–40).",
-        "translation": ""
+        "translation": "На 19-й неделе руки малыша уже достаточно сильны, чтобы ненадолго удерживать тело с опорой на одну сторону. Практика переноса веса и потягивания сейчас напрямую готовит к поворотам на животе (25–28-я недели) и ползанию (33–40-я недели)."
       },
       "what_to_watch_for": {
         "en": "Good signs: weight shifting, reaching while keeping the head up, grasping the toy. Awake and supervised only. If they collapse, return to forearm-prop reaching.",
-        "translation": ""
+        "translation": "Хорошие признаки: малыш переносит вес, тянется, удерживая голову поднятой, и захватывает игрушку. Занимайтесь только во время бодрствования и под присмотром. Если малыш опускается вниз, вернитесь к потягиванию с опорой на предплечья."
       },
       "materials_needed": {
         "en": [
@@ -42,8 +42,8 @@
           "Toy"
         ],
         "translation": [
-          "",
-          ""
+          "Игровой коврик",
+          "Игрушка"
         ]
       },
       "step_by_step_instructions": {
@@ -55,11 +55,11 @@
           "Alternate sides; keep the total to about 5 minutes."
         ],
         "translation": [
-          "",
-          "",
-          "",
-          "",
-          ""
+          "Положите малыша на живот с опорой на прямые руки или на предплечья.",
+          "Держите игрушку перед малышом, слегка сместив в сторону, прямо в пределах досягаемости.",
+          "Побуждайте ребёнка перенести вес на одну руку и потянуться другой.",
+          "Дайте малышу схватить игрушку, а затем опуститься вниз для отдыха.",
+          "Чередуйте стороны; общая продолжительность занятия — около 5 минут."
         ]
       }
     },
@@ -67,26 +67,26 @@
       "exercise_id": "w19_cross_body_reach_supine",
       "title": {
         "en": "Back-Lying Cross-Body Reach",
-        "translation": ""
+        "translation": "Тянемся через корпус лёжа на спине"
       },
       "purpose_and_benefits": {
         "en": "Reaching across the body from lying on the back combines midline crossing with trunk rotation, the first step of rolling from back to tummy. It also strengthens the tummy muscles that lift the shoulders off the floor.",
-        "translation": ""
+        "translation": "Движение рукой через корпус из положения лёжа на спине сочетает пересечение средней линии с поворотом корпуса — это первый шаг к перевороту со спины на живот. Оно также укрепляет мышцы живота, которые приподнимают плечи над полом."
       },
       "why_important_this_week": {
         "en": "In Week 19 your baby is reaching across the midline more reliably. Placing toys where reaching naturally leads into rotation now sets up back-to-tummy rolling, typically emerging around Weeks 21–24.",
-        "translation": ""
+        "translation": "На 19-й неделе малыш увереннее тянется через среднюю линию тела. Располагая игрушки так, чтобы движение руки естественно переходило в поворот корпуса, вы готовите переворот со спины на живот, который обычно появляется около 21–24-й недель."
       },
       "what_to_watch_for": {
         "en": "Good signs: reaching across, turning the head and shoulders, starting to roll. Practise only on the floor.",
-        "translation": ""
+        "translation": "Хорошие признаки: малыш тянется через корпус, поворачивает голову и плечи, начинает переворачиваться. Занимайтесь только на полу."
       },
       "materials_needed": {
         "en": [
           "Toy"
         ],
         "translation": [
-          ""
+          "Игрушка"
         ]
       },
       "step_by_step_instructions": {
@@ -98,11 +98,11 @@
           "Repeat on both sides."
         ],
         "translation": [
-          "",
-          "",
-          "",
-          "",
-          ""
+          "Положите малыша на спину.",
+          "Держите игрушку выше и сбоку от корпуса малыша, примерно на уровне его плеча.",
+          "Побуждайте ребёнка потянуться рукой через корпус и повернуться к игрушке — это может запустить переворот.",
+          "Дайте малышу схватить игрушку; если он начнёт переворачиваться, не мешайте перевороту.",
+          "Повторите в обе стороны."
         ]
       }
     },
@@ -110,26 +110,26 @@
       "exercise_id": "w19_first_board_books",
       "title": {
         "en": "First Board Books Together",
-        "translation": ""
+        "translation": "Первые книги с плотными страницами вместе"
       },
       "purpose_and_benefits": {
         "en": "Book sharing builds joint attention, vocabulary and listening, and the warm, close routine creates a positive association with reading. Pointing and naming strengthens the link between pictures, words and objects.",
-        "translation": ""
+        "translation": "Совместное чтение развивает совместное внимание, словарный запас и умение слушать, а тёплый и спокойный ритуал создаёт положительный настрой по отношению к книгам. Указывая на картинки и называя их, вы укрепляете связь между изображением, словом и предметом."
       },
       "why_important_this_week": {
         "en": "In Week 19 your baby can see colours and details clearly and enjoys looking at pictures. Starting a book routine now, even for just a few minutes, supports language development and attention through the rest of the first year.",
-        "translation": ""
+        "translation": "На 19-й неделе малыш чётко различает цвета и детали и любит рассматривать картинки. Регулярное чтение хотя бы по несколько минут в день сейчас поддерживает развитие речи и внимания на протяжении всего оставшегося первого года жизни."
       },
       "what_to_watch_for": {
         "en": "Good signs: looking at pictures, patting the page, babbling, excitement. Chewing books is normal at this age; board books are made for it.",
-        "translation": ""
+        "translation": "Хорошие признаки: малыш смотрит на картинки, хлопает по странице, лепечет, проявляет оживление. Пробовать книгу «на зуб» в этом возрасте нормально — книги с плотными страницами как раз рассчитаны на это."
       },
       "materials_needed": {
         "en": [
           "Sturdy board book with simple pictures or baby faces"
         ],
         "translation": [
-          ""
+          "Прочная книга с плотными страницами и простыми картинками или лицами малышей"
         ]
       },
       "step_by_step_instructions": {
@@ -141,13 +141,14 @@
           "Stop when they lose interest."
         ],
         "translation": [
-          "",
-          "",
-          "",
-          "",
-          ""
+          "Посадите малыша к себе на колени и держите книгу так, чтобы ему было хорошо видно.",
+          "Показывайте на одну картинку за раз и живо называйте её: «Мяч! Красный мячик».",
+          "Позвольте ребёнку трогать книгу, хлопать по ней и исследовать её ртом.",
+          "Следуйте за интересом малыша: можно задержаться на одной странице или пропустить несколько.",
+          "Завершите чтение, когда малыш потеряет интерес."
         ]
       }
     }
   ]
 }
+
