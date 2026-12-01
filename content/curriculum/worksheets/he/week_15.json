@@ -6,15 +6,15 @@
   "week": {
     "week_title": {
       "en": "Week 15: Reach-and-Grasp & Supported Lap Sitting",
-      "translation": ""
+      "translation": "שבוע 15: הושטת יד ואחיזה וישיבה נתמכת על הברכיים"
     },
     "developmental_stage_summary": {
       "en": "Reaching is becoming more accurate: your baby can often grab a toy held close by. In supported sitting, their head is steady and they're beginning to use their trunk muscles to stay upright. They're also very interested in what's going on around them.",
-      "translation": ""
+      "translation": "הושטת היד הופכת למדויקת יותר: התינוק יכול לעיתים קרובות לתפוס צעצוע שמוחזק קרוב אליו. בישיבה נתמכת הראש יציב והוא מתחיל להפעיל את שרירי פלג הגוף כדי להישאר זקוף. התינוק גם מתעניין מאוד במה שמתרחש סביבו."
     },
     "why_this_week_matters": {
       "en": "Accurate reaching is the bridge between seeing and using objects. Supported sitting on your lap starts training the trunk muscles for balance, and naming the things your baby looks at connects words to objects.",
-      "translation": ""
+      "translation": "הושטת יד מדויקת היא הגשר בין ראייה לשימוש בחפצים. ישיבה נתמכת על הברכיים מתחילה לאמן את שרירי פלג הגוף לשיווי משקל, ואמירת שמם של דברים שהתינוק מסתכל עליהם מחברת בין מילים לחפצים."
     }
   },
   "exercises": [
@@ -22,26 +22,26 @@
       "exercise_id": "w15_reach_grasp_still_toy",
       "title": {
         "en": "Reach for a Still Toy",
-        "translation": ""
+        "translation": "הושטת יד לצעצוע נייח"
       },
       "purpose_and_benefits": {
         "en": "Reaching to a still target trains depth perception, arm-path planning and the opening of the hand before contact. These are the building blocks of accurate, efficient grasping. Success builds motivation to keep trying.",
-        "translation": ""
+        "translation": "הושטת יד למטרה נייחת מאמנת תפיסת עומק, תכנון מסלול היד ופתיחת כף היד לפני המגע. אלה אבני היסוד לאחיזה מדויקת ויעילה. הצלחה בונה מוטיבציה להמשיך לנסות."
       },
       "why_important_this_week": {
         "en": "In Week 15 your baby's reaches are becoming more direct. A still target is easier than a moving one, so practising now builds accuracy before they reach for moving toys and across their body in Weeks 17–20.",
-        "translation": ""
+        "translation": "בשבוע 15 הושטות היד של התינוק נעשות ישירות יותר. מטרה נייחת קלה יותר ממטרה נעה, ולכן תרגול עכשיו בונה דיוק לפני שהתינוק יושיט יד לצעצועים נעים ולרוחב הגוף בשבועות 17–20."
       },
       "what_to_watch_for": {
         "en": "Good signs: a smooth reach, the hand opening before contact, grasping. Missing is normal, so keep the toy close enough for success.",
-        "translation": ""
+        "translation": "סימנים טובים: הושטת יד חלקה, פתיחת כף היד לפני המגע, אחיזה. החטאות הן תקינות, ולכן שמרו את הצעצוע קרוב מספיק כדי לאפשר הצלחה."
       },
       "materials_needed": {
         "en": [
           "Small soft toy or rattle"
         ],
         "translation": [
-          ""
+          "צעצוע רך קטן או רעשן"
         ]
       },
       "step_by_step_instructions": {
@@ -53,11 +53,11 @@
           "Repeat on the other side."
         ],
         "translation": [
-          "",
-          "",
-          "",
-          "",
-          ""
+          "הושיבו את התינוק עם תמיכה על הברכיים שלכם או בהטיה לאחור כנגד כרית.",
+          "החזיקו צעצוע ללא תנועה בטווח הושטת היד מלפנים, מעט לצד אחד.",
+          "המתינו שיושיט יד ויתפוס אותו. תנו לתינוק זמן.",
+          "אם הוא מחטיא, קרבו את הצעצוע מעט.",
+          "חזרו על כך בצד השני."
         ]
       }
     },
@@ -65,26 +65,26 @@
       "exercise_id": "w15_lap_sitting_balance",
       "title": {
         "en": "Supported Lap Sitting",
-        "translation": ""
+        "translation": "ישיבה נתמכת על הברכיים"
       },
       "purpose_and_benefits": {
         "en": "Supporting at the hips makes your baby work their back and tummy muscles to keep the upper body upright. This builds trunk control and balance reactions, which are essential for independent sitting.",
-        "translation": ""
+        "translation": "תמיכה באגן גורמת לתינוק להפעיל את שרירי הגב והבטן כדי לשמור על פלג הגוף העליון זקוף. זה בונה שליטה בפלג הגוף ותגובות שיווי משקל, שהן חיוניות לישיבה עצמאית."
       },
       "why_important_this_week": {
         "en": "In Week 15 head control is solid but the trunk is still developing. Brief supported sitting now strengthens the muscles needed for propped (tripod) sitting around Weeks 21–28.",
-        "translation": ""
+        "translation": "בשבוע 15 השליטה בראש יציבה אך פלג הגוף עדיין מתפתח. ישיבה קצרה עם תמיכה עכשיו מחזקת את השרירים הנחוצים לישיבה עם תמיכת ידיים (\"חצובה\") סביב שבועות 21–28."
       },
       "what_to_watch_for": {
         "en": "Good signs: holding the trunk upright for a few seconds, steady head, looking around. Watch for slumping, which means they're tired. Never leave your baby propped up in sitting unattended.",
-        "translation": ""
+        "translation": "סימנים טובים: החזקת פלג הגוף זקוף לכמה שניות, ראש יציב, התבוננות סביב. שימו לב לצניחה או התכופפות, שמעידות על עייפות. לעולם אין להשאיר את התינוק נתמך בישיבה ללא השגחה."
       },
       "materials_needed": {
         "en": [
           "None (your lap)"
         ],
         "translation": [
-          ""
+          "אין (הברכיים שלכם)"
         ]
       },
       "step_by_step_instructions": {
@@ -96,11 +96,11 @@
           "Keep it to 2–4 minutes; return them to lying when they tire."
         ],
         "translation": [
-          "",
-          "",
-          "",
-          "",
-          ""
+          "שבו על הרצפה או על כיסא והניחו את התינוק על הברכיים שלכם כשפניו החוצה.",
+          "תמכו בו ביציבות באגן (ולא בחזה) כך שיפעיל את שרירי פלג הגוף שלו כדי להישאר זקוף.",
+          "דברו איתו או הראו לו משהו מעניין מולו.",
+          "אם הוא נוטה רחוק מדי, תמכו בו גבוה יותר באזור הצלעות.",
+          "הגבילו ל-2–4 דקות; החזירו אותו לשכיבה כשהוא מתעייף."
         ]
       }
     },
@@ -108,42 +108,11 @@
       "exercise_id": "w15_look_and_name",
       "title": {
         "en": "Look-and-Name Walk",
-        "translation": ""
+        "translation": "הליכה של \"מבט ושם\""
       },
       "purpose_and_benefits": {
         "en": "Naming what your baby is already looking at (following their attention) builds vocabulary much more effectively than naming things they aren't focused on. Pointing introduces the idea of shared attention and gestures.",
-        "translation": ""
+        "translation": "אמירת שמו של דבר שהתינוק כבר מסתכל עליו (בעקבות הקשב שלו) בונה אוצר מילים בצורה יעילה בהרבה מאשר לנקוב בשם של דברים שאינו ממוקד בהם. הצבעה מציגה את הרעיון של קשב משותף ומחוות."
       },
       "why_important_this_week": {
-        "en": "In Week 15 your baby is curious about the world and spends more time looking around. Labelling what they're interested in now strengthens word–object links that support understanding of words later in the first year.",
-        "translation": ""
-      },
-      "what_to_watch_for": {
-        "en": "Good signs: following your point, looking at the object, babbling. Keep phrases short and repeat key words.",
-        "translation": ""
-      },
-      "materials_needed": {
-        "en": [
-          "None"
-        ],
-        "translation": [
-          ""
-        ]
-      },
-      "step_by_step_instructions": {
-        "en": [
-          "Carry your baby around the house or garden, holding them upright.",
-          "When their gaze lands on something, stop and name it in a simple phrase: 'That's the light. Light.'",
-          "Point to the object as you name it.",
-          "Repeat the word once more before moving on."
-        ],
-        "translation": [
-          "",
-          "",
-          "",
-          ""
-        ]
-      }
-    }
-  ]
-}
+        "en": "In Week 15 your baby is curious about the world and spends more time looking around. Labelling what they're interested in now
