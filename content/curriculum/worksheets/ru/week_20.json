@@ -6,15 +6,15 @@
   "week": {
     "week_title": {
       "en": "Week 20: Supported Sitting Reach & Cause-and-Effect Discovery",
-      "translation": ""
+      "translation": "Неделя 20: Тянемся в положении сидя с поддержкой и открываем причинно-следственные связи"
     },
     "developmental_stage_summary": {
       "en": "Your baby may now sit with light support, propping on their hands for a few seconds. They love making things happen: banging, shaking and dropping toys. They respond to emotions in voices and faces, and may get upset when you leave the room.",
-      "translation": ""
+      "translation": "Малыш теперь может сидеть при лёгкой поддержке, опираясь на ручки в течение нескольких секунд. Ему нравится добиваться результата действием: стучать, трясти и ронять игрушки. Ребёнок откликается на эмоции в голосах и на лицах и может расстраиваться, когда вы выходите из комнаты."
     },
     "why_this_week_matters": {
       "en": "Reaching while sitting challenges balance in a new way. Repeated cause-and-effect play builds early problem-solving, and responding warmly to emotions helps your baby feel secure enough to explore.",
-      "translation": ""
+      "translation": "Тянуться за предметами сидя — это новое испытание для равновесия. Повторяющиеся игры на причинно-следственные связи развивают раннее умение решать задачи, а тёплый отклик на эмоции даёт малышу чувство защищённости, необходимое для познания мира."
     }
   },
   "exercises": [
@@ -22,19 +22,19 @@
       "exercise_id": "w20_supported_sitting_reach",
       "title": {
         "en": "Supported Sitting Reach",
-        "translation": ""
+        "translation": "Тянемся к игрушке сидя с поддержкой"
       },
       "purpose_and_benefits": {
         "en": "Reaching while sitting makes the trunk muscles constantly adjust to stay balanced, building core stability and balance reactions. It also teaches babies to use their hands for play rather than only for support.",
-        "translation": ""
+        "translation": "Тянусь за игрушкой сидя, малыш заставляет мышцы корпуса непрерывно подстраиваться для сохранения равновесия — это укрепляет мышцы центра тела и развивает реакции равновесия. Ребёнок также учится использовать руки для игры, а не только для опоры."
       },
       "why_important_this_week": {
         "en": "In Week 20 many babies can sit briefly with support or by propping on their hands. Reaching practice now strengthens the balance needed for tripod and independent sitting in Weeks 25–32.",
-        "translation": ""
+        "translation": "На 20-й неделе многие малыши могут ненадолго сидеть с поддержкой или с опорой на ручки. Тренировка потягивания сейчас укрепляет равновесие, нужное для сидения с опорой на руки и самостоятельного сидения на 25–32-й неделях."
       },
       "what_to_watch_for": {
         "en": "Good signs: reaching without falling, recovering balance, sitting longer. Always stay within arm's reach. Never leave your baby propped on cushions unattended, and never let them sleep in a sitting position.",
-        "translation": ""
+        "translation": "Хорошие признаки: малыш тянется и не падает, восстанавливает равновесие, сидит дольше. Всегда оставайтесь на расстоянии вытянутой руки. Никогда не оставляйте малыша, обложенного подушками в положении сидя, без присмотра и никогда не позволяйте ему спать сидя."
       },
       "materials_needed": {
         "en": [
@@ -42,8 +42,8 @@
           "Toys"
         ],
         "translation": [
-          "",
-          ""
+          "Плотная подушка или подушка для кормления, размещённая позади и вокруг малыша",
+          "Игрушки"
         ]
       },
       "step_by_step_instructions": {
@@ -55,11 +55,11 @@
           "Practise for up to 5 minutes, then lay them down to rest."
         ],
         "translation": [
-          "",
-          "",
-          "",
-          "",
-          ""
+          "Сядьте на пол и посадите малыша между ног или обоприте сзади и по бокам на плотную подушку для поддержки.",
+          "Положите игрушки прямо перед малышом в пределах досягаемости.",
+          "Побуждайте ребёнка потянуться за игрушкой, сохраняя вертикальное положение.",
+          "Держите руки рядом, чтобы подстраховать, если малыш начнёт заваливаться.",
+          "Занимайтесь до 5 минут, затем уложите малыша отдохнуть."
         ]
       }
     },
@@ -67,19 +67,19 @@
       "exercise_id": "w20_bang_and_drop_discovery",
       "title": {
         "en": "Bang-and-Drop Discovery",
-        "translation": ""
+        "translation": "Открываем звуки и падения: стучим и роняем"
       },
       "purpose_and_benefits": {
         "en": "Banging and dropping teach cause and effect, how actions create sounds and movement. They also build grip strength, arm control and the beginning of using one object to act on another (early tool use).",
-        "translation": ""
+        "translation": "Постукивание и роняние предметов учат причинно-следственным связям — тому, как действия создают звук и движение. Они также укрепляют силу захвата, развивают контроль движений руки и закладывают основы использования одного предмета для воздействия на другой (раннее использование орудий)."
       },
       "why_important_this_week": {
         "en": "In Week 20 your baby is fascinated by making things happen. Simple banging and dropping now supports the problem-solving and object exploration that lead to container play and object permanence in Weeks 29–40.",
-        "translation": ""
+        "translation": "На 20-й неделе малышу очень нравится вызывать изменения своими действиями. Простые игры со стуком и ронянием сейчас поддерживают решение задач и исследование предметов, которые ведут к играм с ёмкостями и пониманию постоянства объектов на 29–40-й неделях."
       },
       "what_to_watch_for": {
         "en": "Good signs: intentional banging, watching what happens, repeating. Expect noise and dropped items. It's all part of the learning.",
-        "translation": ""
+        "translation": "Хорошие признаки: осознанное постукивание, наблюдение за результатом, повторение действий. Будьте готовы к шуму и упавшим предметам — всё это часть обучения."
       },
       "materials_needed": {
         "en": [
@@ -88,9 +88,9 @@
           "Soft ball"
         ],
         "translation": [
-          "",
-          "",
-          ""
+          "Пластиковый стаканчик или контейнер",
+          "Деревянная ложка",
+          "Мягкий мячик"
         ]
       },
       "step_by_step_instructions": {
@@ -102,11 +102,11 @@
           "Let them explore by banging, dropping and looking."
         ],
         "translation": [
-          "",
-          "",
-          "",
-          "",
-          ""
+          "Посадите малыша с поддержкой в стульчик для кормления или на пол перед столиком или ковриком.",
+          "Покажите, как аккуратно постучать ложкой по стаканчику, чтобы получился звук.",
+          "Дайте ребёнку попробовать и прокомментируйте: «Тук-тук!»",
+          "Опустите мягкий мячик в стаканчик и покажите, что он внутри.",
+          "Позвольте малышу исследовать игру, стуча, роняя предметы и наблюдая за ними."
         ]
       }
     },
@@ -114,26 +114,26 @@
       "exercise_id": "w20_emotion_mirroring",
       "title": {
         "en": "Feelings Mirror",
-        "translation": ""
+        "translation": "Зеркало эмоций"
       },
       "purpose_and_benefits": {
         "en": "Mirroring and naming emotions helps your baby feel understood and begins to build emotional vocabulary and self-regulation. Responsive comfort teaches them that big feelings can be managed with support.",
-        "translation": ""
+        "translation": "Отражение и называние эмоций помогают малышу почувствовать, что его понимают, а также начинают формировать эмоциональный словарь и саморегуляцию. Чуткое утешение учит ребёнка тому, что с сильными эмоциями можно справиться с поддержкой взрослого."
       },
       "why_important_this_week": {
         "en": "In Week 20 your baby is showing a wider range of emotions, including frustration and early separation awareness. Mirroring and naming feelings now lays the foundation for emotional regulation and secure attachment.",
-        "translation": ""
+        "translation": "На 20-й неделе у малыша проявляется более широкий спектр эмоций, включая досаду и раннюю реакцию на расставание. Отражение и называние чувств сейчас закладывают основу для эмоциональной регуляции и надёжной привязанности."
       },
       "what_to_watch_for": {
         "en": "Good signs: calming when comforted, watching your face, smiling when you share their joy. Comforting is never 'spoiling' at this age.",
-        "translation": ""
+        "translation": "Хорошие признаки: малыш успокаивается при утешении, смотрит на ваше лицо, улыбается, когда вы разделяете его радость. В этом возрасте утешение и поддержка никогда не «балуют» ребёнка."
       },
       "materials_needed": {
         "en": [
           "None"
         ],
         "translation": [
-          ""
+          "Не требуются"
         ]
       },
       "step_by_step_instructions": {
@@ -144,12 +144,13 @@
           "Pause and see how they respond."
         ],
         "translation": [
-          "",
-          "",
-          "",
-          ""
+          "Когда малыш проявляет эмоцию (возбуждение, досаду, радость), бережно откликнитесь на неё мимикой и голосом.",
+          "Назовите чувство: «Ты так рад!» или «Обидно, да?»",
+          "Если ребёнок расстроен, сделайте голос мягче и утешьте его.",
+          "Сделайте паузу и посмотрите, как малыш отреагирует."
         ]
       }
     }
   ]
 }
+
