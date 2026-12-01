@@ -6,15 +6,15 @@
   "week": {
     "week_title": {
       "en": "Week 15: Reach-and-Grasp & Supported Lap Sitting",
-      "translation": ""
+      "translation": "Неделя 15: Тянемся и захватываем, сидим на коленях с поддержкой"
     },
     "developmental_stage_summary": {
       "en": "Reaching is becoming more accurate: your baby can often grab a toy held close by. In supported sitting, their head is steady and they're beginning to use their trunk muscles to stay upright. They're also very interested in what's going on around them.",
-      "translation": ""
+      "translation": "Движения к игрушке становятся точнее: малыш часто может схватить игрушку, которую держат неподалёку. В положении сидя с поддержкой голова удерживается ровно, и ребёнок начинает подключать мышцы корпуса, чтобы сохранять вертикальное положение. Малышу также очень интересно всё, что происходит вокруг."
     },
     "why_this_week_matters": {
       "en": "Accurate reaching is the bridge between seeing and using objects. Supported sitting on your lap starts training the trunk muscles for balance, and naming the things your baby looks at connects words to objects.",
-      "translation": ""
+      "translation": "Точные движения к предметам — это мост между зрительным восприятием и умением ими пользоваться. Сидение на ваших коленях с поддержкой начинает тренировать мышцы корпуса для равновесия, а называние предметов, на которые смотрит малыш, связывает слова с вещами."
     }
   },
   "exercises": [
@@ -22,26 +22,26 @@
       "exercise_id": "w15_reach_grasp_still_toy",
       "title": {
         "en": "Reach for a Still Toy",
-        "translation": ""
+        "translation": "Тянемся к неподвижной игрушке"
       },
       "purpose_and_benefits": {
         "en": "Reaching to a still target trains depth perception, arm-path planning and the opening of the hand before contact. These are the building blocks of accurate, efficient grasping. Success builds motivation to keep trying.",
-        "translation": ""
+        "translation": "Движение к неподвижной цели тренирует восприятие глубины, планирование траектории руки и раскрытие ладони до соприкосновения с предметом. Это основа точного и удобного захвата. Успех поддерживает желание пробовать снова."
       },
       "why_important_this_week": {
         "en": "In Week 15 your baby's reaches are becoming more direct. A still target is easier than a moving one, so practising now builds accuracy before they reach for moving toys and across their body in Weeks 17–20.",
-        "translation": ""
+        "translation": "На 15-й неделе движения рук малыша становятся более прямыми и целенаправленными. Неподвижную цель ухватить проще, чем движущуюся, поэтому тренировка сейчас развивает точность до того, как ребёнок начнёт тянуться к движущимся игрушкам и за среднюю линию тела на 17–20-й неделях."
       },
       "what_to_watch_for": {
         "en": "Good signs: a smooth reach, the hand opening before contact, grasping. Missing is normal, so keep the toy close enough for success.",
-        "translation": ""
+        "translation": "Хорошие признаки: плавное движение руки, раскрытие ладони перед касанием, захват игрушки. Промахи — это нормально, поэтому держите игрушку достаточно близко, чтобы малышу удавалось её достать."
       },
       "materials_needed": {
         "en": [
           "Small soft toy or rattle"
         ],
         "translation": [
-          ""
+          "Небольшая мягкая игрушка или погремушка"
         ]
       },
       "step_by_step_instructions": {
@@ -53,11 +53,11 @@
           "Repeat on the other side."
         ],
         "translation": [
-          "",
-          "",
-          "",
-          "",
-          ""
+          "Посадите малыша с поддержкой на коленях или уложите полулёжа с опорой на подушку.",
+          "Держите игрушку неподвижно в пределах досягаемости руки перед малышом, чуть в сторону.",
+          "Подождите, пока ребёнок потянется и схватит игрушку. Дайте малышу время.",
+          "Если ребёнок промахивается, поднесите игрушку чуть ближе.",
+          "Повторите с другой стороны."
         ]
       }
     },
@@ -65,26 +65,26 @@
       "exercise_id": "w15_lap_sitting_balance",
       "title": {
         "en": "Supported Lap Sitting",
-        "translation": ""
+        "translation": "Сидим на коленях с поддержкой"
       },
       "purpose_and_benefits": {
         "en": "Supporting at the hips makes your baby work their back and tummy muscles to keep the upper body upright. This builds trunk control and balance reactions, which are essential for independent sitting.",
-        "translation": ""
+        "translation": "Поддержка за бёдра заставляет малыша включать мышцы спины и живота, чтобы удерживать верхнюю часть тела ровно. Это развивает контроль корпуса и реакции равновесия, необходимые для самостоятельного сидения."
       },
       "why_important_this_week": {
         "en": "In Week 15 head control is solid but the trunk is still developing. Brief supported sitting now strengthens the muscles needed for propped (tripod) sitting around Weeks 21–28.",
-        "translation": ""
+        "translation": "На 15-й неделе контроль головы уже надёжный, но мышцы корпуса ещё укрепляются. Короткие периоды сидения с поддержкой сейчас развивают мышцы, нужные для сидения с опорой на руки примерно на 21–28-й неделях."
       },
       "what_to_watch_for": {
         "en": "Good signs: holding the trunk upright for a few seconds, steady head, looking around. Watch for slumping, which means they're tired. Never leave your baby propped up in sitting unattended.",
-        "translation": ""
+        "translation": "Хорошие признаки: малыш удерживает корпус ровно несколько секунд, голова устойчива, он осматривается вокруг. Следите за сутулостью и проседанием — это признак усталости. Никогда не оставляйте малыша в положении сидя с опорой без присмотра."
       },
       "materials_needed": {
         "en": [
           "None (your lap)"
         ],
         "translation": [
-          ""
+          "Не требуются (ваши колени)"
         ]
       },
       "step_by_step_instructions": {
@@ -96,11 +96,11 @@
           "Keep it to 2–4 minutes; return them to lying when they tire."
         ],
         "translation": [
-          "",
-          "",
-          "",
-          "",
-          ""
+          "Сядьте на пол или на стул и посадите малыша к себе на колени лицом от себя.",
+          "Надёжно придерживайте ребёнка за бёдра (не за грудь), чтобы он сам задействовал мышцы корпуса для удержания равновесия.",
+          "Поговорите с малышом или покажите ему что-нибудь интересное впереди.",
+          "Если ребёнок наклоняется слишком сильно, придержите его выше — в области рёбер.",
+          "Ограничьтесь 2–4 минутами; когда малыш устанет, верните его в положение лёжа."
         ]
       }
     },
@@ -108,26 +108,26 @@
       "exercise_id": "w15_look_and_name",
       "title": {
         "en": "Look-and-Name Walk",
-        "translation": ""
+        "translation": "Прогулка «Смотрим и называем»"
       },
       "purpose_and_benefits": {
         "en": "Naming what your baby is already looking at (following their attention) builds vocabulary much more effectively than naming things they aren't focused on. Pointing introduces the idea of shared attention and gestures.",
-        "translation": ""
+        "translation": "Называть то, на что малыш уже смотрит (следуя за его вниманием), помогает пополнять словарный запас гораздо эффективнее, чем называть предметы, на которых он не сосредоточен. Указательный жест знакомит ребёнка с идеей совместного внимания и жестов."
       },
       "why_important_this_week": {
         "en": "In Week 15 your baby is curious about the world and spends more time looking around. Labelling what they're interested in now strengthens word–object links that support understanding of words later in the first year.",
-        "translation": ""
+        "translation": "На 15-й неделе малышу любопытно всё вокруг, и он проводит больше времени, разглядывая окружающий мир. Называние того, что интересует ребёнка сейчас, укрепляет связь между словом и предметом и помогает понимать речь в дальнейшие месяцы первого года жизни."
       },
       "what_to_watch_for": {
         "en": "Good signs: following your point, looking at the object, babbling. Keep phrases short and repeat key words.",
-        "translation": ""
+        "translation": "Хорошие признаки: малыш следит за вашим указательным жестом, смотрит на предмет, лепечет. Говорите короткими фразами и повторяйте ключевые слова."
       },
       "materials_needed": {
         "en": [
           "None"
         ],
         "translation": [
-          ""
+          "Не требуются"
         ]
       },
       "step_by_step_instructions": {
@@ -138,12 +138,13 @@
           "Repeat the word once more before moving on."
         ],
         "translation": [
-          "",
-          "",
-          "",
-          ""
+          "Поносите малыша по дому или саду, удерживая его в вертикальном положении.",
+          "Когда взгляд ребёнка остановится на каком-нибудь предмете, остановитесь и назовите его простой фразой: «Это свет. Свет».",
+          "Укажите на предмет, когда называете его.",
+          "Повторите слово ещё раз, прежде чем идти дальше."
         ]
       }
     }
   ]
 }
+
