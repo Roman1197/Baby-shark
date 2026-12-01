@@ -6,15 +6,15 @@
   "week": {
     "week_title": {
       "en": "Week 34: Crawling Confidence & Clapping",
-      "translation": ""
+      "translation": "Неделя 34: уверенное ползание и хлопки в ладоши"
     },
     "developmental_stage_summary": {
       "en": "Your baby may be crawling more confidently and exploring further. They are learning to move between sitting and crawling. Gestures such as clapping and waving are emerging, and babbling sounds more like conversation.",
-      "translation": ""
+      "translation": "Малыш может ползать увереннее и исследовать всё больше пространства. Он учится переходить из положения сидя в ползание и обратно. Появляются такие жесты, как хлопки в ладоши и махание рукой, а лепет всё больше напоминает живой разговор."
     },
     "why_this_week_matters": {
       "en": "Moving between positions builds strength and coordination. Clapping and gesture games build imitation, communication and fun, and conversational babble shows growing language skills.",
-      "translation": ""
+      "translation": "Переходы между положениями развивают силу и координацию. Хлопки и игры с жестами развивают подражание, общение и дарят радость, а «разговорный» лепет говорит о развитии речевых навыков."
     }
   },
   "exercises": [
@@ -22,19 +22,19 @@
       "exercise_id": "w34_sit_to_crawl_transition",
       "title": {
         "en": "Sit-to-Crawl Transitions",
-        "translation": ""
+        "translation": "Переходы из сидения в ползание"
       },
       "purpose_and_benefits": {
         "en": "Moving between sitting and crawling builds trunk rotation, hip mobility, balance and motor planning. These transitions make babies more independent explorers.",
-        "translation": ""
+        "translation": "Переходы между сидением и ползанием развивают вращение корпуса, подвижность тазобедренных суставов, равновесие и двигательное планирование. Благодаря этим переходам малыш становится самостоятельнее при исследовании мира."
       },
       "why_important_this_week": {
         "en": "In Week 34 many babies are learning to transition. Practising now builds the coordination needed for pulling to stand and cruising (Weeks 37–44).",
-        "translation": ""
+        "translation": "На 34-й неделе многие малыши учатся таким переходам. Практика сейчас развивает координацию, необходимую для подтягивания к положению стоя и ходьбы с опорой вдоль мебели (37–44-я недели)."
       },
       "what_to_watch_for": {
         "en": "Good signs: moving smoothly into crawling, returning to sitting. Stay close and keep the floor clear.",
-        "translation": ""
+        "translation": "Хорошие признаки: плавный переход в ползание и возвращение в положение сидя. Находитесь рядом и уберите с пола лишние предметы."
       },
       "materials_needed": {
         "en": [
@@ -42,8 +42,8 @@
           "Toys"
         ],
         "translation": [
-          "",
-          ""
+          "Игровой коврик",
+          "Игрушки"
         ]
       },
       "step_by_step_instructions": {
@@ -55,11 +55,11 @@
           "Repeat a few times."
         ],
         "translation": [
-          "",
-          "",
-          "",
-          "",
-          ""
+          "Посадите малыша на коврик.",
+          "Положите игрушку чуть в стороне и впереди, вне досягаемости без перемещения.",
+          "Побуждайте малыша опереться на руки и перейти в ползание, чтобы дотянуться до игрушки.",
+          "Затем помогите малышу вернуться в положение сидя, согнув колени в сторону.",
+          "Повторите несколько раз."
         ]
       }
     },
@@ -67,26 +67,26 @@
       "exercise_id": "w34_clap_game",
       "title": {
         "en": "Clap Hands Game",
-        "translation": ""
+        "translation": "Игра «Хлопаем в ладоши»"
       },
       "purpose_and_benefits": {
         "en": "Clapping builds imitation, bilateral coordination and social engagement, and it's a joyful way to celebrate.",
-        "translation": ""
+        "translation": "Хлопки в ладоши развивают подражание, двустороннюю координацию и вовлечённость в общение, а также помогают радостно отмечать успехи."
       },
       "why_important_this_week": {
         "en": "In Week 34 babies are imitating gestures more. Clapping games now strengthen imitation and coordination, which help with communication and play.",
-        "translation": ""
+        "translation": "На 34-й неделе малыши чаще подражают жестам. Игры с хлопками сейчас укрепляют подражание и координацию, помогая в общении и игре."
       },
       "what_to_watch_for": {
         "en": "Good signs: clapping or trying to, smiling. Keep it light and fun.",
-        "translation": ""
+        "translation": "Хорошие признаки: малыш хлопает или пытается хлопать, улыбается. Пусть игра остаётся лёгкой и весёлой."
       },
       "materials_needed": {
         "en": [
           "None"
         ],
         "translation": [
-          ""
+          "Не требуются"
         ]
       },
       "step_by_step_instructions": {
@@ -97,10 +97,10 @@
           "Celebrate their clapping."
         ],
         "translation": [
-          "",
-          "",
-          "",
-          ""
+          "Сядьте напротив малыша и медленно хлопайте в ладоши, напевая песенку.",
+          "Сделайте паузу и посмотрите, будет ли малыш хлопать.",
+          "Помогите малышу похлопать, мягко направляя его ручки.",
+          "Порадуйтесь хлопкам малыша."
         ]
       }
     },
@@ -108,26 +108,26 @@
       "exercise_id": "w34_babble_conversation",
       "title": {
         "en": "Babble Conversations",
-        "translation": ""
+        "translation": "«Разговоры» на языке лепета"
       },
       "purpose_and_benefits": {
         "en": "Responding to babble as conversation teaches turn-taking, intonation and the social purpose of language. It boosts babbling frequency and variety.",
-        "translation": ""
+        "translation": "Откликаясь на лепет как на настоящий разговор, вы учите малыша очереди в общении, интонациям и тому, зачем нужна речь. Это повышает частоту и разнообразие лепета."
       },
       "why_important_this_week": {
         "en": "In Week 34 babble sounds more conversational, with rises and falls. Engaging in 'conversations' now encourages babies to keep practising, supporting first words around Weeks 40–52.",
-        "translation": ""
+        "translation": "На 34-й неделе лепет становится более разговорным, с подъёмами и спадами интонации. Поддерживая такие «диалоги» сейчас, вы побуждаете малыша чаще упражняться в звуках, что готовит появление первых слов примерно на 40–52-й неделях."
       },
       "what_to_watch_for": {
         "en": "Good signs: babbling back, looking at your face, gesturing. Pauses are important.",
-        "translation": ""
+        "translation": "Хорошие признаки: малыш лепечет в ответ, смотрит вам в лицо, использует жесты. Важно делать паузы."
       },
       "materials_needed": {
         "en": [
           "None"
         ],
         "translation": [
-          ""
+          "Не требуются"
         ]
       },
       "step_by_step_instructions": {
@@ -138,10 +138,10 @@
           "Keep the back-and-forth going for several turns."
         ],
         "translation": [
-          "",
-          "",
-          "",
-          ""
+          "Отвечайте на лепет малыша так, будто ведёте настоящий разговор.",
+          "Используйте живую мимику и жесты: «Правда? Расскажи ещё!»",
+          "Сделайте паузу и дождитесь «ответа» малыша.",
+          "Поддерживайте обмен репликами в течение нескольких ходов."
         ]
       }
     }
