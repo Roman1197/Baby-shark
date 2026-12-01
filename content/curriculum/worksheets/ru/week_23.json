@@ -6,15 +6,15 @@
   "week": {
     "week_title": {
       "en": "Week 23: Feet Discovery & Babble Stories",
-      "translation": ""
+      "translation": "Неделя 23: Знакомство со стопами и «истории» в лепете"
     },
     "developmental_stage_summary": {
       "en": "Your baby is fascinated by their own body, especially their feet, and enjoys new textures and sensations. Balance reactions are improving, and many babies can sit briefly with hands on the floor for support. Interest in voices, songs and books keeps growing.",
-      "translation": ""
+      "translation": "Малыш с интересом изучает своё тело, особенно стопы, и радуется новым фактурам и ощущениям. Реакции равновесия совершенствуются, и многие дети могут ненадолго сидеть, опираясь руками о пол. Интерес к голосам, песенкам и книгам продолжает расти."
     },
     "why_this_week_matters": {
       "en": "Sensory exploration of the feet and body builds body awareness for crawling and walking. Short sitting practice with hand support builds balance, and simple books with sound words encourage babbling and listening.",
-      "translation": ""
+      "translation": "Сенсорное знакомство со стопами и телом развивает чувство тела для ползания и ходьбы. Короткие тренировки сидения с опорой на руки развивают равновесие, а простые книги со звукоподражаниями побуждают к лепету и слушанию."
     }
   },
   "exercises": [
@@ -22,26 +22,26 @@
       "exercise_id": "w23_texture_feet_play",
       "title": {
         "en": "Texture Feet Play",
-        "translation": ""
+        "translation": "Игры со стопами и разными фактурами"
       },
       "purpose_and_benefits": {
         "en": "The soles of the feet have many touch receptors. Different textures stimulate sensory processing and help the brain map the feet, which is important for later balance and walking. It also introduces texture words.",
-        "translation": ""
+        "translation": "На подошвах стоп расположено множество тактильных рецепторов. Разные фактуры стимулируют сенсорную обработку и помогают мозгу выстроить «карту» стоп, что важно для будущего равновесия и ходьбы. Это также знакомит ребёнка со словами, обозначающими фактуры."
       },
       "why_important_this_week": {
         "en": "In Week 23 your baby is very interested in their feet. Varied foot sensations now build the sensory awareness needed for weight-bearing on the feet in supported standing (Weeks 37–48).",
-        "translation": ""
+        "translation": "На 23-й неделе малыш проявляет большой интерес к своим стопам. Разнообразные ощущения для стоп сейчас развивают сенсорную чувствительность, необходимую для опоры на ноги при стоянии с поддержкой (37–48-я недели)."
       },
       "what_to_watch_for": {
         "en": "Good signs: curious looks, toes spreading or curling, pushing against textures. Avoid rough or sharp textures and check items are clean.",
-        "translation": ""
+        "translation": "Хорошие признаки: любопытный взгляд, разведение или поджимание пальчиков на ногах, отталкивание от поверхностей. Избегайте жёстких или острых материалов и следите, чтобы все предметы были чистыми."
       },
       "materials_needed": {
         "en": [
           "A few safe textures: soft towel, crinkly paper, smooth tray, faux grass mat"
         ],
         "translation": [
-          ""
+          "Несколько безопасных фактур: мягкое полотенце, шуршащая бумага, гладкий поднос, коврик под искусственную траву"
         ]
       },
       "step_by_step_instructions": {
@@ -52,10 +52,10 @@
           "Watch their reaction and repeat the favourite."
         ],
         "translation": [
-          "",
-          "",
-          "",
-          ""
+          "Посадите малыша с поддержкой или уложите на спину.",
+          "Аккуратно прикасайтесь к подошвам стоп каждой фактурой и называйте её.",
+          "Дайте малышу упираться стопами в разные поверхности или поставьте стопы на тактильный коврик, поддерживая ребёнка сидя.",
+          "Понаблюдайте за реакцией и повторите ту фактуру, которая понравилась больше всего."
         ]
       }
     },
@@ -63,19 +63,19 @@
       "exercise_id": "w23_prop_sit_balance",
       "title": {
         "en": "Hands-Down Prop Sitting",
-        "translation": ""
+        "translation": "Сидим с опорой руками о пол"
       },
       "purpose_and_benefits": {
         "en": "Prop sitting (sitting with hands on the floor) builds balance, back and neck strength, and the protective arm reactions that catch the body when it tips. A wide leg base makes balance easier.",
-        "translation": ""
+        "translation": "Сидение с опорой руками о пол развивает равновесие, силу мышц спины и шеи, а также защитные реакции рук, которые страхуют тело при потере равновесия. Широко разведённые ноги облегчают удержание баланса."
       },
       "why_important_this_week": {
         "en": "In Week 23 your baby's trunk control is improving, and propping on the hands is the first step to independent sitting. Practising now prepares for tripod sitting (Weeks 25–28) and sitting without support (Weeks 29–32).",
-        "translation": ""
+        "translation": "На 23-й неделе контроль корпуса малыша улучшается, и опора на руки — это первый шаг к самостоятельному сидению. Тренировка сейчас готовит к сидению с опорой на руку (25–28-я недели) и к сидению без поддержки (29–32-я недели)."
       },
       "what_to_watch_for": {
         "en": "Good signs: staying up for several seconds, leaning on the hands, looking at the toy. Stay within arm's reach. Cushions are for soft landings during supervised play only.",
-        "translation": ""
+        "translation": "Хорошие признаки: малыш удерживается сидя несколько секунд, опирается на руки, смотрит на игрушку. Всегда оставайтесь на расстоянии вытянутой руки. Подушки нужны только для мягкого приземления во время игры под присмотром."
       },
       "materials_needed": {
         "en": [
@@ -84,9 +84,9 @@
           "Toy"
         ],
         "translation": [
-          "",
-          "",
-          ""
+          "Игровой коврик",
+          "Подушки вокруг малыша для мягкого приземления",
+          "Игрушка"
         ]
       },
       "step_by_step_instructions": {
@@ -98,11 +98,11 @@
           "Practise for a few minutes at a time."
         ],
         "translation": [
-          "",
-          "",
-          "",
-          "",
-          ""
+          "Посадите малыша на пол, разведя ноги в широкую букву «V», и разложите вокруг подушки.",
+          "Поставьте ручки малыша на пол впереди для опоры.",
+          "Положите игрушку между ручками, чтобы малыш мог её рассматривать.",
+          "Будьте рядом и придерживайте малыша за бёдра, если он начинает заваливаться.",
+          "Занимайтесь по несколько минут за один подход."
         ]
       }
     },
@@ -110,26 +110,26 @@
       "exercise_id": "w23_sound_word_book",
       "title": {
         "en": "Sound-Word Book Time",
-        "translation": ""
+        "translation": "Читаем книги со звукоподражаниями"
       },
       "purpose_and_benefits": {
         "en": "Sound words ('moo', 'vroom') are easier for babies to imitate than real words and help connect sounds to meanings. Repetition and pauses encourage babbling and build listening, attention and early vocabulary.",
-        "translation": ""
+        "translation": "Звукоподражания («му-у», «врум») малышам легче повторить, чем обычные слова, и они помогают связывать звуки со смыслом. Повторения и паузы побуждают к лепету, развивают умение слушать, внимание и ранний словарный запас."
       },
       "why_important_this_week": {
         "en": "In Week 23 babies are babbling more and enjoy repeated sounds. Sound-word books now give them simple, fun sounds to practise, which often become some of the first 'words' later in the year.",
-        "translation": ""
+        "translation": "На 23-й неделе малыши лепечут всё охотнее и любят повторяющиеся звуки. Книги со звукоподражаниями сейчас дают простые и весёлые звуки для тренировки, которые часто становятся одними из первых «слов» позже в течение года."
       },
       "what_to_watch_for": {
         "en": "Good signs: watching the pictures, babbling during pauses, excitement at favourite pages. Follow their interest; there's no need to finish the book.",
-        "translation": ""
+        "translation": "Хорошие признаки: малыш смотрит на картинки, лепечет во время пауз, оживляется на любимых страницах. Следуйте за интересом ребёнка — дочитывать книгу до конца необязательно."
       },
       "materials_needed": {
         "en": [
           "Board book with animals or vehicles"
         ],
         "translation": [
-          ""
+          "Книга с плотными страницами про животных или транспорт"
         ]
       },
       "step_by_step_instructions": {
@@ -140,12 +140,13 @@
           "Repeat their favourite page."
         ],
         "translation": [
-          "",
-          "",
-          "",
-          ""
+          "Посадите малыша к себе на колени и откройте книгу.",
+          "Показывайте на каждую картинку и озвучивайте её: «Коровка — му-у!», «Машинка — врум!»",
+          "Сделайте паузу после каждого звука и подождите, пока малыш залепечет.",
+          "Повторите страницу, которая понравилась больше всего."
         ]
       }
     }
   ]
 }
+
