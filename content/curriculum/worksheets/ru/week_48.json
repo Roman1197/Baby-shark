@@ -6,15 +6,15 @@
   "week": {
     "week_title": {
       "en": "Week 48: Standing Balance & Pull-the-Cloth Problem Solving",
-      "translation": ""
+      "translation": "Неделя 48: Равновесие стоя и решение задач с помощью ткани"
     },
     "developmental_stage_summary": {
       "en": "Many babies now stand alone for longer and may bend down to pick something up while holding on. They're solving simple problems, like pulling a cloth to bring a toy closer. Word understanding is growing quickly, and some babies say a few words.",
-      "translation": ""
+      "translation": "Многие малыши теперь дольше стоят самостоятельно и могут наклоняться, чтобы поднять предмет, придерживаясь за опору. Они решают простые задачи, например тянут ткань, чтобы придвинуть игрушку ближе. Понимание слов быстро растёт, а некоторые дети уже говорят несколько слов."
     },
     "why_this_week_matters": {
       "en": "Standing balance and controlled bending build the strength needed for squatting and walking. Using a tool, such as pulling a cloth to get a toy, is early problem-solving, and labelling everyday things builds vocabulary.",
-      "translation": ""
+      "translation": "Равновесие стоя и контролируемые наклоны развивают силу, необходимую для приседаний и ходьбы. Использование предмета как вспомогательного средства — например, когда ребёнок тянет ткань, чтобы достать игрушку, — это ранний навык решения задач, а называние повседневных предметов расширяет словарный запас."
     }
   },
   "exercises": [
@@ -22,19 +22,19 @@
       "exercise_id": "w48_stand_reach_down",
       "title": {
         "en": "Stand, Bend & Pick Up",
-        "translation": ""
+        "translation": "Стоим, наклоняемся и поднимаем"
       },
       "purpose_and_benefits": {
         "en": "Bending down and returning to standing builds leg strength, especially the thighs and buttocks, as well as balance and coordination. It's the first step toward squat-to-stand without support.",
-        "translation": ""
+        "translation": "Наклоны вниз и возвращение в положение стоя развивают силу ног — особенно мышц бёдер и ягодиц, — а также равновесие и координацию. Это первый шаг к приседаниям и подъёму без опоры."
       },
       "why_important_this_week": {
         "en": "In Week 48 many babies stand steadily while holding on. Practising bending and returning to standing now builds the strength for squat-to-stand and walking (Weeks 49–52).",
-        "translation": ""
+        "translation": "На 48-й неделе многие малыши уверенно стоят, держась за опору. Практика наклонов и подъёма сейчас развивает силу для приседаний со вставанием и ходьбы (49–52-я недели)."
       },
       "what_to_watch_for": {
         "en": "Good signs: bending down, picking up the toy, standing back up. Stay close and keep the floor soft and clear.",
-        "translation": ""
+        "translation": "Хорошие признаки: малыш наклоняется, поднимает игрушку и снова выпрямляется. Будьте рядом и следите, чтобы пол был мягким и свободным от посторонних предметов."
       },
       "materials_needed": {
         "en": [
@@ -42,8 +42,8 @@
           "Soft toys on the floor"
         ],
         "translation": [
-          "",
-          ""
+          "Устойчивая мебель",
+          "Мягкие игрушки на полу"
         ]
       },
       "step_by_step_instructions": {
@@ -54,10 +54,10 @@
           "Gradually place toys slightly further away."
         ],
         "translation": [
-          "",
-          "",
-          "",
-          ""
+          "Пока малыш стоит, держась за мебель, положите мягкую игрушку на пол рядом с его ступнями.",
+          "Побуждайте ребёнка наклониться, взять игрушку и снова встать, придерживаясь за опору одной рукой.",
+          "Похвалите малыша, а затем снова положите игрушку на пол.",
+          "Постепенно кладите игрушки чуть дальше."
         ]
       }
     },
@@ -65,19 +65,19 @@
       "exercise_id": "w48_pull_cloth_toy",
       "title": {
         "en": "Pull the Cloth to Get the Toy",
-        "translation": ""
+        "translation": "Тянем ткань, чтобы достать игрушку"
       },
       "purpose_and_benefits": {
         "en": "Pulling a cloth to get a toy is early tool use and means-end problem-solving: understanding that one action leads to a goal. It builds planning and cause-and-effect thinking.",
-        "translation": ""
+        "translation": "Тянуть ткань, чтобы достать игрушку, — это раннее использование вспомогательного предмета и решение задач по принципу «средство — цель»: понимание того, что одно действие приводит к результату. Это развивает планирование и причинно-следственное мышление."
       },
       "why_important_this_week": {
         "en": "In Week 48 babies are starting to use objects to reach goals. This game now builds the problem-solving skills behind using tools later in the second year.",
-        "translation": ""
+        "translation": "На 48-й неделе малыши начинают использовать предметы для достижения цели. Эта игра сейчас развивает навыки решения задач, которые лежат в основе использования вспомогательных предметов на втором году жизни."
       },
       "what_to_watch_for": {
         "en": "Good signs: pulling the cloth, getting the toy, repeating. If they try to crawl for the toy instead, show them again.",
-        "translation": ""
+        "translation": "Хорошие признаки: малыш тянет ткань, достаёт игрушку и повторяет действие. Если вместо этого он пытается подползти к игрушке, покажите способ ещё раз."
       },
       "materials_needed": {
         "en": [
@@ -85,8 +85,8 @@
           "Toy"
         ],
         "translation": [
-          "",
-          ""
+          "Небольшой плед или ткань",
+          "Игрушка"
         ]
       },
       "step_by_step_instructions": {
@@ -98,11 +98,11 @@
           "Celebrate when they get it."
         ],
         "translation": [
-          "",
-          "",
-          "",
-          "",
-          ""
+          "Положите игрушку на дальний край ткани, вне досягаемости малыша.",
+          "Расположите ближний край ткани перед ребёнком.",
+          "Покажите, как ткань притягивает игрушку ближе, если потянуть за край.",
+          "Дайте малышу попробовать.",
+          "Порадуйтесь вместе с ребёнком, когда он достанет игрушку."
         ]
       }
     },
@@ -110,26 +110,26 @@
       "exercise_id": "w48_everyday_labels",
       "title": {
         "en": "Label Everything",
-        "translation": ""
+        "translation": "Называем всё вокруг"
       },
       "purpose_and_benefits": {
         "en": "Single-word labels make it easy for babies to pick out and learn words. Repetition and pauses encourage them to try saying words themselves.",
-        "translation": ""
+        "translation": "Короткие названия из одного слова помогают малышам легче выделять и запоминать слова. Повторения и паузы побуждают ребёнка пробовать произносить слова самостоятельно."
       },
       "why_important_this_week": {
         "en": "In Week 48 many babies are close to saying, or already saying, first words. Clear labels now support vocabulary growth.",
-        "translation": ""
+        "translation": "На 48-й неделе многие малыши близки к произнесению первых слов или уже говорят их. Чёткие названия предметов сейчас поддерживают рост словарного запаса."
       },
       "what_to_watch_for": {
         "en": "Good signs: word attempts, pointing, babbling. If your baby has no words by around 15–18 months, check in with your pediatrician.",
-        "translation": ""
+        "translation": "Хорошие признаки: попытки произносить слова, указательные жесты, лепет. Если примерно к 15–18 месяцам у ребёнка нет слов, обратитесь к педиатру."
       },
       "materials_needed": {
         "en": [
           "Everyday objects"
         ],
         "translation": [
-          ""
+          "Повседневные предметы"
         ]
       },
       "step_by_step_instructions": {
@@ -140,10 +140,10 @@
           "Celebrate any attempt, even if it's not quite right."
         ],
         "translation": [
-          "",
-          "",
-          "",
-          ""
+          "В течение дня называйте предметы, на которые малыш смотрит или к которым прикасается, одним чётким словом: «Чашка!», «Ботинок!», «Собака!»",
+          "Повторите слово пару раз.",
+          "Сделайте паузу, чтобы дать ребёнку возможность попробовать повторить слово.",
+          "Радуйтесь любой попытке, даже если слово звучит не совсем точно."
         ]
       }
     }
