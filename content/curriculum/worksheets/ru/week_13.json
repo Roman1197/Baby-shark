@@ -6,15 +6,15 @@
   "week": {
     "week_title": {
       "en": "Week 13: Grasping Rings & Side-Lying Play",
-      "translation": ""
+      "translation": "Неделя 13: Захват колец и игры на боку"
     },
     "developmental_stage_summary": {
       "en": "Your baby is entering a stage of active hand use: reaching, grasping briefly and bringing everything to the mouth. Head control is strong in most positions, and many babies are now laughing or squealing during play. A period of sleep changes or extra clinginess around 3–4 months is common.",
-      "translation": ""
+      "translation": "Малыш вступает в этап активного владения руками: тянется к предметам, ненадолго захватывает их и тянет всё в рот. Контроль головы в большинстве положений уже хороший, а многие малыши во время игры смеются или радостно визжат. Период изменений сна или повышенной привязанности к взрослым около 3–4 месяцев встречается часто."
     },
     "why_this_week_matters": {
       "en": "Mouthing and grasping are how babies learn about objects. Side-lying is the 'in-between' position for rolling, letting babies bring both hands together and see them easily. Playful laughter games strengthen emotional connection and attention.",
-      "translation": ""
+      "translation": "Изучение предметов через рот и захват рукой — основной способ, которым малыши познают мир вещей. Положение на боку — это «промежуточное» положение для переворотов, позволяющее легко сводить обе ручки к центру и видеть их. Весёлые игры со смехом укрепляют эмоциональную связь и внимание."
     }
   },
   "exercises": [
@@ -22,19 +22,19 @@
       "exercise_id": "w13_ring_grasp_mouth",
       "title": {
         "en": "Grasp-and-Mouth Ring Play",
-        "translation": ""
+        "translation": "Игры с кольцом: захват и исследование ртом"
       },
       "purpose_and_benefits": {
         "en": "Grasping a ring builds grip strength in the palm and fingers, and moving it to the mouth practises hand–mouth coordination. Mouthing gives the brain rich sensory information (shape, texture, temperature), an important way babies learn about objects at this age.",
-        "translation": ""
+        "translation": "Захват кольца развивает силу хвата ладони и пальцев, а поднесение его ко рту тренирует координацию «рука — рот». Исследование ртом даёт мозгу богатую сенсорную информацию (о форме, фактуре, температуре) — это важный способ познания предметов в этом возрасте."
       },
       "why_important_this_week": {
         "en": "In Week 13 hands are opening reliably and reaching is becoming purposeful. Offering an easy-to-grasp ring now turns random swipes into successful grasps, which builds confidence and the hand control needed for transferring objects between hands around Weeks 21–24.",
-        "translation": ""
+        "translation": "На 13-й неделе ладошки раскрываются всё надёжнее, а тянуться к предметам малыш начинает всё более осознанно. Удобное для захвата кольцо сейчас превращает случайные взмахи в успешные захваты — это развивает уверенность и контроль кисти, нужные для перекладывания предметов из руки в руку примерно на 21–24-й неделях."
       },
       "what_to_watch_for": {
         "en": "Good signs: reaching with one or both hands, holding the ring for a few seconds, mouthing. Use only clean, sturdy toys larger than the opening of a toilet-paper tube, with no small parts.",
-        "translation": ""
+        "translation": "Хорошие признаки: малыш тянется одной или обеими руками, удерживает кольцо несколько секунд, тянет его в рот. Используйте только чистые и прочные игрушки крупнее отверстия втулки от туалетной бумаги, без мелких деталей."
       },
       "materials_needed": {
         "en": [
@@ -42,8 +42,8 @@
           "Play mat"
         ],
         "translation": [
-          "",
-          ""
+          "Большое пластиковое или силиконовое кольцо-прорезыватель (слишком крупное, чтобы полностью поместиться во рту)",
+          "Игровой коврик"
         ]
       },
       "step_by_step_instructions": {
@@ -55,11 +55,11 @@
           "Offer it to the other hand next time."
         ],
         "translation": [
-          "",
-          "",
-          "",
-          "",
-          ""
+          "Положите малыша на спину или посадите полулёжа с надёжной опорой.",
+          "Держите кольцо на уровне груди по средней линии тела на расстоянии около 20 см.",
+          "Подождите, пока малыш потянется; при необходимости коснитесь кольцом тыльной стороны ладони, чтобы побудить к захвату.",
+          "Дайте ребёнку подержать кольцо, рассмотреть его и поднести ко рту.",
+          "В следующий раз предложите кольцо другой руке."
         ]
       }
     },
@@ -67,19 +67,19 @@
       "exercise_id": "w13_side_lying_play",
       "title": {
         "en": "Side-Lying Play",
-        "translation": ""
+        "translation": "Игры лёжа на боку"
       },
       "purpose_and_benefits": {
         "en": "Side-lying lets gravity bring both hands together naturally, supporting midline play, and it works the trunk muscles on the sides of the body (obliques). It's the transition position used in rolling and helps your baby feel how to move between back and tummy.",
-        "translation": ""
+        "translation": "Положение на боку позволяет силе тяжести естественно сводить обе руки вместе, поддерживая игры по средней линии тела, и задействует боковые мышцы корпуса (косые мышцы живота). Это переходное положение для переворотов, которое помогает малышу почувствовать, как переходить со спины на живот и обратно."
       },
       "why_important_this_week": {
         "en": "In Week 13 your baby is starting to bring their hands together and may be close to rolling. Side-lying practice now builds the trunk control and body awareness needed for rolling tummy-to-back around Weeks 16–20.",
-        "translation": ""
+        "translation": "На 13-й неделе малыш начинает сводить руки вместе и может быть близок к первым переворотам. Занятия на боку сейчас развивают контроль корпуса и ощущение тела, необходимые для переворотов с живота на спину примерно на 16–20-й неделях."
       },
       "what_to_watch_for": {
         "en": "Good signs: both hands reaching for the toy, looking at their hands, staying comfortably on their side. Never leave your baby in side-lying unattended, and never use it for sleep.",
-        "translation": ""
+        "translation": "Хорошие признаки: малыш тянется к игрушке обеими руками, смотрит на свои ручки и спокойно удерживается на боку. Никогда не оставляйте малыша в положении на боку без присмотра и никогда не укладывайте его так спать."
       },
       "materials_needed": {
         "en": [
@@ -88,9 +88,9 @@
           "Toy"
         ],
         "translation": [
-          "",
-          "",
-          ""
+          "Игровой коврик",
+          "Небольшой свёрнутый плед для поддержки спины",
+          "Игрушка"
         ]
       },
       "step_by_step_instructions": {
@@ -102,11 +102,11 @@
           "Stay with them the whole time."
         ],
         "translation": [
-          "",
-          "",
-          "",
-          "",
-          ""
+          "Положите малыша на коврик на бок: нижнюю руку выведите вперёд, а оба колена слегка согните.",
+          "Подложите за спину свёрнутый плед, чтобы малыш не перекатился назад.",
+          "Держите игрушку перед ручками малыша так, чтобы он мог дотянуться до неё обеими руками сразу.",
+          "Через 1–2 минуты переверните малыша на другой бок.",
+          "Находитесь рядом с ребёнком всё время."
         ]
       }
     },
@@ -114,26 +114,26 @@
       "exercise_id": "w13_belly_laugh_games",
       "title": {
         "en": "Belly-Laugh Games",
-        "translation": ""
+        "translation": "Игры до звонкого смеха"
       },
       "purpose_and_benefits": {
         "en": "Laughter is social communication. It shows your baby understands that something is playful and unexpected. Shared laughter releases feel-good hormones, strengthens attachment and builds attention to faces and voices.",
-        "translation": ""
+        "translation": "Смех — это социальное общение. Он показывает, что малыш понимает игровой и неожиданный характер происходящего. Совместный смех запускает выработку гормонов радости, укрепляет привязанность и развивает внимание к лицам и голосам."
       },
       "why_important_this_week": {
         "en": "In Week 13 many babies laugh out loud for the first time, or more often. Playing laughter games now reinforces this new social skill and shows your baby that play is a two-way exchange, which supports the turn-taking games of the coming months.",
-        "translation": ""
+        "translation": "На 13-й неделе многие малыши смеются вслух впервые или начинают делать это чаще. Игры, вызывающие смех, сейчас закрепляют этот новый социальный навык и показывают ребёнку, что игра — это обоюдный диалог, что готовит к играм «по очереди» в ближайшие месяцы."
       },
       "what_to_watch_for": {
         "en": "Good signs: laughs, squeals, kicking with excitement. If they look away, frown or cry, the game is too much. Slow down or take a break.",
-        "translation": ""
+        "translation": "Хорошие признаки: смех, радостные звуки, активное дрыганье ножками от восторга. Если малыш отворачивается, хмурится или плачет, эмоций стало слишком много — замедлитесь или сделайте перерыв."
       },
       "materials_needed": {
         "en": [
           "None"
         ],
         "translation": [
-          ""
+          "Не требуются"
         ]
       },
       "step_by_step_instructions": {
@@ -144,12 +144,13 @@
           "Keep it gentle and stop while it's still fun."
         ],
         "translation": [
-          "",
-          "",
-          "",
-          ""
+          "Положите малыша на спину и наклонитесь над ним так, чтобы ваши лица были напротив друг друга.",
+          "Издайте игривый звук — например, мягкое «ку-ку!», забавное «ой!» или звуки поцелуев — и сделайте паузу.",
+          "Понаблюдайте за реакцией. Если малыш засмеётся, повторите то же самое.",
+          "Действуйте бережно и остановитесь, пока игра ещё приносит удовольствие."
         ]
       }
     }
   ]
 }
+
