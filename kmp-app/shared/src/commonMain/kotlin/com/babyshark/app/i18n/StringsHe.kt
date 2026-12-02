@@ -102,5 +102,5 @@ val StringsHe = Strings(
     recoverTitle = "איפוס סיסמה", recoverSubtitle = "נשלח לכם במייל קוד בן 6 ספרות.", sendCode = "שלחו קוד",
     codeSentHint = "הזינו את הקוד שנשלח אל {email}.", codeLabel = "קוד בן 6 ספרות",
     newPasswordLabel = "סיסמה חדשה", saveNewPassword = "שמרו סיסמה חדשה",
-    passwordChanged = "הסיסמה שונתה. התחברו איתה.", backToSignIn = "חזרה להתחברות", leaveTitle = "לצאת מ-Baby Shark?", leaveMessage = "לסגור את האפליקציה?", leaveAction = "יציאה", stayAction = "להישאר", weekLockedTitle = "השבוע הזה הוא חלק מהתוכנית המלאה", weekLockedBody = "המדריך צעד אחר צעד והפעילויות של השבוע נפתחים עם התוכנית המלאה.",
+    passwordChanged = "הסיסמה שונתה. התחברו איתה.", backToSignIn = "חזרה להתחברות", leaveTitle = "לצאת מ-Baby Shark?", leaveMessage = "לסגור את האפליקציה?", leaveAction = "יציאה", stayAction = "להישאר", weekLockedTitle = "השבוע הזה הוא חלק מהתוכנית המלאה", weekLockedBody = "המדריך צעד אחר צעד והפעילויות של השבוע נפתחים עם התוכנית המלאה.", watchAdToOpen = "צפו בפרסומת כדי לפתוח", openWeekWithAd = "צפו בפרסומת כדי לפתוח את השבוע", weekAdTitle = "פתחו את השבוע עם פרסומת קצרה", weekAdBody = "פרסומת קצרה פותחת את המדריך של השבוע ואת שתי הפעילויות הראשונות. התוכנית המלאה פותחת הכול, בלי פרסומות.", adUnavailable = "אין פרסומת זמינה כרגע. נסו שוב בעוד רגע.",
 )

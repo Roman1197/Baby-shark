@@ -197,6 +197,14 @@ class BabySharkApi(baseUrl: String, engineClient: HttpClient, private val tokens
     override suspend fun weekJson(babyId: Long, week: Int): String =
         callText { client.get("babies/$babyId/weeks/$week") }
 
+    override suspend fun weekOpenedByAd(babyId: Long, week: Int): WeekDetailResponse = call {
+        client.post("babies/$babyId/weeks/$week/ad-unlock")
+    }
+
+    override suspend fun exerciseOpenedByAd(babyId: Long, exerciseId: Long, week: Int): ExerciseCard = call {
+        client.post("babies/$babyId/exercises/$exerciseId/ad-unlock") { parameter("week_number", week) }
+    }
+
     override suspend fun setExerciseDone(babyId: Long, exerciseId: Long, week: Int?, done: Boolean): CompletionOut = call {
         val path = "babies/$babyId/exercises/$exerciseId/complete"
         if (done) client.post(path) { week?.let { parameter("week_number", it) } }

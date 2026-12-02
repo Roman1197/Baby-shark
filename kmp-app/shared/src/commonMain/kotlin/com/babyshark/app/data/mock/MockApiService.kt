@@ -228,14 +228,17 @@ class MockApiService(private val store: MockStore, private val latencyMs: Long =
         val week = MockContent.weeks[age.activeWeek]
         val premium = s.premium()
         val budget = when (b.minutes) { 5 -> 5; 15 -> 15; else -> 10 }
-        val locked = week.published && weekLocked(week, premium)
+        val wAccess = weekAccess(week.number, premium)
+        val locked = week.published && wAccess != Unlock.OPEN
+        val access = accessOf(week, premium)
         val cards = if (!week.published || locked) emptyList() else
-            pickDaily(weekExercises(week), budget, age.dayInWeek).map { card(it, s, b.id, week.number, premium) }
+            pickDaily(weekExercises(week), budget, age.dayInWeek).map { card(it, s, b.id, week.number, access.getValue(it.id)) }
         s to AppJson.encodeToString(TodayResponse.serializer(), TodayResponse(
             babyId = b.id, babyName = b.name, age = age.toDto(), weekNumber = week.number,
             weekTitle = week.title().takeIf { week.published }, leapOrStageNote = week.stageNote().takeIf { week.published && !locked && it.isNotBlank() },
             weekPublished = week.published, budgetLabel = msg.budget.getValue(budget), exercises = cards,
             hasPremium = premium, medicalDisclaimer = msg.disclaimer, weekLocked = locked,
+            weekUnlock = if (locked) wAccess else Unlock.OPEN,
         ))
     }
 
@@ -252,7 +255,7 @@ class MockApiService(private val store: MockStore, private val latencyMs: Long =
                     weekNumber = w.number, title = w.title(), status = status, isPublished = true,
                     stepsDone = w.steps.count { stepDone(it, s, b.id, w.number) }, stepsTotal = w.steps.size,
                     exercisesDone = ex.count { exDone(s, b.id, it.id, w.number) }, exercisesTotal = ex.size,
-                    locked = weekLocked(w, premium),
+                    locked = weekAccess(w.number, premium) != Unlock.OPEN, unlock = weekAccess(w.number, premium),
                 )
             }
         }
@@ -269,23 +272,46 @@ class MockApiService(private val store: MockStore, private val latencyMs: Long =
     }
 
     override suspend fun weekJson(babyId: Long, week: Int): String = tx { s ->
+        s to AppJson.encodeToString(WeekDetailResponse.serializer(), weekResponse(s, babyId, week, openedByAd = false))
+    }
+
+    override suspend fun weekOpenedByAd(babyId: Long, week: Int): WeekDetailResponse = tx { s ->
+        if (weekAccess(week, s.premium()) == Unlock.PAID) throw ApiException.PaymentRequired(msg.premiumRequired)
+        s to weekResponse(s, babyId, week, openedByAd = true)
+    }
+
+    override suspend fun exerciseOpenedByAd(babyId: Long, exerciseId: Long, week: Int): ExerciseCard = tx { s ->
+        val b = s.baby(babyId)
+        val w = MockContent.weeks.getOrNull(week)?.takeIf { it.published } ?: throw ApiException.Http(404, msg.weekUnavailable)
+        val ex = weekExercises(w).firstOrNull { it.id == exerciseId } ?: throw ApiException.Http(404, "Exercise not found")
+        if (accessOf(w, s.premium()).getValue(exerciseId) == Unlock.PAID) throw ApiException.PaymentRequired(msg.premiumRequired)
+        s to card(ex, s, b.id, week, Unlock.OPEN)
+    }
+
+    private fun weekResponse(s: State, babyId: Long, week: Int, openedByAd: Boolean): WeekDetailResponse {
         val b = s.baby(babyId)
         val w = MockContent.weeks.getOrNull(week)?.takeIf { it.published } ?: throw ApiException.Http(404, msg.weekUnavailable)
         val premium = s.premium()
+        val wAccess = weekAccess(week, premium)
+        val access = accessOf(w, premium, openedByAd = openedByAd && wAccess == Unlock.AD)
         val steps = w.steps.map {
             val t = it.i18n.forLang()
-            StepProgress(it.id, it.order, pick(t?.title, it.title), pick(t?.body, it.description), it.type, it.exerciseId, stepDone(it, s, b.id, week))
+            val hidden = it.exerciseId != null && access[it.exerciseId] != Unlock.OPEN
+            StepProgress(it.id, it.order, pick(t?.title, it.title), if (hidden) "" else pick(t?.body, it.description), it.type,
+                it.exerciseId, stepDone(it, s, b.id, week))
         }
-        val cards = weekExercises(w).map { card(it, s, b.id, week, premium) }
-        val locked = weekLocked(w, premium) // like the server: title and summary only
-        s to AppJson.encodeToString(WeekDetailResponse.serializer(), WeekDetailResponse(
+        val cards = weekExercises(w).map { card(it, s, b.id, week, access.getValue(it.id)) }
+        // Like the server: a week that isn't open shows only its title and summary.
+        val locked = wAccess == Unlock.PAID || (wAccess == Unlock.AD && !openedByAd)
+        return WeekDetailResponse(
             weekNumber = week, title = w.title(), summary = w.summary(), parentGuidance = if (locked) "" else w.guidance(),
             leapOrStageNote = if (locked) "" else w.stageNote(), isPublished = true, status = statusOf(week, ageOf(b).activeWeek),
-            steps = if (locked) emptyList() else steps, exercises = if (locked) emptyList() else cards, locked = locked,
+            steps = if (locked) emptyList() else steps, exercises = if (locked) emptyList() else cards,
+            locked = locked, unlock = if (locked) wAccess else Unlock.OPEN,
             milestones = MockContent.milestones.filter { week in it.start..it.end }.map { milestone(it, s, b.id) },
             stepsDone = steps.count { it.done }, stepsTotal = steps.size,
             exercisesDone = cards.count { it.completed }, exercisesTotal = cards.size, medicalDisclaimer = msg.disclaimer,
-        ))
+        )
     }
 
     override suspend fun setExerciseDone(babyId: Long, exerciseId: Long, week: Int?, done: Boolean): CompletionOut =
@@ -293,8 +319,7 @@ class MockApiService(private val store: MockStore, private val latencyMs: Long =
             val b = s.baby(babyId)
             val ex = MockContent.exercises.firstOrNull { it.id == exerciseId } ?: throw ApiException.Http(404, "Exercise not found")
             val wk = week ?: ageOf(b).activeWeek
-            if (done && !ex.free && !s.premium()) throw ApiException.PaymentRequired(msg.premiumRequired)
-            requireOpenWeek(wk, done, s.premium())
+            if (done) requireTickAllowed(wk, exerciseId, s.premium())
             val key = "${b.id}:$exerciseId:$wk"
             // Like the server: unticking an exercise also clears its own ticks on linked activity steps that week.
             val linkedSteps = if (done) emptySet() else MockContent.weeks.getOrNull(wk)?.steps.orEmpty()
@@ -306,9 +331,8 @@ class MockApiService(private val store: MockStore, private val latencyMs: Long =
     override suspend fun setStepDone(babyId: Long, stepId: Long, done: Boolean): StepCompletionOut = tx(write = true) { s ->
         val b = s.baby(babyId)
         val step = MockContent.weeks.flatMap { it.steps }.firstOrNull { it.id == stepId } ?: throw ApiException.Http(404, "Step not found")
-        val linked = step.exerciseId?.takeIf { step.type == StepType.ACTIVITY }?.let { id -> MockContent.exercises.firstOrNull { it.id == id } }
-        if (done && linked != null && !linked.free && !s.premium()) throw ApiException.PaymentRequired(msg.premiumRequired)
-        requireOpenWeek(MockContent.weeks.first { w -> w.steps.any { it.id == stepId } }.number, done, s.premium())
+        val stepWeek = MockContent.weeks.first { w -> w.steps.any { it.id == stepId } }.number
+        if (done) requireTickAllowed(stepWeek, step.exerciseId?.takeIf { step.type == StepType.ACTIVITY }, s.premium())
         val key = "${b.id}:$stepId"
         s.copy(stepDone = if (done) s.stepDone + key else s.stepDone - key) to StepCompletionOut(stepId, done)
     }
@@ -361,12 +385,34 @@ class MockApiService(private val store: MockStore, private val latencyMs: Long =
         currentChallenge = challenge, age = ageOf(this).toDto(),
     )
 
-    /** Mirror of backend/app/domain/access.py is_week_locked: any paid activity locks the whole week. */
-    private fun weekLocked(w: MockContent.Week, premium: Boolean) = !premium && weekExercises(w).any { !it.free }
+    // Mirror of backend/app/domain/access.py: weeks 0–10 open (first activity free, the rest by ad), 11–25 opened by
+    // an ad with their first two activities (the rest paid), 26–52 paid only. Premium opens everything.
+    private fun weekAccess(week: Int, premium: Boolean) = when {
+        premium || week <= FREE_WEEKS_LAST -> Unlock.OPEN
+        week <= AD_WEEKS_LAST -> Unlock.AD
+        else -> Unlock.PAID
+    }
 
-    private fun requireOpenWeek(week: Int, done: Boolean, premium: Boolean) {
-        val w = MockContent.weeks.getOrNull(week) ?: return
-        if (done && w.published && weekLocked(w, premium)) throw ApiException.PaymentRequired(msg.premiumRequired)
+    private fun exerciseAccess(week: Int, position: Int, premium: Boolean, openedByAd: Boolean) = when {
+        premium -> Unlock.OPEN
+        week <= FREE_WEEKS_LAST -> if (position == 1) Unlock.OPEN else Unlock.AD
+        week <= AD_WEEKS_LAST -> when {
+            position > AD_WEEK_OPEN_ACTIVITIES -> Unlock.PAID
+            openedByAd -> Unlock.OPEN
+            else -> Unlock.AD
+        }
+        else -> Unlock.PAID
+    }
+
+    private fun accessOf(w: MockContent.Week, premium: Boolean, openedByAd: Boolean = false): Map<Long, Unlock> =
+        weekExercises(w).mapIndexed { i, e -> e.id to exerciseAccess(w.number, i + 1, premium, openedByAd) }.toMap()
+
+    private fun requireTickAllowed(week: Int, exerciseId: Long?, premium: Boolean) {
+        if (premium) return
+        val w = MockContent.weeks.getOrNull(week)?.takeIf { it.published } ?: return
+        val paid = weekAccess(week, false) == Unlock.PAID ||
+            (exerciseId != null && (accessOf(w, false)[exerciseId] ?: Unlock.PAID) == Unlock.PAID)
+        if (paid) throw ApiException.PaymentRequired(msg.premiumRequired)
     }
 
     private fun weekExercises(w: MockContent.Week): List<MockContent.Ex> {
@@ -402,15 +448,17 @@ class MockApiService(private val store: MockStore, private val latencyMs: Long =
         else -> WeekStatus.UPCOMING
     }
 
-    private fun card(e: MockContent.Ex, s: State, baby: Long, week: Int, premium: Boolean): ExerciseCard {
-        val visible = premium || e.free
+    private fun card(e: MockContent.Ex, s: State, baby: Long, week: Int, access: Unlock): ExerciseCard {
+        val visible = access == Unlock.OPEN
         val t = e.i18n.forLang()
         return ExerciseCard(
-            id = e.id, title = pick(t?.title, e.title), shortSummary = pick(t?.summary, e.summary), durationMinutes = e.minutes, domain = e.domain,
+            id = e.id, title = pick(t?.title, e.title), shortSummary = if (visible) pick(t?.summary, e.summary) else "",
+            durationMinutes = e.minutes, domain = e.domain,
             isFreePreview = e.free, locked = !visible, completed = exDone(s, baby, e.id, week),
             instructions = pickList(t?.instructions, e.instructions).takeIf { visible },
             whatToWatchFor = pick(t?.watchFor, e.watchFor).takeIf { visible },
             materials = pickList(t?.materials, e.materials).takeIf { visible }, mediaUrl = null, animationKey = e.animation,
+            unlock = access,
         )
     }
 
@@ -423,6 +471,9 @@ class MockApiService(private val store: MockStore, private val latencyMs: Long =
     companion object {
         const val DEMO_EMAIL = "parent@example.com"
         const val DEMO_PASSWORD = "parent12345"
+        private const val FREE_WEEKS_LAST = 10
+        private const val AD_WEEKS_LAST = 25
+        private const val AD_WEEK_OPEN_ACTIVITIES = 2
     }
 }
 

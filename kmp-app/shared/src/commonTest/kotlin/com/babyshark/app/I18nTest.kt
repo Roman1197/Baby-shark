@@ -3,7 +3,6 @@ package com.babyshark.app
 import com.babyshark.app.data.api.AppJson
 import com.babyshark.app.data.dto.TodayResponse
 import com.babyshark.app.data.mock.MockApiService
-import com.babyshark.app.data.mock.MockBillingService
 import com.babyshark.app.data.mock.MockStore
 import com.babyshark.app.i18n.AppLanguage
 import com.babyshark.app.i18n.GeneratedMessages
@@ -54,7 +53,6 @@ class I18nTest {
         val api = MockApiService(store, latencyMs = 0)
         api.login(MockApiService.DEMO_EMAIL, MockApiService.DEMO_PASSWORD)
         val id = api.babies().single().id
-        MockBillingService(api).purchase("annual") // the demo baby's week has paid activities
 
         val en = AppJson.decodeFromString(TodayResponse.serializer(), api.todayJson(id))
         I18n.set(AppLanguage.HE)

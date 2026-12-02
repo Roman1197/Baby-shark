@@ -30,6 +30,14 @@ enum class StepType {
     @SerialName("milestone_focus") MILESTONE_FOCUS,
 }
 
+/** How locked content opens: [OPEN] shown, [AD] a rewarded ad opens it each time, [PAID] the full plan only. */
+@Serializable
+enum class Unlock {
+    @SerialName("open") OPEN,
+    @SerialName("ad") AD,
+    @SerialName("paid") PAID,
+}
+
 @Serializable
 enum class WeekStatus {
     @SerialName("past") PAST,
@@ -178,6 +186,7 @@ data class ExerciseCard(
     val materials: List<String>? = null,
     @SerialName("media_url") val mediaUrl: String? = null,
     @SerialName("animation_key") val animationKey: String? = null,
+    val unlock: Unlock = Unlock.OPEN,
 )
 
 @Serializable
@@ -195,6 +204,7 @@ data class TodayResponse(
     @SerialName("medical_disclaimer") val medicalDisclaimer: String,
     /** The current week is part of the full plan: no activities are sent. */
     @SerialName("week_locked") val weekLocked: Boolean = false,
+    @SerialName("week_unlock") val weekUnlock: Unlock = Unlock.OPEN,
 )
 
 @Serializable
@@ -232,6 +242,7 @@ data class WeekSummary(
     @SerialName("exercises_done") val exercisesDone: Int,
     @SerialName("exercises_total") val exercisesTotal: Int,
     val locked: Boolean = false,
+    val unlock: Unlock = Unlock.OPEN,
 )
 
 @Serializable
@@ -262,8 +273,9 @@ data class WeekDetailResponse(
     @SerialName("exercises_done") val exercisesDone: Int,
     @SerialName("exercises_total") val exercisesTotal: Int,
     @SerialName("medical_disclaimer") val medicalDisclaimer: String,
-    /** Part of the full plan: guidance, steps and activities are empty; the totals still count them. */
+    /** Not open to this parent: guidance, steps and activities are empty; the totals still count them. */
     val locked: Boolean = false,
+    val unlock: Unlock = Unlock.OPEN,
 )
 
 @Serializable

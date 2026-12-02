@@ -24,6 +24,8 @@ interface PlatformDeps {
     fun dataStorePath(): String
     fun httpClient(): HttpClient
     fun billing(): BillingService = FakeBillingService()
+    /** Rewarded ads that open free content. Android shows Google AdMob ads; elsewhere there are none. */
+    fun ads(): com.babyshark.app.ads.RewardedAds = com.babyshark.app.ads.NoAds
 }
 
 /** Manual dependency graph. It's created once per process by the platform entrypoint. */
@@ -40,5 +42,6 @@ class AppGraph(deps: PlatformDeps) {
     private val api: ApiService = mock ?: BabySharkApi(deps.apiBaseUrl, deps.httpClient(), tokens)
     val repository = AppRepository(api, db, tokens)
     val billing: BillingService = mock?.let { MockBillingService(it) } ?: deps.billing()
+    val ads = deps.ads()
     val premium = com.babyshark.app.billing.PremiumSync(billing, repository::subscription, repository::syncSubscription)
 }

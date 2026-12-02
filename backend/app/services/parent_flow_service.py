@@ -13,7 +13,7 @@ from sqlalchemy import delete, func, literal_column, null, select, union_all
 from sqlalchemy.dialects.postgresql import insert as pg_insert
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from app.domain.access import can_view_exercise, is_week_locked
+from app.domain.access import Access, can_tick, exercise_access, week_access
 from app.domain.age import MAX_WEEK, MIN_WEEK
 from app.domain.plan import Candidate, normalize_budget, select_daily_exercises
 from app.i18n import DEFAULT, localized as L
@@ -118,13 +118,14 @@ async def _milestone_items(
     ]
 
 
-def _card(ex: ExerciseSnap, *, premium: bool, completed: bool, locale: str = DEFAULT) -> ExerciseCard:
-    visible = can_view_exercise(is_free_preview=ex.is_free_preview, premium=premium)
+def _card(ex: ExerciseSnap, *, access: Access, completed: bool, locale: str = DEFAULT) -> ExerciseCard:
+    """A card for the parent. A locked card carries only its title, length and domain: no summary or steps."""
+    visible = access == "open"
     t = ex.translations
     return ExerciseCard(
         id=ex.id,
         title=L(t, locale, "title", ex.title),
-        short_summary=L(t, locale, "short_summary", ex.short_summary),
+        short_summary=L(t, locale, "short_summary", ex.short_summary) if visible else "",
         duration_minutes=ex.duration_minutes,
         domain=ex.domain,  # type: ignore[arg-type]
         is_free_preview=ex.is_free_preview,
@@ -135,6 +136,7 @@ def _card(ex: ExerciseSnap, *, premium: bool, completed: bool, locale: str = DEF
         materials=list(L(t, locale, "materials", ex.materials)) if visible else None,
         media_url=ex.media_url if visible else None,
         animation_key=ex.animation_key,  # type: ignore[arg-type]
+        unlock=access,
     )
 
 
@@ -149,15 +151,35 @@ def _week_exercises(week: WeekSnap) -> list[ExerciseSnap]:
     return list(seen.values())
 
 
-def _locked(week: WeekSnap, premium: bool) -> bool:
-    return is_week_locked(exercise_free_flags=(e.is_free_preview for e in _week_exercises(week)), premium=premium)
+def _positions(week: WeekSnap) -> dict[int, int]:
+    """Each activity's 1-based place in the week, which decides its access (app.domain.access)."""
+    return {e.id: i for i, e in enumerate(_week_exercises(week), start=1)}
 
 
-async def _require_open_week(session: AsyncSession, week_number: int, premium: bool, locale: str) -> None:
-    """Ticks inside a locked week are refused, like opening its activities."""
+def _access(week: WeekSnap, premium: bool, *, opened_by_ad: bool = False) -> dict[int, Access]:
+    return {ex_id: exercise_access(week.week_number, pos, premium, week_opened_by_ad=opened_by_ad)
+            for ex_id, pos in _positions(week).items()}
+
+
+def _paid_only(locale: str) -> HTTPException:
+    return HTTPException(status.HTTP_402_PAYMENT_REQUIRED, msg(locale, "premium_required"))
+
+
+async def _require_tick_allowed(
+    session: AsyncSession, week_number: int, exercise_id: int | None, premium: bool, locale: str
+) -> None:
+    """Ticks show nothing new, so they are allowed except on paid-only activities and in paid-only weeks."""
+    if premium:
+        return
     week = await _week(session, week_number)
-    if week is not None and week.is_published and _locked(week, premium):
-        raise HTTPException(status.HTTP_402_PAYMENT_REQUIRED, msg(locale, "premium_required"))
+    if week is None or not week.is_published:
+        return
+    if week_access(week_number, premium) == "paid":
+        raise _paid_only(locale)
+    if exercise_id is not None:
+        pos = _positions(week).get(exercise_id)
+        if pos is None or not can_tick(week_number, pos, premium):
+            raise _paid_only(locale)
 
 
 def _step_infos(week: WeekSnap) -> list[StepInfo]:
@@ -173,8 +195,10 @@ async def today(session: AsyncSession, baby: Baby, locale: str = DEFAULT) -> Tod
     budget = normalize_budget(baby.preferred_minutes)
 
     cards: list[ExerciseCard] = []
-    locked = bool(week and week.is_published and _locked(week, premium))
+    w_access = week_access(age.active_week, premium)
+    locked = bool(week and week.is_published and w_access != "open")
     if week is not None and week.is_published and not locked:
+        access = _access(week, premium)
         exercises = {e.id: e for e in _week_exercises(week)}
         order = {we.exercise_id: we.sort_order for we in week.week_exercises}
         picks = select_daily_exercises(
@@ -183,8 +207,8 @@ async def today(session: AsyncSession, baby: Baby, locale: str = DEFAULT) -> Tod
             day_in_week=age.day_in_week,
         )
         cards = [
-            _card(exercises[p.exercise_id], premium=premium, completed=(age.active_week, p.exercise_id) in completed,
-                  locale=locale)
+            _card(exercises[p.exercise_id], access=access[p.exercise_id],
+                  completed=(age.active_week, p.exercise_id) in completed, locale=locale)
             for p in picks
         ]
 
@@ -203,6 +227,7 @@ async def today(session: AsyncSession, baby: Baby, locale: str = DEFAULT) -> Tod
         has_premium=premium,
         medical_disclaimer=msg(locale, "disclaimer"),
         week_locked=locked,
+        week_unlock=w_access if locked else "open",
     )
 
 
@@ -241,7 +266,8 @@ async def roadmap(session: AsyncSession, baby: Baby, locale: str = DEFAULT) -> R
             steps_total=len(steps),
             exercises_done=sum((n, e) in completed for e in ex_ids),
             exercises_total=len(ex_ids),
-            locked=_locked(w, premium),
+            locked=week_access(n, premium) != "open",
+            unlock=week_access(n, premium),
         ))
 
     completed_ex_ids = [e for _, e in completed]
@@ -259,7 +285,10 @@ async def roadmap(session: AsyncSession, baby: Baby, locale: str = DEFAULT) -> R
 
 
 # ---------------------------------------------------------------- Week detail
-async def week_detail(session: AsyncSession, baby: Baby, week_number: int, locale: str = DEFAULT) -> WeekDetailResponse:
+async def week_detail(
+    session: AsyncSession, baby: Baby, week_number: int, locale: str = DEFAULT, *, opened_by_ad: bool = False
+) -> WeekDetailResponse:
+    """The week for this parent. ``opened_by_ad``: the parent just watched an ad for a week that opens that way."""
     age = infant_age(baby)
     week = await _week(session, week_number)
     if week is None or not week.is_published:
@@ -267,12 +296,16 @@ async def week_detail(session: AsyncSession, baby: Baby, week_number: int, local
     premium = await user_has_premium(session, baby.user_id)
     progress = await _progress(session, baby.id)
     completed, step_done_ids = progress.completed, progress.step_ids
+    w_access = week_access(week_number, premium)
+    access = _access(week, premium, opened_by_ad=opened_by_ad and w_access == "ad")
 
     steps = [
         StepProgress(
             id=s.id, step_order=s.step_order,
             title=L(s.translations, locale, "title", s.title),
-            description=L(s.translations, locale, "description", s.description),
+            # A step for a locked activity names it but doesn't describe it.
+            description=L(s.translations, locale, "description", s.description)
+            if s.exercise_id is None or access.get(s.exercise_id, "open") == "open" else "",
             step_type=s.step_type,  # type: ignore[arg-type]
             exercise_id=s.exercise_id,
             done=is_step_done(
@@ -283,11 +316,12 @@ async def week_detail(session: AsyncSession, baby: Baby, week_number: int, local
         for s in week.steps
     ]
     exercises = [
-        _card(e, premium=premium, completed=(week_number, e.id) in completed, locale=locale) for e in _week_exercises(week)
+        _card(e, access=access[e.id], completed=(week_number, e.id) in completed, locale=locale)
+        for e in _week_exercises(week)
     ]
     t = week.translations
-    if _locked(week, premium):
-        # The whole week is part of the full plan: title and summary only, so the plan can't be read here.
+    if w_access == "paid" or (w_access == "ad" and not opened_by_ad):
+        # The week isn't open to this parent: title and summary only, so the plan can't be read here.
         return WeekDetailResponse(
             week_number=week_number,
             title=L(t, locale, "title", week.title),
@@ -305,6 +339,7 @@ async def week_detail(session: AsyncSession, baby: Baby, week_number: int, local
             exercises_total=len(exercises),
             medical_disclaimer=msg(locale, "disclaimer"),
             locked=True,
+            unlock=w_access,
         )
     return WeekDetailResponse(
         week_number=week_number,
@@ -336,9 +371,7 @@ async def set_exercise_completion(
 
     if done:
         premium = await user_has_premium(session, baby.user_id)
-        if not can_view_exercise(is_free_preview=exercise.is_free_preview, premium=premium):
-            raise HTTPException(status.HTTP_402_PAYMENT_REQUIRED, msg(locale, "premium_required"))
-        await _require_open_week(session, wk, premium, locale)
+        await _require_tick_allowed(session, wk, exercise_id, premium, locale)
         # Idempotent: completing twice is a no-op.
         await session.execute(
             pg_insert(BabyExerciseCompletion)
@@ -385,15 +418,12 @@ async def set_step_completion(
     if step is None:
         raise HTTPException(status.HTTP_404_NOT_FOUND, "Step not found")
     if done:
-        # Ticking a step must not get around a locked activity or a locked week.
+        # Ticking a step must not get around a paid-only activity or week.
         premium = await user_has_premium(session, baby.user_id)
-        if step.step_type == "activity" and step.exercise_id is not None:
-            exercise = await session.get(Exercise, step.exercise_id)
-            if exercise is not None and not can_view_exercise(is_free_preview=exercise.is_free_preview, premium=premium):
-                raise HTTPException(status.HTTP_402_PAYMENT_REQUIRED, msg(locale, "premium_required"))
         week_row = await session.get(DevelopmentWeek, step.week_id)
         if week_row is not None:
-            await _require_open_week(session, week_row.week_number, premium, locale)
+            linked = step.exercise_id if step.step_type == "activity" else None
+            await _require_tick_allowed(session, week_row.week_number, linked, premium, locale)
     if done:
         await session.execute(
             pg_insert(BabyStepCompletion)
@@ -422,3 +452,30 @@ async def set_milestone_status(session: AsyncSession, baby: Baby, milestone_id: 
         )
     )
     return MilestoneStatusOut(milestone_id=milestone_id, status=value, updated_at=row.updated_at if row else None)  # type: ignore[arg-type]
+
+
+# ---------------------------------------------------------------- opened by a rewarded ad
+# The app calls these right after the parent watched an ad. Nothing is stored: the content is sent once,
+# and opening it again needs another ad. Without ad verification (AdMob server-side verification) the server
+# trusts the app here; the rules still keep paid-only content out.
+async def week_opened_by_ad(session: AsyncSession, baby: Baby, week_number: int, locale: str = DEFAULT) -> WeekDetailResponse:
+    premium = await user_has_premium(session, baby.user_id)
+    if week_access(week_number, premium) == "paid":
+        raise _paid_only(locale)
+    return await week_detail(session, baby, week_number, locale, opened_by_ad=True)
+
+
+async def exercise_opened_by_ad(
+    session: AsyncSession, baby: Baby, exercise_id: int, week_number: int, locale: str = DEFAULT
+) -> ExerciseCard:
+    week = await _week(session, week_number)
+    if week is None or not week.is_published:
+        raise HTTPException(status.HTTP_404_NOT_FOUND, msg(locale, "week_unavailable"))
+    ex = next((e for e in _week_exercises(week) if e.id == exercise_id), None)
+    if ex is None:
+        raise HTTPException(status.HTTP_404_NOT_FOUND, "Exercise not found")
+    premium = await user_has_premium(session, baby.user_id)
+    if _access(week, premium)[exercise_id] == "paid":
+        raise _paid_only(locale)
+    completed = await _completed_pairs(session, baby.id)
+    return _card(ex, access="open", completed=(week_number, exercise_id) in completed, locale=locale)

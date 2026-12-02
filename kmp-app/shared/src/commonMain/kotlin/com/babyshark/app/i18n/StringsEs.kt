@@ -103,5 +103,5 @@ val StringsEs = Strings(
     codeSentHint = "Escribe el código que enviamos a {email}.", codeLabel = "Código de 6 dígitos",
     newPasswordLabel = "Nueva contraseña", saveNewPassword = "Guardar la nueva contraseña",
     passwordChanged = "Contraseña cambiada. Inicia sesión con ella.",
-    backToSignIn = "Volver a iniciar sesión", leaveTitle = "¿Salir de Baby Shark?", leaveMessage = "¿Quieres cerrar la aplicación?", leaveAction = "Salir", stayAction = "Quedarme", weekLockedTitle = "Esta semana forma parte del plan completo", weekLockedBody = "Su guía paso a paso y sus actividades se desbloquean con el plan completo.",
+    backToSignIn = "Volver a iniciar sesión", leaveTitle = "¿Salir de Baby Shark?", leaveMessage = "¿Quieres cerrar la aplicación?", leaveAction = "Salir", stayAction = "Quedarme", weekLockedTitle = "Esta semana forma parte del plan completo", weekLockedBody = "Su guía paso a paso y sus actividades se desbloquean con el plan completo.", watchAdToOpen = "Ver un anuncio para abrir", openWeekWithAd = "Ver un anuncio para abrir esta semana", weekAdTitle = "Abre esta semana con un anuncio corto", weekAdBody = "Un anuncio corto abre la guía de esta semana y sus dos primeras actividades. El plan completo lo abre todo, sin anuncios.", adUnavailable = "Ahora no hay ningún anuncio disponible. Inténtalo de nuevo en un momento.",
 )

@@ -12,6 +12,26 @@ The code is done. The steps below are account and console setup that only you ca
 
 Plans: **annual** and **monthly**, both with a **7-day free trial**. Change prices in the stores; the app shows whatever the store returns, in the buyer's currency.
 
+## What free parents get (ads)
+
+The rules live in `backend/app/domain/access.py`; the demo backend mirrors them.
+
+| Weeks | Free parent | Paid parent |
+| --- | --- | --- |
+| 0–10 | The week is open. Its first activity is free; every other activity opens with a rewarded ad, each time. | Everything, no ads |
+| 11–25 | The week is locked. A rewarded ad opens it (each visit) with its first two activities; the third is paid only. | Everything, no ads |
+| 26–52 | Locked: paid only. | Everything, no ads |
+
+Locked activities send only their title, length and domain: no summary, steps or instructions. Ticking an activity
+done is allowed unless it is paid only. Nothing opened by an ad is stored or cached.
+
+**Ads setup (Android, Google AdMob).** Builds use Google's public test ids until you set the repo variables
+`ADMOB_APP_ID` (`ca-app-pub-…~…`) and `ADMOB_REWARDED_UNIT_ID` (`ca-app-pub-…/…`) under Settings → Secrets and
+variables → Actions → Variables. Test ads earn nothing. iOS shows no ads yet (free parents can still subscribe).
+
+**Not verified yet:** the server trusts the app that an ad was watched. To stop someone calling the API directly,
+turn on AdMob server-side verification for the rewarded unit and have the unlock endpoints require it.
+
 ## Checklist
 
 ### 1. Google Play Console (Android)

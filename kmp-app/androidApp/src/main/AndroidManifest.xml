@@ -24,6 +24,11 @@
             </intent-filter>
         </activity>
 
+        <!-- Google AdMob (rewarded ads that open free content). The id comes from the build; see build.gradle.kts. -->
+        <meta-data
+            android:name="com.google.android.gms.ads.APPLICATION_ID"
+            android:value="${admobAppId}" />
+
         <!-- Push notifications (Firebase Cloud Messaging) -->
         <service
             android:name=".push.BabySharkMessagingService"
