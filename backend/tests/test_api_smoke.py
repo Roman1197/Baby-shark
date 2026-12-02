@@ -101,3 +101,32 @@ def test_admin_guard_and_steps(client):
     assert r.status_code == 200, r.text
     assert r.json()["translations"]["fr"]["title"] == "Titre"
     assert client("PUT", "/admin/weeks/2/translations/en", token, json={"title": "x"}).status_code == 422
+
+
+def test_unticking_an_exercise_clears_its_step_and_locked_steps_stay_locked(client):
+    r = client("POST", "/auth/register", json={"email": "steps@example.com", "password": "Sunshine2026"})
+    token = r.json()["access_token"]
+    birth = (date.today() - timedelta(days=17)).isoformat()
+    baby = client("POST", "/me/babies", token, json={"name": "Lia", "birth_date": birth}).json()
+
+    week = client("GET", f"/babies/{baby['id']}/weeks/2", token).json()
+    cards = {c["id"]: c for c in week["exercises"]}
+    linked = [s for s in week["steps"] if s["step_type"] == "activity" and s["exercise_id"] in cards]
+    free = next((s for s in linked if not cards[s["exercise_id"]]["locked"]), None)
+    locked = next((s for s in linked if cards[s["exercise_id"]]["locked"]), None)
+
+    if free:
+        # An older app ticked the step itself; unticking the exercise must clear that tick too.
+        assert client("POST", f"/babies/{baby['id']}/steps/{free['id']}/complete", token).status_code == 200
+        r = client("DELETE", f"/babies/{baby['id']}/exercises/{free['exercise_id']}/complete?week_number=2", token)
+        assert r.status_code == 200 and not r.json()["completed"]
+        steps = client("GET", f"/babies/{baby['id']}/weeks/2", token).json()["steps"]
+        assert not next(s for s in steps if s["id"] == free["id"])["done"]
+    if locked:
+        assert client("POST", f"/babies/{baby['id']}/steps/{locked['id']}/complete", token).status_code == 402
+
+
+def test_login_with_unknown_email_is_rejected_like_a_wrong_password(client):
+    r = client("POST", "/auth/login", json={"email": "nobody@example.com", "password": "Sunshine2026"})
+    assert r.status_code == 401
+    assert r.json()["detail"] == "Email or password is incorrect"

@@ -63,9 +63,22 @@ def _require_strong_password(password: str, email: str) -> None:
 async def login(body: LoginRequest, request: Request, session: SessionDep) -> TokenPair:
     check_auth_attempt(request, body.email)
     user = await session.scalar(select(User).where(User.email == body.email.lower()))
-    if user is None or not await asyncio.to_thread(verify_password, body.password, user.password_hash):
+    # Check a password even when there is no account, so the answer takes as long either way and its
+    # timing can't tell which e-mails are registered.
+    stored = user.password_hash if user is not None else await _dummy_hash()
+    if not await asyncio.to_thread(verify_password, body.password, stored) or user is None:
         raise HTTPException(status.HTTP_401_UNAUTHORIZED, "Email or password is incorrect")
     return _pair(user)
+
+
+_dummy: str | None = None
+
+
+async def _dummy_hash() -> str:
+    global _dummy
+    if _dummy is None:
+        _dummy = await asyncio.to_thread(hash_password, "timing-equaliser-not-a-password")
+    return _dummy
 
 
 @router.post("/password/forgot", status_code=status.HTTP_202_ACCEPTED)

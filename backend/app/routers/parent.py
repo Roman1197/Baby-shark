@@ -54,8 +54,8 @@ async def uncomplete_exercise(
 
 
 @router.post("/steps/{step_id}/complete", response_model=StepCompletionOut)
-async def complete_step(step_id: int, baby: OwnedBaby, session: SessionDep) -> StepCompletionOut:
-    return await svc.set_step_completion(session, baby, step_id, done=True)
+async def complete_step(step_id: int, baby: OwnedBaby, session: SessionDep, locale: Locale) -> StepCompletionOut:
+    return await svc.set_step_completion(session, baby, step_id, done=True, locale=locale)
 
 
 @router.delete("/steps/{step_id}/complete", response_model=StepCompletionOut)

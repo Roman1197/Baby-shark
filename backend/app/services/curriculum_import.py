@@ -5,7 +5,8 @@ Rules:
 * A week is imported only while it is still a placeholder (no exercises yet). Once imported or edited in the
   admin portal, it is left alone, so a redeploy never overwrites admin work.
 * Exercises are matched by title, which is unique across the curriculum.
-* Imported weeks lose their placeholder translations, so every language falls back to the English text.
+* Imported weeks lose their placeholder translations, so every language falls back to the English text until
+  apply_translations adds curriculum_data/i18n. The weekly check-in step keeps its translations.
 """
 
 from __future__ import annotations
@@ -19,6 +20,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.models import DevelopmentWeek, Exercise, WeekExercise, WeekStep
 from app.seed_content import WEEKS, placeholder_title
+from app.seed_i18n import placeholder_step_translations
 from app.services import content_cache
 
 DATA_DIR = Path(__file__).resolve().parents[2] / "curriculum_data"
@@ -114,7 +116,7 @@ async def import_curriculum(session: AsyncSession, *, publish: bool = False,
                                  description=fields["short_summary"], step_type="activity", exercise_id=ex.id))
         session.add(WeekStep(week_id=week.id, step_order=len(data["exercises"]) + 1, title="Weekly check-in",
                              description="How did this week feel? Note one thing your baby enjoyed.",
-                             step_type="check_in"))
+                             step_type="check_in", translations=placeholder_step_translations()))
         counts["imported"] += 1
 
     await session.flush()
@@ -122,10 +124,6 @@ async def import_curriculum(session: AsyncSession, *, publish: bool = False,
     return counts
 
 
-# Translated text for the check-in step, which the curriculum files do not translate.
-CHECK_IN_TRANSLATIONS = {
-    "ru": ("Еженедельная отметка", "Как прошла неделя? Отметьте одно, что вашему малышу понравилось."),
-}
 I18N_DIR = DATA_DIR / "i18n"
 
 
@@ -186,15 +184,26 @@ async def apply_translations(session: AsyncSession, *,
                         what_to_watch_for=t["what_to_watch_for"], materials=list(t["materials_needed"]))}
             steps = (await session.scalars(select(WeekStep).where(WeekStep.week_id == week.id))).all()
             for step in steps:
-                if step.step_type == "check_in" and locale in CHECK_IN_TRANSLATIONS and locale not in (step.translations or {}):
-                    title, description = CHECK_IN_TRANSLATIONS[locale]
-                    step.translations = {**(step.translations or {}), locale: dict(title=title, description=description)}
-                elif step.step_type == "activity" and 1 <= step.step_order <= len(tr["exercises"]):
+                if step.step_type == "activity" and 1 <= step.step_order <= len(tr["exercises"]):
                     t = tr["exercises"][step.step_order - 1]
                     if locale not in (step.translations or {}):
                         step.translations = {**(step.translations or {}), locale: dict(
                             title=t["title"], description=trim_summary(t["purpose_and_benefits"]))}
             counts["weeks"] += 1
+
+    # The weekly check-in step has the same text every week, already translated for every language.
+    # Weeks imported before it was set at import time get it here.
+    check_in = placeholder_step_translations()
+    imported = select(WeekExercise.week_id).distinct()
+    for step in (await session.scalars(
+        select(WeekStep).join(DevelopmentWeek, DevelopmentWeek.id == WeekStep.week_id).where(
+            WeekStep.step_type == "check_in", WeekStep.week_id.in_(imported),
+            DevelopmentWeek.week_number.not_in(list(WEEKS)))
+    )).all():
+        current = step.translations or {}
+        missing = {loc: text for loc, text in check_in.items() if loc not in current}
+        if missing:
+            step.translations = {**current, **missing}
 
     await session.flush()
     content_cache.invalidate()

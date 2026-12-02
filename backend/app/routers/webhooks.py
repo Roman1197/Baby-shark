@@ -17,7 +17,10 @@ async def revenuecat(
     expected = get_settings().revenuecat_webhook_secret
     if not authorization or not hmac.compare_digest(authorization, expected):
         raise HTTPException(status.HTTP_401_UNAUTHORIZED, "Bad webhook secret")
-    body = await request.json()
+    try:
+        body = await request.json()
+    except ValueError:
+        raise HTTPException(status.HTTP_400_BAD_REQUEST, "Body must be JSON")
     event = body.get("event") if isinstance(body, dict) else None
     if isinstance(event, dict):
         await handle_revenuecat_webhook(session, event)
