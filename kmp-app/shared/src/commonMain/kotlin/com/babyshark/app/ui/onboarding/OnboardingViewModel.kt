@@ -142,7 +142,10 @@ class OnboardingViewModel(
                 assemble()
             }
             GoogleResult.Cancelled -> _state.update { it.copy(busy = false) }
-            is GoogleResult.Failed -> _state.update { it.copy(busy = false, error = I18n.strings.googleFailed) }
+            // Google's own reason helps while the Google Cloud setup is being checked (e.g. a SHA-1 mismatch).
+            is GoogleResult.Failed -> _state.update {
+                it.copy(busy = false, error = I18n.strings.googleFailed + (r.reason?.takeIf { s -> s.isNotBlank() }?.let { s -> "\n($s)" } ?: ""))
+            }
         }
     }
 

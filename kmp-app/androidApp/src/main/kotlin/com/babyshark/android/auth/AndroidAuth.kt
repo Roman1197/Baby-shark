@@ -44,7 +44,7 @@ class CredentialManagerGoogleSignIn(private val webClientId: String) : GoogleSig
         } catch (e: GetCredentialCancellationException) {
             GoogleResult.Cancelled
         } catch (e: GetCredentialException) {
-            GoogleResult.Failed(e.message)
+            GoogleResult.Failed("${e.type.substringAfterLast('.')}: ${e.message ?: ""}".trimEnd(' ', ':'))
         } catch (e: GoogleIdTokenParsingException) {
             GoogleResult.Failed(e.message)
         }
