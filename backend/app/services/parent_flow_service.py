@@ -24,6 +24,7 @@ from app.models import (
     BabyExerciseCompletion,
     BabyMilestoneStatus,
     BabyStepCompletion,
+    DevelopmentWeek,
     Exercise,
     Milestone,
     WeekStep,
@@ -316,6 +317,19 @@ async def set_exercise_completion(
                 BabyExerciseCompletion.week_number == wk,
             )
         )
+        # A step linked to this exercise may also have been ticked on its own (older app versions did that).
+        # Clear those ticks too, or the week would still show the step as done after the parent unticked it.
+        linked_steps = (
+            select(WeekStep.id)
+            .join(DevelopmentWeek, DevelopmentWeek.id == WeekStep.week_id)
+            .where(WeekStep.exercise_id == exercise_id, WeekStep.step_type == "activity",
+                   DevelopmentWeek.week_number == wk)
+        )
+        await session.execute(
+            delete(BabyStepCompletion).where(
+                BabyStepCompletion.baby_id == baby.id, BabyStepCompletion.step_id.in_(linked_steps)
+            )
+        )
     await session.commit()
     row = await session.scalar(
         select(BabyExerciseCompletion).where(
@@ -328,10 +342,18 @@ async def set_exercise_completion(
                          completed_at=row.completed_at if row else None)
 
 
-async def set_step_completion(session: AsyncSession, baby: Baby, step_id: int, done: bool) -> StepCompletionOut:
+async def set_step_completion(
+    session: AsyncSession, baby: Baby, step_id: int, done: bool, locale: str = DEFAULT
+) -> StepCompletionOut:
     step = await session.get(WeekStep, step_id)
     if step is None:
         raise HTTPException(status.HTTP_404_NOT_FOUND, "Step not found")
+    if done and step.step_type == "activity" and step.exercise_id is not None:
+        # Ticking a step that opens a locked exercise must not get around the premium lock.
+        exercise = await session.get(Exercise, step.exercise_id)
+        premium = await user_has_premium(session, baby.user_id)
+        if exercise is not None and not can_view_exercise(is_free_preview=exercise.is_free_preview, premium=premium):
+            raise HTTPException(status.HTTP_402_PAYMENT_REQUIRED, msg(locale, "premium_required"))
     if done:
         await session.execute(
             pg_insert(BabyStepCompletion)

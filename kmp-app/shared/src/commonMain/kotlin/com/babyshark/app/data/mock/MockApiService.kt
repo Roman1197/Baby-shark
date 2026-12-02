@@ -291,11 +291,18 @@ class MockApiService(private val store: MockStore, private val latencyMs: Long =
             val wk = week ?: ageOf(b).activeWeek
             if (done && !ex.free && !s.premium()) throw ApiException.PaymentRequired(msg.premiumRequired)
             val key = "${b.id}:$exerciseId:$wk"
-            s.copy(exerciseDone = if (done) s.exerciseDone + key else s.exerciseDone - key) to CompletionOut(exerciseId, wk, done)
+            // Like the server: unticking an exercise also clears its own ticks on linked activity steps that week.
+            val linkedSteps = if (done) emptySet() else MockContent.weeks.getOrNull(wk)?.steps.orEmpty()
+                .filter { it.type == StepType.ACTIVITY && it.exerciseId == exerciseId }.map { "${b.id}:${it.id}" }.toSet()
+            s.copy(exerciseDone = if (done) s.exerciseDone + key else s.exerciseDone - key, stepDone = s.stepDone - linkedSteps) to
+                CompletionOut(exerciseId, wk, done)
         }
 
     override suspend fun setStepDone(babyId: Long, stepId: Long, done: Boolean): StepCompletionOut = tx(write = true) { s ->
         val b = s.baby(babyId)
+        val step = MockContent.weeks.flatMap { it.steps }.firstOrNull { it.id == stepId } ?: throw ApiException.Http(404, "Step not found")
+        val linked = step.exerciseId?.takeIf { step.type == StepType.ACTIVITY }?.let { id -> MockContent.exercises.firstOrNull { it.id == id } }
+        if (done && linked != null && !linked.free && !s.premium()) throw ApiException.PaymentRequired(msg.premiumRequired)
         val key = "${b.id}:$stepId"
         s.copy(stepDone = if (done) s.stepDone + key else s.stepDone - key) to StepCompletionOut(stepId, done)
     }

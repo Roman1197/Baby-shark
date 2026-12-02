@@ -117,7 +117,7 @@ fun App(graph: AppGraph, onSignedInWithBaby: () -> Unit = {}, onExit: () -> Unit
         when {
             stack.size > 1 -> pop()
             current == Route.Onboarding && onboardingState.step.ordinal > 0 && !onboardingState.busy -> onboardingVm.back()
-            current == Route.Main && tab != Tab.TODAY -> tab = Tab.TODAY
+            current == Route.Main && tab != Tab.TODAY -> { tab = Tab.TODAY; refreshKey++ }
             else -> confirmLeave = true
         }
     }
@@ -189,7 +189,7 @@ fun App(graph: AppGraph, onSignedInWithBaby: () -> Unit = {}, onExit: () -> Unit
                         bottomBar = {
                             if (!isDetail) NavigationBar {
                                 Tab.entries.forEach { t ->
-                                    NavigationBarItem(selected = tab == t, onClick = { tab = t }, icon = { Icon(t.icon, null) }, label = { Text(t.label(strings)) })
+                                    NavigationBarItem(selected = tab == t, onClick = { if (tab != t) { tab = t; refreshKey++ } }, icon = { Icon(t.icon, null) }, label = { Text(t.label(strings)) })
                                 }
                             }
                         },

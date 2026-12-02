@@ -102,3 +102,43 @@ def test_import_fills_placeholders_once_and_keeps_admin_edits():
     assert second["imported"] == 0  # nothing is imported twice
     assert edited_title == "Week 6: Edited by an admin"  # admin edits survive a re-import
     assert published
+
+
+@pytest.mark.skipif(not TEST_DB, reason="BS_TEST_DATABASE_URL not set")
+def test_translations_fill_missing_languages_and_keep_admin_text():
+    os.environ["BS_DATABASE_URL"] = TEST_DB  # type: ignore[assignment]
+    from sqlalchemy import select
+
+    from app.db import Base, SessionLocal, engine
+    from app.models import DevelopmentWeek, WeekStep
+    from app.services.curriculum_import import apply_translations, import_curriculum
+    from seed import seed_content
+
+    async def scenario():
+        async with engine.begin() as conn:
+            await conn.run_sync(Base.metadata.drop_all)
+            await conn.run_sync(Base.metadata.create_all)
+        async with SessionLocal() as s:
+            await seed_content(s)
+            await import_curriculum(s, publish=True)
+            await s.commit()
+        async with SessionLocal() as s:
+            week7 = await s.scalar(select(DevelopmentWeek).where(DevelopmentWeek.week_number == 7))
+            week7.translations = {"ru": {"title": "Правка администратора"}}
+            await s.commit()
+        async with SessionLocal() as s:
+            await apply_translations(s)
+            await s.commit()
+        async with SessionLocal() as s:
+            week5 = await s.scalar(select(DevelopmentWeek).where(DevelopmentWeek.week_number == 5))
+            week7 = await s.scalar(select(DevelopmentWeek).where(DevelopmentWeek.week_number == 7))
+            check_in = await s.scalar(select(WeekStep).where(WeekStep.week_id == week5.id,
+                                                            WeekStep.step_type == "check_in"))
+            result = week5.translations, week7.translations, check_in.translations
+        await engine.dispose()
+        return result
+
+    week5, week7, check_in = asyncio.new_event_loop().run_until_complete(scenario())
+    assert week5["ru"]["title"]  # added from curriculum_data/i18n/ru
+    assert week7["ru"] == {"title": "Правка администратора"}  # an admin's text is never replaced
+    assert {"he", "ru", "es"} <= set(check_in)  # the check-in step speaks every language

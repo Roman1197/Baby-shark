@@ -70,17 +70,17 @@ class TodayViewModel(private val repo: AppRepository, private val babyId: Long) 
 
     /** Optimistic toggle. The tick updates immediately, and the call is queued if offline. */
     fun toggle(card: ExerciseCard) = viewModelScope.launch {
-        val current = (_state.value as? UiState.Ready)?.data ?: return@launch
+        val ready = _state.value as? UiState.Ready ?: return@launch
+        val current = ready.data
         val newDone = !card.completed
-        _state.value = UiState.Ready(current.copy(exercises = current.exercises.map { if (it.id == card.id) it.copy(completed = newDone) else it }),
-            offline = (_state.value as UiState.Ready).offline)
+        _state.value = ready.copy(data = current.copy(exercises = current.exercises.map { if (it.id == card.id) it.copy(completed = newDone) else it }))
         try {
             val sent = repo.setExerciseDone(babyId, card.id, current.weekNumber, newDone)
             if (!sent) _messages.send(I18n.strings.savedWillSync)
             else if (newDone) _messages.send(I18n.strings.f(I18n.strings.lovelyDone, "title" to card.title))
         } catch (e: Exception) {
             if (e is kotlinx.coroutines.CancellationException) throw e
-            _state.value = UiState.Ready(current) // roll back
+            _state.value = ready // roll back, keeping the offline banner as it was
             _messages.send(e.userMessage())
         }
     }
