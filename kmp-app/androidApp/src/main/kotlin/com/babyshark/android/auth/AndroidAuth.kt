@@ -31,7 +31,7 @@ import kotlin.coroutines.resume
 class CredentialManagerGoogleSignIn(private val webClientId: String) : GoogleSignIn {
     override val available: Boolean = webClientId.isNotBlank()
 
-    override suspend fun idToken(): GoogleResult = withContext(Dispatchers.Main) {
+    override suspend fun idToken(): GoogleResult = withContext<GoogleResult>(Dispatchers.Main) {
         val activity = CurrentActivity.get() ?: return@withContext GoogleResult.Failed("no screen")
         val request = GetCredentialRequest.Builder()
             .addCredentialOption(GetSignInWithGoogleOption.Builder(webClientId).build())
@@ -57,9 +57,9 @@ class AndroidBiometrics(private val app: Application) : Biometrics {
         BiometricManager.from(app).canAuthenticate(BIOMETRIC_WEAK) == BiometricManager.BIOMETRIC_SUCCESS
 
     override suspend fun authenticate(title: String, subtitle: String, cancel: String): BiometricResult =
-        withContext(Dispatchers.Main) {
+        withContext<BiometricResult>(Dispatchers.Main) {
             val activity = CurrentActivity.get() as? FragmentActivity ?: return@withContext BiometricResult.Unavailable
-            suspendCancellableCoroutine { c ->
+            suspendCancellableCoroutine<BiometricResult> { c ->
                 val prompt = BiometricPrompt(activity, ContextCompat.getMainExecutor(activity),
                     object : BiometricPrompt.AuthenticationCallback() {
                         override fun onAuthenticationSucceeded(result: BiometricPrompt.AuthenticationResult) {
