@@ -85,6 +85,35 @@ jobs:
           mv "$tmp" "$ENV_FILE"
           echo "Google sign-in on for client $GOOGLE_WEB_CLIENT_ID."
 
+      - name: Mail settings from GitHub secrets (password recovery e-mails)
+        # Production only. Set repo secrets SMTP_USERNAME (the Gmail address) and SMTP_PASSWORD (a Gmail app
+        # password); optional repo variables SMTP_HOST / SMTP_PORT (default smtp.gmail.com / 587). Without the
+        # secrets, whatever BS_SMTP_* lines are in .env stay as they are. The password is never printed.
+        if: github.ref == 'refs/heads/main'
+        env:
+          SMTP_USERNAME: ${{ secrets.SMTP_USERNAME }}
+          SMTP_PASSWORD: ${{ secrets.SMTP_PASSWORD }}
+          SMTP_HOST: ${{ vars.SMTP_HOST }}
+          SMTP_PORT: ${{ vars.SMTP_PORT }}
+        run: |
+          if [ -z "$SMTP_USERNAME" ] || [ -z "$SMTP_PASSWORD" ]; then
+            echo "Secrets SMTP_USERNAME / SMTP_PASSWORD are not set: mail settings in .env left unchanged."
+            exit 0
+          fi
+          ENV_FILE="$APP_DIR/.env"
+          tmp="$(mktemp "$APP_DIR/.env.smtp.XXXXXX")"
+          grep -v -E '^BS_SMTP_(HOST|PORT|USERNAME|PASSWORD|FROM)=' "$ENV_FILE" > "$tmp" || true
+          {
+            printf 'BS_SMTP_HOST=%s\n' "${SMTP_HOST:-smtp.gmail.com}"
+            printf 'BS_SMTP_PORT=%s\n' "${SMTP_PORT:-587}"
+            printf 'BS_SMTP_USERNAME=%s\n' "$SMTP_USERNAME"
+            printf 'BS_SMTP_PASSWORD=%s\n' "${SMTP_PASSWORD// /}"  # Google shows app passwords with spaces
+            printf 'BS_SMTP_FROM=%s\n' "Baby Shark <$SMTP_USERNAME>"  # Gmail sends only from its own address
+          } >> "$tmp"
+          chmod --reference="$ENV_FILE" "$tmp"
+          mv "$tmp" "$ENV_FILE"
+          echo "Mail settings written to .env (sender $SMTP_USERNAME)."
+
       - name: Replace the app folder with a clean copy of the committed code (keeps only .env)
         run: |
           mkdir -p "$APP_DIR"
