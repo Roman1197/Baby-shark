@@ -16,6 +16,8 @@ from sqlalchemy import delete, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.config import get_settings
+from app.i18n import DEFAULT
+from app.i18n.messages import msg
 from app.models import PasswordResetCode, User
 from app.services.mailer import send_email
 
@@ -27,7 +29,7 @@ def _code_hash(user_id: int, code: str) -> str:
     return hmac.new(key, f"{user_id}:{code}".encode(), hashlib.sha256).hexdigest()
 
 
-async def request_code(session: AsyncSession, user: User) -> None:
+async def request_code(session: AsyncSession, user: User, locale: str = DEFAULT) -> None:
     """Issue a new code for the account and e-mail it. Callers answer the same way whether or not the account exists."""
     s = get_settings()
     code = f"{secrets.randbelow(1_000_000):06d}"
@@ -39,11 +41,8 @@ async def request_code(session: AsyncSession, user: User) -> None:
         expires_at=now + timedelta(minutes=s.password_reset_minutes),
     ))
     await session.commit()
-    body = (
-        f"Your Baby Shark password reset code is: {code}\n\n"
-        f"It works for {s.password_reset_minutes} minutes. If you did not ask for it, ignore this e-mail."
-    )
-    sent = await send_email(user.email, "Your Baby Shark reset code", body)
+    body = msg(locale, "reset_email_body", code=code, minutes=s.password_reset_minutes)
+    sent = await send_email(user.email, msg(locale, "reset_email_subject"), body)
     if not sent and not s.is_prod:
         log.warning("DEV ONLY: reset code for user %s is %s", user.id, code)
 

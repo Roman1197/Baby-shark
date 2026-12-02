@@ -1,10 +1,11 @@
 import asyncio
+from datetime import datetime, timezone
 
 from fastapi import APIRouter, HTTPException, Request, status
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy import select
 
-from app.deps import SessionDep
+from app.deps import Locale, SessionDep
 from app.domain.password import password_problems
 from app.models import User
 from app.schemas.auth import (
@@ -15,7 +16,7 @@ from app.schemas.auth import (
     ResetPasswordRequest,
     TokenPair,
 )
-from app.security import TokenError, create_token, decode_token, hash_password, verify_password
+from app.security import TokenError, session_still_valid, create_token, decode_token, hash_password, verify_password
 from app.services import password_recovery
 from app.services.rate_limit import check_auth_attempt
 
@@ -82,13 +83,15 @@ async def _dummy_hash() -> str:
 
 
 @router.post("/password/forgot", status_code=status.HTTP_202_ACCEPTED)
-async def forgot_password(body: ForgotPasswordRequest, request: Request, session: SessionDep) -> dict[str, str]:
+async def forgot_password(
+    body: ForgotPasswordRequest, request: Request, session: SessionDep, locale: Locale
+) -> dict[str, str]:
     """E-mail a reset code. Always answers the same way, so it cannot reveal which e-mails have accounts."""
     email = body.email.lower()
     check_auth_attempt(request, email)
     user = await session.scalar(select(User).where(User.email == email))
     if user is not None:
-        await password_recovery.request_code(session, user)
+        await password_recovery.request_code(session, user, locale)
     return {"status": "sent"}
 
 
@@ -101,6 +104,8 @@ async def reset_password(body: ResetPasswordRequest, request: Request, session: 
     if user is None or not await password_recovery.consume_code(session, user, body.code):
         raise HTTPException(status.HTTP_400_BAD_REQUEST, "The code is wrong or has expired")
     user.password_hash = await asyncio.to_thread(hash_password, body.new_password)
+    # Every phone that was signed in must sign in again with the new password.
+    user.sessions_valid_after = datetime.now(timezone.utc)
     await session.commit()
 
 
@@ -113,6 +118,8 @@ async def refresh(body: RefreshRequest, session: SessionDep) -> TokenPair:
     user = await session.get(User, int(payload["sub"]))
     if user is None:
         raise HTTPException(status.HTTP_401_UNAUTHORIZED, "User not found")
+    if not session_still_valid(payload, user.sessions_valid_after):
+        raise HTTPException(status.HTTP_401_UNAUTHORIZED, "Please sign in again")
     return _pair(user)
 
 

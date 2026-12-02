@@ -144,3 +144,22 @@ def test_code_stops_working_after_max_wrong_tries(call, sent):
         call("POST", "/auth/password/reset", json={"email": "tries@example.com", "code": wrong, "new_password": "Newpassword2027"})
     r = call("POST", "/auth/password/reset", json={"email": "tries@example.com", "code": code, "new_password": "Newpassword2027"})
     assert r.status_code == 400
+
+
+@pytest.mark.skipif(not TEST_DB, reason="BS_TEST_DATABASE_URL not set")
+def test_reset_signs_out_other_devices_and_new_sign_in_works(call, sent):
+    old = call("POST", "/auth/register", json={"email": "phones@example.com", "password": "Sunshine2026"}).json()
+    call("POST", "/auth/password/forgot", json={"email": "phones@example.com"})
+    body = {"email": "phones@example.com", "code": _code(sent), "new_password": "Newpassword2027"}
+    assert call("POST", "/auth/password/reset", json=body).status_code == 204
+
+    assert call("POST", "/auth/refresh", json={"refresh_token": old["refresh_token"]}).status_code == 401
+    new = call("POST", "/auth/login", json={"email": "phones@example.com", "password": "Newpassword2027"}).json()
+    assert call("POST", "/auth/refresh", json={"refresh_token": new["refresh_token"]}).status_code == 200
+
+
+@pytest.mark.skipif(not TEST_DB, reason="BS_TEST_DATABASE_URL not set")
+def test_reset_e_mail_is_in_the_parents_language(call, sent):
+    call("POST", "/auth/register", json={"email": "ru@example.com", "password": "Sunshine2026"})
+    call("POST", "/auth/password/forgot", json={"email": "ru@example.com"}, headers={"Accept-Language": "ru-RU"})
+    assert "Ваш код для сброса пароля" in sent[-1][1]
