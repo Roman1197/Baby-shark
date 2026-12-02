@@ -11,6 +11,7 @@ import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.CalendarMonth
 import androidx.compose.material.icons.filled.Lock
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
@@ -64,13 +65,16 @@ class ProgressViewModel(private val repo: AppRepository, private val babyId: Lon
 }
 
 @Composable
-fun ProgressScreen(vm: ProgressViewModel, snackbar: SnackbarHostState, onOpenWeek: (Int) -> Unit, onSignIn: () -> Unit) {
+fun ProgressScreen(
+    vm: ProgressViewModel, snackbar: SnackbarHostState, onOpenWeek: (Int) -> Unit, onSignIn: () -> Unit,
+    onOpenCalendar: () -> Unit = {},
+) {
     val state by vm.state.collectAsState()
     LaunchedEffect(Unit) { vm.messages.collect { snackbar.showSnackbar(it) } }
     when (val s = state) {
         UiState.Loading -> LoadingView(LocalStrings.current.loadingPath)
         is UiState.Error -> ErrorView(s.message, onRetry = { vm.refresh() }, onSignIn = if (s.needsSignIn) onSignIn else null)
-        is UiState.Ready -> ProgressContent(s.data, s.offline, onOpenWeek, vm::setMilestone)
+        is UiState.Ready -> ProgressContent(s.data, s.offline, onOpenWeek, vm::setMilestone, onOpenCalendar)
     }
 }
 
@@ -80,6 +84,7 @@ private fun ProgressContent(
     offline: Boolean,
     onOpenWeek: (Int) -> Unit,
     onMilestone: (MilestoneItem, MilestoneStatus) -> Unit,
+    onOpenCalendar: () -> Unit,
 ) {
     val t = LocalStrings.current
     LazyColumn(contentPadding = PaddingValues(20.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
@@ -87,6 +92,12 @@ private fun ProgressContent(
         item { Text(t.yourPath, style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.SemiBold) }
         item { Timeline(r, onOpenWeek) }
         item { SummaryCard(r) }
+        item {
+            // Days in a calendar: activities done and the daily care log.
+            OutlinedButton(onClick = onOpenCalendar, modifier = Modifier.fillMaxWidth()) {
+                Icon(Icons.Filled.CalendarMonth, null); Spacer(Modifier.width(8.dp)); Text(t.openCalendar)
+            }
+        }
 
         item { SectionTitle(t.weekByWeek) }
         // Current week first, then nearby weeks; the full list follows.

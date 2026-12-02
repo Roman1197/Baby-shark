@@ -21,6 +21,10 @@ import kotlinx.serialization.json.jsonPrimitive
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import kotlinx.datetime.Clock
+import kotlinx.datetime.DateTimeUnit
+import kotlinx.datetime.plus
+import kotlinx.datetime.toLocalDateTime
+import kotlin.time.Duration.Companion.minutes
 import kotlinx.datetime.DatePeriod
 import kotlinx.datetime.Instant
 import kotlinx.datetime.LocalDate
@@ -64,7 +68,13 @@ class MockApiService(private val store: MockStore, private val latencyMs: Long =
         val everPurchased: Boolean = false,
         val notificationPrefs: Map<String, NotificationPreferences> = emptyMap(), // email -> prefs
         val pushTokens: Map<String, String> = emptyMap(), // active FCM token -> email
+        val exerciseDoneAt: Map<String, Long> = emptyMap(), // "baby:exercise:week" -> when it was ticked (calendar)
+        val careLogs: List<MockCareLog> = emptyList(),
+        val nextCareId: Long = 1,
     )
+
+    @Serializable
+    data class MockCareLog(val babyId: Long, val clientId: String? = null, val log: CareLogOut)
 
     private val mutex = Mutex()
     private var state: State? = null // loaded lazily on first call
@@ -292,6 +302,90 @@ class MockApiService(private val store: MockStore, private val latencyMs: Long =
         s to AppJson.encodeToString(WeekDetailResponse.serializer(), weekResponse(s, babyId, week, openedByAd = false))
     }
 
+    // ------------------------------------------------------------------ calendar and care log
+    // Mirror of backend/app/domain/care.py and services/care_service.py (days in the phone's time zone).
+    override suspend fun calendarJson(babyId: Long, start: String, end: String): String = tx { s ->
+        val b = s.baby(babyId)
+        val from = LocalDate.parse(start)
+        val to = LocalDate.parse(end)
+        val count = to.toEpochDays() - from.toEpochDays() + 1
+        if (count < 1 || count > 62) throw ApiException.Http(422, "a calendar range can cover 1 to 62 days")
+        val tz = TimeZone.currentSystemDefault()
+        fun dayOf(iso: String) = Instant.parse(iso).toLocalDateTime(tz).date
+        val byId = MockContent.exercises.associateBy { it.id }
+        val done = s.exerciseDoneAt.mapNotNull { (key, at) ->
+            val (bid, ex, wk) = key.split(":")
+            val e = byId[ex.toLong()] ?: return@mapNotNull null
+            if (bid != "${b.id}") return@mapNotNull null
+            val t = e.i18n.forLang()
+            CalendarExercise(e.id, wk.toInt(), pick(t?.title, e.title), e.domain, e.minutes, Instant.fromEpochMilliseconds(at).toString())
+        }
+        val logs = s.careLogs.filter { it.babyId == b.id }.map { it.log }
+        val days = (0 until count).map { i ->
+            val d = from.plus(i, DateTimeUnit.DAY)
+            val care = logs.filter { dayOf(it.startedAt) == d }.sortedBy { Instant.parse(it.startedAt) }
+            val ex = done.filter { dayOf(it.completedAt) == d }.sortedBy { Instant.parse(it.completedAt) }
+            CalendarDay(
+                date = d.toString(), exercises = ex, care = care,
+                feedings = care.count { it.kind == CareKind.FEEDING }, diapers = care.count { it.kind == CareKind.DIAPER },
+                sleepMinutes = care.filter { it.kind == CareKind.SLEEP && it.endedAt != null }.sumOf {
+                    ((Instant.parse(it.endedAt!!) - Instant.parse(it.startedAt)).inWholeMinutes).toInt()
+                },
+                activities = ex.size,
+            )
+        }
+        s to AppJson.encodeToString(CalendarResponse.serializer(), CalendarResponse(b.id, start, end, tz.id, days))
+    }
+
+    /** The checks of backend/app/domain/care.py, and the entry with the fields its kind doesn't use cleared. */
+    private fun checkedCare(b: MockBaby, id: Long, c: CareLogCreate): CareLogOut {
+        fun bad(why: String): Nothing = throw ApiException.Http(422, why)
+        val start = runCatching { Instant.parse(c.startedAt) }.getOrElse { bad("started_at is not a time") }
+        val end = c.endedAt?.takeIf { c.kind.hasEnd }?.let { runCatching { Instant.parse(it) }.getOrElse { bad("ended_at is not a time") } }
+        val soon = Clock.System.now() + 10.minutes
+        if (start > soon || (end != null && end > soon)) bad("times can't be in the future")
+        if (start.toLocalDateTime(TimeZone.UTC).date < LocalDate.parse(b.birthDate).minus(1, DateTimeUnit.DAY)) bad("before the baby was born")
+        if (end != null && (end < start || end - start > (if (c.kind == CareKind.SLEEP) 16 * 60 else 3 * 60).minutes)) bad("length is not possible")
+        val note = c.note.trim()
+        if (note.length > CareOptions.MAX_NOTE) bad("note too long")
+        val feeding = c.kind == CareKind.FEEDING
+        if (feeding && c.feedingMethod !in CareOptions.feedingMethods) bad("feeding_method is required")
+        if (c.kind == CareKind.DIAPER && c.diaper !in CareOptions.diaperTypes) bad("diaper is required")
+        if (c.kind == CareKind.MOOD && c.mood !in CareOptions.moods) bad("mood is required")
+        if (c.kind == CareKind.HEALTH && note.isEmpty()) bad("a health entry needs a note")
+        val breast = feeding && c.feedingMethod == "breast"
+        val amount = c.amountMl.takeIf { feeding && !breast }
+        if (amount != null && amount !in 1..CareOptions.MAX_AMOUNT_ML) bad("amount_ml out of range")
+        return CareLogOut(
+            id = id, kind = c.kind, startedAt = start.toString(), endedAt = end?.toString(),
+            feedingMethod = c.feedingMethod.takeIf { feeding }, breastSide = c.breastSide.takeIf { breast },
+            amountMl = amount, diaper = c.diaper.takeIf { c.kind == CareKind.DIAPER }, mood = c.mood.takeIf { c.kind == CareKind.MOOD },
+            note = note, updatedAt = Clock.System.now().toString(),
+        )
+    }
+
+    override suspend fun createCareLog(babyId: Long, body: CareLogCreate): CareLogOut = tx(write = true) { s ->
+        val b = s.baby(babyId)
+        s.careLogs.firstOrNull { it.babyId == b.id && body.clientId != null && it.clientId == body.clientId }
+            ?.let { return@tx s to it.log }
+        val log = checkedCare(b, s.nextCareId, body)
+        s.copy(careLogs = s.careLogs + MockCareLog(b.id, body.clientId, log), nextCareId = s.nextCareId + 1) to log
+    }
+
+    override suspend fun updateCareLog(babyId: Long, logId: Long, body: CareLogUpdate): CareLogOut = tx(write = true) { s ->
+        val b = s.baby(babyId)
+        val old = s.careLogs.firstOrNull { it.babyId == b.id && it.log.id == logId } ?: throw ApiException.Http(404, "Care entry not found")
+        val log = checkedCare(b, logId, CareLogCreate(body.kind, body.startedAt, body.endedAt, body.feedingMethod, body.breastSide,
+            body.amountMl, body.diaper, body.mood, body.note))
+        s.copy(careLogs = s.careLogs.map { if (it === old) it.copy(log = log) else it }) to log
+    }
+
+    override suspend fun deleteCareLog(babyId: Long, logId: Long) = tx(write = true) { s ->
+        val b = s.baby(babyId)
+        if (s.careLogs.none { it.babyId == b.id && it.log.id == logId }) throw ApiException.Http(404, "Care entry not found")
+        s.copy(careLogs = s.careLogs.filterNot { it.babyId == b.id && it.log.id == logId }) to Unit
+    }
+
     override suspend fun weekOpenedByAd(babyId: Long, week: Int): WeekDetailResponse = tx { s ->
         if (weekAccess(week, s.premium()) == Unlock.PAID) throw ApiException.PaymentRequired(msg.premiumRequired)
         s to weekResponse(s, babyId, week, openedByAd = true)
@@ -341,8 +435,9 @@ class MockApiService(private val store: MockStore, private val latencyMs: Long =
             // Like the server: unticking an exercise also clears its own ticks on linked activity steps that week.
             val linkedSteps = if (done) emptySet() else MockContent.weeks.getOrNull(wk)?.steps.orEmpty()
                 .filter { it.type == StepType.ACTIVITY && it.exerciseId == exerciseId }.map { "${b.id}:${it.id}" }.toSet()
-            s.copy(exerciseDone = if (done) s.exerciseDone + key else s.exerciseDone - key, stepDone = s.stepDone - linkedSteps) to
-                CompletionOut(exerciseId, wk, done)
+            val doneAt = if (!done) s.exerciseDoneAt - key else if (key in s.exerciseDone) s.exerciseDoneAt else s.exerciseDoneAt + (key to now())
+            s.copy(exerciseDone = if (done) s.exerciseDone + key else s.exerciseDone - key, stepDone = s.stepDone - linkedSteps,
+                exerciseDoneAt = doneAt) to CompletionOut(exerciseId, wk, done)
         }
 
     override suspend fun setStepDone(babyId: Long, stepId: Long, done: Boolean): StepCompletionOut = tx(write = true) { s ->

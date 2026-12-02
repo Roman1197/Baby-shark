@@ -10,8 +10,9 @@ Before changing a node, find it here (or with `graphify query`) and update every
 | Rule | File | Summary |
 |---|---|---|
 | `mirror:rule:age` | `kmp-app/shared/src/commonMain/kotlin/com/babyshark/app/domain/AgeCalculator.kt` | rule:age (client mirror) |
-| `rule:access` | `backend/app/domain/access.py` | Premium gating: trial/active and not expired, or free preview |
+| `rule:access` | `backend/app/domain/access.py` | Premium and free tiers: weeks 0-10 open (first activity free, the rest by ad), 11-25 opened by ad, 26-52 paid |
 | `rule:age` | `backend/app/domain/age.py` | Chronological/adjusted age, active week clamped 0..52 |
+| `rule:care` | `backend/app/domain/care.py` | Care log entries (feeding, diaper, sleep, play, mood, health): fields per kind, times, lengths; calendar days in the parent's time zone |
 | `rule:i18n` | `backend/app/i18n/__init__.py` | Locale resolution (?lang / Accept-Language), CLDR plural rules, translation fallback to English |
 | `rule:notifications` | `backend/app/domain/notifications.py` | Push events, dedup keys, preferences then quiet hours (parent's time zone), FCM data contract with week_number 0..52 |
 | `rule:plan` | `backend/app/domain/plan.py` | Pick 2-3 daily exercises within time budget, rotate by day, domain variety |
@@ -25,7 +26,7 @@ Before changing a node, find it here (or with `graphify query`) and update every
 - **endpoint**: `POST /babies/{baby_id}/weeks/{week_number}/ad-unlock`, `POST /babies/{baby_id}/exercises/{exercise_id}/ad-unlock`
 - **schema**: `WeekDetailResponse`, `ExerciseCard`
 - **table**: `development_weeks`, `week_exercises`, `exercises`
-- **domain_rule**: `Premium gating: trial/active and not expired, or free preview`, `Locale resolution (?lang / Accept-Language), CLDR plural rules, translation fallback to English`
+- **domain_rule**: `Premium and free tiers: weeks 0-10 open (first activity free, the rest by ad), 11-25 opened by ad, 26-52 paid`, `Locale resolution (?lang / Accept-Language), CLDR plural rules, translation fallback to English`
 - **kt_dto**: `WeekDetailResponse`, `ExerciseCard`
 - **screen**: `TodayScreen`, `WeekDetailScreen`, `ExerciseDetailScreen`
 
@@ -48,7 +49,7 @@ flowchart LR
   feature_ad_unlocks --> screen_WeekDetailScreen
   screen_ExerciseDetailScreen[/"ExerciseDetailScreen"/]
   feature_ad_unlocks --> screen_ExerciseDetailScreen
-  rule_access{"Premium gating: trial/active and not expired, or free preview"}
+  rule_access{"Premium and free tiers: weeks 0-10 open (first activity free, the rest by ad), 11-25 opened by ad, 26-52 paid"}
   feature_ad_unlocks --> rule_access
   rule_i18n{"Locale resolution (?lang / Accept-Language), CLDR plural rules, translation fallback to English"}
   feature_ad_unlocks --> rule_i18n
@@ -232,12 +233,46 @@ flowchart LR
   feature_baby_profile --> rule_i18n
 ```
 
+### calendar
+
+- **endpoint**: `GET /babies/{baby_id}/calendar`, `POST /babies/{baby_id}/care-logs`, `PATCH /babies/{baby_id}/care-logs/{log_id}`, `DELETE /babies/{baby_id}/care-logs/{log_id}`
+- **schema**: `CalendarResponse`, `CalendarDay`, `CalendarExercise`, `CareLogCreate`, `CareLogUpdate`, `CareLogOut`
+- **table**: `care_logs`, `baby_exercise_completions`
+- **domain_rule**: `Care log entries (feeding, diaper, sleep, play, mood, health): fields per kind, times, lengths; calendar days in the parent's time zone`, `Locale resolution (?lang / Accept-Language), CLDR plural rules, translation fallback to English`
+- **kt_dto**: `CalendarResponse`, `CalendarDay`, `CalendarExercise`, `CareLogCreate`, `CareLogUpdate`, `CareLogOut`
+- **screen**: `CalendarScreen`, `TodayScreen`
+
+```mermaid
+flowchart LR
+  feature_calendar(["calendar"])
+  endpoint_GET__babies__baby_id__calendar["GET /babies/{baby_id}/calendar"]
+  endpoint_GET__babies__baby_id__calendar --> feature_calendar
+  endpoint_POST__babies__baby_id__care_logs["POST /babies/{baby_id}/care-logs"]
+  endpoint_POST__babies__baby_id__care_logs --> feature_calendar
+  endpoint_PATCH__babies__baby_id__care_logs__log_id_["PATCH /babies/{baby_id}/care-logs/{log_id}"]
+  endpoint_PATCH__babies__baby_id__care_logs__log_id_ --> feature_calendar
+  endpoint_DELETE__babies__baby_id__care_logs__log_id_["DELETE /babies/{baby_id}/care-logs/{log_id}"]
+  endpoint_DELETE__babies__baby_id__care_logs__log_id_ --> feature_calendar
+  table_care_logs[("care_logs")]
+  feature_calendar --> table_care_logs
+  table_baby_exercise_completions[("baby_exercise_completions")]
+  feature_calendar --> table_baby_exercise_completions
+  screen_CalendarScreen[/"CalendarScreen"/]
+  feature_calendar --> screen_CalendarScreen
+  screen_TodayScreen[/"TodayScreen"/]
+  feature_calendar --> screen_TodayScreen
+  rule_care{"Care log entries (feeding, diaper, sleep, play, mood, health): fields per kind, times, lengths; calendar days in the parent's time zone"}
+  feature_calendar --> rule_care
+  rule_i18n{"Locale resolution (?lang / Accept-Language), CLDR plural rules, translation fallback to English"}
+  feature_calendar --> rule_i18n
+```
+
 ### completions
 
 - **endpoint**: `POST /babies/{baby_id}/exercises/{exercise_id}/complete`, `DELETE /babies/{baby_id}/exercises/{exercise_id}/complete`, `POST /babies/{baby_id}/steps/{step_id}/complete`, `DELETE /babies/{baby_id}/steps/{step_id}/complete`, `PUT /babies/{baby_id}/milestones/{milestone_id}`
 - **schema**: `CompletionOut`, `StepCompletionOut`, `MilestoneStatusUpdate`, `MilestoneStatusOut`
 - **table**: `baby_exercise_completions`, `baby_step_completions`, `baby_milestone_statuses`
-- **domain_rule**: `Premium gating: trial/active and not expired, or free preview`, `Locale resolution (?lang / Accept-Language), CLDR plural rules, translation fallback to English`
+- **domain_rule**: `Premium and free tiers: weeks 0-10 open (first activity free, the rest by ad), 11-25 opened by ad, 26-52 paid`, `Locale resolution (?lang / Accept-Language), CLDR plural rules, translation fallback to English`
 - **kt_dto**: `CompletionOut`, `StepCompletionOut`, `MilestoneStatusUpdate`, `MilestoneStatusOut`
 - **screen**: `TodayScreen`, `ExerciseDetailScreen`, `WeekDetailScreen`, `ProgressScreen`
 
@@ -268,7 +303,7 @@ flowchart LR
   feature_completions --> screen_WeekDetailScreen
   screen_ProgressScreen[/"ProgressScreen"/]
   feature_completions --> screen_ProgressScreen
-  rule_access{"Premium gating: trial/active and not expired, or free preview"}
+  rule_access{"Premium and free tiers: weeks 0-10 open (first activity free, the rest by ad), 11-25 opened by ad, 26-52 paid"}
   feature_completions --> rule_access
   rule_i18n{"Locale resolution (?lang / Accept-Language), CLDR plural rules, translation fallback to English"}
   feature_completions --> rule_i18n
@@ -362,7 +397,7 @@ flowchart LR
 - **endpoint**: `GET /babies/{baby_id}/roadmap`, `GET /babies/{baby_id}/weeks/{week_number}`
 - **schema**: `RoadmapResponse`, `WeekSummary`, `WeekDetailResponse`, `StepProgress`, `MilestoneItem`
 - **table**: `development_weeks`, `week_steps`, `week_exercises`, `milestones`, `baby_exercise_completions`, `baby_step_completions`, `baby_milestone_statuses`
-- **domain_rule**: `Chronological/adjusted age, active week clamped 0..52`, `Week status past/current/upcoming, step done rules, domain breakdown`, `Premium gating: trial/active and not expired, or free preview`, `Locale resolution (?lang / Accept-Language), CLDR plural rules, translation fallback to English`
+- **domain_rule**: `Chronological/adjusted age, active week clamped 0..52`, `Week status past/current/upcoming, step done rules, domain breakdown`, `Premium and free tiers: weeks 0-10 open (first activity free, the rest by ad), 11-25 opened by ad, 26-52 paid`, `Locale resolution (?lang / Accept-Language), CLDR plural rules, translation fallback to English`
 - **kt_dto**: `RoadmapResponse`, `WeekSummary`, `WeekDetailResponse`, `StepProgress`, `MilestoneItem`
 - **screen**: `ProgressScreen`, `WeekDetailScreen`
 
@@ -395,7 +430,7 @@ flowchart LR
   feature_roadmap --> rule_age
   rule_progress{"Week status past/current/upcoming, step done rules, domain breakdown"}
   feature_roadmap --> rule_progress
-  rule_access{"Premium gating: trial/active and not expired, or free preview"}
+  rule_access{"Premium and free tiers: weeks 0-10 open (first activity free, the rest by ad), 11-25 opened by ad, 26-52 paid"}
   feature_roadmap --> rule_access
   rule_i18n{"Locale resolution (?lang / Accept-Language), CLDR plural rules, translation fallback to English"}
   feature_roadmap --> rule_i18n
@@ -406,7 +441,7 @@ flowchart LR
 - **endpoint**: `GET /me/subscription`, `POST /webhooks/revenuecat`, `POST /me/subscription/sync`
 - **schema**: `SubscriptionOut`
 - **table**: `subscription_states`
-- **domain_rule**: `Premium gating: trial/active and not expired, or free preview`, `RevenueCat customer record -> trial/active/cancelled/expired, entitlement 'premium', grace period keeps access`
+- **domain_rule**: `Premium and free tiers: weeks 0-10 open (first activity free, the rest by ad), 11-25 opened by ad, 26-52 paid`, `RevenueCat customer record -> trial/active/cancelled/expired, entitlement 'premium', grace period keeps access`
 - **kt_dto**: `Subscription`
 - **screen**: `PaywallScreen`, `ProfileScreen`
 - **component**: `RevenueCatClient`, `BillingService`, `PremiumSync`, `StoreBridge`, `RevenueCatBillingService`, `RevenueCatStoreBridge`
@@ -426,7 +461,7 @@ flowchart LR
   feature_subscription --> screen_PaywallScreen
   screen_ProfileScreen[/"ProfileScreen"/]
   feature_subscription --> screen_ProfileScreen
-  rule_access{"Premium gating: trial/active and not expired, or free preview"}
+  rule_access{"Premium and free tiers: weeks 0-10 open (first activity free, the rest by ad), 11-25 opened by ad, 26-52 paid"}
   feature_subscription --> rule_access
   rule_subscription_sync{"RevenueCat customer record -> trial/active/cancelled/expired, entitlement 'premium', grace period keeps access"}
   feature_subscription --> rule_subscription_sync
@@ -437,7 +472,7 @@ flowchart LR
 - **endpoint**: `GET /babies/{baby_id}/today`
 - **schema**: `TodayResponse`, `ExerciseCard`
 - **table**: `development_weeks`, `week_exercises`, `exercises`, `baby_exercise_completions`
-- **domain_rule**: `Chronological/adjusted age, active week clamped 0..52`, `Pick 2-3 daily exercises within time budget, rotate by day, domain variety`, `Premium gating: trial/active and not expired, or free preview`, `Locale resolution (?lang / Accept-Language), CLDR plural rules, translation fallback to English`
+- **domain_rule**: `Chronological/adjusted age, active week clamped 0..52`, `Pick 2-3 daily exercises within time budget, rotate by day, domain variety`, `Premium and free tiers: weeks 0-10 open (first activity free, the rest by ad), 11-25 opened by ad, 26-52 paid`, `Locale resolution (?lang / Accept-Language), CLDR plural rules, translation fallback to English`
 - **kt_dto**: `TodayResponse`, `ExerciseCard`
 - **screen**: `TodayScreen`, `ExerciseDetailScreen`
 
@@ -462,7 +497,7 @@ flowchart LR
   feature_today --> rule_age
   rule_plan{"Pick 2-3 daily exercises within time budget, rotate by day, domain variety"}
   feature_today --> rule_plan
-  rule_access{"Premium gating: trial/active and not expired, or free preview"}
+  rule_access{"Premium and free tiers: weeks 0-10 open (first activity free, the rest by ad), 11-25 opened by ad, 26-52 paid"}
   feature_today --> rule_access
   rule_i18n{"Locale resolution (?lang / Accept-Language), CLDR plural rules, translation fallback to English"}
   feature_today --> rule_i18n
@@ -475,14 +510,14 @@ flowchart LR
 | client | 2 |
 | component | 19 |
 | deep_link_route | 2 |
-| domain_rule | 7 |
+| domain_rule | 8 |
 | domain_rule_mirror | 1 |
-| endpoint | 47 |
+| endpoint | 51 |
 | event | 4 |
-| feature | 13 |
-| kt_dto | 28 |
-| schema | 55 |
-| screen | 18 |
-| table | 17 |
+| feature | 14 |
+| kt_dto | 34 |
+| schema | 61 |
+| screen | 19 |
+| table | 18 |
 | ts_type | 18 |
-| links | 309 |
+| links | 335 |

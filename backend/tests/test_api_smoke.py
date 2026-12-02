@@ -199,3 +199,54 @@ def test_a_removed_account_is_told_to_sign_in_again(client):
 
     client.run(remove())
     assert client("GET", f"/babies/{baby['id']}/today", token).status_code == 401
+
+
+def test_calendar_shows_care_entries_and_completed_activities_by_local_day(client):
+    from datetime import datetime, timezone
+
+    token = client("POST", "/auth/register", json={"email": "cal@example.com", "password": "Sunshine2026"}).json()[
+        "access_token"]
+    other = client("POST", "/auth/register", json={"email": "cal2@example.com", "password": "Sunshine2026"}).json()[
+        "access_token"]
+    baby = client("POST", "/me/babies", token, json={
+        "name": "Mia", "birth_date": (date.today() - timedelta(days=3)).isoformat()}).json()
+    b = f"/babies/{baby['id']}"
+    tz = {"X-Timezone": "Asia/Jerusalem"}
+    now = datetime.now(timezone.utc).replace(microsecond=0)
+
+    feed = client("POST", f"{b}/care-logs", token, json={
+        "kind": "feeding", "feeding_method": "bottle", "amount_ml": 90, "breast_side": "left",
+        "started_at": (now - timedelta(minutes=30)).isoformat(), "ended_at": (now - timedelta(minutes=10)).isoformat(),
+        "client_id": "offline-0001"})
+    assert feed.status_code == 201, feed.text
+    assert feed.json()["breast_side"] is None and feed.json()["amount_ml"] == 90  # bottle: no side
+    again = client("POST", f"{b}/care-logs", token, json={
+        "kind": "feeding", "feeding_method": "bottle", "started_at": now.isoformat(), "client_id": "offline-0001"})
+    assert again.json()["id"] == feed.json()["id"]  # an offline save sent twice is kept once
+    assert client("POST", f"{b}/care-logs", token, json={"kind": "diaper", "started_at": now.isoformat()}).status_code == 422
+    client("POST", f"{b}/care-logs", token, json={"kind": "diaper", "diaper": "wet", "started_at": now.isoformat()})
+
+    week0 = client("GET", f"{b}/weeks/0", token).json()
+    first = week0["exercises"][0]
+    client("POST", f"{b}/exercises/{first['id']}/complete?week_number=0", token)
+
+    today = now.astimezone(__import__("zoneinfo").ZoneInfo("Asia/Jerusalem")).date()
+    r = client("GET", f"{b}/calendar?start={(today - timedelta(days=6)).isoformat()}&end={today.isoformat()}", token,
+               headers=tz)
+    assert r.status_code == 200, r.text
+    cal = r.json()
+    assert len(cal["days"]) == 7 and cal["timezone"] == "Asia/Jerusalem"
+    day = cal["days"][-1]
+    assert (day["feedings"], day["diapers"], day["activities"]) == (1, 1, 1)
+    assert day["exercises"][0]["title"] == first["title"]
+    assert [c["kind"] for c in day["care"]] == ["feeding", "diaper"]  # time order
+
+    # Edit and delete; another parent can't see or touch it.
+    log_id = feed.json()["id"]
+    r = client("PATCH", f"{b}/care-logs/{log_id}", token, json={"feeding_method": "breast", "breast_side": "right"})
+    assert r.status_code == 200 and r.json()["amount_ml"] is None and r.json()["breast_side"] == "right"
+    assert client("PATCH", f"{b}/care-logs/{log_id}", other, json={"note": "x"}).status_code == 404
+    assert client("GET", f"{b}/calendar?start={today}&end={today}", other).status_code == 404
+    assert client("DELETE", f"{b}/care-logs/{log_id}", token).status_code == 204
+    assert client("DELETE", f"{b}/care-logs/{log_id}", token).status_code == 404
+    assert client("GET", f"{b}/calendar?start={today}&end={today - timedelta(days=1)}", token).status_code == 422

@@ -49,6 +49,31 @@ class MockApiServiceTest {
         assertFailsWith<ApiException.Http> { api.googleSignIn("not-a-token") }
     }
 
+    @Test fun calendarShowsCareLogsAndTickedActivitiesOnTheirDay() = runTest {
+        val api = MockApiService(MemoryStore(), latencyMs = 0)
+        api.register("cal@example.com", "Sunshine2026")
+        val baby = api.createBaby(BabyCreate(name = "Mia", birthDate = daysAgo(3)))
+        val now = Clock.System.now()
+        val feed = api.createCareLog(baby.id, CareLogCreate(CareKind.FEEDING, now.toString(),
+            feedingMethod = "bottle", amountMl = 90, breastSide = "left", clientId = "client-0001"))
+        assertEquals(null, feed.breastSide) // a bottle has no side
+        assertEquals(feed.id, api.createCareLog(baby.id, CareLogCreate(CareKind.FEEDING, now.toString(),
+            feedingMethod = "bottle", clientId = "client-0001")).id) // sent twice, kept once
+        assertFailsWith<ApiException.Http> { api.createCareLog(baby.id, CareLogCreate(CareKind.DIAPER, now.toString())) }
+        val week0 = AppJson.decodeFromString(WeekDetailResponse.serializer(), api.weekJson(baby.id, 0))
+        api.setExerciseDone(baby.id, week0.exercises[0].id, 0, true)
+
+        val today = Clock.System.todayIn(TimeZone.currentSystemDefault()).toString()
+        val cal = AppJson.decodeFromString(CalendarResponse.serializer(), api.calendarJson(baby.id, today, today))
+        val day = cal.days.single()
+        assertEquals(listOf(1, 1), listOf(day.feedings, day.activities))
+        assertEquals(week0.exercises[0].title, day.exercises.single().title)
+
+        api.deleteCareLog(baby.id, feed.id)
+        val after = AppJson.decodeFromString(CalendarResponse.serializer(), api.calendarJson(baby.id, today, today))
+        assertTrue(after.days.single().care.isEmpty())
+    }
+
     @Test fun fullFlowWithPaywallAndPersistence() = runTest {
         val store = MemoryStore()
         val api = MockApiService(store, latencyMs = 0)

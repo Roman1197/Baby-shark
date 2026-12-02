@@ -12,7 +12,7 @@
     },
     "rule:access": {
       "file": "backend/app/domain/access.py",
-      "summary": "Premium gating: trial/active and not expired, or free preview"
+      "summary": "Premium and free tiers: weeks 0-10 open (first activity free, the rest by ad), 11-25 opened by ad, 26-52 paid"
     },
     "rule:progress": {
       "file": "backend/app/domain/progress.py",
@@ -29,6 +29,10 @@
     "rule:subscription-sync": {
       "file": "backend/app/domain/subscription.py",
       "summary": "RevenueCat customer record -> trial/active/cancelled/expired, entitlement 'premium', grace period keeps access"
+    },
+    "rule:care": {
+      "file": "backend/app/domain/care.py",
+      "summary": "Care log entries (feeding, diaper, sleep, play, mood, health): fields per kind, times, lengths; calendar days in the parent's time zone"
     }
   },
   "features": [
@@ -429,6 +433,43 @@
         "TodayScreen",
         "WeekDetailScreen",
         "ExerciseDetailScreen"
+      ]
+    },
+    {
+      "id": "calendar",
+      "endpoints": [
+        "GET /babies/{baby_id}/calendar",
+        "POST /babies/{baby_id}/care-logs",
+        "PATCH /babies/{baby_id}/care-logs/{log_id}",
+        "DELETE /babies/{baby_id}/care-logs/{log_id}"
+      ],
+      "schemas": [
+        "CalendarResponse",
+        "CalendarDay",
+        "CalendarExercise",
+        "CareLogCreate",
+        "CareLogUpdate",
+        "CareLogOut"
+      ],
+      "tables": [
+        "care_logs",
+        "baby_exercise_completions"
+      ],
+      "rules": [
+        "rule:care",
+        "rule:i18n"
+      ],
+      "kt_dtos": [
+        "CalendarResponse",
+        "CalendarDay",
+        "CalendarExercise",
+        "CareLogCreate",
+        "CareLogUpdate",
+        "CareLogOut"
+      ],
+      "screens": [
+        "CalendarScreen",
+        "TodayScreen"
       ]
     },
     {

@@ -17,6 +17,7 @@ from sqlalchemy import (
     Date,
     DateTime,
     ForeignKey,
+    Index,
     Integer,
     String,
     Text,
@@ -199,6 +200,32 @@ class BabyExerciseCompletion(Base):
     exercise_id: Mapped[int] = mapped_column(ForeignKey("exercises.id", ondelete="CASCADE"))
     week_number: Mapped[int] = mapped_column(Integer)
     completed_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
+
+
+class CareLog(Base):
+    """One daily-care entry for a baby: a feeding, diaper, sleep, play, mood or health note (app/domain/care.py)."""
+
+    __tablename__ = "care_logs"
+    __table_args__ = (
+        CheckConstraint("kind IN ('feeding', 'diaper', 'sleep', 'play', 'mood', 'health')", name="ck_care_logs_kind"),
+        UniqueConstraint("baby_id", "client_id", name="uq_care_logs_client"),  # an offline save replayed twice
+        Index("ix_care_logs_baby_started", "baby_id", "started_at"),
+    )
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    baby_id: Mapped[int] = mapped_column(ForeignKey("babies.id", ondelete="CASCADE"))
+    client_id: Mapped[str | None] = mapped_column(String(64), nullable=True)
+    kind: Mapped[str] = mapped_column(String(16))
+    started_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
+    ended_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
+    feeding_method: Mapped[str | None] = mapped_column(String(16), nullable=True)
+    breast_side: Mapped[str | None] = mapped_column(String(8), nullable=True)
+    amount_ml: Mapped[int | None] = mapped_column(Integer, nullable=True)
+    diaper: Mapped[str | None] = mapped_column(String(8), nullable=True)
+    mood: Mapped[str | None] = mapped_column(String(8), nullable=True)
+    note: Mapped[str] = mapped_column(Text, default="")
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
+    updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now(), onupdate=func.now())
 
 
 class BabyStepCompletion(Base):

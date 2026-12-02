@@ -8,6 +8,7 @@ import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.ui.unit.dp
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
+import androidx.compose.material.icons.filled.CalendarMonth
 import androidx.compose.material.icons.filled.Person
 import androidx.compose.material.icons.filled.Route
 import androidx.compose.material.icons.filled.WbSunny
@@ -21,6 +22,12 @@ import androidx.compose.ui.unit.LayoutDirection
 import com.babyshark.app.ads.AdResult
 import com.babyshark.app.auth.BiometricResult
 import com.babyshark.app.ui.common.LockScreen
+import com.babyshark.app.ui.calendar.CalendarScreen
+import com.babyshark.app.ui.calendar.CalendarViewModel
+import com.babyshark.app.ui.calendar.CareDraft
+import com.babyshark.app.ui.calendar.CareEditorDialog
+import kotlinx.datetime.TimeZone
+import kotlinx.datetime.todayIn
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LifecycleEventEffect
 import kotlinx.coroutines.flow.first
@@ -59,9 +66,12 @@ import com.babyshark.app.ui.today.TodayViewModel
 enum class Tab(val icon: ImageVector) {
     TODAY(Icons.Filled.WbSunny),
     PROGRESS(Icons.Filled.Route),
+    CALENDAR(Icons.Filled.CalendarMonth),
     PROFILE(Icons.Filled.Person);
 
-    fun label(s: Strings) = when (this) { TODAY -> s.tabToday; PROGRESS -> s.tabProgress; PROFILE -> s.tabProfile }
+    fun label(s: Strings) = when (this) {
+        TODAY -> s.tabToday; PROGRESS -> s.tabProgress; CALENDAR -> s.tabCalendar; PROFILE -> s.tabProfile
+    }
 }
 
 /** A tiny back stack, so no extra navigation library is needed. Screens are pushed on top of the tabs. */
@@ -93,6 +103,7 @@ fun App(graph: AppGraph, onSignedInWithBaby: () -> Unit = {}, onExit: () -> Unit
     var refreshKey by remember { mutableStateOf(0) } // bumps when returning to tabs, so the data reloads
     val snackbar = remember { SnackbarHostState() }
     var confirmLeave by remember { mutableStateOf(false) }
+    var quickLog by remember { mutableStateOf<CareDraft?>(null) } // Today's quick-log dialog
     // Fingerprint or face lock (a Profile setting): locked when the app opens and after a minute in the background.
     var locked by remember { mutableStateOf(false) }
     var stoppedAtMs by remember { mutableStateOf(0L) }
@@ -286,12 +297,19 @@ fun App(graph: AppGraph, onSignedInWithBaby: () -> Unit = {}, onExit: () -> Unit
                                         val vm = viewModel(key = "today-$id-$lang") { TodayViewModel(repo, id) }
                                         LaunchedEffect(refreshKey) { if (refreshKey > 0) vm.refresh() }
                                         TodayScreen(vm, snackbar, openExercise, unlock, onSignIn = toOnboarding,
-                                            onOpenWeekWithAd = { w -> push(Route.Week(w, openWithAd = true)) })
+                                            onOpenWeekWithAd = { w -> push(Route.Week(w, openWithAd = true)) },
+                                            onQuickLog = { kind -> quickLog = CareDraft.new(today(), kind) })
                                     }
                                     Tab.PROGRESS -> {
                                         val vm = viewModel(key = "progress-$id-$lang") { ProgressViewModel(repo, id) }
                                         LaunchedEffect(refreshKey) { if (refreshKey > 0) vm.refresh() }
-                                        ProgressScreen(vm, snackbar, onOpenWeek = { push(Route.Week(it)) }, onSignIn = toOnboarding)
+                                        ProgressScreen(vm, snackbar, onOpenWeek = { push(Route.Week(it)) }, onSignIn = toOnboarding,
+                                            onOpenCalendar = { tab = Tab.CALENDAR; refreshKey++ })
+                                    }
+                                    Tab.CALENDAR -> {
+                                        val vm = viewModel(key = "calendar-$id-$lang") { CalendarViewModel(repo, id) }
+                                        LaunchedEffect(refreshKey) { if (refreshKey > 0) vm.refresh() }
+                                        CalendarScreen(vm, snackbar, onSignIn = toOnboarding)
                                     }
                                     Tab.PROFILE -> ProfileScreen(
                                         viewModel(key = "profile-$id-$lang") { ProfileViewModel(repo, graph.billing, id) }, snackbar,
@@ -307,6 +325,17 @@ fun App(graph: AppGraph, onSignedInWithBaby: () -> Unit = {}, onExit: () -> Unit
                     }
                 }
             }
+            quickLog?.let { draft ->
+                CareEditorDialog(draft, onSave = { d ->
+                    quickLog = null
+                    val id = babyId ?: return@CareEditorDialog
+                    scope.launch {
+                        val sent = runCatching { repo.saveCareLog(id, d.toCreate()) }
+                        snackbar.showSnackbar(sent.fold({ if (it) strings.careSaved else strings.savedWillSync }, { it.userMessage() }))
+                        refreshKey++
+                    }
+                }, onDelete = null, onDismiss = { quickLog = null })
+            }
             if (confirmLeave) AlertDialog(
                 onDismissRequest = { confirmLeave = false },
                 title = { Text(strings.leaveTitle) },
@@ -318,6 +347,8 @@ fun App(graph: AppGraph, onSignedInWithBaby: () -> Unit = {}, onExit: () -> Unit
     }
     }
 }
+
+private fun today() = Clock.System.todayIn(TimeZone.currentSystemDefault())
 
 /** How long the app may be in the background before the fingerprint or face lock closes it again. */
 private const val LOCK_AFTER_MS = 60_000L
