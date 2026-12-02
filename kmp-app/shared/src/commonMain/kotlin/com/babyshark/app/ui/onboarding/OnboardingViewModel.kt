@@ -47,6 +47,8 @@ data class OnboardingState(
     val email: String = "",
     val password: String = "",
     val hasAccount: Boolean = false,
+    /** Chose "I already have an account" on the first page: straight to sign-in, no baby questions. */
+    val returning: Boolean = false,
     val recovery: RecoveryStage? = null,
     val code: String = "",
     val newPassword: String = "",
@@ -84,6 +86,7 @@ class OnboardingViewModel(
     /** Show "Continue with Google" (the build has a Google client id). */
     val googleAvailable: Boolean get() = google.available
     private var googleToken: String? = null
+    private var signedIn = false // signed in during this onboarding, still adding the first baby
 
     private val _state = MutableStateFlow(OnboardingState())
     val state: StateFlow<OnboardingState> = _state.asStateFlow()
@@ -92,13 +95,26 @@ class OnboardingViewModel(
 
     fun edit(transform: OnboardingState.() -> OnboardingState) = _state.update { it.transform().copy(error = null) }
 
+    /** First page: a parent with an account signs in first; the baby questions come only if the account has none. */
+    fun startReturning() = _state.update {
+        it.copy(step = OnboardingStep.ACCOUNT, hasAccount = true, returning = true, error = null, notice = null)
+    }
+
+    /** On the account step: switch between signing in and creating an account. */
+    fun toggleHasAccount() = _state.update {
+        // Coming from the first page there are no baby answers yet, so a new account starts with them.
+        if (it.returning && it.hasAccount) it.copy(step = OnboardingStep.BABY, hasAccount = false, returning = false, error = null)
+        else it.copy(hasAccount = !it.hasAccount, error = null)
+    }
+
     fun next() {
         val s = _state.value
         if (!s.canContinue) return
-        val nextStep = OnboardingStep.entries[s.step.ordinal + 1]
+        var nextStep = OnboardingStep.entries[s.step.ordinal + 1]
+        if (nextStep == OnboardingStep.ACCOUNT && signedIn) nextStep = OnboardingStep.ASSEMBLY // already signed in
         _state.update { it.copy(step = nextStep) }
         if (nextStep == OnboardingStep.ASSEMBLY) {
-            googleToken = null // the e-mail and password form, not an earlier Google try
+            if (!signedIn) googleToken = null // the e-mail and password form, not an earlier Google try
             assemble()
         }
     }
@@ -106,6 +122,10 @@ class OnboardingViewModel(
     fun back() {
         val s = _state.value
         if (s.step.ordinal == 0 || s.busy) return
+        if (s.returning && s.step == OnboardingStep.ACCOUNT) {
+            _state.update { it.copy(step = OnboardingStep.WELCOME, returning = false, hasAccount = false, error = null) }
+            return
+        }
         _state.update { it.copy(step = OnboardingStep.entries[s.step.ordinal - 1], error = null) }
     }
 
@@ -168,15 +188,25 @@ class OnboardingViewModel(
         _state.update { it.copy(busy = true, error = null, assemblyProgress = 0) }
         try {
             val viaGoogle = googleToken
-            when {
-                viaGoogle != null -> repo.googleSignIn(viaGoogle)
-                s.hasAccount -> repo.login(s.email.trim(), s.password)
-                else -> repo.register(s.email.trim(), s.password)
+            if (!signedIn) {
+                when {
+                    viaGoogle != null -> repo.googleSignIn(viaGoogle)
+                    s.hasAccount -> repo.login(s.email.trim(), s.password)
+                    else -> repo.register(s.email.trim(), s.password)
+                }
+                signedIn = true
             }
             _state.update { it.copy(assemblyProgress = 1) }
             // Returning parent who already has a baby on the account: reuse it, don't duplicate.
             // A Google sign-in may be a returning parent too.
             val existing = if (s.hasAccount || viaGoogle != null) repo.babies().data.firstOrNull() else null
+            if (existing == null && s.returning) {
+                // Signed in from the first page, but the account has no baby yet: ask about the baby now.
+                _state.update {
+                    it.copy(step = OnboardingStep.BABY, returning = false, busy = false, notice = I18n.strings.addBabyNotice)
+                }
+                return@launch
+            }
             if (existing != null) repo.tokens.saveBabyId(existing.id)
             val baby = existing ?: repo.createBaby(
                 BabyCreate(
