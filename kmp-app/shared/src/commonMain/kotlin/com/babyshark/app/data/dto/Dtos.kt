@@ -48,6 +48,8 @@ enum class WeekStatus {
 // ---------------- auth
 @Serializable data class RegisterRequest(val email: String, val password: String)
 @Serializable data class LoginRequest(val email: String, val password: String)
+/** Sign in with Google: the ID token Google gave the app for our Web client id. */
+@Serializable data class GoogleSignInRequest(@SerialName("id_token") val idToken: String)
 @Serializable data class RefreshRequest(@SerialName("refresh_token") val refreshToken: String)
 @Serializable data class ForgotPasswordRequest(val email: String)
 @Serializable data class ResetPasswordRequest(

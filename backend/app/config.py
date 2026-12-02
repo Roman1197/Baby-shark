@@ -35,6 +35,9 @@ class Settings(BaseSettings):
     smtp_from: str = "Baby Shark <no-reply@yalla-v.com>"
     # How long a recovery code works, and how many wrong tries one code allows.
     password_reset_minutes: int = 15
+    # Sign in with Google: comma-separated OAuth client ids the app's ID tokens are issued for (the Web client id).
+    # Empty = POST /auth/google answers 503.
+    google_client_ids: str = ""
     password_reset_max_attempts: int = 5
 
     # RevenueCat webhook shared secret (Authorization header value)

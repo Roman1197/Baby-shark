@@ -289,6 +289,8 @@ jobs:
           # Google AdMob ids (repo variables). Empty = Google's test ads, which earn nothing.
           ADMOB_APP_ID: ${{ vars.ADMOB_APP_ID }}
           ADMOB_REWARDED_UNIT_ID: ${{ vars.ADMOB_REWARDED_UNIT_ID }}
+          # Google Cloud OAuth Web client id (repo variable). Empty = no "Continue with Google" button.
+          GOOGLE_WEB_CLIENT_ID: ${{ vars.GOOGLE_WEB_CLIENT_ID }}
         run: |
           echo "Building with API_BASE_URL=$API_BASE_URL"
           gradle :shared:testDebugUnitTest :androidApp:assembleDebug \

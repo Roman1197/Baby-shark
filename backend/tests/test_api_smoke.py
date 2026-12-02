@@ -47,6 +47,7 @@ def client():
                 return await c.request(method, url, headers=headers, **kw)
         return loop.run_until_complete(go())
 
+    call.run = loop.run_until_complete  # type: ignore[attr-defined]  # database steps on the same event loop
     yield call
     loop.run_until_complete(engine.dispose())
     loop.close()
@@ -177,3 +178,24 @@ def test_login_with_unknown_email_is_rejected_like_a_wrong_password(client):
     r = client("POST", "/auth/login", json={"email": "nobody@example.com", "password": "Sunshine2026"})
     assert r.status_code == 401
     assert r.json()["detail"] == "Email or password is incorrect"
+
+
+def test_a_removed_account_is_told_to_sign_in_again(client):
+    token = client("POST", "/auth/register", json={"email": "gone@example.com", "password": "Sunshine2026"}).json()[
+        "access_token"]
+    baby = client("POST", "/me/babies", token, json={
+        "name": "Ori", "birth_date": (date.today() - timedelta(days=3)).isoformat()}).json()
+    assert client("GET", f"/babies/{baby['id'] + 999}/today", token).status_code == 404  # someone else's or no baby
+
+    from sqlalchemy import delete
+
+    from app.db import SessionLocal
+    from app.models import User
+
+    async def remove():
+        async with SessionLocal() as s:
+            await s.execute(delete(User).where(User.email == "gone@example.com"))
+            await s.commit()
+
+    client.run(remove())
+    assert client("GET", f"/babies/{baby['id']}/today", token).status_code == 401

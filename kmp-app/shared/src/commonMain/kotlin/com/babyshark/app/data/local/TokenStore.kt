@@ -4,6 +4,7 @@ import androidx.datastore.core.DataStore
 import androidx.datastore.preferences.core.PreferenceDataStoreFactory
 import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.core.edit
+import androidx.datastore.preferences.core.booleanPreferencesKey
 import androidx.datastore.preferences.core.longPreferencesKey
 import androidx.datastore.preferences.core.stringPreferencesKey
 import kotlinx.coroutines.flow.Flow
@@ -22,6 +23,7 @@ class TokenStore(private val store: DataStore<Preferences>) {
     private val theme = stringPreferencesKey("theme")
     private val language = stringPreferencesKey("language")
     private val installId = stringPreferencesKey("install_id")
+    private val biometricLock = booleanPreferencesKey("biometric_lock")
 
     /** Random id for this app install (sent as device_id with the push token). Kept across sign-out. */
     suspend fun installId(): String {
@@ -45,6 +47,13 @@ class TokenStore(private val store: DataStore<Preferences>) {
         store.edit { it[theme] = name }
     }
 
+    /** Ask for fingerprint or face when the app opens. Belongs to the signed-in parent, so sign-out turns it off. */
+    val biometricLockOn: Flow<Boolean> = store.data.map { it[biometricLock] == true }
+
+    suspend fun saveBiometricLock(on: Boolean) {
+        store.edit { it[biometricLock] = on }
+    }
+
     val activeBabyId: Flow<Long?> = store.data.map { it[babyId] }
 
     suspend fun accessToken(): String? = store.data.first()[access]
@@ -61,6 +70,6 @@ class TokenStore(private val store: DataStore<Preferences>) {
 
     /** Sign-out: forget the account and baby, keep device preferences such as the theme. */
     suspend fun clear() {
-        store.edit { it.remove(access); it.remove(refresh); it.remove(babyId) }
+        store.edit { it.remove(access); it.remove(refresh); it.remove(babyId); it.remove(biometricLock) }
     }
 }

@@ -76,6 +76,13 @@ fun OnboardingFlow(vm: OnboardingViewModel, onFinished: (babyName: String, week:
             Button(onClick = vm::next, enabled = s.canContinue, modifier = Modifier.fillMaxWidth().height(52.dp)) {
                 Text(if (s.step == OnboardingStep.WELCOME) t.letsBegin else t.continueLabel)
             }
+            if (s.step == OnboardingStep.WELCOME) {
+                // A parent with an account signs in straight away instead of answering the baby questions again.
+                Spacer(Modifier.height(8.dp))
+                OutlinedButton(onClick = vm::startReturning, modifier = Modifier.fillMaxWidth().height(52.dp)) {
+                    Text(t.haveAccount)
+                }
+            }
         }
     }
 }
@@ -103,6 +110,7 @@ private fun BabyProfile(s: OnboardingState, vm: OnboardingViewModel) {
     val t = LocalStrings.current
 
     Heading(t.babyTitle)
+    s.notice?.let { Text(it, color = MaterialTheme.colorScheme.primary) }
     OutlinedTextField(
         value = s.babyName, onValueChange = { v -> vm.edit { copy(babyName = v.take(80)) } },
         label = { Text(t.babyName) }, singleLine = true, modifier = Modifier.fillMaxWidth(),
@@ -215,6 +223,17 @@ private fun Account(s: OnboardingState, vm: OnboardingViewModel) {
     Heading(if (s.hasAccount) t.welcomeBack else t.f(t.savePlan, "name" to s.babyName.ifBlank { t.yourBaby }),
         t.accountSubtitle)
     s.notice?.let { Text(it, color = MaterialTheme.colorScheme.primary) }
+    if (vm.googleAvailable) {
+        // Signs in, or creates the account, with Google: no password needed.
+        OutlinedButton(onClick = vm::continueWithGoogle, enabled = !s.busy, modifier = Modifier.fillMaxWidth().height(52.dp)) {
+            Text("G", fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.primary)
+            Spacer(Modifier.width(12.dp))
+            Text(t.continueWithGoogle)
+        }
+        s.error?.let { Text(it, color = MaterialTheme.colorScheme.error) }
+        Text(t.orLabel, Modifier.fillMaxWidth(), textAlign = androidx.compose.ui.text.style.TextAlign.Center,
+            color = MaterialTheme.colorScheme.onSurfaceVariant)
+    }
     OutlinedTextField(
         value = s.email, onValueChange = { v -> vm.edit { copy(email = v) } }, label = { Text(t.email) },
         singleLine = true, keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Email), modifier = Modifier.fillMaxWidth(),
@@ -225,7 +244,7 @@ private fun Account(s: OnboardingState, vm: OnboardingViewModel) {
         keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password), modifier = Modifier.fillMaxWidth(),
     )
     if (!s.hasAccount && s.password.isNotEmpty()) PasswordRules(s.password, s.email)
-    TextButton(onClick = { vm.edit { copy(hasAccount = !hasAccount) } }) {
+    TextButton(onClick = vm::toggleHasAccount) {
         Text(if (s.hasAccount) t.newHereCreate else t.haveAccount)
     }
     if (s.hasAccount) {

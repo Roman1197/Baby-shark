@@ -44,7 +44,7 @@ class ProgressViewModel(private val repo: AppRepository, private val babyId: Lon
         if (_state.value !is UiState.Ready) _state.value = UiState.Loading
         _state.value = try { repo.roadmap(babyId).toUi() } catch (e: Exception) {
             if (e is kotlinx.coroutines.CancellationException) throw e
-            e.toUiError()
+            e.toBabyUiError()
         }
     }
 

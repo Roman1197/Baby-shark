@@ -14,6 +14,10 @@ class LoginRequest(BaseModel):
     password: str
 
 
+class GoogleSignInRequest(BaseModel):
+    id_token: str = Field(min_length=20, max_length=4096)  # a Google ID token for our Web client id
+
+
 class RefreshRequest(BaseModel):
     refresh_token: str
 

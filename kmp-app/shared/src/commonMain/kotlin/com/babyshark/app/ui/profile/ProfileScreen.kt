@@ -127,6 +127,9 @@ fun ProfileScreen(
     language: AppLanguage? = null,
     onLanguageChange: (AppLanguage?) -> Unit = {},
     notifications: NotificationSettingsViewModel? = null,
+    /** Null when the phone has no fingerprint or face unlock: the switch is hidden. */
+    biometricLockOn: Boolean? = null,
+    onBiometricLockChange: (Boolean) -> Unit = {},
 ) {
     val t = LocalStrings.current
     val state by vm.state.collectAsState()
@@ -169,6 +172,11 @@ fun ProfileScreen(
 
                 SectionTitle(t.languageLabel)
                 LanguagePicker(language, onLanguageChange)
+
+                if (biometricLockOn != null) Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+                    Text(t.biometricSetting, Modifier.weight(1f))
+                    Switch(checked = biometricLockOn, onCheckedChange = onBiometricLockChange)
+                }
 
                 if (notifications != null) NotificationSettingsSection(notifications, snackbar)
 

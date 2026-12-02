@@ -55,6 +55,9 @@ async def get_owned_baby(baby_id: int, user_id: CurrentUserId, session: SessionD
     baby = await session.get(Baby, baby_id)
     # Return 404 (not 403) for other users' babies so ids aren't revealed.
     if baby is None or baby.user_id != user_id:
+        # A token for an account that no longer exists: say so, so the app sends the parent to sign in.
+        if await session.get(User, user_id) is None:
+            raise HTTPException(status.HTTP_401_UNAUTHORIZED, "User not found")
         raise HTTPException(status.HTTP_404_NOT_FOUND, "Baby not found")
     return baby
 

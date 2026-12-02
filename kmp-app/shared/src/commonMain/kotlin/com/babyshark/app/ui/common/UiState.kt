@@ -20,5 +20,9 @@ fun Throwable.toUiError(): UiState.Error = when (this) {
     else -> UiState.Error(I18n.strings.errUnexpected)
 }
 
+/** For reads of the baby's own screens (Today, Progress): a 404 means the baby is gone, so offer to sign in again. */
+fun Throwable.toBabyUiError(): UiState.Error =
+    toUiError().let { if (this is ApiException.Http && code == 404) it.copy(needsSignIn = true) else it }
+
 /** One-off messages (snackbar) shown after an action. */
 fun Throwable.userMessage(): String = (this as? ApiException)?.message ?: I18n.strings.errGeneric

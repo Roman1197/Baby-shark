@@ -39,6 +39,16 @@ class MockApiServiceTest {
         assertTrue(today.exercises.all { it.unlock == Unlock.OPEN || it.unlock == Unlock.AD })
     }
 
+    @Test fun demoGoogleSignInUsesTheTokensEmail() = runTest {
+        val api = MockApiService(MemoryStore(), latencyMs = 0)
+        // header.payload.signature, with {"email":"Mom@Gmail.com"} as the payload (base64url, no padding)
+        api.googleSignIn("eyJhbGciOiJSUzI1NiJ9.eyJlbWFpbCI6Ik1vbUBHbWFpbC5jb20ifQ.sig")
+        val baby = api.createBaby(BabyCreate(name = "Ari", birthDate = daysAgo(8)))
+        api.googleSignIn("eyJhbGciOiJSUzI1NiJ9.eyJlbWFpbCI6Ik1vbUBHbWFpbC5jb20ifQ.sig") // signing in again: same account
+        assertEquals(listOf(baby.id), api.babies().map { it.id })
+        assertFailsWith<ApiException.Http> { api.googleSignIn("not-a-token") }
+    }
+
     @Test fun fullFlowWithPaywallAndPersistence() = runTest {
         val store = MemoryStore()
         val api = MockApiService(store, latencyMs = 0)
