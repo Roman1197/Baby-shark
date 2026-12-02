@@ -27,6 +27,8 @@ MESSAGES: dict[str, dict] = {
         "push_trial_body": "No pressure. You can keep the full plan or continue with the free activities.",
         "push_daily_title": "Today's activities for {name} are ready",
         "push_daily_body": "{n} gentle minutes of play, whenever it suits you both.",
+        "reset_email_subject": "Your Baby Shark reset code",
+        "reset_email_body": "Your Baby Shark password reset code is: {code}\n\nIt works for {minutes} minutes. If you did not ask for it, ignore this e-mail.",
     },
     "he": {
         "disclaimer": "הפעילויות האלה תומכות במשחק ובהתפתחות היומיומיים. הן אינן מחליפות ייעוץ של רופא/ת הילדים. "
@@ -46,6 +48,8 @@ MESSAGES: dict[str, dict] = {
         "push_trial_body": "בלי לחץ. אפשר להמשיך עם התוכנית המלאה או עם הפעילויות החינמיות.",
         "push_daily_title": "הפעילויות של היום עבור {name} מוכנות",
         "push_daily_body": "{n} דקות של משחק עדין, מתי שנוח לכם.",
+        "reset_email_subject": "קוד האיפוס שלכם ב-Baby Shark",
+        "reset_email_body": "קוד איפוס הסיסמה שלכם ב-Baby Shark: {code}\n\nהקוד תקף ל-{minutes} דקות. אם לא ביקשתם אותו, אפשר להתעלם מהמייל הזה.",
     },
     "ar": {
         "disclaimer": "تدعم هذه الأنشطة اللعب والنمو اليومي، لكنها لا تُغني عن استشارة طبيب الأطفال. "
@@ -65,6 +69,8 @@ MESSAGES: dict[str, dict] = {
         "push_trial_body": "لا داعي للعجلة. يمكنك متابعة الخطة الكاملة أو الاستمرار بالأنشطة المجانية.",
         "push_daily_title": "أنشطة اليوم لـ{name} جاهزة",
         "push_daily_body": "{n} دقائق من اللعب اللطيف، في الوقت الذي يناسبكما.",
+        "reset_email_subject": "رمز إعادة التعيين في Baby Shark",
+        "reset_email_body": "رمز إعادة تعيين كلمة المرور في Baby Shark هو: {code}\n\nيعمل الرمز لمدة {minutes} دقيقة. إذا لم تطلبه، تجاهل هذه الرسالة.",
     },
     "ru": {
         "disclaimer": "Эти занятия поддерживают повседневную игру и развитие, но не заменяют консультацию педиатра. "
@@ -84,6 +90,8 @@ MESSAGES: dict[str, dict] = {
         "push_trial_body": "Без спешки: можно продолжить с полным планом или с бесплатными занятиями.",
         "push_daily_title": "Занятия на сегодня для {name} готовы",
         "push_daily_body": "{n} минут спокойной игры — когда вам обоим удобно.",
+        "reset_email_subject": "Код для сброса пароля Baby Shark",
+        "reset_email_body": "Ваш код для сброса пароля Baby Shark: {code}\n\nОн действует {minutes} минут. Если вы его не запрашивали, просто проигнорируйте это письмо.",
     },
     "es": {
         "disclaimer": "Estas actividades apoyan el juego y el desarrollo diarios. No sustituyen el consejo de tu pediatra. "
@@ -103,6 +111,8 @@ MESSAGES: dict[str, dict] = {
         "push_trial_body": "Sin presión: puedes mantener el plan completo o seguir con las actividades gratuitas.",
         "push_daily_title": "Las actividades de hoy para {name} están listas",
         "push_daily_body": "{n} minutos de juego tranquilo, cuando os venga bien.",
+        "reset_email_subject": "Tu código para restablecer la contraseña de Baby Shark",
+        "reset_email_body": "Tu código para restablecer la contraseña de Baby Shark es: {code}\n\nFunciona durante {minutes} minutos. Si no lo has pedido, ignora este correo.",
     },
     "de": {
         "disclaimer": "Diese Aktivitäten unterstützen das tägliche Spielen und die Entwicklung. Sie ersetzen nicht den Rat deiner Kinderärztin oder deines Kinderarztes. "
@@ -122,6 +132,8 @@ MESSAGES: dict[str, dict] = {
         "push_trial_body": "Kein Druck: Du kannst den vollständigen Plan behalten oder mit den kostenlosen Aktivitäten weitermachen.",
         "push_daily_title": "Die heutigen Aktivitäten für {name} sind bereit",
         "push_daily_body": "{n} Minuten sanftes Spielen, wann es euch passt.",
+        "reset_email_subject": "Dein Baby-Shark-Code zum Zurücksetzen",
+        "reset_email_body": "Dein Code zum Zurücksetzen des Baby-Shark-Passworts lautet: {code}\n\nEr gilt {minutes} Minuten. Wenn du ihn nicht angefordert hast, ignoriere diese E-Mail.",
     },
     "fr": {
         "disclaimer": "Ces activités accompagnent le jeu et le développement au quotidien. Elles ne remplacent pas l'avis de votre pédiatre. "
@@ -141,6 +153,8 @@ MESSAGES: dict[str, dict] = {
         "push_trial_body": "Aucune pression : vous pouvez garder le programme complet ou continuer avec les activités gratuites.",
         "push_daily_title": "Les activités du jour pour {name} sont prêtes",
         "push_daily_body": "{n} minutes de jeu tout en douceur, quand ça vous convient.",
+        "reset_email_subject": "Votre code de réinitialisation Baby Shark",
+        "reset_email_body": "Votre code de réinitialisation du mot de passe Baby Shark est : {code}\n\nIl est valable {minutes} minutes. Si vous ne l'avez pas demandé, ignorez cet e-mail.",
     },
     "it": {
         "disclaimer": "Queste attività sostengono il gioco e lo sviluppo quotidiani. Non sostituiscono il parere del pediatra. "
@@ -160,6 +174,8 @@ MESSAGES: dict[str, dict] = {
         "push_trial_body": "Nessuna fretta: puoi mantenere il piano completo o continuare con le attività gratuite.",
         "push_daily_title": "Le attività di oggi per {name} sono pronte",
         "push_daily_body": "{n} minuti di gioco delicato, quando va bene a entrambi.",
+        "reset_email_subject": "Il tuo codice di reimpostazione Baby Shark",
+        "reset_email_body": "Il tuo codice per reimpostare la password di Baby Shark è: {code}\n\nÈ valido per {minutes} minuti. Se non l'hai richiesto, ignora questa e-mail.",
     },
     "nl": {
         "disclaimer": "Deze activiteiten ondersteunen dagelijks spel en ontwikkeling. Ze vervangen het advies van je kinderarts of het consultatiebureau niet. "
@@ -179,6 +195,8 @@ MESSAGES: dict[str, dict] = {
         "push_trial_body": "Geen haast: je kunt het volledige plan houden of doorgaan met de gratis activiteiten.",
         "push_daily_title": "De activiteiten van vandaag voor {name} staan klaar",
         "push_daily_body": "{n} minuten rustig spelen, wanneer het jullie uitkomt.",
+        "reset_email_subject": "Je Baby Shark-resetcode",
+        "reset_email_body": "Je code om je Baby Shark-wachtwoord te resetten is: {code}\n\nHij werkt {minutes} minuten. Heb je hem niet aangevraagd? Negeer dan deze e-mail.",
     },
 }
 

@@ -29,3 +29,4 @@ def test_shipped_russian_translations_cover_weeks_5_to_52():
 
     weeks = load_translations(DATA_DIR / "i18n")["ru"]
     assert sorted(weeks) == list(range(5, 53))
+    assert set(range(5, 13)) <= set(load_translations(DATA_DIR / "i18n")["he"])
