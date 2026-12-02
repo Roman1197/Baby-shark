@@ -18,7 +18,10 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.unit.LayoutDirection
+import com.babyshark.app.ads.AdResult
 import com.babyshark.app.data.dto.ExerciseCard
+import com.babyshark.app.data.dto.Unlock
+import com.babyshark.app.ui.common.userMessage
 import com.babyshark.app.i18n.AppLanguage
 import com.babyshark.app.i18n.I18n
 import com.babyshark.app.i18n.LocalStrings
@@ -62,8 +65,12 @@ sealed interface Route {
     data class Paywall(val babyName: String, val week: Int) : Route
     data object Main : Route
     data class Exercise(val card: ExerciseCard, val week: Int) : Route
-    data class Week(val number: Int) : Route
+    /** [visit] makes each opening of a week its own screen state, so a week opened by an ad closes again on the next visit. */
+    data class Week(val number: Int, val openWithAd: Boolean = false, val visit: Long = nextVisit()) : Route
 }
+
+private var visits = 0L
+private fun nextVisit() = ++visits
 
 /**
  * @param onSignedInWithBaby called once the parent reaches the main screens; Android asks for the
@@ -195,21 +202,39 @@ fun App(graph: AppGraph, onSignedInWithBaby: () -> Unit = {}, onExit: () -> Unit
                         },
                     ) { padding ->
                         Box(Modifier.padding(padding)) {
-                            val openExercise = { c: ExerciseCard, w: Int -> push(Route.Exercise(c, w)) }
+                            // An activity that opens with an ad: show the ad, then fetch it once (never cached).
+                            val openExercise: (ExerciseCard, Int) -> Unit = { c, w ->
+                                if (c.locked && c.unlock == Unlock.AD) scope.launch {
+                                    when (graph.ads.show()) {
+                                        AdResult.Rewarded -> try {
+                                            push(Route.Exercise(repo.exerciseOpenedByAd(id, c.id, w), w))
+                                        } catch (e: Exception) {
+                                            if (e is kotlinx.coroutines.CancellationException) throw e
+                                            snackbar.showSnackbar(e.userMessage())
+                                        }
+                                        AdResult.Dismissed -> Unit
+                                        AdResult.Unavailable -> snackbar.showSnackbar(strings.adUnavailable)
+                                    }
+                                } else push(Route.Exercise(c, w))
+                            }
                             val unlock = { name: String, w: Int -> push(Route.Paywall(name, w)) }
                             when (route) {
                                 is Route.Exercise -> ExerciseDetailScreen(route.card, route.week, id, repo, snackbar)
                                 is Route.Week -> {
-                                    val weekVm = viewModel(key = "week-$id-${route.number}-$lang") { WeekDetailViewModel(repo, id, route.number) }
+                                    val weekVm = viewModel(key = "week-$id-${route.number}-${route.visit}-$lang") {
+                                        WeekDetailViewModel(repo, id, route.number, graph.ads)
+                                    }
                                     // Back from an exercise, a tick saved there must show here too, so reload.
                                     LaunchedEffect(refreshKey) { if (refreshKey > 0) weekVm.refresh() }
-                                    WeekDetailScreen(weekVm, snackbar, openExercise, onUnlock = { unlock(yourBaby, route.number) })
+                                    WeekDetailScreen(weekVm, snackbar, openExercise, onUnlock = { unlock(yourBaby, route.number) },
+                                        openWithAdNow = route.openWithAd)
                                 }
                                 else -> when (tab) {
                                     Tab.TODAY -> {
                                         val vm = viewModel(key = "today-$id-$lang") { TodayViewModel(repo, id) }
                                         LaunchedEffect(refreshKey) { if (refreshKey > 0) vm.refresh() }
-                                        TodayScreen(vm, snackbar, openExercise, unlock, onSignIn = toOnboarding)
+                                        TodayScreen(vm, snackbar, openExercise, unlock, onSignIn = toOnboarding,
+                                            onOpenWeekWithAd = { w -> push(Route.Week(w, openWithAd = true)) })
                                     }
                                     Tab.PROGRESS -> {
                                         val vm = viewModel(key = "progress-$id-$lang") { ProgressViewModel(repo, id) }

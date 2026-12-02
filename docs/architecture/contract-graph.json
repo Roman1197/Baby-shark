@@ -307,6 +307,12 @@
       "file": "backend/app/routers/auth.py"
     },
     {
+      "id": "endpoint:POST /babies/{baby_id}/exercises/{exercise_id}/ad-unlock",
+      "kind": "endpoint",
+      "label": "POST /babies/{baby_id}/exercises/{exercise_id}/ad-unlock",
+      "file": "backend/app/routers/parent.py"
+    },
+    {
       "id": "endpoint:POST /babies/{baby_id}/exercises/{exercise_id}/complete",
       "kind": "endpoint",
       "label": "POST /babies/{baby_id}/exercises/{exercise_id}/complete",
@@ -316,6 +322,12 @@
       "id": "endpoint:POST /babies/{baby_id}/steps/{step_id}/complete",
       "kind": "endpoint",
       "label": "POST /babies/{baby_id}/steps/{step_id}/complete",
+      "file": "backend/app/routers/parent.py"
+    },
+    {
+      "id": "endpoint:POST /babies/{baby_id}/weeks/{week_number}/ad-unlock",
+      "kind": "endpoint",
+      "label": "POST /babies/{baby_id}/weeks/{week_number}/ad-unlock",
       "file": "backend/app/routers/parent.py"
     },
     {
@@ -419,6 +431,12 @@
       "kind": "event",
       "label": "trial_ending_soon",
       "file": "backend/app/worker.py"
+    },
+    {
+      "id": "feature:ad-unlocks",
+      "kind": "feature",
+      "label": "ad-unlocks",
+      "file": null
     },
     {
       "id": "feature:admin-library",
@@ -2224,6 +2242,76 @@
       "relation": "applies_rule"
     },
     {
+      "source": "feature:ad-unlocks",
+      "target": "endpoint:POST /babies/{baby_id}/weeks/{week_number}/ad-unlock",
+      "relation": "exposes"
+    },
+    {
+      "source": "feature:ad-unlocks",
+      "target": "endpoint:POST /babies/{baby_id}/exercises/{exercise_id}/ad-unlock",
+      "relation": "exposes"
+    },
+    {
+      "source": "feature:ad-unlocks",
+      "target": "schema:WeekDetailResponse",
+      "relation": "uses_schema"
+    },
+    {
+      "source": "feature:ad-unlocks",
+      "target": "schema:ExerciseCard",
+      "relation": "uses_schema"
+    },
+    {
+      "source": "feature:ad-unlocks",
+      "target": "table:development_weeks",
+      "relation": "reads_writes"
+    },
+    {
+      "source": "feature:ad-unlocks",
+      "target": "table:week_exercises",
+      "relation": "reads_writes"
+    },
+    {
+      "source": "feature:ad-unlocks",
+      "target": "table:exercises",
+      "relation": "reads_writes"
+    },
+    {
+      "source": "feature:ad-unlocks",
+      "target": "kt_dto:WeekDetailResponse",
+      "relation": "mobile_dto"
+    },
+    {
+      "source": "feature:ad-unlocks",
+      "target": "kt_dto:ExerciseCard",
+      "relation": "mobile_dto"
+    },
+    {
+      "source": "feature:ad-unlocks",
+      "target": "screen:TodayScreen",
+      "relation": "shown_in"
+    },
+    {
+      "source": "feature:ad-unlocks",
+      "target": "screen:WeekDetailScreen",
+      "relation": "shown_in"
+    },
+    {
+      "source": "feature:ad-unlocks",
+      "target": "screen:ExerciseDetailScreen",
+      "relation": "shown_in"
+    },
+    {
+      "source": "feature:ad-unlocks",
+      "target": "rule:access",
+      "relation": "applies_rule"
+    },
+    {
+      "source": "feature:ad-unlocks",
+      "target": "rule:i18n",
+      "relation": "applies_rule"
+    },
+    {
       "source": "feature:admin-weeks",
       "target": "endpoint:GET /admin/weeks",
       "relation": "exposes"
@@ -2776,6 +2864,16 @@
     {
       "source": "client:kmp-app",
       "target": "endpoint:GET /babies/{baby_id}/weeks/{week_number}",
+      "relation": "calls"
+    },
+    {
+      "source": "client:kmp-app",
+      "target": "endpoint:POST /babies/{baby_id}/weeks/{week_number}/ad-unlock",
+      "relation": "calls"
+    },
+    {
+      "source": "client:kmp-app",
+      "target": "endpoint:POST /babies/{baby_id}/exercises/{exercise_id}/ad-unlock",
       "relation": "calls"
     },
     {

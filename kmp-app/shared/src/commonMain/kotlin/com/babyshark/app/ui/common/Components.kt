@@ -9,6 +9,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.CheckCircle
 import androidx.compose.material.icons.filled.CloudOff
 import androidx.compose.material.icons.filled.Lock
+import androidx.compose.material.icons.filled.PlayCircle
 import androidx.compose.material.icons.outlined.Info
 import androidx.compose.material.icons.outlined.RadioButtonUnchecked
 import androidx.compose.material3.*
@@ -21,6 +22,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.babyshark.app.data.dto.Domain
 import com.babyshark.app.data.dto.ExerciseCard
+import com.babyshark.app.data.dto.Unlock
 import com.babyshark.app.i18n.LocalStrings
 import com.babyshark.app.ui.theme.domainColor
 
@@ -96,6 +98,32 @@ fun DomainChip(domain: Domain) {
     }
 }
 
+/**
+ * A week that isn't open to this parent: what's inside stays hidden. [Unlock.AD] weeks (11–25) offer a rewarded
+ * ad that opens the week once; [Unlock.PAID] weeks (26–52) open only with the full plan.
+ */
+@Composable
+fun LockedWeekCard(unlock: Unlock, onUnlock: () -> Unit, onWatchAd: () -> Unit, busy: Boolean = false) {
+    val s = LocalStrings.current
+    val byAd = unlock == Unlock.AD
+    Card(colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant)) {
+        Column(Modifier.fillMaxWidth().padding(20.dp), horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            Icon(Icons.Filled.Lock, null, tint = MaterialTheme.colorScheme.primary)
+            Text(if (byAd) s.weekAdTitle else s.weekLockedTitle, style = MaterialTheme.typography.titleMedium, textAlign = TextAlign.Center)
+            Text(if (byAd) s.weekAdBody else s.weekLockedBody, textAlign = TextAlign.Center, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            if (byAd) {
+                Button(onClick = onWatchAd, enabled = !busy, modifier = Modifier.fillMaxWidth()) {
+                    Icon(Icons.Filled.PlayCircle, null); Spacer(Modifier.width(8.dp)); Text(s.openWeekWithAd)
+                }
+                OutlinedButton(onClick = onUnlock, modifier = Modifier.fillMaxWidth()) { Text(s.unlockFullPlan) }
+            } else {
+                Button(onClick = onUnlock, modifier = Modifier.fillMaxWidth()) { Text(s.unlockFullPlan) }
+            }
+        }
+    }
+}
+
 @Composable
 fun ExerciseCardView(card: ExerciseCard, onOpen: () -> Unit, onToggleDone: () -> Unit) {
     val s = LocalStrings.current
@@ -114,12 +142,17 @@ fun ExerciseCardView(card: ExerciseCard, onOpen: () -> Unit, onToggleDone: () ->
                 }
                 Spacer(Modifier.height(8.dp))
                 Text(card.title, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
-                Text(card.shortSummary, style = MaterialTheme.typography.bodyMedium,
+                if (card.unlock == Unlock.AD) Row(verticalAlignment = Alignment.CenterVertically) {
+                    Icon(Icons.Filled.PlayCircle, null, Modifier.size(16.dp), tint = MaterialTheme.colorScheme.primary)
+                    Spacer(Modifier.width(4.dp))
+                    Text(s.watchAdToOpen, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.primary)
+                } else if (card.shortSummary.isNotBlank()) Text(card.shortSummary, style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
             Spacer(Modifier.width(12.dp))
             when {
-                card.locked -> Icon(Icons.Filled.Lock, contentDescription = s.partOfFullPlan,
+                // An activity that opens with an ad can still be ticked: ticking shows nothing new.
+                card.locked && card.unlock != Unlock.AD -> Icon(Icons.Filled.Lock, contentDescription = s.partOfFullPlan,
                     tint = MaterialTheme.colorScheme.onSurfaceVariant)
                 else -> IconButton(onClick = onToggleDone) {
                     if (card.completed) Icon(Icons.Filled.CheckCircle, s.completed, tint = MaterialTheme.colorScheme.primary)

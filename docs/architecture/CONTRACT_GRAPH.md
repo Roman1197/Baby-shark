@@ -20,6 +20,40 @@ Before changing a node, find it here (or with `graphify query`) and update every
 
 ## Features
 
+### ad-unlocks
+
+- **endpoint**: `POST /babies/{baby_id}/weeks/{week_number}/ad-unlock`, `POST /babies/{baby_id}/exercises/{exercise_id}/ad-unlock`
+- **schema**: `WeekDetailResponse`, `ExerciseCard`
+- **table**: `development_weeks`, `week_exercises`, `exercises`
+- **domain_rule**: `Premium gating: trial/active and not expired, or free preview`, `Locale resolution (?lang / Accept-Language), CLDR plural rules, translation fallback to English`
+- **kt_dto**: `WeekDetailResponse`, `ExerciseCard`
+- **screen**: `TodayScreen`, `WeekDetailScreen`, `ExerciseDetailScreen`
+
+```mermaid
+flowchart LR
+  feature_ad_unlocks(["ad-unlocks"])
+  endpoint_POST__babies__baby_id__weeks__week_number__ad_unlock["POST /babies/{baby_id}/weeks/{week_number}/ad-unlock"]
+  endpoint_POST__babies__baby_id__weeks__week_number__ad_unlock --> feature_ad_unlocks
+  endpoint_POST__babies__baby_id__exercises__exercise_id__ad_unlock["POST /babies/{baby_id}/exercises/{exercise_id}/ad-unlock"]
+  endpoint_POST__babies__baby_id__exercises__exercise_id__ad_unlock --> feature_ad_unlocks
+  table_development_weeks[("development_weeks")]
+  feature_ad_unlocks --> table_development_weeks
+  table_week_exercises[("week_exercises")]
+  feature_ad_unlocks --> table_week_exercises
+  table_exercises[("exercises")]
+  feature_ad_unlocks --> table_exercises
+  screen_TodayScreen[/"TodayScreen"/]
+  feature_ad_unlocks --> screen_TodayScreen
+  screen_WeekDetailScreen[/"WeekDetailScreen"/]
+  feature_ad_unlocks --> screen_WeekDetailScreen
+  screen_ExerciseDetailScreen[/"ExerciseDetailScreen"/]
+  feature_ad_unlocks --> screen_ExerciseDetailScreen
+  rule_access{"Premium gating: trial/active and not expired, or free preview"}
+  feature_ad_unlocks --> rule_access
+  rule_i18n{"Locale resolution (?lang / Accept-Language), CLDR plural rules, translation fallback to English"}
+  feature_ad_unlocks --> rule_i18n
+```
+
 ### admin-library
 
 - **endpoint**: `GET /admin/exercises`, `POST /admin/exercises`, `PATCH /admin/exercises/{exercise_id}`, `DELETE /admin/exercises/{exercise_id}`, `GET /admin/milestones`, `POST /admin/milestones`, `PATCH /admin/milestones/{milestone_id}`, `POST /admin/media/upload-url`, `PUT /admin/exercises/{exercise_id}/translations/{locale}`, `PUT /admin/milestones/{milestone_id}/translations/{locale}`
@@ -441,12 +475,12 @@ flowchart LR
 | deep_link_route | 2 |
 | domain_rule | 7 |
 | domain_rule_mirror | 1 |
-| endpoint | 44 |
+| endpoint | 46 |
 | event | 4 |
-| feature | 12 |
+| feature | 13 |
 | kt_dto | 27 |
 | schema | 54 |
 | screen | 18 |
 | table | 17 |
 | ts_type | 18 |
-| links | 289 |
+| links | 305 |

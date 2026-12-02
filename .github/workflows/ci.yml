@@ -286,6 +286,9 @@ jobs:
           API_BASE_URL: ${{ inputs.api_base_url || (github.ref_name == 'staging' && vars.API_BASE_URL_STAGING) || vars.API_BASE_URL || 'mock' }}
           # Public RevenueCat Google Play SDK key (goog_…), repo secret. Empty = no real store purchases.
           REVENUECAT_ANDROID_API_KEY: ${{ secrets.REVENUECAT_ANDROID_API_KEY }}
+          # Google AdMob ids (repo variables). Empty = Google's test ads, which earn nothing.
+          ADMOB_APP_ID: ${{ vars.ADMOB_APP_ID }}
+          ADMOB_REWARDED_UNIT_ID: ${{ vars.ADMOB_REWARDED_UNIT_ID }}
         run: |
           echo "Building with API_BASE_URL=$API_BASE_URL"
           gradle :shared:testDebugUnitTest :androidApp:assembleDebug \

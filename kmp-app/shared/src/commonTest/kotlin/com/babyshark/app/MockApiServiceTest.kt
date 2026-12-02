@@ -15,6 +15,7 @@ import kotlinx.datetime.todayIn
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFailsWith
+import kotlin.test.assertFalse
 import kotlin.test.assertTrue
 
 class MockApiServiceTest {
@@ -31,9 +32,11 @@ class MockApiServiceTest {
         api.login(MockApiService.DEMO_EMAIL, MockApiService.DEMO_PASSWORD)
         val baby = api.babies().single()
         assertEquals(2, baby.age.activeWeek)
+        // Week 2 is in weeks 0–10: open, with each card free or opened by an ad.
         val today = AppJson.decodeFromString(TodayResponse.serializer(), api.todayJson(baby.id))
-        assertTrue(today.weekPublished)
+        assertTrue(today.weekPublished && !today.weekLocked)
         assertTrue(today.exercises.size in 2..3, "got ${today.exercises.size} cards")
+        assertTrue(today.exercises.all { it.unlock == Unlock.OPEN || it.unlock == Unlock.AD })
     }
 
     @Test fun fullFlowWithPaywallAndPersistence() = runTest {
@@ -43,13 +46,36 @@ class MockApiServiceTest {
         val baby = api.createBaby(BabyCreate(name = "Ari", birthDate = daysAgo(8), preferredMinutes = 15))
         assertEquals(1, baby.age.activeWeek)
 
+        // Weeks 0–10: the first activity is free, the second opens with an ad (sent in full only by that call).
         val week = AppJson.decodeFromString(WeekDetailResponse.serializer(), api.weekJson(baby.id, 1))
-        val locked = week.exercises.first { it.locked }
-        assertFailsWith<ApiException.PaymentRequired> { api.setExerciseDone(baby.id, locked.id, 1, true) }
+        assertFalse(week.locked)
+        assertEquals(Unlock.OPEN, week.exercises[0].unlock)
+        val second = week.exercises[1]
+        assertTrue(second.locked && second.unlock == Unlock.AD && second.instructions == null)
+        assertTrue(api.exerciseOpenedByAd(baby.id, second.id, 1).instructions!!.isNotEmpty())
+
+        // Weeks 11–25: locked until an ad opens them; then two activities open and the third is paid only.
+        val week11 = AppJson.decodeFromString(WeekDetailResponse.serializer(), api.weekJson(baby.id, 11))
+        assertTrue(week11.locked && week11.unlock == Unlock.AD && week11.exercises.isEmpty())
+        val opened = api.weekOpenedByAd(baby.id, 11)
+        assertEquals(listOf(Unlock.OPEN, Unlock.OPEN), opened.exercises.take(2).map { it.unlock })
+        val third = opened.exercises.getOrNull(2)
+        if (third != null) {
+            assertEquals(Unlock.PAID, third.unlock)
+            assertFailsWith<ApiException.PaymentRequired> { api.setExerciseDone(baby.id, third.id, 11, true) }
+        }
+
+        // Weeks 26–52: paid only, no ad opens them.
+        val week26 = AppJson.decodeFromString(WeekDetailResponse.serializer(), api.weekJson(baby.id, 26))
+        assertTrue(week26.locked && week26.unlock == Unlock.PAID)
+        assertFailsWith<ApiException.PaymentRequired> { api.weekOpenedByAd(baby.id, 26) }
+        assertTrue(week26.exercises.isEmpty() && week26.exercisesTotal > 0)
 
         MockBillingService(api).purchase("annual")
         assertTrue(api.subscription().hasPremium)
-        api.setExerciseDone(baby.id, locked.id, 1, true)
+        val open26 = AppJson.decodeFromString(WeekDetailResponse.serializer(), api.weekJson(baby.id, 26))
+        assertFalse(open26.locked)
+        api.setExerciseDone(baby.id, open26.exercises.last().id, 26, true)
 
         // A new instance over the same store sees the same data (survives app restarts).
         val reopened = MockApiService(store, latencyMs = 0)

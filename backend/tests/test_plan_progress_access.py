@@ -1,6 +1,6 @@
 from datetime import datetime, timedelta, timezone
 
-from app.domain.access import can_view_exercise, has_premium
+from app.domain.access import exercise_access, has_premium, week_access
 from app.domain.plan import Candidate, normalize_budget, select_daily_exercises
 from app.domain.progress import StepInfo, domain_breakdown, is_step_done, week_status
 
@@ -79,5 +79,26 @@ def test_premium_rules():
     assert not has_premium("trial", now - timedelta(seconds=1), now)
     assert not has_premium("expired", None, now)
     assert not has_premium(None, None, now)
-    assert can_view_exercise(is_free_preview=True, premium=False)
-    assert not can_view_exercise(is_free_preview=False, premium=False)
+
+
+def test_weeks_0_to_10_are_open_with_the_first_activity_free_and_the_rest_by_ad():
+    for week in (0, 10):
+        assert week_access(week, premium=False) == "open"
+        assert exercise_access(week, 1, premium=False) == "open"
+        assert exercise_access(week, 2, premium=False) == "ad"
+        assert exercise_access(week, 3, premium=False) == "ad"
+
+
+def test_weeks_11_to_25_open_by_ad_with_two_activities_and_the_third_paid():
+    for week in (11, 25):
+        assert week_access(week, premium=False) == "ad"
+        assert exercise_access(week, 1, premium=False) == "ad"
+        assert exercise_access(week, 2, premium=False, week_opened_by_ad=True) == "open"
+        assert exercise_access(week, 3, premium=False, week_opened_by_ad=True) == "paid"
+
+
+def test_weeks_26_to_52_are_paid_only_and_premium_opens_everything():
+    assert week_access(26, premium=False) == "paid"
+    assert exercise_access(52, 1, premium=False) == "paid"
+    assert week_access(40, premium=True) == "open"
+    assert exercise_access(40, 3, premium=True) == "open"

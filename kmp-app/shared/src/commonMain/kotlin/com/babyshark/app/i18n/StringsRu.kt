@@ -103,5 +103,5 @@ val StringsRu = Strings(
     sendCode = "Отправить код", codeSentHint = "Введите код, который мы отправили на {email}.",
     codeLabel = "Код из 6 цифр", newPasswordLabel = "Новый пароль",
     saveNewPassword = "Сохранить новый пароль", passwordChanged = "Пароль изменён. Войдите с ним.",
-    backToSignIn = "Назад ко входу", leaveTitle = "Выйти из Baby Shark?", leaveMessage = "Закрыть приложение?", leaveAction = "Выйти", stayAction = "Остаться",
+    backToSignIn = "Назад ко входу", leaveTitle = "Выйти из Baby Shark?", leaveMessage = "Закрыть приложение?", leaveAction = "Выйти", stayAction = "Остаться", weekLockedTitle = "Эта неделя входит в полный план", weekLockedBody = "Пошаговое руководство и занятия этой недели открываются с полным планом.", watchAdToOpen = "Посмотрите рекламу, чтобы открыть", openWeekWithAd = "Посмотрите рекламу, чтобы открыть неделю", weekAdTitle = "Откройте эту неделю короткой рекламой", weekAdBody = "Короткая реклама открывает руководство этой недели и первые два занятия. Полный план открывает всё — без рекламы.", adUnavailable = "Сейчас нет доступной рекламы. Попробуйте ещё раз через минуту.",
 )

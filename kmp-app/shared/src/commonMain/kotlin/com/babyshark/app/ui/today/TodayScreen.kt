@@ -13,6 +13,7 @@ import androidx.lifecycle.compose.LifecycleResumeEffect
 import androidx.lifecycle.viewModelScope
 import com.babyshark.app.data.dto.ExerciseCard
 import com.babyshark.app.data.dto.TodayResponse
+import com.babyshark.app.data.dto.Unlock
 import com.babyshark.app.data.repository.AppRepository
 import com.babyshark.app.i18n.I18n
 import com.babyshark.app.i18n.LocalStrings
@@ -93,6 +94,7 @@ fun TodayScreen(
     onOpenExercise: (ExerciseCard, Int) -> Unit,
     onUnlock: (babyName: String, week: Int) -> Unit,
     onSignIn: () -> Unit,
+    onOpenWeekWithAd: (week: Int) -> Unit = {},
 ) {
     val state by vm.state.collectAsState()
     LaunchedEffect(Unit) { vm.messages.collect { snackbar.showSnackbar(it) } }
@@ -113,7 +115,7 @@ fun TodayScreen(
         UiState.Loading -> LoadingView(LocalStrings.current.preparingToday)
         is UiState.Error -> ErrorView(s.message, onRetry = { vm.refresh() }, onSignIn = if (s.needsSignIn) onSignIn else null)
         is UiState.Ready -> TodayContent(s, onOpen = { onOpenExercise(it, s.data.weekNumber) }, onToggle = vm::toggle,
-            onUnlock = { onUnlock(s.data.babyName, s.data.weekNumber) })
+            onUnlock = { onUnlock(s.data.babyName, s.data.weekNumber) }, onWatchAd = { onOpenWeekWithAd(s.data.weekNumber) })
     }
 }
 
@@ -123,6 +125,7 @@ private fun TodayContent(
     onOpen: (ExerciseCard) -> Unit,
     onToggle: (ExerciseCard) -> Unit,
     onUnlock: () -> Unit,
+    onWatchAd: () -> Unit,
 ) {
     val t = s.data
     val str = LocalStrings.current
@@ -152,11 +155,14 @@ private fun TodayContent(
             item { EmptyView(str.firstYearTitle, str.f(str.firstYearBody, "name" to t.babyName)) }
         }
         item { SectionTitle(str.f(str.todaysActivities, "budget" to t.budgetLabel)) }
-        if (!t.weekPublished || t.exercises.isEmpty()) {
+        if (t.weekLocked) {
+            item { LockedWeekCard(t.weekUnlock, onUnlock, onWatchAd) }
+        } else if (!t.weekPublished || t.exercises.isEmpty()) {
             item { EmptyView(str.comingTitle, str.comingBody) }
         } else {
             items(t.exercises, key = { it.id }) { card ->
-                ExerciseCardView(card, onOpen = { if (card.locked) onUnlock() else onOpen(card) }, onToggleDone = { onToggle(card) })
+                ExerciseCardView(card, onOpen = { if (card.locked && card.unlock != Unlock.AD) onUnlock() else onOpen(card) },
+                    onToggleDone = { onToggle(card) })
             }
             if (!t.hasPremium && t.exercises.any { it.locked }) {
                 item { OutlinedButton(onClick = onUnlock, modifier = Modifier.fillMaxWidth()) { Text(str.unlockFullPlan) } }

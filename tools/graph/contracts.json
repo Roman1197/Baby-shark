@@ -400,6 +400,35 @@
       ]
     },
     {
+      "id": "ad-unlocks",
+      "endpoints": [
+        "POST /babies/{baby_id}/weeks/{week_number}/ad-unlock",
+        "POST /babies/{baby_id}/exercises/{exercise_id}/ad-unlock"
+      ],
+      "schemas": [
+        "WeekDetailResponse",
+        "ExerciseCard"
+      ],
+      "tables": [
+        "development_weeks",
+        "week_exercises",
+        "exercises"
+      ],
+      "rules": [
+        "rule:access",
+        "rule:i18n"
+      ],
+      "kt_dtos": [
+        "WeekDetailResponse",
+        "ExerciseCard"
+      ],
+      "screens": [
+        "TodayScreen",
+        "WeekDetailScreen",
+        "ExerciseDetailScreen"
+      ]
+    },
+    {
       "id": "admin-weeks",
       "endpoints": [
         "GET /admin/weeks",

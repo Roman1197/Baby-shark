@@ -29,6 +29,9 @@ interface ApiService {
     suspend fun todayJson(babyId: Long): String
     suspend fun roadmapJson(babyId: Long): String
     suspend fun weekJson(babyId: Long, week: Int): String
+    /** Right after a rewarded ad: the week (weeks 11–25) or one activity, sent once and never cached. */
+    suspend fun weekOpenedByAd(babyId: Long, week: Int): WeekDetailResponse
+    suspend fun exerciseOpenedByAd(babyId: Long, exerciseId: Long, week: Int): ExerciseCard
 
     suspend fun setExerciseDone(babyId: Long, exerciseId: Long, week: Int?, done: Boolean): CompletionOut
     suspend fun setStepDone(babyId: Long, stepId: Long, done: Boolean): StepCompletionOut

@@ -10,6 +10,8 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Lock
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -121,6 +123,7 @@ private fun Timeline(r: RoadmapResponse, onOpenWeek: (Int) -> Unit) {
                 Text(t.wkShort, style = MaterialTheme.typography.labelSmall, color = fg)
                 Text("${w.weekNumber}", style = MaterialTheme.typography.titleMedium, color = fg, fontWeight = FontWeight.SemiBold)
                 if (w.status == WeekStatus.PAST && w.exercisesDone > 0) Text("✓", color = fg, style = MaterialTheme.typography.labelSmall)
+                else if (w.locked) Icon(Icons.Filled.Lock, null, Modifier.size(12.dp), tint = fg)
             }
         }
     }
@@ -172,7 +175,9 @@ private fun WeekRow(w: WeekSummary, onClick: () -> Unit) {
                     style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
             }
-            if (w.isPublished && w.stepsTotal > 0) {
+            if (w.locked) {
+                Icon(Icons.Filled.Lock, null, tint = MaterialTheme.colorScheme.onSurfaceVariant)
+            } else if (w.isPublished && w.stepsTotal > 0) {
                 CircularProgressIndicator(progress = { w.stepsDone.toFloat() / w.stepsTotal }, modifier = Modifier.size(32.dp), strokeWidth = 3.dp)
             }
         }

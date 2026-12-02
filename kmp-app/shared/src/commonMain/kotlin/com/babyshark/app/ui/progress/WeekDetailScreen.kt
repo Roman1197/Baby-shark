@@ -12,6 +12,8 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.babyshark.app.data.dto.*
+import com.babyshark.app.ads.AdResult
+import com.babyshark.app.ads.RewardedAds
 import com.babyshark.app.data.repository.AppRepository
 import com.babyshark.app.i18n.I18n
 import com.babyshark.app.i18n.LocalStrings
@@ -22,19 +24,51 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.launch
 
-class WeekDetailViewModel(private val repo: AppRepository, private val babyId: Long, private val week: Int) : ViewModel() {
+/** One visit to a week's screen. A week opened by an ad stays open for this visit only; the next visit needs a new ad. */
+class WeekDetailViewModel(
+    private val repo: AppRepository,
+    private val babyId: Long,
+    private val week: Int,
+    private val ads: RewardedAds,
+) : ViewModel() {
     private val _state = MutableStateFlow<UiState<WeekDetailResponse>>(UiState.Loading)
     val state = _state.asStateFlow()
     private val _messages = Channel<String>(Channel.BUFFERED)
     val messages = _messages.receiveAsFlow()
+    private val _adBusy = MutableStateFlow(false)
+    val adBusy = _adBusy.asStateFlow()
+    private var openedByAd = false
 
     init { refresh() }
 
     fun refresh() = viewModelScope.launch {
         if (_state.value !is UiState.Ready) _state.value = UiState.Loading
-        _state.value = try { repo.week(babyId, week).toUi() } catch (e: Exception) {
+        _state.value = try {
+            if (openedByAd) UiState.Ready(repo.weekOpenedByAd(babyId, week)) else repo.week(babyId, week).toUi()
+        } catch (e: Exception) {
             if (e is kotlinx.coroutines.CancellationException) throw e
             e.toUiError()
+        }
+    }
+
+    /** Weeks 11–25: a rewarded ad opens the week for this visit. */
+    fun openWithAd() = viewModelScope.launch {
+        if (_adBusy.value) return@launch
+        _adBusy.value = true
+        try {
+            when (ads.show()) {
+                AdResult.Rewarded -> {
+                    _state.value = UiState.Ready(repo.weekOpenedByAd(babyId, week))
+                    openedByAd = true
+                }
+                AdResult.Dismissed -> Unit
+                AdResult.Unavailable -> _messages.send(I18n.strings.adUnavailable)
+            }
+        } catch (e: Exception) {
+            if (e is kotlinx.coroutines.CancellationException) throw e
+            _messages.send(e.userMessage())
+        } finally {
+            _adBusy.value = false
         }
     }
 
@@ -65,8 +99,19 @@ fun WeekDetailScreen(
     snackbar: SnackbarHostState,
     onOpenExercise: (ExerciseCard, Int) -> Unit,
     onUnlock: () -> Unit,
+    openWithAdNow: Boolean = false,
 ) {
     val state by vm.state.collectAsState()
+    val adBusy by vm.adBusy.collectAsState()
+    // Opened from Today's "watch an ad to open this week": show the ad as soon as the locked week is loaded.
+    var autoAdDone by remember { mutableStateOf(!openWithAdNow) }
+    LaunchedEffect(state) {
+        val s = state
+        if (!autoAdDone && s is UiState.Ready) {
+            autoAdDone = true
+            if (s.data.locked && s.data.unlock == Unlock.AD) vm.openWithAd()
+        }
+    }
     LaunchedEffect(Unit) { vm.messages.collect { snackbar.showSnackbar(it) } }
     val t = LocalStrings.current
     when (val s = state) {
@@ -90,12 +135,19 @@ fun WeekDetailScreen(
                 if (w.leapOrStageNote.isNotBlank()) item {
                     Text(w.leapOrStageNote, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 }
+                if (w.locked) {
+                    // The week isn't open to this parent: no steps or activities to show.
+                    item { LockedWeekCard(w.unlock, onUnlock, onWatchAd = { vm.openWithAd() }, busy = adBusy) }
+                    item { DisclaimerCard(w.medicalDisclaimer) }
+                    return@LazyColumn
+                }
 
                 item { SectionTitle(t.f(t.stepByStep, "d" to w.stepsDone, "t" to w.stepsTotal)) }
                 if (w.steps.isEmpty()) item { EmptyView(t.noStepsTitle, t.noStepsBody) }
                 items(w.steps, key = { "s${it.id}" }) { step ->
                     val ex = step.exerciseId?.let(byId::get)
-                    val locked = ex?.locked == true
+                    // Paid-only activities send the parent to the plans; ad ones can be ticked and opened with an ad.
+                    val locked = ex?.locked == true && ex.unlock != Unlock.AD
                     Card {
                         Row(Modifier.padding(12.dp), verticalAlignment = Alignment.CenterVertically) {
                             Checkbox(checked = step.done, onCheckedChange = { if (locked) onUnlock() else vm.toggleStep(step) })
@@ -103,8 +155,8 @@ fun WeekDetailScreen(
                                 Text("${step.stepOrder}. ${step.title}", fontWeight = FontWeight.Medium)
                                 if (step.description.isNotBlank()) Text(step.description, style = MaterialTheme.typography.bodySmall)
                             }
-                            if (ex != null) TextButton(onClick = { if (ex.locked) onUnlock() else onOpenExercise(ex, w.weekNumber) }) {
-                                Text(if (ex.locked) t.unlock else t.open)
+                            if (ex != null) TextButton(onClick = { if (locked) onUnlock() else onOpenExercise(ex, w.weekNumber) }) {
+                                Text(if (locked) t.unlock else t.open)
                             }
                         }
                     }
@@ -112,7 +164,9 @@ fun WeekDetailScreen(
 
                 item { SectionTitle(t.f(t.exercisesDone, "d" to w.exercisesDone, "t" to w.exercisesTotal)) }
                 items(w.exercises, key = { "e${it.id}" }) { card ->
-                    ExerciseCardView(card, onOpen = { if (card.locked) onUnlock() else onOpenExercise(card, w.weekNumber) },
+                    ExerciseCardView(card, onOpen = {
+                        if (card.locked && card.unlock != Unlock.AD) onUnlock() else onOpenExercise(card, w.weekNumber)
+                    },
                         onToggleDone = {
                             w.steps.firstOrNull { it.exerciseId == card.id }?.let(vm::toggleStep)
                                 ?: onOpenExercise(card, w.weekNumber)

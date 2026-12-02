@@ -28,6 +28,17 @@ android {
         val rcKey = providers.gradleProperty("revenuecatAndroidKey").orNull
             ?: providers.environmentVariable("REVENUECAT_ANDROID_API_KEY").orNull ?: ""
         buildConfigField("String", "REVENUECAT_ANDROID_KEY", "\"$rcKey\"")
+        // Google AdMob rewarded ads (free content opened by watching an ad). Defaults are Google's public test IDs:
+        // they always show a test ad and earn nothing. Set -PadmobAppId=… and -PadmobRewardedUnitId=… (or env
+        // ADMOB_APP_ID / ADMOB_REWARDED_UNIT_ID) from your AdMob account to earn money.
+        val admobAppId = providers.gradleProperty("admobAppId").orNull?.takeIf { it.isNotBlank() }
+            ?: providers.environmentVariable("ADMOB_APP_ID").orNull?.takeIf { it.isNotBlank() }
+            ?: "ca-app-pub-3940256099942544~3347511713"
+        val admobUnit = providers.gradleProperty("admobRewardedUnitId").orNull?.takeIf { it.isNotBlank() }
+            ?: providers.environmentVariable("ADMOB_REWARDED_UNIT_ID").orNull?.takeIf { it.isNotBlank() }
+            ?: "ca-app-pub-3940256099942544/5224354917"
+        manifestPlaceholders["admobAppId"] = admobAppId
+        buildConfigField("String", "ADMOB_REWARDED_UNIT_ID", "\"$admobUnit\"")
         versionCode = providers.gradleProperty("versionCode").orNull?.toIntOrNull() ?: 1
     }
     // One fixed debug key for every build (local and CI), so a newer APK installs over an older one.
@@ -58,4 +69,5 @@ dependencies {
     implementation(libs.firebase.messaging)
     implementation(libs.firebase.crashlytics)
     implementation(libs.revenuecat.purchases)
+    implementation(libs.play.services.ads)
 }

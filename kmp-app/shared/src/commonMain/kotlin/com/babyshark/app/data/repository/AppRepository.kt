@@ -110,6 +110,11 @@ class AppRepository(
             api.weekJson(babyId, week)
         }
 
+    // Opened by a rewarded ad: never cached, so opening it again needs another ad.
+    suspend fun weekOpenedByAd(babyId: Long, week: Int): WeekDetailResponse = api.weekOpenedByAd(babyId, week)
+    suspend fun exerciseOpenedByAd(babyId: Long, exerciseId: Long, week: Int): ExerciseCard =
+        api.exerciseOpenedByAd(babyId, exerciseId, week)
+
     private suspend fun <T> cached(
         key: String, serializer: KSerializer<T>, babyId: Long, maxAgeMs: Long, force: Boolean, fetch: suspend () -> String,
     ): Loaded<T> {

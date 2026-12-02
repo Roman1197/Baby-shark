@@ -16,6 +16,8 @@ import com.babyshark.app.App
 import com.babyshark.app.AppGraph
 import com.babyshark.app.PlatformDeps
 import com.babyshark.app.billing.BillingService
+import com.babyshark.app.ads.RewardedAds
+import com.babyshark.android.ads.AdMobRewardedAds
 import com.babyshark.android.billing.CurrentActivity
 import com.babyshark.android.billing.RevenueCatBillingService
 import com.babyshark.app.push.PushNavigationCoordinator
@@ -32,6 +34,8 @@ class BabySharkApplication : Application() {
             override fun billing(): BillingService =
                 if (BuildConfig.REVENUECAT_ANDROID_KEY.isNotBlank()) RevenueCatBillingService(this@BabySharkApplication, BuildConfig.REVENUECAT_ANDROID_KEY)
                 else base.billing()
+
+            override fun ads(): RewardedAds = AdMobRewardedAds(this@BabySharkApplication, BuildConfig.ADMOB_REWARDED_UNIT_ID)
         })
     }
 

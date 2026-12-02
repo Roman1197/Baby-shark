@@ -21,6 +21,7 @@ def client():
     httpx = pytest.importorskip("httpx")
     from app.db import Base, SessionLocal, engine
     from app.main import app
+    from app.services.curriculum_import import import_curriculum
     from seed import seed_content, seed_users
 
     async def setup():
@@ -29,6 +30,7 @@ def client():
             await conn.run_sync(Base.metadata.create_all)
         async with SessionLocal() as s:
             await seed_content(s)
+            await import_curriculum(s, publish=True)  # weeks 5–52, so every access tier has content
             await seed_users(s, demo=False)
             await s.commit()
 
@@ -61,13 +63,20 @@ def test_parent_flow(client):
     baby = r.json()
     assert baby["age"]["active_week"] == 2
 
+    # Weeks 0–10 are open: the plan shows, the first activity is free and the others open with an ad.
     r = client("GET", f"/babies/{baby['id']}/today", token)
     assert r.status_code == 200
     today = r.json()
-    assert today["week_number"] == 2 and 2 <= len(today["exercises"]) <= 3
+    assert today["week_number"] == 2 and not today["week_locked"] and 2 <= len(today["exercises"]) <= 3
+    for card in today["exercises"]:
+        assert card["unlock"] in ("open", "ad")
+        if card["locked"]:
+            assert card["short_summary"] == "" and card["instructions"] is None  # nothing to read without the ad
 
     r = client("GET", f"/babies/{baby['id']}/roadmap", token)
     assert r.status_code == 200 and len(r.json()["weeks"]) == 53
+    weeks = r.json()["weeks"]
+    assert [weeks[n]["unlock"] for n in (0, 10, 11, 25, 26, 52)] == ["open", "open", "ad", "ad", "paid", "paid"]
 
     # Localized content and server messages
     r = client("GET", f"/babies/{baby['id']}/today", token, headers={"Accept-Language": "he-IL"})
@@ -77,10 +86,14 @@ def test_parent_flow(client):
     r = client("GET", f"/babies/{baby['id']}/today?lang=ru", token)
     assert r.json()["age"]["chronological"]["label"] == "2 недели и 3 дня"
 
-    free = next((c for c in today["exercises"] if not c["locked"]), None)
-    if free:
-        r = client("POST", f"/babies/{baby['id']}/exercises/{free['id']}/complete", token)
-        assert r.status_code == 200 and r.json()["completed"]
+    # Week 0 is all free: its plan shows and can be ticked.
+    newborn = client("POST", "/me/babies", token, json={
+        "name": "Tal", "birth_date": (date.today() - timedelta(days=3)).isoformat()}).json()
+    today0 = client("GET", f"/babies/{newborn['id']}/today", token).json()
+    assert today0["week_number"] == 0 and not today0["week_locked"] and 2 <= len(today0["exercises"]) <= 3
+    free = today0["exercises"][0]  # free or opened by an ad, either can be ticked
+    r = client("POST", f"/babies/{newborn['id']}/exercises/{free['id']}/complete", token)
+    assert r.status_code == 200 and r.json()["completed"]
 
 
 def test_admin_guard_and_steps(client):
@@ -103,27 +116,61 @@ def test_admin_guard_and_steps(client):
     assert client("PUT", "/admin/weeks/2/translations/en", token, json={"title": "x"}).status_code == 422
 
 
-def test_unticking_an_exercise_clears_its_step_and_locked_steps_stay_locked(client):
+def test_unticking_an_exercise_clears_its_step(client):
     r = client("POST", "/auth/register", json={"email": "steps@example.com", "password": "Sunshine2026"})
     token = r.json()["access_token"]
-    birth = (date.today() - timedelta(days=17)).isoformat()
-    baby = client("POST", "/me/babies", token, json={"name": "Lia", "birth_date": birth}).json()
+    baby = client("POST", "/me/babies", token, json={
+        "name": "Lia", "birth_date": (date.today() - timedelta(days=3)).isoformat()}).json()
 
-    week = client("GET", f"/babies/{baby['id']}/weeks/2", token).json()
+    week = client("GET", f"/babies/{baby['id']}/weeks/0", token).json()
     cards = {c["id"]: c for c in week["exercises"]}
-    linked = [s for s in week["steps"] if s["step_type"] == "activity" and s["exercise_id"] in cards]
-    free = next((s for s in linked if not cards[s["exercise_id"]]["locked"]), None)
-    locked = next((s for s in linked if cards[s["exercise_id"]]["locked"]), None)
+    free = next(s for s in week["steps"] if s["step_type"] == "activity" and s["exercise_id"] in cards)
 
-    if free:
-        # An older app ticked the step itself; unticking the exercise must clear that tick too.
-        assert client("POST", f"/babies/{baby['id']}/steps/{free['id']}/complete", token).status_code == 200
-        r = client("DELETE", f"/babies/{baby['id']}/exercises/{free['exercise_id']}/complete?week_number=2", token)
-        assert r.status_code == 200 and not r.json()["completed"]
-        steps = client("GET", f"/babies/{baby['id']}/weeks/2", token).json()["steps"]
-        assert not next(s for s in steps if s["id"] == free["id"])["done"]
-    if locked:
-        assert client("POST", f"/babies/{baby['id']}/steps/{locked['id']}/complete", token).status_code == 402
+    # An older app ticked the step itself; unticking the exercise must clear that tick too.
+    assert client("POST", f"/babies/{baby['id']}/steps/{free['id']}/complete", token).status_code == 200
+    r = client("DELETE", f"/babies/{baby['id']}/exercises/{free['exercise_id']}/complete?week_number=0", token)
+    assert r.status_code == 200 and not r.json()["completed"]
+    steps = client("GET", f"/babies/{baby['id']}/weeks/0", token).json()["steps"]
+    assert not next(s for s in steps if s["id"] == free["id"])["done"]
+
+
+def test_free_access_tiers_and_ad_unlocks(client):
+    token = client("POST", "/auth/register", json={"email": "tiers@example.com", "password": "Sunshine2026"}).json()[
+        "access_token"]
+    baby = client("POST", "/me/babies", token, json={
+        "name": "Dan", "birth_date": (date.today() - timedelta(days=3)).isoformat()}).json()
+    b = f"/babies/{baby['id']}"
+
+    # Weeks 0–10: first activity free, the second opens with an ad (sent in full only by the ad-unlock call).
+    week0 = client("GET", f"{b}/weeks/0", token).json()
+    assert not week0["locked"]
+    first, second = week0["exercises"][0], week0["exercises"][1]
+    assert first["unlock"] == "open" and first["instructions"]
+    assert second["unlock"] == "ad" and second["locked"] and second["instructions"] is None
+    opened = client("POST", f"{b}/exercises/{second['id']}/ad-unlock?week_number=0", token)
+    assert opened.status_code == 200 and opened.json()["instructions"] and not opened.json()["locked"]
+    assert client("GET", f"{b}/weeks/0", token).json()["exercises"][1]["locked"]  # opening isn't remembered
+    assert client("POST", f"{b}/exercises/{second['id']}/complete?week_number=0", token).status_code == 200
+
+    # Weeks 11–25: the week is locked; an ad opens it with its first two activities, the third stays paid.
+    week11 = client("GET", f"{b}/weeks/11", token).json()
+    assert week11["locked"] and week11["unlock"] == "ad" and week11["steps"] == [] and week11["exercises"] == []
+    r = client("POST", f"{b}/weeks/11/ad-unlock", token)
+    assert r.status_code == 200
+    opened11 = r.json()
+    assert not opened11["locked"] and opened11["steps"]
+    access = [c["unlock"] for c in opened11["exercises"]]
+    assert access[:2] == ["open", "open"] and all(a == "paid" for a in access[2:])
+    if len(access) > 2:
+        third = opened11["exercises"][2]
+        assert third["instructions"] is None
+        assert client("POST", f"{b}/exercises/{third['id']}/complete?week_number=11", token).status_code == 402
+        assert client("POST", f"{b}/exercises/{third['id']}/ad-unlock?week_number=11", token).status_code == 402
+
+    # Weeks 26–52: paid only, and no ad opens them.
+    week26 = client("GET", f"{b}/weeks/26", token).json()
+    assert week26["locked"] and week26["unlock"] == "paid"
+    assert client("POST", f"{b}/weeks/26/ad-unlock", token).status_code == 402
 
 
 def test_login_with_unknown_email_is_rejected_like_a_wrong_password(client):

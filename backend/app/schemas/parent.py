@@ -8,6 +8,9 @@ from pydantic import BaseModel
 from app.schemas.baby import BabyAge
 from app.schemas.common import AnimationKey, Domain, MilestoneStatusValue, StepType
 
+# open: shown in full. ad: one rewarded ad opens it, each time. paid: the full plan only.
+Unlock = Literal["open", "ad", "paid"]
+
 MEDICAL_DISCLAIMER = (
     "These activities support everyday play and development. They don't replace advice from your "
     "pediatrician. If something about your baby worries you, please check in with them."
@@ -29,6 +32,8 @@ class ExerciseCard(BaseModel):
     materials: list[str] | None
     media_url: str | None
     animation_key: AnimationKey | None = None  # not premium content, so it's sent even when locked
+    # How a locked card opens: "ad" (watch an ad, then POST .../exercises/{id}/ad-unlock) or "paid" (full plan).
+    unlock: Unlock = "open"
 
 
 class TodayResponse(BaseModel):
@@ -43,6 +48,9 @@ class TodayResponse(BaseModel):
     exercises: list[ExerciseCard]
     has_premium: bool
     medical_disclaimer: str = MEDICAL_DISCLAIMER
+    # The current week isn't open to this parent: no activities are sent.
+    week_locked: bool = False
+    week_unlock: Unlock = "open"  # "ad": POST .../weeks/{n}/ad-unlock after an ad; "paid": full plan only
 
 
 class StepProgress(BaseModel):
@@ -76,6 +84,8 @@ class WeekSummary(BaseModel):
     steps_total: int
     exercises_done: int
     exercises_total: int
+    locked: bool = False  # opening it shows only the title and summary
+    unlock: Unlock = "open"
 
 
 class RoadmapResponse(BaseModel):
@@ -104,6 +114,9 @@ class WeekDetailResponse(BaseModel):
     exercises_done: int
     exercises_total: int
     medical_disclaimer: str = MEDICAL_DISCLAIMER
+    # Not open to this parent: guidance, steps and activities are left out (empty), the totals still count them.
+    locked: bool = False
+    unlock: Unlock = "open"  # "ad": POST .../weeks/{n}/ad-unlock after an ad opens it; "paid": full plan only
 
 
 class CompletionOut(BaseModel):
