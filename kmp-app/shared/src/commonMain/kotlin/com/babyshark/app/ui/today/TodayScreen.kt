@@ -53,7 +53,7 @@ class TodayViewModel(private val repo: AppRepository, private val babyId: Long) 
             loadedAtMs = Clock.System.now().toEpochMilliseconds()
         } catch (e: Exception) {
             if (e is kotlinx.coroutines.CancellationException) throw e
-            if (!(quiet && shown)) _state.value = e.toUiError()
+            if (!(quiet && shown)) _state.value = e.toBabyUiError()
         }
     }
 

@@ -96,7 +96,14 @@ fun App(graph: AppGraph, onSignedInWithBaby: () -> Unit = {}, onExit: () -> Unit
     val toOnboarding = { babyId = null; resetTo(Route.Onboarding) }
 
     LaunchedEffect(Unit) {
-        val id = if (repo.isSignedIn()) runCatching { repo.ensureActiveBaby() }.getOrElse { repo.activeBabyId() } else null
+        val id = if (repo.isSignedIn()) {
+            runCatching { repo.ensureActiveBaby() }.getOrElse { e ->
+                // A rejected sign-in (account removed, password reset) goes back to sign-in; anything else keeps the stored baby.
+                if (e is com.babyshark.app.data.api.ApiException.Unauthorized) null else repo.activeBabyId()
+            }
+        } else null
+        // Signed in but the account has no baby (or the saved one was removed): start again cleanly.
+        if (id == null && repo.isSignedIn()) runCatching { repo.signOut() }
         babyId = id
         resetTo(if (id != null) Route.Main else Route.Onboarding)
     }

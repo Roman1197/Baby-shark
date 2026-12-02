@@ -89,10 +89,20 @@ class AppRepository(
     // A purchase or restore unlocks cards: every cached read must be fetched again.
     suspend fun syncSubscription(): Subscription = api.syncSubscription().also { markChanged() }
 
-    /** After login: choose the stored baby, or the first one on the account. */
+    /**
+     * At launch and after login: the stored baby if the account still has it, otherwise the account's first baby,
+     * or null when it has none. Offline, the stored baby is kept (its screens come from the cache).
+     */
     suspend fun ensureActiveBaby(): Long? {
-        tokens.babyId()?.let { return it }
-        val first = api.babies().firstOrNull() ?: return null
+        val stored = tokens.babyId()
+        val babies = try {
+            api.babies()
+        } catch (e: ApiException) {
+            if (e is ApiException.Offline || (e is ApiException.Http && e.code >= 500)) return stored
+            throw e
+        }
+        if (stored != null && babies.any { it.id == stored }) return stored
+        val first = babies.firstOrNull() ?: return null
         tokens.saveBabyId(first.id)
         return first.id
     }
