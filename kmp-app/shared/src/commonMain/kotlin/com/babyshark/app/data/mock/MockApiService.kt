@@ -228,19 +228,21 @@ class MockApiService(private val store: MockStore, private val latencyMs: Long =
         val week = MockContent.weeks[age.activeWeek]
         val premium = s.premium()
         val budget = when (b.minutes) { 5 -> 5; 15 -> 15; else -> 10 }
-        val cards = if (!week.published) emptyList() else
+        val locked = week.published && weekLocked(week, premium)
+        val cards = if (!week.published || locked) emptyList() else
             pickDaily(weekExercises(week), budget, age.dayInWeek).map { card(it, s, b.id, week.number, premium) }
         s to AppJson.encodeToString(TodayResponse.serializer(), TodayResponse(
             babyId = b.id, babyName = b.name, age = age.toDto(), weekNumber = week.number,
-            weekTitle = week.title().takeIf { week.published }, leapOrStageNote = week.stageNote().takeIf { week.published && it.isNotBlank() },
+            weekTitle = week.title().takeIf { week.published }, leapOrStageNote = week.stageNote().takeIf { week.published && !locked && it.isNotBlank() },
             weekPublished = week.published, budgetLabel = msg.budget.getValue(budget), exercises = cards,
-            hasPremium = premium, medicalDisclaimer = msg.disclaimer,
+            hasPremium = premium, medicalDisclaimer = msg.disclaimer, weekLocked = locked,
         ))
     }
 
     override suspend fun roadmapJson(babyId: Long): String = tx { s ->
         val b = s.baby(babyId)
         val active = ageOf(b).activeWeek
+        val premium = s.premium()
         val weeks = MockContent.weeks.map { w ->
             val status = statusOf(w.number, active)
             if (!w.published) WeekSummary(w.number, msg.weekTitle.replace("{n}", "${w.number}"), status, false, 0, 0, 0, 0)
@@ -250,6 +252,7 @@ class MockApiService(private val store: MockStore, private val latencyMs: Long =
                     weekNumber = w.number, title = w.title(), status = status, isPublished = true,
                     stepsDone = w.steps.count { stepDone(it, s, b.id, w.number) }, stepsTotal = w.steps.size,
                     exercisesDone = ex.count { exDone(s, b.id, it.id, w.number) }, exercisesTotal = ex.size,
+                    locked = weekLocked(w, premium),
                 )
             }
         }
@@ -274,10 +277,11 @@ class MockApiService(private val store: MockStore, private val latencyMs: Long =
             StepProgress(it.id, it.order, pick(t?.title, it.title), pick(t?.body, it.description), it.type, it.exerciseId, stepDone(it, s, b.id, week))
         }
         val cards = weekExercises(w).map { card(it, s, b.id, week, premium) }
+        val locked = weekLocked(w, premium) // like the server: title and summary only
         s to AppJson.encodeToString(WeekDetailResponse.serializer(), WeekDetailResponse(
-            weekNumber = week, title = w.title(), summary = w.summary(), parentGuidance = w.guidance(),
-            leapOrStageNote = w.stageNote(), isPublished = true, status = statusOf(week, ageOf(b).activeWeek),
-            steps = steps, exercises = cards,
+            weekNumber = week, title = w.title(), summary = w.summary(), parentGuidance = if (locked) "" else w.guidance(),
+            leapOrStageNote = if (locked) "" else w.stageNote(), isPublished = true, status = statusOf(week, ageOf(b).activeWeek),
+            steps = if (locked) emptyList() else steps, exercises = if (locked) emptyList() else cards, locked = locked,
             milestones = MockContent.milestones.filter { week in it.start..it.end }.map { milestone(it, s, b.id) },
             stepsDone = steps.count { it.done }, stepsTotal = steps.size,
             exercisesDone = cards.count { it.completed }, exercisesTotal = cards.size, medicalDisclaimer = msg.disclaimer,
@@ -290,6 +294,7 @@ class MockApiService(private val store: MockStore, private val latencyMs: Long =
             val ex = MockContent.exercises.firstOrNull { it.id == exerciseId } ?: throw ApiException.Http(404, "Exercise not found")
             val wk = week ?: ageOf(b).activeWeek
             if (done && !ex.free && !s.premium()) throw ApiException.PaymentRequired(msg.premiumRequired)
+            requireOpenWeek(wk, done, s.premium())
             val key = "${b.id}:$exerciseId:$wk"
             // Like the server: unticking an exercise also clears its own ticks on linked activity steps that week.
             val linkedSteps = if (done) emptySet() else MockContent.weeks.getOrNull(wk)?.steps.orEmpty()
@@ -303,6 +308,7 @@ class MockApiService(private val store: MockStore, private val latencyMs: Long =
         val step = MockContent.weeks.flatMap { it.steps }.firstOrNull { it.id == stepId } ?: throw ApiException.Http(404, "Step not found")
         val linked = step.exerciseId?.takeIf { step.type == StepType.ACTIVITY }?.let { id -> MockContent.exercises.firstOrNull { it.id == id } }
         if (done && linked != null && !linked.free && !s.premium()) throw ApiException.PaymentRequired(msg.premiumRequired)
+        requireOpenWeek(MockContent.weeks.first { w -> w.steps.any { it.id == stepId } }.number, done, s.premium())
         val key = "${b.id}:$stepId"
         s.copy(stepDone = if (done) s.stepDone + key else s.stepDone - key) to StepCompletionOut(stepId, done)
     }
@@ -354,6 +360,14 @@ class MockApiService(private val store: MockStore, private val latencyMs: Long =
         gestationalWeeksAtBirth = gestationalWeeks, preferredMinutes = minutes, primaryGoal = goal,
         currentChallenge = challenge, age = ageOf(this).toDto(),
     )
+
+    /** Mirror of backend/app/domain/access.py is_week_locked: any paid activity locks the whole week. */
+    private fun weekLocked(w: MockContent.Week, premium: Boolean) = !premium && weekExercises(w).any { !it.free }
+
+    private fun requireOpenWeek(week: Int, done: Boolean, premium: Boolean) {
+        val w = MockContent.weeks.getOrNull(week) ?: return
+        if (done && w.published && weekLocked(w, premium)) throw ApiException.PaymentRequired(msg.premiumRequired)
+    }
 
     private fun weekExercises(w: MockContent.Week): List<MockContent.Ex> {
         val ids = (w.exerciseIds + w.steps.mapNotNull { it.exerciseId }).distinct()

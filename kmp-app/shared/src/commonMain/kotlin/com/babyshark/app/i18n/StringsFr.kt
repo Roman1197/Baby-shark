@@ -103,5 +103,5 @@ val StringsFr = Strings(
     codeSentHint = "Saisissez le code envoyé à {email}.", codeLabel = "Code à 6 chiffres",
     newPasswordLabel = "Nouveau mot de passe", saveNewPassword = "Enregistrer le nouveau mot de passe",
     passwordChanged = "Mot de passe modifié. Connectez-vous avec lui.",
-    backToSignIn = "Retour à la connexion", leaveTitle = "Quitter Baby Shark ?", leaveMessage = "Voulez-vous fermer l'application ?", leaveAction = "Quitter", stayAction = "Rester",
+    backToSignIn = "Retour à la connexion", leaveTitle = "Quitter Baby Shark ?", leaveMessage = "Voulez-vous fermer l'application ?", leaveAction = "Quitter", stayAction = "Rester", weekLockedTitle = "Cette semaine fait partie du programme complet", weekLockedBody = "Son guide pas à pas et ses activités se débloquent avec le programme complet.",
 )

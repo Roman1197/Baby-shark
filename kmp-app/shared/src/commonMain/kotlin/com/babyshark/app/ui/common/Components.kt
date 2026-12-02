@@ -96,6 +96,21 @@ fun DomainChip(domain: Domain) {
     }
 }
 
+/** A week that is part of the full plan: what's inside stays hidden until the parent unlocks it. */
+@Composable
+fun LockedWeekCard(onUnlock: () -> Unit) {
+    val s = LocalStrings.current
+    Card(colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant)) {
+        Column(Modifier.fillMaxWidth().padding(20.dp), horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            Icon(Icons.Filled.Lock, null, tint = MaterialTheme.colorScheme.primary)
+            Text(s.weekLockedTitle, style = MaterialTheme.typography.titleMedium, textAlign = TextAlign.Center)
+            Text(s.weekLockedBody, textAlign = TextAlign.Center, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            Button(onClick = onUnlock, modifier = Modifier.fillMaxWidth()) { Text(s.unlockFullPlan) }
+        }
+    }
+}
+
 @Composable
 fun ExerciseCardView(card: ExerciseCard, onOpen: () -> Unit, onToggleDone: () -> Unit) {
     val s = LocalStrings.current

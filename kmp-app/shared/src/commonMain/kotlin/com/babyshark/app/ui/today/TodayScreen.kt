@@ -152,7 +152,9 @@ private fun TodayContent(
             item { EmptyView(str.firstYearTitle, str.f(str.firstYearBody, "name" to t.babyName)) }
         }
         item { SectionTitle(str.f(str.todaysActivities, "budget" to t.budgetLabel)) }
-        if (!t.weekPublished || t.exercises.isEmpty()) {
+        if (t.weekLocked) {
+            item { LockedWeekCard(onUnlock) }
+        } else if (!t.weekPublished || t.exercises.isEmpty()) {
             item { EmptyView(str.comingTitle, str.comingBody) }
         } else {
             items(t.exercises, key = { it.id }) { card ->

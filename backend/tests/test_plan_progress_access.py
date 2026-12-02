@@ -81,3 +81,12 @@ def test_premium_rules():
     assert not has_premium(None, None, now)
     assert can_view_exercise(is_free_preview=True, premium=False)
     assert not can_view_exercise(is_free_preview=False, premium=False)
+
+
+def test_a_week_with_any_paid_activity_is_locked_without_premium():
+    from app.domain.access import is_week_locked
+
+    assert not is_week_locked(exercise_free_flags=[True, True], premium=False)
+    assert is_week_locked(exercise_free_flags=[True, False], premium=False)
+    assert not is_week_locked(exercise_free_flags=[True, False], premium=True)
+    assert not is_week_locked(exercise_free_flags=[], premium=False)

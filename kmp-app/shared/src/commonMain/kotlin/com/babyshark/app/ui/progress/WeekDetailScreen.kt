@@ -90,6 +90,12 @@ fun WeekDetailScreen(
                 if (w.leapOrStageNote.isNotBlank()) item {
                     Text(w.leapOrStageNote, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 }
+                if (w.locked) {
+                    // The whole week is part of the full plan: no steps or activities to show.
+                    item { LockedWeekCard(onUnlock) }
+                    item { DisclaimerCard(w.medicalDisclaimer) }
+                    return@LazyColumn
+                }
 
                 item { SectionTitle(t.f(t.stepByStep, "d" to w.stepsDone, "t" to w.stepsTotal)) }
                 if (w.steps.isEmpty()) item { EmptyView(t.noStepsTitle, t.noStepsBody) }

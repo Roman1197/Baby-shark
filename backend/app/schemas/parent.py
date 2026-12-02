@@ -43,6 +43,8 @@ class TodayResponse(BaseModel):
     exercises: list[ExerciseCard]
     has_premium: bool
     medical_disclaimer: str = MEDICAL_DISCLAIMER
+    # The current week has paid activities and the parent has no premium: no activities are sent.
+    week_locked: bool = False
 
 
 class StepProgress(BaseModel):
@@ -76,6 +78,7 @@ class WeekSummary(BaseModel):
     steps_total: int
     exercises_done: int
     exercises_total: int
+    locked: bool = False  # part of the full plan; opening it shows only the title and summary
 
 
 class RoadmapResponse(BaseModel):
@@ -104,6 +107,8 @@ class WeekDetailResponse(BaseModel):
     exercises_done: int
     exercises_total: int
     medical_disclaimer: str = MEDICAL_DISCLAIMER
+    # Part of the full plan: guidance, steps and activities are left out (empty), the totals still count them.
+    locked: bool = False
 
 
 class CompletionOut(BaseModel):

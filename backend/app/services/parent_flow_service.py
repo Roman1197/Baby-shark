@@ -13,7 +13,7 @@ from sqlalchemy import delete, func, literal_column, null, select, union_all
 from sqlalchemy.dialects.postgresql import insert as pg_insert
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from app.domain.access import can_view_exercise
+from app.domain.access import can_view_exercise, is_week_locked
 from app.domain.age import MAX_WEEK, MIN_WEEK
 from app.domain.plan import Candidate, normalize_budget, select_daily_exercises
 from app.i18n import DEFAULT, localized as L
@@ -149,6 +149,17 @@ def _week_exercises(week: WeekSnap) -> list[ExerciseSnap]:
     return list(seen.values())
 
 
+def _locked(week: WeekSnap, premium: bool) -> bool:
+    return is_week_locked(exercise_free_flags=(e.is_free_preview for e in _week_exercises(week)), premium=premium)
+
+
+async def _require_open_week(session: AsyncSession, week_number: int, premium: bool, locale: str) -> None:
+    """Ticks inside a locked week are refused, like opening its activities."""
+    week = await _week(session, week_number)
+    if week is not None and week.is_published and _locked(week, premium):
+        raise HTTPException(status.HTTP_402_PAYMENT_REQUIRED, msg(locale, "premium_required"))
+
+
 def _step_infos(week: WeekSnap) -> list[StepInfo]:
     return [StepInfo(s.id, s.step_type, s.exercise_id) for s in week.steps]
 
@@ -162,7 +173,8 @@ async def today(session: AsyncSession, baby: Baby, locale: str = DEFAULT) -> Tod
     budget = normalize_budget(baby.preferred_minutes)
 
     cards: list[ExerciseCard] = []
-    if week is not None and week.is_published:
+    locked = bool(week and week.is_published and _locked(week, premium))
+    if week is not None and week.is_published and not locked:
         exercises = {e.id: e for e in _week_exercises(week)}
         order = {we.exercise_id: we.sort_order for we in week.week_exercises}
         picks = select_daily_exercises(
@@ -184,12 +196,13 @@ async def today(session: AsyncSession, baby: Baby, locale: str = DEFAULT) -> Tod
         week_number=age.active_week,
         week_title=L(week.translations, locale, "title", week.title) if week and published else None,
         leap_or_stage_note=(L(week.translations, locale, "leap_or_stage_note", week.leap_or_stage_note) or None)
-        if week and published else None,
+        if week and published and not locked else None,
         week_published=published,
         budget_label=budget_label(locale, budget),
         exercises=cards,
         has_premium=premium,
         medical_disclaimer=msg(locale, "disclaimer"),
+        week_locked=locked,
     )
 
 
@@ -198,6 +211,7 @@ async def roadmap(session: AsyncSession, baby: Baby, locale: str = DEFAULT) -> R
     age = infant_age(baby)
     content = await content_cache.get(session)
     weeks = content.weeks
+    premium = await user_has_premium(session, baby.user_id)
     progress = await _progress(session, baby.id)
     completed, step_done_ids = progress.completed, progress.step_ids
 
@@ -227,6 +241,7 @@ async def roadmap(session: AsyncSession, baby: Baby, locale: str = DEFAULT) -> R
             steps_total=len(steps),
             exercises_done=sum((n, e) in completed for e in ex_ids),
             exercises_total=len(ex_ids),
+            locked=_locked(w, premium),
         ))
 
     completed_ex_ids = [e for _, e in completed]
@@ -271,6 +286,26 @@ async def week_detail(session: AsyncSession, baby: Baby, week_number: int, local
         _card(e, premium=premium, completed=(week_number, e.id) in completed, locale=locale) for e in _week_exercises(week)
     ]
     t = week.translations
+    if _locked(week, premium):
+        # The whole week is part of the full plan: title and summary only, so the plan can't be read here.
+        return WeekDetailResponse(
+            week_number=week_number,
+            title=L(t, locale, "title", week.title),
+            summary=L(t, locale, "summary", week.summary),
+            parent_guidance="",
+            leap_or_stage_note="",
+            is_published=True,
+            status=week_status(week_number, age.active_week),
+            steps=[],
+            exercises=[],
+            milestones=await _milestone_items(session, progress.milestone_status, week_number, locale),
+            steps_done=sum(s.done for s in steps),
+            steps_total=len(steps),
+            exercises_done=sum(c.completed for c in exercises),
+            exercises_total=len(exercises),
+            medical_disclaimer=msg(locale, "disclaimer"),
+            locked=True,
+        )
     return WeekDetailResponse(
         week_number=week_number,
         title=L(t, locale, "title", week.title),
@@ -303,6 +338,7 @@ async def set_exercise_completion(
         premium = await user_has_premium(session, baby.user_id)
         if not can_view_exercise(is_free_preview=exercise.is_free_preview, premium=premium):
             raise HTTPException(status.HTTP_402_PAYMENT_REQUIRED, msg(locale, "premium_required"))
+        await _require_open_week(session, wk, premium, locale)
         # Idempotent: completing twice is a no-op.
         await session.execute(
             pg_insert(BabyExerciseCompletion)
@@ -348,12 +384,16 @@ async def set_step_completion(
     step = await session.get(WeekStep, step_id)
     if step is None:
         raise HTTPException(status.HTTP_404_NOT_FOUND, "Step not found")
-    if done and step.step_type == "activity" and step.exercise_id is not None:
-        # Ticking a step that opens a locked exercise must not get around the premium lock.
-        exercise = await session.get(Exercise, step.exercise_id)
+    if done:
+        # Ticking a step must not get around a locked activity or a locked week.
         premium = await user_has_premium(session, baby.user_id)
-        if exercise is not None and not can_view_exercise(is_free_preview=exercise.is_free_preview, premium=premium):
-            raise HTTPException(status.HTTP_402_PAYMENT_REQUIRED, msg(locale, "premium_required"))
+        if step.step_type == "activity" and step.exercise_id is not None:
+            exercise = await session.get(Exercise, step.exercise_id)
+            if exercise is not None and not can_view_exercise(is_free_preview=exercise.is_free_preview, premium=premium):
+                raise HTTPException(status.HTTP_402_PAYMENT_REQUIRED, msg(locale, "premium_required"))
+        week_row = await session.get(DevelopmentWeek, step.week_id)
+        if week_row is not None:
+            await _require_open_week(session, week_row.week_number, premium, locale)
     if done:
         await session.execute(
             pg_insert(BabyStepCompletion)

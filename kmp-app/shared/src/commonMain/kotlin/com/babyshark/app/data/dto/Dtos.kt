@@ -193,6 +193,8 @@ data class TodayResponse(
     val exercises: List<ExerciseCard>,
     @SerialName("has_premium") val hasPremium: Boolean,
     @SerialName("medical_disclaimer") val medicalDisclaimer: String,
+    /** The current week is part of the full plan: no activities are sent. */
+    @SerialName("week_locked") val weekLocked: Boolean = false,
 )
 
 @Serializable
@@ -229,6 +231,7 @@ data class WeekSummary(
     @SerialName("steps_total") val stepsTotal: Int,
     @SerialName("exercises_done") val exercisesDone: Int,
     @SerialName("exercises_total") val exercisesTotal: Int,
+    val locked: Boolean = false,
 )
 
 @Serializable
@@ -259,6 +262,8 @@ data class WeekDetailResponse(
     @SerialName("exercises_done") val exercisesDone: Int,
     @SerialName("exercises_total") val exercisesTotal: Int,
     @SerialName("medical_disclaimer") val medicalDisclaimer: String,
+    /** Part of the full plan: guidance, steps and activities are empty; the totals still count them. */
+    val locked: Boolean = false,
 )
 
 @Serializable

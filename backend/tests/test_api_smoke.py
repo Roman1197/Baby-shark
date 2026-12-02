@@ -61,13 +61,16 @@ def test_parent_flow(client):
     baby = r.json()
     assert baby["age"]["active_week"] == 2
 
+    # Week 2 has paid activities: a parent without premium sees the week locked, with no activities.
     r = client("GET", f"/babies/{baby['id']}/today", token)
     assert r.status_code == 200
     today = r.json()
-    assert today["week_number"] == 2 and 2 <= len(today["exercises"]) <= 3
+    assert today["week_number"] == 2 and today["week_locked"] and today["exercises"] == []
 
     r = client("GET", f"/babies/{baby['id']}/roadmap", token)
     assert r.status_code == 200 and len(r.json()["weeks"]) == 53
+    weeks = r.json()["weeks"]
+    assert not weeks[0]["locked"] and weeks[2]["locked"]
 
     # Localized content and server messages
     r = client("GET", f"/babies/{baby['id']}/today", token, headers={"Accept-Language": "he-IL"})
@@ -77,10 +80,14 @@ def test_parent_flow(client):
     r = client("GET", f"/babies/{baby['id']}/today?lang=ru", token)
     assert r.json()["age"]["chronological"]["label"] == "2 недели и 3 дня"
 
-    free = next((c for c in today["exercises"] if not c["locked"]), None)
-    if free:
-        r = client("POST", f"/babies/{baby['id']}/exercises/{free['id']}/complete", token)
-        assert r.status_code == 200 and r.json()["completed"]
+    # Week 0 is all free: its plan shows and can be ticked.
+    newborn = client("POST", "/me/babies", token, json={
+        "name": "Tal", "birth_date": (date.today() - timedelta(days=3)).isoformat()}).json()
+    today0 = client("GET", f"/babies/{newborn['id']}/today", token).json()
+    assert today0["week_number"] == 0 and not today0["week_locked"] and 2 <= len(today0["exercises"]) <= 3
+    free = today0["exercises"][0]
+    r = client("POST", f"/babies/{newborn['id']}/exercises/{free['id']}/complete", token)
+    assert r.status_code == 200 and r.json()["completed"]
 
 
 def test_admin_guard_and_steps(client):
@@ -103,27 +110,30 @@ def test_admin_guard_and_steps(client):
     assert client("PUT", "/admin/weeks/2/translations/en", token, json={"title": "x"}).status_code == 422
 
 
-def test_unticking_an_exercise_clears_its_step_and_locked_steps_stay_locked(client):
+def test_unticking_an_exercise_clears_its_step_and_locked_weeks_stay_locked(client):
     r = client("POST", "/auth/register", json={"email": "steps@example.com", "password": "Sunshine2026"})
     token = r.json()["access_token"]
-    birth = (date.today() - timedelta(days=17)).isoformat()
-    baby = client("POST", "/me/babies", token, json={"name": "Lia", "birth_date": birth}).json()
+    baby = client("POST", "/me/babies", token, json={
+        "name": "Lia", "birth_date": (date.today() - timedelta(days=3)).isoformat()}).json()
 
-    week = client("GET", f"/babies/{baby['id']}/weeks/2", token).json()
+    week = client("GET", f"/babies/{baby['id']}/weeks/0", token).json()
+    assert not week["locked"]
     cards = {c["id"]: c for c in week["exercises"]}
-    linked = [s for s in week["steps"] if s["step_type"] == "activity" and s["exercise_id"] in cards]
-    free = next((s for s in linked if not cards[s["exercise_id"]]["locked"]), None)
-    locked = next((s for s in linked if cards[s["exercise_id"]]["locked"]), None)
+    free = next(s for s in week["steps"] if s["step_type"] == "activity" and s["exercise_id"] in cards)
 
-    if free:
-        # An older app ticked the step itself; unticking the exercise must clear that tick too.
-        assert client("POST", f"/babies/{baby['id']}/steps/{free['id']}/complete", token).status_code == 200
-        r = client("DELETE", f"/babies/{baby['id']}/exercises/{free['exercise_id']}/complete?week_number=2", token)
-        assert r.status_code == 200 and not r.json()["completed"]
-        steps = client("GET", f"/babies/{baby['id']}/weeks/2", token).json()["steps"]
-        assert not next(s for s in steps if s["id"] == free["id"])["done"]
-    if locked:
-        assert client("POST", f"/babies/{baby['id']}/steps/{locked['id']}/complete", token).status_code == 402
+    # An older app ticked the step itself; unticking the exercise must clear that tick too.
+    assert client("POST", f"/babies/{baby['id']}/steps/{free['id']}/complete", token).status_code == 200
+    r = client("DELETE", f"/babies/{baby['id']}/exercises/{free['exercise_id']}/complete?week_number=0", token)
+    assert r.status_code == 200 and not r.json()["completed"]
+    steps = client("GET", f"/babies/{baby['id']}/weeks/0", token).json()["steps"]
+    assert not next(s for s in steps if s["id"] == free["id"])["done"]
+
+    # Week 2 is locked as a whole: no guidance, steps or activities, and no ticks inside it.
+    locked = client("GET", f"/babies/{baby['id']}/weeks/2", token).json()
+    assert locked["locked"] and locked["steps"] == [] and locked["exercises"] == [] and locked["parent_guidance"] == ""
+    assert locked["title"] and locked["steps_total"] > 0
+    r = client("POST", f"/babies/{baby['id']}/exercises/{free['exercise_id']}/complete?week_number=2", token)
+    assert r.status_code == 402
 
 
 def test_login_with_unknown_email_is_rejected_like_a_wrong_password(client):

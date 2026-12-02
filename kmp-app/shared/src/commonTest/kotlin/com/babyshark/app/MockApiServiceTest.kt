@@ -5,6 +5,7 @@ import com.babyshark.app.data.api.AppJson
 import com.babyshark.app.data.dto.*
 import com.babyshark.app.data.mock.MockApiService
 import com.babyshark.app.data.mock.MockBillingService
+import com.babyshark.app.data.mock.MockContent
 import com.babyshark.app.data.mock.MockStore
 import kotlinx.coroutines.test.runTest
 import kotlinx.datetime.Clock
@@ -15,6 +16,7 @@ import kotlinx.datetime.todayIn
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFailsWith
+import kotlin.test.assertFalse
 import kotlin.test.assertTrue
 
 class MockApiServiceTest {
@@ -31,8 +33,12 @@ class MockApiServiceTest {
         api.login(MockApiService.DEMO_EMAIL, MockApiService.DEMO_PASSWORD)
         val baby = api.babies().single()
         assertEquals(2, baby.age.activeWeek)
+        val locked = AppJson.decodeFromString(TodayResponse.serializer(), api.todayJson(baby.id))
+        assertTrue(locked.weekPublished && locked.weekLocked && locked.exercises.isEmpty())
+
+        MockBillingService(api).purchase("annual")
         val today = AppJson.decodeFromString(TodayResponse.serializer(), api.todayJson(baby.id))
-        assertTrue(today.weekPublished)
+        assertFalse(today.weekLocked)
         assertTrue(today.exercises.size in 2..3, "got ${today.exercises.size} cards")
     }
 
@@ -43,13 +49,17 @@ class MockApiServiceTest {
         val baby = api.createBaby(BabyCreate(name = "Ari", birthDate = daysAgo(8), preferredMinutes = 15))
         assertEquals(1, baby.age.activeWeek)
 
+        // Week 1 has paid activities, so the whole week is locked: no steps or activities are shown.
         val week = AppJson.decodeFromString(WeekDetailResponse.serializer(), api.weekJson(baby.id, 1))
-        val locked = week.exercises.first { it.locked }
-        assertFailsWith<ApiException.PaymentRequired> { api.setExerciseDone(baby.id, locked.id, 1, true) }
+        assertTrue(week.locked && week.steps.isEmpty() && week.exercises.isEmpty() && week.stepsTotal > 0)
+        val paid = MockContent.weeks[1].exerciseIds.first { id -> MockContent.exercises.first { it.id == id }.free.not() }
+        assertFailsWith<ApiException.PaymentRequired> { api.setExerciseDone(baby.id, paid, 1, true) }
 
         MockBillingService(api).purchase("annual")
         assertTrue(api.subscription().hasPremium)
-        api.setExerciseDone(baby.id, locked.id, 1, true)
+        val open = AppJson.decodeFromString(WeekDetailResponse.serializer(), api.weekJson(baby.id, 1))
+        assertFalse(open.locked)
+        api.setExerciseDone(baby.id, paid, 1, true)
 
         // A new instance over the same store sees the same data (survives app restarts).
         val reopened = MockApiService(store, latencyMs = 0)
