@@ -37,6 +37,7 @@
       "endpoints": [
         "POST /auth/register",
         "POST /auth/login",
+        "POST /auth/google",
         "POST /auth/refresh",
         "POST /auth/password/forgot",
         "POST /auth/password/reset"
@@ -47,7 +48,8 @@
         "RefreshRequest",
         "ForgotPasswordRequest",
         "ResetPasswordRequest",
-        "TokenPair"
+        "TokenPair",
+        "GoogleSignInRequest"
       ],
       "tables": [
         "users",
@@ -60,7 +62,8 @@
         "RegisterRequest",
         "LoginRequest",
         "RefreshRequest",
-        "TokenPair"
+        "TokenPair",
+        "GoogleSignInRequest"
       ],
       "screens": [
         "LoginPage",

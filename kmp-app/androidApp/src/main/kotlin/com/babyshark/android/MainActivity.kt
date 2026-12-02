@@ -6,7 +6,11 @@ import android.content.Intent
 import android.content.pm.PackageManager
 import android.os.Build
 import android.os.Bundle
-import androidx.activity.ComponentActivity
+import androidx.fragment.app.FragmentActivity
+import com.babyshark.android.auth.AndroidBiometrics
+import com.babyshark.android.auth.CredentialManagerGoogleSignIn
+import com.babyshark.app.auth.Biometrics
+import com.babyshark.app.auth.GoogleSignIn
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.result.contract.ActivityResultContracts
@@ -36,6 +40,10 @@ class BabySharkApplication : Application() {
                 else base.billing()
 
             override fun ads(): RewardedAds = AdMobRewardedAds(this@BabySharkApplication, BuildConfig.ADMOB_REWARDED_UNIT_ID)
+
+            override fun googleSignIn(): GoogleSignIn = CredentialManagerGoogleSignIn(BuildConfig.GOOGLE_WEB_CLIENT_ID)
+
+            override fun biometrics(): Biometrics = AndroidBiometrics(this@BabySharkApplication)
         })
     }
 
@@ -49,7 +57,8 @@ class BabySharkApplication : Application() {
     }
 }
 
-class MainActivity : ComponentActivity() {
+// FragmentActivity (a ComponentActivity) because the fingerprint or face prompt needs it.
+class MainActivity : FragmentActivity() {
     private val askNotifications = registerForActivityResult(ActivityResultContracts.RequestPermission()) { }
 
     override fun onCreate(savedInstanceState: Bundle?) {

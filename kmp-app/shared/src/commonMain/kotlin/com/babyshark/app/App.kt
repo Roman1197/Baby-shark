@@ -19,6 +19,12 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.unit.LayoutDirection
 import com.babyshark.app.ads.AdResult
+import com.babyshark.app.auth.BiometricResult
+import com.babyshark.app.ui.common.LockScreen
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.compose.LifecycleEventEffect
+import kotlinx.coroutines.flow.first
+import kotlinx.datetime.Clock
 import com.babyshark.app.data.dto.ExerciseCard
 import com.babyshark.app.data.dto.Unlock
 import com.babyshark.app.ui.common.userMessage
@@ -87,7 +93,12 @@ fun App(graph: AppGraph, onSignedInWithBaby: () -> Unit = {}, onExit: () -> Unit
     var refreshKey by remember { mutableStateOf(0) } // bumps when returning to tabs, so the data reloads
     val snackbar = remember { SnackbarHostState() }
     var confirmLeave by remember { mutableStateOf(false) }
-    val onboardingVm = viewModel { OnboardingViewModel(repo) }
+    // Fingerprint or face lock (a Profile setting): locked when the app opens and after a minute in the background.
+    var locked by remember { mutableStateOf(false) }
+    var stoppedAtMs by remember { mutableStateOf(0L) }
+    val lockOn by graph.tokens.biometricLockOn.collectAsState(initial = false)
+    val canLock = remember { graph.biometrics.available() }
+    val onboardingVm = viewModel { OnboardingViewModel(repo, graph.googleSignIn) }
     val onboardingState by onboardingVm.state.collectAsState()
 
     fun resetTo(r: Route) { stack.clear(); stack.add(r) }
@@ -104,6 +115,7 @@ fun App(graph: AppGraph, onSignedInWithBaby: () -> Unit = {}, onExit: () -> Unit
         } else null
         // Signed in but the account has no baby (or the saved one was removed): start again cleanly.
         if (id == null && repo.isSignedIn()) runCatching { repo.signOut() }
+        locked = id != null && canLock && graph.tokens.biometricLockOn.first()
         babyId = id
         resetTo(if (id != null) Route.Main else Route.Onboarding)
     }
@@ -129,6 +141,7 @@ fun App(graph: AppGraph, onSignedInWithBaby: () -> Unit = {}, onExit: () -> Unit
     PlatformBackHandler {
         val current = stack.last()
         when {
+            locked -> confirmLeave = true
             stack.size > 1 -> pop()
             current == Route.Onboarding && onboardingState.step.ordinal > 0 && !onboardingState.busy -> onboardingVm.back()
             current == Route.Main && tab != Tab.TODAY -> { tab = Tab.TODAY; refreshKey++ }
@@ -150,13 +163,45 @@ fun App(graph: AppGraph, onSignedInWithBaby: () -> Unit = {}, onExit: () -> Unit
     }
     val pendingPushRoute by PushNavigationCoordinator.route.collectAsState()
 
+    // Back after a minute or more in the background: lock again (only when the parent turned the lock on).
+    LifecycleEventEffect(Lifecycle.Event.ON_STOP) { stoppedAtMs = Clock.System.now().toEpochMilliseconds() }
+    LifecycleEventEffect(Lifecycle.Event.ON_START) {
+        val away = Clock.System.now().toEpochMilliseconds() - stoppedAtMs
+        if (stoppedAtMs > 0 && away >= LOCK_AFTER_MS && lockOn && canLock && babyId != null) locked = true
+    }
+    val unlockApp: () -> Unit = {
+        scope.launch {
+            if (graph.biometrics.authenticate(strings.lockedTitle, strings.lockedSubtitle, strings.cancel) == BiometricResult.Success) {
+                locked = false
+            }
+        }
+    }
+    // The switch in Profile: turning it on needs one successful fingerprint or face check first.
+    val setLock: (Boolean) -> Unit = { on ->
+        scope.launch {
+            if (!on) graph.tokens.saveBiometricLock(false)
+            else if (graph.biometrics.authenticate(strings.biometricSetting, strings.lockedSubtitle, strings.cancel) ==
+                BiometricResult.Success
+            ) graph.tokens.saveBiometricLock(true)
+        }
+    }
+
     CompositionLocalProvider(
         LocalStrings provides strings,
         LocalLayoutDirection provides if (language.isRtl) LayoutDirection.Rtl else LayoutDirection.Ltr,
     ) {
     BabySharkTheme(theme) {
         Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
-            when (val route = stack.last()) {
+            if (locked) {
+                LockScreen(onUnlock = unlockApp, onSignOut = {
+                    scope.launch {
+                        runCatching { graph.premium.signedOut() }
+                        repo.signOut()
+                        locked = false
+                        toOnboarding()
+                    }
+                })
+            } else when (val route = stack.last()) {
                 Route.Splash -> Box(Modifier.fillMaxSize(), contentAlignment = androidx.compose.ui.Alignment.Center) {
                     com.babyshark.app.ui.common.AppLogo(size = 160.dp)
                 }
@@ -254,6 +299,7 @@ fun App(graph: AppGraph, onSignedInWithBaby: () -> Unit = {}, onExit: () -> Unit
                                         theme = theme, onThemeChange = setTheme,
                                         language = chosenLanguage, onLanguageChange = setLanguage,
                                         notifications = viewModel(key = "notifications-$id") { NotificationSettingsViewModel(repo) },
+                                        biometricLockOn = lockOn.takeIf { canLock }, onBiometricLockChange = setLock,
                                     )
                                 }
                             }
@@ -272,6 +318,9 @@ fun App(graph: AppGraph, onSignedInWithBaby: () -> Unit = {}, onExit: () -> Unit
     }
     }
 }
+
+/** How long the app may be in the background before the fingerprint or face lock closes it again. */
+private const val LOCK_AFTER_MS = 60_000L
 
 /** Shown in demo builds (API_BASE_URL = "mock"), so testers know data lives only on this phone. */
 @Composable

@@ -10,6 +10,7 @@ from app.domain.password import password_problems
 from app.models import User
 from app.schemas.auth import (
     ForgotPasswordRequest,
+    GoogleSignInRequest,
     LoginRequest,
     RefreshRequest,
     RegisterRequest,
@@ -17,7 +18,7 @@ from app.schemas.auth import (
     TokenPair,
 )
 from app.security import TokenError, session_still_valid, create_token, decode_token, hash_password, verify_password
-from app.services import password_recovery
+from app.services import google_auth, password_recovery
 from app.services.rate_limit import check_auth_attempt
 
 router = APIRouter(prefix="/auth", tags=["auth"])
@@ -80,6 +81,19 @@ async def _dummy_hash() -> str:
     if _dummy is None:
         _dummy = await asyncio.to_thread(hash_password, "timing-equaliser-not-a-password")
     return _dummy
+
+
+@router.post("/google", response_model=TokenPair)
+async def google(body: GoogleSignInRequest, request: Request, session: SessionDep) -> TokenPair:
+    """Sign in or sign up with a Google ID token. An account with the same verified e-mail is linked."""
+    if not google_auth.audiences():
+        raise HTTPException(status.HTTP_503_SERVICE_UNAVAILABLE, "Google sign-in isn't set up")
+    check_auth_attempt(request, "google")
+    try:
+        who = await google_auth.verify(body.id_token)
+    except google_auth.GoogleTokenError:
+        raise HTTPException(status.HTTP_401_UNAUTHORIZED, "Google sign-in failed")
+    return _pair(await google_auth.user_for(session, who))
 
 
 @router.post("/password/forgot", status_code=status.HTTP_202_ACCEPTED)

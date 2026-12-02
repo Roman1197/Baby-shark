@@ -3,6 +3,9 @@ package com.babyshark.app.ui.onboarding
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.babyshark.app.data.dto.BabyCreate
+import com.babyshark.app.auth.GoogleResult
+import com.babyshark.app.auth.GoogleSignIn
+import com.babyshark.app.auth.NoGoogleSignIn
 import com.babyshark.app.data.repository.AppRepository
 import com.babyshark.app.domain.AgeCalculator
 import com.babyshark.app.domain.PasswordPolicy
@@ -74,7 +77,14 @@ sealed interface OnboardingEffect {
     data class Finished(val babyName: String, val week: Int) : OnboardingEffect
 }
 
-class OnboardingViewModel(private val repo: AppRepository) : ViewModel() {
+class OnboardingViewModel(
+    private val repo: AppRepository,
+    private val google: GoogleSignIn = NoGoogleSignIn,
+) : ViewModel() {
+    /** Show "Continue with Google" (the build has a Google client id). */
+    val googleAvailable: Boolean get() = google.available
+    private var googleToken: String? = null
+
     private val _state = MutableStateFlow(OnboardingState())
     val state: StateFlow<OnboardingState> = _state.asStateFlow()
     private val _effects = Channel<OnboardingEffect>(Channel.BUFFERED)
@@ -87,7 +97,10 @@ class OnboardingViewModel(private val repo: AppRepository) : ViewModel() {
         if (!s.canContinue) return
         val nextStep = OnboardingStep.entries[s.step.ordinal + 1]
         _state.update { it.copy(step = nextStep) }
-        if (nextStep == OnboardingStep.ASSEMBLY) assemble()
+        if (nextStep == OnboardingStep.ASSEMBLY) {
+            googleToken = null // the e-mail and password form, not an earlier Google try
+            assemble()
+        }
     }
 
     fun back() {
@@ -97,6 +110,21 @@ class OnboardingViewModel(private val repo: AppRepository) : ViewModel() {
     }
 
     fun retryAssembly() = assemble()
+
+    /** The account step with Google instead of an e-mail and password. */
+    fun continueWithGoogle() = viewModelScope.launch {
+        if (_state.value.busy) return@launch
+        _state.update { it.copy(busy = true, error = null) }
+        when (val r = google.idToken()) {
+            is GoogleResult.Token -> {
+                googleToken = r.idToken
+                _state.update { it.copy(busy = false, step = OnboardingStep.ASSEMBLY) }
+                assemble()
+            }
+            GoogleResult.Cancelled -> _state.update { it.copy(busy = false) }
+            is GoogleResult.Failed -> _state.update { it.copy(busy = false, error = I18n.strings.googleFailed) }
+        }
+    }
 
     fun startRecovery() = _state.update { it.copy(recovery = RecoveryStage.EMAIL, error = null, notice = null) }
 
@@ -139,10 +167,16 @@ class OnboardingViewModel(private val repo: AppRepository) : ViewModel() {
         val s = _state.value
         _state.update { it.copy(busy = true, error = null, assemblyProgress = 0) }
         try {
-            if (s.hasAccount) repo.login(s.email.trim(), s.password) else repo.register(s.email.trim(), s.password)
+            val viaGoogle = googleToken
+            when {
+                viaGoogle != null -> repo.googleSignIn(viaGoogle)
+                s.hasAccount -> repo.login(s.email.trim(), s.password)
+                else -> repo.register(s.email.trim(), s.password)
+            }
             _state.update { it.copy(assemblyProgress = 1) }
             // Returning parent who already has a baby on the account: reuse it, don't duplicate.
-            val existing = if (s.hasAccount) repo.babies().data.firstOrNull() else null
+            // A Google sign-in may be a returning parent too.
+            val existing = if (s.hasAccount || viaGoogle != null) repo.babies().data.firstOrNull() else null
             if (existing != null) repo.tokens.saveBabyId(existing.id)
             val baby = existing ?: repo.createBaby(
                 BabyCreate(

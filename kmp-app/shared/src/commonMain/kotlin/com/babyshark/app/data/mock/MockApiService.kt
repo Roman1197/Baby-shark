@@ -16,6 +16,8 @@ import com.babyshark.app.domain.AgeCalculator
 import com.babyshark.app.i18n.GeneratedMessages
 import com.babyshark.app.i18n.I18n
 import kotlinx.coroutines.delay
+import kotlinx.serialization.json.jsonObject
+import kotlinx.serialization.json.jsonPrimitive
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import kotlinx.datetime.Clock
@@ -130,6 +132,21 @@ class MockApiService(private val store: MockStore, private val latencyMs: Long =
         if (s.users[e] != password) throw ApiException.WrongCredentials()
         s.copy(currentEmail = e) to token(e)
     }
+
+    // Demo: Google already checked the person; the e-mail is read from the token without a server check.
+    override suspend fun googleSignIn(idToken: String): TokenPair = tx(write = true) { s ->
+        val e = googleEmail(idToken) ?: throw ApiException.Http(401, "Google sign-in failed")
+        val users = if (e in s.users) s.users else s.users + (e to "\u0000google") // no password signs in to it
+        s.copy(users = users, currentEmail = e) to token(e)
+    }
+
+    @OptIn(kotlin.io.encoding.ExperimentalEncodingApi::class)
+    private fun googleEmail(idToken: String): String? = runCatching {
+        val payload = idToken.split(".")[1]
+        val json = kotlin.io.encoding.Base64.UrlSafe.withPadding(kotlin.io.encoding.Base64.PaddingOption.ABSENT_OPTIONAL)
+            .decode(payload).decodeToString()
+        AppJson.parseToJsonElement(json).jsonObject["email"]?.jsonPrimitive?.content?.trim()?.lowercase()
+    }.getOrNull()?.takeIf { '@' in it }
 
     override suspend fun forgotPassword(email: String) = tx { s -> s to Unit }
 

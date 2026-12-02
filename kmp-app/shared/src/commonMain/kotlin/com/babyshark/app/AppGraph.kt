@@ -26,6 +26,10 @@ interface PlatformDeps {
     fun billing(): BillingService = FakeBillingService()
     /** Rewarded ads that open free content. Android shows Google AdMob ads; elsewhere there are none. */
     fun ads(): com.babyshark.app.ads.RewardedAds = com.babyshark.app.ads.NoAds
+    /** Sign in with Google (Android Credential Manager). None by default. */
+    fun googleSignIn(): com.babyshark.app.auth.GoogleSignIn = com.babyshark.app.auth.NoGoogleSignIn
+    /** Fingerprint or face unlock (Android BiometricPrompt). None by default. */
+    fun biometrics(): com.babyshark.app.auth.Biometrics = com.babyshark.app.auth.NoBiometrics
 }
 
 /** Manual dependency graph. It's created once per process by the platform entrypoint. */
@@ -43,5 +47,7 @@ class AppGraph(deps: PlatformDeps) {
     val repository = AppRepository(api, db, tokens)
     val billing: BillingService = mock?.let { MockBillingService(it) } ?: deps.billing()
     val ads = deps.ads()
+    val googleSignIn = deps.googleSignIn()
+    val biometrics = deps.biometrics()
     val premium = com.babyshark.app.billing.PremiumSync(billing, repository::subscription, repository::syncSubscription)
 }

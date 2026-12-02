@@ -277,6 +277,12 @@
       "file": "backend/app/routers/admin.py"
     },
     {
+      "id": "endpoint:POST /auth/google",
+      "kind": "endpoint",
+      "label": "POST /auth/google",
+      "file": "backend/app/routers/auth.py"
+    },
+    {
       "id": "endpoint:POST /auth/login",
       "kind": "endpoint",
       "label": "POST /auth/login",
@@ -556,6 +562,12 @@
       "id": "kt_dto:ExerciseCard",
       "kind": "kt_dto",
       "label": "ExerciseCard",
+      "file": "kmp-app/shared/src/commonMain/kotlin/com/babyshark/app/data/dto/Dtos.kt"
+    },
+    {
+      "id": "kt_dto:GoogleSignInRequest",
+      "kind": "kt_dto",
+      "label": "GoogleSignInRequest",
       "file": "kmp-app/shared/src/commonMain/kotlin/com/babyshark/app/data/dto/Dtos.kt"
     },
     {
@@ -874,6 +886,12 @@
       "id": "schema:ForgotPasswordRequest",
       "kind": "schema",
       "label": "ForgotPasswordRequest",
+      "file": "backend/app/schemas/auth.py"
+    },
+    {
+      "id": "schema:GoogleSignInRequest",
+      "kind": "schema",
+      "label": "GoogleSignInRequest",
       "file": "backend/app/schemas/auth.py"
     },
     {
@@ -1393,6 +1411,11 @@
     },
     {
       "source": "feature:auth",
+      "target": "endpoint:POST /auth/google",
+      "relation": "exposes"
+    },
+    {
+      "source": "feature:auth",
       "target": "endpoint:POST /auth/refresh",
       "relation": "exposes"
     },
@@ -1438,6 +1461,11 @@
     },
     {
       "source": "feature:auth",
+      "target": "schema:GoogleSignInRequest",
+      "relation": "uses_schema"
+    },
+    {
+      "source": "feature:auth",
       "target": "table:users",
       "relation": "reads_writes"
     },
@@ -1469,6 +1497,11 @@
     {
       "source": "feature:auth",
       "target": "kt_dto:TokenPair",
+      "relation": "mobile_dto"
+    },
+    {
+      "source": "feature:auth",
+      "target": "kt_dto:GoogleSignInRequest",
       "relation": "mobile_dto"
     },
     {
@@ -2789,6 +2822,11 @@
     {
       "source": "client:kmp-app",
       "target": "endpoint:POST /auth/login",
+      "relation": "calls"
+    },
+    {
+      "source": "client:kmp-app",
+      "target": "endpoint:POST /auth/google",
       "relation": "calls"
     },
     {

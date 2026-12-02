@@ -38,6 +38,11 @@ android {
             ?: providers.environmentVariable("ADMOB_REWARDED_UNIT_ID").orNull?.takeIf { it.isNotBlank() }
             ?: "ca-app-pub-3940256099942544/5224354917"
         manifestPlaceholders["admobAppId"] = admobAppId
+        // Sign in with Google: the OAuth "Web application" client id (…apps.googleusercontent.com) from Google Cloud.
+        // -PgoogleWebClientId=… or env GOOGLE_WEB_CLIENT_ID. Empty = the "Continue with Google" button is hidden.
+        val googleWebClientId = providers.gradleProperty("googleWebClientId").orNull?.takeIf { it.isNotBlank() }
+            ?: providers.environmentVariable("GOOGLE_WEB_CLIENT_ID").orNull ?: ""
+        buildConfigField("String", "GOOGLE_WEB_CLIENT_ID", "\"$googleWebClientId\"")
         buildConfigField("String", "ADMOB_REWARDED_UNIT_ID", "\"$admobUnit\"")
         versionCode = providers.gradleProperty("versionCode").orNull?.toIntOrNull() ?: 1
     }
@@ -70,4 +75,9 @@ dependencies {
     implementation(libs.firebase.crashlytics)
     implementation(libs.revenuecat.purchases)
     implementation(libs.play.services.ads)
+    implementation(libs.androidx.credentials)
+    implementation(libs.androidx.credentials.play.services)
+    implementation(libs.googleid)
+    implementation(libs.androidx.biometric)
+    implementation(libs.androidx.fragment) // a current FragmentActivity (biometric alone brings an old one)
 }

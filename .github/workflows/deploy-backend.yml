@@ -69,6 +69,22 @@ jobs:
             exit 1
           fi
 
+      - name: Google sign-in client id from the repo variable
+        # Production only. Repo variable GOOGLE_WEB_CLIENT_ID (the same one the APK is built with) becomes
+        # BS_GOOGLE_CLIENT_IDS in .env, so the server accepts the app's Google tokens. Unset: .env is left as it is.
+        if: github.ref == 'refs/heads/main'
+        env:
+          GOOGLE_WEB_CLIENT_ID: ${{ vars.GOOGLE_WEB_CLIENT_ID }}
+        run: |
+          if [ -z "$GOOGLE_WEB_CLIENT_ID" ]; then echo "GOOGLE_WEB_CLIENT_ID not set: Google sign-in stays off."; exit 0; fi
+          ENV_FILE="$APP_DIR/.env"
+          tmp="$(mktemp "$APP_DIR/.env.google.XXXXXX")"
+          grep -v '^BS_GOOGLE_CLIENT_IDS=' "$ENV_FILE" > "$tmp" || true
+          printf 'BS_GOOGLE_CLIENT_IDS=%s\n' "$GOOGLE_WEB_CLIENT_ID" >> "$tmp"
+          chmod --reference="$ENV_FILE" "$tmp"
+          mv "$tmp" "$ENV_FILE"
+          echo "Google sign-in on for client $GOOGLE_WEB_CLIENT_ID."
+
       - name: Replace the app folder with a clean copy of the committed code (keeps only .env)
         run: |
           mkdir -p "$APP_DIR"

@@ -47,6 +47,8 @@ class User(Base):
     password_hash: Mapped[str] = mapped_column(String(255))
     role: Mapped[str] = mapped_column(String(16), default="parent")
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
+    # Google account id when the parent signs in with Google (app/services/google_auth.py). NULL: never did.
+    google_sub: Mapped[str | None] = mapped_column(String(255), unique=True, nullable=True)
     # Refresh tokens issued before this time are refused (set by a password reset). NULL: none refused.
     sessions_valid_after: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
 

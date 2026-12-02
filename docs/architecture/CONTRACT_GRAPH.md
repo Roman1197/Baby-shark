@@ -170,11 +170,11 @@ flowchart LR
 
 ### auth
 
-- **endpoint**: `POST /auth/register`, `POST /auth/login`, `POST /auth/refresh`, `POST /auth/password/forgot`, `POST /auth/password/reset`
-- **schema**: `RegisterRequest`, `LoginRequest`, `RefreshRequest`, `ForgotPasswordRequest`, `ResetPasswordRequest`, `TokenPair`
+- **endpoint**: `POST /auth/register`, `POST /auth/login`, `POST /auth/google`, `POST /auth/refresh`, `POST /auth/password/forgot`, `POST /auth/password/reset`
+- **schema**: `RegisterRequest`, `LoginRequest`, `RefreshRequest`, `ForgotPasswordRequest`, `ResetPasswordRequest`, `TokenPair`, `GoogleSignInRequest`
 - **table**: `users`, `password_reset_codes`
 - **ts_type**: `TokenPair`
-- **kt_dto**: `RegisterRequest`, `LoginRequest`, `RefreshRequest`, `TokenPair`
+- **kt_dto**: `RegisterRequest`, `LoginRequest`, `RefreshRequest`, `TokenPair`, `GoogleSignInRequest`
 - **screen**: `LoginPage`, `OnboardingFlow`
 
 ```mermaid
@@ -184,6 +184,8 @@ flowchart LR
   endpoint_POST__auth_register --> feature_auth
   endpoint_POST__auth_login["POST /auth/login"]
   endpoint_POST__auth_login --> feature_auth
+  endpoint_POST__auth_google["POST /auth/google"]
+  endpoint_POST__auth_google --> feature_auth
   endpoint_POST__auth_refresh["POST /auth/refresh"]
   endpoint_POST__auth_refresh --> feature_auth
   endpoint_POST__auth_password_forgot["POST /auth/password/forgot"]
@@ -475,12 +477,12 @@ flowchart LR
 | deep_link_route | 2 |
 | domain_rule | 7 |
 | domain_rule_mirror | 1 |
-| endpoint | 46 |
+| endpoint | 47 |
 | event | 4 |
 | feature | 13 |
-| kt_dto | 27 |
-| schema | 54 |
+| kt_dto | 28 |
+| schema | 55 |
 | screen | 18 |
 | table | 17 |
 | ts_type | 18 |
-| links | 305 |
+| links | 309 |
