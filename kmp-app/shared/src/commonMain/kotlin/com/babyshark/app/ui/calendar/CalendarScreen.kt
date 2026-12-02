@@ -123,7 +123,7 @@ class CalendarViewModel(private val repo: AppRepository, private val babyId: Lon
         try {
             val sent = if (draft.id == null) repo.saveCareLog(babyId, draft.toCreate())
             else repo.updateCareLog(babyId, draft.id, draft.toUpdate())
-            _messages.send(if (sent) I18n.strings.careSaved else I18n.strings.savedWillSync)
+            _messages.send(if (sent) I18n.strings.cal.careSaved else I18n.strings.savedWillSync)
         } catch (e: Exception) {
             if (e is kotlinx.coroutines.CancellationException) throw e
             _messages.send(e.userMessage())
@@ -163,7 +163,7 @@ fun CalendarScreen(vm: CalendarViewModel, snackbar: SnackbarHostState, onSignIn:
                 is UiState.Error -> item { ErrorView(s.message, onRetry = { vm.refresh(force = true) }, onSignIn = if (s.needsSignIn) onSignIn else null) }
                 is UiState.Ready -> {
                     val rows = timeline(day)
-                    if (rows.isEmpty()) item { EmptyView(t.noEntriesDay, "") }
+                    if (rows.isEmpty()) item { EmptyView(t.cal.noEntriesDay, "") }
                     items(rows, key = { it.key }) { row ->
                         when (row) {
                             is Entry.Activity -> ActivityRow(row)
@@ -177,7 +177,7 @@ fun CalendarScreen(vm: CalendarViewModel, snackbar: SnackbarHostState, onSignIn:
         FloatingActionButton(
             onClick = { editing = CareDraft.new(ui.selected) },
             modifier = Modifier.align(Alignment.BottomEnd).padding(16.dp),
-        ) { Icon(Icons.Filled.Add, t.addEntry) }
+        ) { Icon(Icons.Filled.Add, t.cal.addEntry) }
     }
 
     editing?.let { draft ->
@@ -200,10 +200,10 @@ private fun Header(ui: CalendarUi, vm: CalendarViewModel) {
         IconButton(onClick = { vm.shift(1) }) { Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, null) }
     }
     Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
-        FilterChip(selected = ui.mode == CalendarMode.WEEK, onClick = { vm.setMode(CalendarMode.WEEK) }, label = { Text(t.weekView) })
-        FilterChip(selected = ui.mode == CalendarMode.MONTH, onClick = { vm.setMode(CalendarMode.MONTH) }, label = { Text(t.monthView) })
+        FilterChip(selected = ui.mode == CalendarMode.WEEK, onClick = { vm.setMode(CalendarMode.WEEK) }, label = { Text(t.cal.weekView) })
+        FilterChip(selected = ui.mode == CalendarMode.MONTH, onClick = { vm.setMode(CalendarMode.MONTH) }, label = { Text(t.cal.monthView) })
         Spacer(Modifier.weight(1f))
-        TextButton(onClick = vm::goToday) { Text(t.goToday) }
+        TextButton(onClick = vm::goToday) { Text(t.cal.goToday) }
     }
 }
 
@@ -259,10 +259,10 @@ private fun DayHeader(t: Strings, date: LocalDate, day: CalendarDay?) {
         style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
     if (day != null) FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
         listOf(
-            t.f(t.sumFeedings, "n" to day.feedings),
-            t.f(t.sumDiapers, "n" to day.diapers),
-            t.f(t.sumSleep, "h" to day.sleepMinutes / 60, "m" to day.sleepMinutes % 60),
-            t.f(t.sumActivities, "n" to day.activities),
+            t.f(t.cal.sumFeedings, "n" to day.feedings),
+            t.f(t.cal.sumDiapers, "n" to day.diapers),
+            t.f(t.cal.sumSleep, "h" to day.sleepMinutes / 60, "m" to day.sleepMinutes % 60),
+            t.f(t.cal.sumActivities, "n" to day.activities),
         ).forEach { AssistChip(onClick = {}, label = { Text(it) }) }
     }
 }
@@ -310,7 +310,7 @@ private fun ActivityRow(row: Entry.Activity) {
             Icon(Icons.Filled.CheckCircle, null, tint = MaterialTheme.colorScheme.primary)
             Spacer(Modifier.width(12.dp))
             Column(Modifier.weight(1f)) {
-                Text("${localTime(row.at)} · ${t.activityDone}", style = MaterialTheme.typography.labelMedium,
+                Text("${localTime(row.at)} · ${t.cal.activityDone}", style = MaterialTheme.typography.labelMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant)
                 Text(row.title, fontWeight = FontWeight.Medium)
             }
@@ -340,7 +340,7 @@ private fun CareRow(log: CareLogOut, onClick: () -> Unit) {
                 Text(time, style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 Text(t.careKindLabel(log.kind) + if (details.isNotEmpty()) " · $details" else "", fontWeight = FontWeight.Medium)
                 if (log.note.isNotBlank()) Text(log.note, style = MaterialTheme.typography.bodySmall)
-                if (log.pending) Text(t.waitingSync, style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.outline)
+                if (log.pending) Text(t.cal.waitingSync, style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.outline)
             }
         }
     }

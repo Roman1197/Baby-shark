@@ -152,7 +152,7 @@ private fun TodayContent(
         }
         item {
             // Quick log: one tap opens the entry form at the current time (the Calendar tab shows them all).
-            Text(str.quickLog, style = MaterialTheme.typography.labelLarge)
+            Text(str.cal.quickLog, style = MaterialTheme.typography.labelLarge)
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 listOf(
                     CareKind.FEEDING to Icons.Filled.Restaurant,

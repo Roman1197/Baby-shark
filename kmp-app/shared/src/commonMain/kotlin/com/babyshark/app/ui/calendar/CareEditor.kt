@@ -108,19 +108,19 @@ data class CareDraft(
 fun hhmm(t: LocalTime) = "${t.hour.toString().padStart(2, '0')}:${t.minute.toString().padStart(2, '0')}"
 
 fun Strings.careKindLabel(k: CareKind) = when (k) {
-    CareKind.FEEDING -> careFeeding; CareKind.DIAPER -> careDiaper; CareKind.SLEEP -> careSleep
-    CareKind.PLAY -> carePlay; CareKind.MOOD -> careMood; CareKind.HEALTH -> careHealth
+    CareKind.FEEDING -> cal.careFeeding; CareKind.DIAPER -> cal.careDiaper; CareKind.SLEEP -> cal.careSleep
+    CareKind.PLAY -> cal.carePlay; CareKind.MOOD -> cal.careMood; CareKind.HEALTH -> cal.careHealth
 }
 
 fun Strings.careOptionLabel(value: String, group: String) = when (group) {
-    "method" -> when (value) { "breast" -> feedBreast; "bottle" -> feedBottle; else -> feedSolids }
-    "side" -> when (value) { "left" -> sideLeft; "right" -> sideRight; else -> sideBoth }
-    "diaper" -> when (value) { "wet" -> diaperWet; "dirty" -> diaperDirty; else -> diaperBoth }
-    else -> when (value) { "happy" -> moodHappy; "calm" -> moodCalm; "fussy" -> moodFussy; else -> moodCrying }
+    "method" -> when (value) { "breast" -> cal.feedBreast; "bottle" -> cal.feedBottle; else -> cal.feedSolids }
+    "side" -> when (value) { "left" -> cal.sideLeft; "right" -> cal.sideRight; else -> cal.sideBoth }
+    "diaper" -> when (value) { "wet" -> cal.diaperWet; "dirty" -> cal.diaperDirty; else -> cal.diaperBoth }
+    else -> when (value) { "happy" -> cal.moodHappy; "calm" -> cal.moodCalm; "fussy" -> cal.moodFussy; else -> cal.moodCrying }
 }
 
-fun Strings.monthName(month: Int) = monthNamesCsv.split(",").getOrElse(month - 1) { "$month" }
-fun Strings.weekdayShort(isoDay: Int) = weekdaysCsv.split(",").getOrElse(isoDay - 1) { "" }
+fun Strings.monthName(month: Int) = cal.monthNamesCsv.split(",").getOrElse(month - 1) { "$month" }
+fun Strings.weekdayShort(isoDay: Int) = cal.weekdaysCsv.split(",").getOrElse(isoDay - 1) { "" }
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
@@ -142,7 +142,7 @@ fun CareEditorDialog(initial: CareDraft, onSave: (CareDraft) -> Unit, onDelete: 
     val t = LocalStrings.current
     AlertDialog(
         onDismissRequest = onDismiss,
-        title = { Text(if (d.id == null) t.newEntry else t.editEntry) },
+        title = { Text(if (d.id == null) t.cal.newEntry else t.cal.editEntry) },
         text = {
             Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(12.dp)) {
                 if (d.id == null) FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -152,10 +152,10 @@ fun CareEditorDialog(initial: CareDraft, onSave: (CareDraft) -> Unit, onDelete: 
                 } else Text(t.careKindLabel(d.kind), fontWeight = FontWeight.SemiBold)
 
                 FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    OutlinedButton(onClick = { picking = "start" }) { Text("${t.startLabel} ${hhmm(d.start)}") }
+                    OutlinedButton(onClick = { picking = "start" }) { Text("${t.cal.startLabel} ${hhmm(d.start)}") }
                     if (d.kind.hasEnd) {
-                        OutlinedButton(onClick = { picking = "end" }) { Text("${t.endLabel} ${d.end?.let(::hhmm) ?: "–"}") }
-                        if (d.end != null) TextButton(onClick = { d = d.copy(end = null) }) { Text(t.noEnd) }
+                        OutlinedButton(onClick = { picking = "end" }) { Text("${t.cal.endLabel} ${d.end?.let(::hhmm) ?: "–"}") }
+                        if (d.end != null) TextButton(onClick = { d = d.copy(end = null) }) { Text(t.cal.noEnd) }
                     }
                 }
 
@@ -165,7 +165,7 @@ fun CareEditorDialog(initial: CareDraft, onSave: (CareDraft) -> Unit, onDelete: 
                         if (d.method == "breast") Options(CareOptions.breastSides, "side", d.side) { d = d.copy(side = it) }
                         if (d.method == "bottle" || d.method == "solids") OutlinedTextField(
                             value = d.amount, onValueChange = { v -> d = d.copy(amount = v.filter(Char::isDigit).take(4)) },
-                            label = { Text(t.amountMl) }, singleLine = true,
+                            label = { Text(t.cal.amountMl) }, singleLine = true,
                             keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
                         )
                     }
@@ -176,15 +176,15 @@ fun CareEditorDialog(initial: CareDraft, onSave: (CareDraft) -> Unit, onDelete: 
 
                 OutlinedTextField(
                     value = d.note, onValueChange = { v -> d = d.copy(note = v.take(CareOptions.MAX_NOTE)) },
-                    label = { Text(if (d.kind == CareKind.HEALTH) t.noteRequired else t.noteLabel) },
+                    label = { Text(if (d.kind == CareKind.HEALTH) t.cal.noteRequired else t.cal.noteLabel) },
                     minLines = 2, maxLines = 5, modifier = Modifier.fillMaxWidth(),
                 )
             }
         },
-        confirmButton = { TextButton(onClick = { onSave(d) }, enabled = d.valid) { Text(t.saveLabel) } },
+        confirmButton = { TextButton(onClick = { onSave(d) }, enabled = d.valid) { Text(t.cal.saveLabel) } },
         dismissButton = {
             Row {
-                if (onDelete != null) TextButton(onClick = onDelete) { Text(t.deleteLabel, color = MaterialTheme.colorScheme.error) }
+                if (onDelete != null) TextButton(onClick = onDelete) { Text(t.cal.deleteLabel, color = MaterialTheme.colorScheme.error) }
                 TextButton(onClick = onDismiss) { Text(t.cancel) }
             }
         },

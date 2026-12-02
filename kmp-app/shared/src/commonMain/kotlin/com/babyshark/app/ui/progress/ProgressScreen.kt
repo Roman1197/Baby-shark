@@ -95,7 +95,7 @@ private fun ProgressContent(
         item {
             // Days in a calendar: activities done and the daily care log.
             OutlinedButton(onClick = onOpenCalendar, modifier = Modifier.fillMaxWidth()) {
-                Icon(Icons.Filled.CalendarMonth, null); Spacer(Modifier.width(8.dp)); Text(t.openCalendar)
+                Icon(Icons.Filled.CalendarMonth, null); Spacer(Modifier.width(8.dp)); Text(t.cal.openCalendar)
             }
         }
 

@@ -70,7 +70,7 @@ enum class Tab(val icon: ImageVector) {
     PROFILE(Icons.Filled.Person);
 
     fun label(s: Strings) = when (this) {
-        TODAY -> s.tabToday; PROGRESS -> s.tabProgress; CALENDAR -> s.tabCalendar; PROFILE -> s.tabProfile
+        TODAY -> s.tabToday; PROGRESS -> s.tabProgress; CALENDAR -> s.cal.tabCalendar; PROFILE -> s.tabProfile
     }
 }
 
@@ -331,7 +331,7 @@ fun App(graph: AppGraph, onSignedInWithBaby: () -> Unit = {}, onExit: () -> Unit
                     val id = babyId ?: return@CareEditorDialog
                     scope.launch {
                         val sent = runCatching { repo.saveCareLog(id, d.toCreate()) }
-                        snackbar.showSnackbar(sent.fold({ if (it) strings.careSaved else strings.savedWillSync }, { it.userMessage() }))
+                        snackbar.showSnackbar(sent.fold({ if (it) strings.cal.careSaved else strings.savedWillSync }, { it.userMessage() }))
                         refreshKey++
                     }
                 }, onDelete = null, onDismiss = { quickLog = null })
