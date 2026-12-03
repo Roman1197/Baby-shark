@@ -179,7 +179,7 @@ private fun TodayContent(
         }
         item { SectionTitle(str.f(str.todaysActivities, "budget" to t.budgetLabel)) }
         if (t.weekLocked) {
-            item { LockedWeekCard(t.weekUnlock, onUnlock, onWatchAd) }
+            item { LockedWeekCard(t.weekUnlock, onUnlock, onWatchAd, ads = t.weekUnlockAds) }
         } else if (!t.weekPublished || t.exercises.isEmpty()) {
             item { EmptyView(str.comingTitle, str.comingBody) }
         } else {

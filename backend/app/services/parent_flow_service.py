@@ -13,7 +13,7 @@ from sqlalchemy import delete, func, literal_column, null, select, union_all
 from sqlalchemy.dialects.postgresql import insert as pg_insert
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from app.domain.access import Access, can_tick, exercise_access, week_access
+from app.domain.access import Access, can_tick, exercise_access, week_access, week_ads_required
 from app.domain.age import MAX_WEEK, MIN_WEEK
 from app.domain.plan import Candidate, normalize_budget, select_daily_exercises
 from app.i18n import DEFAULT, localized as L
@@ -228,6 +228,7 @@ async def today(session: AsyncSession, baby: Baby, locale: str = DEFAULT) -> Tod
         medical_disclaimer=msg(locale, "disclaimer"),
         week_locked=locked,
         week_unlock=w_access if locked else "open",
+        week_unlock_ads=week_ads_required(age.active_week, premium) if locked else 0,
     )
 
 
@@ -268,6 +269,7 @@ async def roadmap(session: AsyncSession, baby: Baby, locale: str = DEFAULT) -> R
             exercises_total=len(ex_ids),
             locked=week_access(n, premium) != "open",
             unlock=week_access(n, premium),
+            unlock_ads=week_ads_required(n, premium),
         ))
 
     completed_ex_ids = [e for _, e in completed]
@@ -340,6 +342,7 @@ async def week_detail(
             medical_disclaimer=msg(locale, "disclaimer"),
             locked=True,
             unlock=w_access,
+            unlock_ads=week_ads_required(week_number, premium),
         )
     return WeekDetailResponse(
         week_number=week_number,

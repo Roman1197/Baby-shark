@@ -156,6 +156,7 @@ def test_free_access_tiers_and_ad_unlocks(client):
     # Weeks 11–25: the week is locked; an ad opens it with its first two activities, the third stays paid.
     week11 = client("GET", f"{b}/weeks/11", token).json()
     assert week11["locked"] and week11["unlock"] == "ad" and week11["steps"] == [] and week11["exercises"] == []
+    assert week11["unlock_ads"] == 1
     r = client("POST", f"{b}/weeks/11/ad-unlock", token)
     assert r.status_code == 200
     opened11 = r.json()
@@ -168,10 +169,20 @@ def test_free_access_tiers_and_ad_unlocks(client):
         assert client("POST", f"{b}/exercises/{third['id']}/complete?week_number=11", token).status_code == 402
         assert client("POST", f"{b}/exercises/{third['id']}/ad-unlock?week_number=11", token).status_code == 402
 
-    # Weeks 26–52: paid only, and no ad opens them.
+    # Weeks 26–52: two ads open the week's guide, then each activity opens with one more ad, every time.
     week26 = client("GET", f"{b}/weeks/26", token).json()
-    assert week26["locked"] and week26["unlock"] == "paid"
-    assert client("POST", f"{b}/weeks/26/ad-unlock", token).status_code == 402
+    assert week26["locked"] and week26["unlock"] == "ad" and week26["unlock_ads"] == 2 and week26["exercises"] == []
+    r = client("POST", f"{b}/weeks/26/ad-unlock", token)
+    assert r.status_code == 200
+    opened26 = r.json()
+    assert not opened26["locked"] and opened26["steps"]
+    assert opened26["exercises"] and all(c["unlock"] == "ad" and c["instructions"] is None for c in opened26["exercises"])
+    first26 = opened26["exercises"][0]
+    one = client("POST", f"{b}/exercises/{first26['id']}/ad-unlock?week_number=26", token)
+    assert one.status_code == 200 and one.json()["instructions"]
+    assert client("POST", f"{b}/exercises/{first26['id']}/complete?week_number=26", token).status_code == 200
+    roadmap26 = next(w for w in client("GET", f"{b}/roadmap", token).json()["weeks"] if w["week_number"] == 26)
+    assert roadmap26["unlock"] == "ad" and roadmap26["unlock_ads"] == 2
 
 
 def test_login_with_unknown_email_is_rejected_like_a_wrong_password(client):

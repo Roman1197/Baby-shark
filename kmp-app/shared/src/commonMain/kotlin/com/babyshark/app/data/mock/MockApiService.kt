@@ -278,7 +278,7 @@ class MockApiService(private val store: MockStore, private val latencyMs: Long =
             weekTitle = week.title().takeIf { week.published }, leapOrStageNote = week.stageNote().takeIf { week.published && !locked && it.isNotBlank() },
             weekPublished = week.published, budgetLabel = msg.budget.getValue(budget), exercises = cards,
             hasPremium = premium, medicalDisclaimer = msg.disclaimer, weekLocked = locked,
-            weekUnlock = if (locked) wAccess else Unlock.OPEN,
+            weekUnlock = if (locked) wAccess else Unlock.OPEN, weekUnlockAds = if (locked) weekAds(week.number, premium) else 0,
         ))
     }
 
@@ -296,6 +296,7 @@ class MockApiService(private val store: MockStore, private val latencyMs: Long =
                     stepsDone = w.steps.count { stepDone(it, s, b.id, w.number) }, stepsTotal = w.steps.size,
                     exercisesDone = ex.count { exDone(s, b.id, it.id, w.number) }, exercisesTotal = ex.size,
                     locked = weekAccess(w.number, premium) != Unlock.OPEN, unlock = weekAccess(w.number, premium),
+                    unlockAds = weekAds(w.number, premium),
                 )
             }
         }
@@ -431,7 +432,7 @@ class MockApiService(private val store: MockStore, private val latencyMs: Long =
             weekNumber = week, title = w.title(), summary = w.summary(), parentGuidance = if (locked) "" else w.guidance(),
             leapOrStageNote = if (locked) "" else w.stageNote(), isPublished = true, status = statusOf(week, ageOf(b).activeWeek),
             steps = if (locked) emptyList() else steps, exercises = if (locked) emptyList() else cards,
-            locked = locked, unlock = if (locked) wAccess else Unlock.OPEN,
+            locked = locked, unlock = if (locked) wAccess else Unlock.OPEN, unlockAds = if (locked) weekAds(week, premium) else 0,
             milestones = MockContent.milestones.filter { week in it.start..it.end }.map { milestone(it, s, b.id) },
             stepsDone = steps.count { it.done }, stepsTotal = steps.size,
             exercisesDone = cards.count { it.completed }, exercisesTotal = cards.size, medicalDisclaimer = msg.disclaimer,
@@ -511,11 +512,14 @@ class MockApiService(private val store: MockStore, private val latencyMs: Long =
     )
 
     // Mirror of backend/app/domain/access.py: weeks 0–10 open (first activity free, the rest by ad), 11–25 opened by
-    // an ad with their first two activities (the rest paid), 26–52 paid only. Premium opens everything.
-    private fun weekAccess(week: Int, premium: Boolean) = when {
-        premium || week <= FREE_WEEKS_LAST -> Unlock.OPEN
-        week <= AD_WEEKS_LAST -> Unlock.AD
-        else -> Unlock.PAID
+    // an ad with their first two activities (the rest paid), 26–52 opened by two ads, then one ad per activity.
+    // Premium opens everything.
+    private fun weekAccess(week: Int, premium: Boolean) = if (premium || week <= FREE_WEEKS_LAST) Unlock.OPEN else Unlock.AD
+
+    private fun weekAds(week: Int, premium: Boolean) = when {
+        weekAccess(week, premium) != Unlock.AD -> 0
+        week <= AD_WEEKS_LAST -> 1
+        else -> LATE_WEEK_ADS
     }
 
     private fun exerciseAccess(week: Int, position: Int, premium: Boolean, openedByAd: Boolean) = when {
@@ -526,7 +530,7 @@ class MockApiService(private val store: MockStore, private val latencyMs: Long =
             openedByAd -> Unlock.OPEN
             else -> Unlock.AD
         }
-        else -> Unlock.PAID
+        else -> Unlock.AD  // weeks 26–52: one ad per activity
     }
 
     private fun accessOf(w: MockContent.Week, premium: Boolean, openedByAd: Boolean = false): Map<Long, Unlock> =
@@ -599,6 +603,7 @@ class MockApiService(private val store: MockStore, private val latencyMs: Long =
         private const val FREE_WEEKS_LAST = 10
         private const val AD_WEEKS_LAST = 25
         private const val AD_WEEK_OPEN_ACTIVITIES = 2
+        private const val LATE_WEEK_ADS = 2
     }
 }
 

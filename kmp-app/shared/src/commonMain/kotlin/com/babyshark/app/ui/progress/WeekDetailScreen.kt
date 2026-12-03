@@ -51,19 +51,22 @@ class WeekDetailViewModel(
         }
     }
 
-    /** Weeks 11–25: a rewarded ad opens the week for this visit. */
-    fun openWithAd() = viewModelScope.launch {
+    /** Rewarded ads in a row open the week for this visit: one in weeks 11–25, two in weeks 26–52.
+     *  Closing an ad early stops; the parent starts again from the first. */
+    fun openWithAd(count: Int = 1) = viewModelScope.launch {
         if (_adBusy.value) return@launch
         _adBusy.value = true
         try {
-            when (ads.show()) {
-                AdResult.Rewarded -> {
-                    _state.value = UiState.Ready(repo.weekOpenedByAd(babyId, week))
-                    openedByAd = true
+            var watched = 0
+            while (watched < count.coerceAtLeast(1)) {
+                when (ads.show()) {
+                    AdResult.Rewarded -> watched++
+                    AdResult.Dismissed -> return@launch
+                    AdResult.Unavailable -> { _messages.send(I18n.strings.adUnavailable); return@launch }
                 }
-                AdResult.Dismissed -> Unit
-                AdResult.Unavailable -> _messages.send(I18n.strings.adUnavailable)
             }
+            _state.value = UiState.Ready(repo.weekOpenedByAd(babyId, week))
+            openedByAd = true
         } catch (e: Exception) {
             if (e is kotlinx.coroutines.CancellationException) throw e
             _messages.send(e.userMessage())
@@ -109,7 +112,7 @@ fun WeekDetailScreen(
         val s = state
         if (!autoAdDone && s is UiState.Ready) {
             autoAdDone = true
-            if (s.data.locked && s.data.unlock == Unlock.AD) vm.openWithAd()
+            if (s.data.locked && s.data.unlock == Unlock.AD) vm.openWithAd(s.data.unlockAds)
         }
     }
     LaunchedEffect(Unit) { vm.messages.collect { snackbar.showSnackbar(it) } }
@@ -137,7 +140,7 @@ fun WeekDetailScreen(
                 }
                 if (w.locked) {
                     // The week isn't open to this parent: no steps or activities to show.
-                    item { LockedWeekCard(w.unlock, onUnlock, onWatchAd = { vm.openWithAd() }, busy = adBusy) }
+                    item { LockedWeekCard(w.unlock, onUnlock, onWatchAd = { vm.openWithAd(w.unlockAds) }, busy = adBusy, ads = w.unlockAds) }
                     item { DisclaimerCard(w.medicalDisclaimer) }
                     return@LazyColumn
                 }

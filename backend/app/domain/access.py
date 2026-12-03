@@ -24,18 +24,24 @@ def has_premium(status: str | None, expires_at: datetime | None, now: datetime |
 FREE_WEEKS_LAST = 10  # weeks 0–10: the week is open, its first activity is free, every other one needs an ad
 AD_WEEKS_LAST = 25  # weeks 11–25: an ad opens the week and its first two activities; the rest are paid only
 AD_WEEK_OPEN_ACTIVITIES = 2  # in weeks 11–25, how many activities an ad-opened week shows
-# Weeks 26–52: paid only.
+# Weeks 26–52: two ads open the week (its guide), then each activity opens with one more ad, each time.
+LATE_WEEK_ADS = 2
 
 Access = Literal["open", "ad", "paid"]
 
 
 def week_access(week_number: int, premium: bool) -> Access:
-    """open: the week's guide and steps show. ad: one ad opens them, each time. paid: the full plan only."""
+    """open: the week's guide and steps show. ad: ads open them (week_ads_required), each time. paid: the full plan only."""
     if premium or week_number <= FREE_WEEKS_LAST:
         return "open"
-    if week_number <= AD_WEEKS_LAST:
-        return "ad"
-    return "paid"
+    return "ad"
+
+
+def week_ads_required(week_number: int, premium: bool) -> int:
+    """How many ads in a row open the week for one visit: 0 (open), 1 (weeks 11–25) or 2 (weeks 26–52)."""
+    if week_access(week_number, premium) != "ad":
+        return 0
+    return 1 if week_number <= AD_WEEKS_LAST else LATE_WEEK_ADS
 
 
 def exercise_access(week_number: int, position: int, premium: bool, *, week_opened_by_ad: bool = False) -> Access:
@@ -51,7 +57,7 @@ def exercise_access(week_number: int, position: int, premium: bool, *, week_open
         if position > AD_WEEK_OPEN_ACTIVITIES:
             return "paid"
         return "open" if week_opened_by_ad else "ad"
-    return "paid"
+    return "ad"  # weeks 26–52: one ad per activity, even in a week opened by ads
 
 
 def can_tick(week_number: int, position: int, premium: bool) -> bool:
