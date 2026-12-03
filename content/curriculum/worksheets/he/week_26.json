@@ -6,15 +6,15 @@
   "week": {
     "week_title": {
       "en": "Week 26: Sitting Longer & Mirror Self-Touch",
-      "translation": ""
+      "translation": "שבוע 26: ישיבה ארוכה יותר ונגיעה עצמית מול המראה"
     },
     "developmental_stage_summary": {
       "en": "Around six months, many babies can sit for short periods with their hands propped or lightly supported, and some begin to sit briefly without hands. Babies are curious about their reflection and their own body, and they may start showing stronger preferences for familiar people.",
-      "translation": ""
+      "translation": "בסביבות גיל שישה חודשים, תינוקות רבים יכולים לשבת לפרקי זמן קצרים בנשענות על הידיים או עם תמיכה קלה, וחלקם מתחילים לשבת לרגע בלי ידיים. תינוקות סקרנים לגבי ההשתקפות שלהם והגוף שלהם, ויתכן שיתחילו להראות העדפה חזקה יותר לאנשים מוכרים."
     },
     "why_this_week_matters": {
       "en": "Longer sitting frees the hands for play and gives a new view of the world. Mirror games linking touch and reflection build body awareness, and gentle reaching in sitting trains the balance reactions that stop falls.",
-      "translation": ""
+      "translation": "ישיבה ארוכה יותר משחררת את הידיים למשחק ונותנת מבט חדש על העולם. משחקי מראה שמקשרים בין מגע להשתקפות בונים מודעות לגוף, והושטת יד עדינה בישיבה מאמנת את תגובות שיווי המשקל שמונעות נפילות."
     }
   },
   "exercises": [
@@ -22,19 +22,19 @@
       "exercise_id": "w26_sit_reach_forward",
       "title": {
         "en": "Sit-and-Reach Forward",
-        "translation": ""
+        "translation": "ישיבה והושטה קדימה"
       },
       "purpose_and_benefits": {
         "en": "Reaching forward and returning to upright trains the back and tummy muscles to work together, building dynamic balance and core control. It also strengthens protective reactions, where the hands reach out to catch a fall.",
-        "translation": ""
+        "translation": "הושטה קדימה וחזרה לזקיפות מאמנות את שרירי הגב והבטן לעבוד יחד, ובונות שיווי משקל דינמי ושליטה בליבה. הן גם מחזקות תגובות הגנה, שבהן הידיים נשלחות קדימה כדי לבלום נפילה."
       },
       "why_important_this_week": {
         "en": "In Week 26 many babies are moving from propped sitting toward independent sitting. Reaching and recovering now builds the balance needed for steady independent sitting, usually achieved between Weeks 26 and 36.",
-        "translation": ""
+        "translation": "בשבוע 26 תינוקות רבים עוברים מישיבה בנשענות לקראת ישיבה עצמאית. הושטה וחזרה עכשיו בונות את שיווי המשקל שנדרש לישיבה עצמאית יציבה, שמושגת בדרך כלל בין שבועות 26 ל־36."
       },
       "what_to_watch_for": {
         "en": "Good signs: reaching and returning to sitting, using the hands to catch themselves. Stay close. Cushions are for supervised play only, never for sleep.",
-        "translation": ""
+        "translation": "סימנים טובים: מושיט יד וחוזר לישיבה, משתמש בידיים כדי לבלום את עצמו. הישארו קרוב. הכריות נועדו למשחק בהשגחה בלבד, לעולם לא לשינה."
       },
       "materials_needed": {
         "en": [
@@ -43,9 +43,9 @@
           "2–3 toys"
         ],
         "translation": [
-          "",
-          "",
-          ""
+          "מזרן משחק",
+          "כריות מסביב לתינוק",
+          "2–3 צעצועים"
         ]
       },
       "step_by_step_instructions": {
@@ -57,11 +57,11 @@
           "Stay within arm's reach and practise for a few minutes."
         ],
         "translation": [
-          "",
-          "",
-          "",
-          "",
-          ""
+          "הושיבו את התינוק בישיבת 'V' רחבה עם כריות מסביבו.",
+          "הניחו צעצוע על הרצפה ממש מול כפות רגליו.",
+          "עודדו אותו להתכופף קדימה, להושיט יד אליו ולחזור לשבת.",
+          "הניחו בהדרגה צעצועים מעט רחוק יותר קדימה או לצד.",
+          "הישארו במרחק יד ותרגלו כמה דקות."
         ]
       }
     },
@@ -69,26 +69,26 @@
       "exercise_id": "w26_mirror_self_touch",
       "title": {
         "en": "Mirror Body-Part Game",
-        "translation": ""
+        "translation": "משחק חלקי גוף מול המראה"
       },
       "purpose_and_benefits": {
         "en": "Linking a touch on their body with what they see in the mirror helps babies connect their physical body with their image. It builds body awareness, early vocabulary for body parts and social engagement.",
-        "translation": ""
+        "translation": "קישור בין מגע בגוף למה שהם רואים במראה עוזר לתינוקות לחבר את הגוף הפיזי לדמות שלהם. זה בונה מודעות לגוף, אוצר מילים מוקדם לחלקי הגוף ומעורבות חברתית."
       },
       "why_important_this_week": {
         "en": "In Week 26 your baby is very interested in their reflection and in their own body. Body-part games now lay the groundwork for recognising body-part names later in the first year and into the second.",
-        "translation": ""
+        "translation": "בשבוע 26 התינוק מתעניין מאוד בהשתקפות שלו ובגוף שלו. משחקי חלקי גוף עכשיו מניחים את הבסיס לזיהוי שמות של חלקי גוף בהמשך השנה הראשונה ובשנה השנייה."
       },
       "what_to_watch_for": {
         "en": "Good signs: patting the mirror, looking between you and the reflection, laughing. Recognising themselves fully comes much later; for now, it's about fun and connection.",
-        "translation": ""
+        "translation": "סימנים טובים: טופח על המראה, מסתכל לסירוגין עליכם ועל ההשתקפות, צוחק. זיהוי עצמי מלא מגיע הרבה יותר מאוחר; בינתיים העיקר הוא כיף וחיבור."
       },
       "materials_needed": {
         "en": [
           "Unbreakable mirror"
         ],
         "translation": [
-          ""
+          "מראה שאינה נשברת"
         ]
       },
       "step_by_step_instructions": {
@@ -100,11 +100,11 @@
           "Celebrate any looks, pats or smiles."
         ],
         "translation": [
-          "",
-          "",
-          "",
-          "",
-          ""
+          "שבו עם התינוק מול המראה.",
+          "געו באף שלו ואמרו 'אף!', ואז הצביעו על האף במראה.",
+          "חזרו על כך עם הבטן, אצבעות הרגליים והאוזניים.",
+          "תנו לו לגעת במראה ובגוף שלו.",
+          "חגגו כל מבט, טפיחה או חיוך."
         ]
       }
     },
@@ -112,26 +112,26 @@
       "exercise_id": "w26_rhythm_clap_song",
       "title": {
         "en": "Clap-Along Song",
-        "translation": ""
+        "translation": "שיר מחיאות כפיים"
       },
       "purpose_and_benefits": {
         "en": "Clapping to music links rhythm, sound and movement. It builds bilateral coordination, timing and listening, and anticipating the end of a familiar song supports memory and early language prediction.",
-        "translation": ""
+        "translation": "מחיאות כפיים לצלילי מוזיקה מקשרות בין קצב, צליל ותנועה. הן בונות קואורדינציה דו־צדדית, תזמון והקשבה, וציפייה לסוף של שיר מוכר תומכת בזיכרון ובניבוי שפתי מוקדם."
       },
       "why_important_this_week": {
         "en": "In Week 26 your baby enjoys music and can bring their hands together. Clap-along songs now prepare for independent clapping and gesture imitation around Weeks 33–36.",
-        "translation": ""
+        "translation": "בשבוע 26 התינוק נהנה ממוזיקה ויכול לקרב את הידיים זו לזו. שירי מחיאות כפיים עכשיו מכינים למחיאות כפיים עצמאיות ולחיקוי תנועות בסביבות שבועות 33–36."
       },
       "what_to_watch_for": {
         "en": "Good signs: watching your hands, moving to the music, babbling. Don't force clapping; let them lead.",
-        "translation": ""
+        "translation": "סימנים טובים: מתבונן בידיים שלכם, זז לצלילי המוזיקה, ממלמל. אל תכפו מחיאות כפיים; תנו לו להוביל."
       },
       "materials_needed": {
         "en": [
           "None"
         ],
         "translation": [
-          ""
+          "אין"
         ]
       },
       "step_by_step_instructions": {
@@ -142,10 +142,10 @@
           "Pause before the last word and see if they make a sound or move."
         ],
         "translation": [
-          "",
-          "",
-          "",
-          ""
+          "שבו מול התינוק.",
+          "שירו שיר פשוט ומחאו כפיים לאט לפי הקצב.",
+          "החזיקו בעדינות את ידיו ועזרו לו למחוא כפיים יחד איתכם.",
+          "עצרו לפני המילה האחרונה ובדקו אם הוא משמיע צליל או זז."
         ]
       }
     }

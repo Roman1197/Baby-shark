@@ -6,15 +6,15 @@
   "week": {
     "week_title": {
       "en": "Week 36: Crawling Transitions & Inferior Pincer Grasp",
-      "translation": ""
+      "translation": "שבוע 36: מעברים בזחילה ואחיזת פינצטה ראשונית"
     },
     "developmental_stage_summary": {
       "en": "Around nine months, many babies crawl, sit without help, move between sitting and crawling, and may pull up to stand. They pick up small objects between the thumb and the side of the index finger. They may look to you for reassurance in new situations.",
-      "translation": ""
+      "translation": "בסביבות גיל תשעה חודשים, תינוקות רבים זוחלים, יושבים בלי עזרה, עוברים בין ישיבה לזחילה ויתכן שימשכו את עצמם לעמידה. הם מרימים חפצים קטנים בין האגודל לצד האצבע המורה. יתכן שיסתכלו עליכם כדי להירגע במצבים חדשים."
     },
     "why_this_week_matters": {
       "en": "Nine months is a key checkpoint for movement, fine motor skills and communication. Practising transitions, the pincer grasp and gestures now builds the foundations for standing, self-feeding and first words.",
-      "translation": ""
+      "translation": "גיל תשעה חודשים הוא נקודת ביקורת מרכזית לתנועה, למוטוריקה עדינה ולתקשורת. תרגול מעברים, אחיזת פינצטה ותנועות עכשיו בונה את היסודות לעמידה, לאכילה עצמאית ולמילים ראשונות."
     }
   },
   "exercises": [
@@ -22,19 +22,19 @@
       "exercise_id": "w36_crawl_to_kneel",
       "title": {
         "en": "Crawl-to-Kneel Reach",
-        "translation": ""
+        "translation": "מזחילה לעמידה על הברכיים והושטה"
       },
       "purpose_and_benefits": {
         "en": "Moving into tall kneeling builds hip and core strength and balance, and it's the step before pulling to stand. Reaching up encourages upright posture.",
-        "translation": ""
+        "translation": "מעבר לעמידה זקופה על הברכיים בונה כוח בירכיים ובליבה ושיווי משקל, וזה השלב שלפני משיכה לעמידה. הושטת יד למעלה מעודדת יציבה זקופה."
       },
       "why_important_this_week": {
         "en": "In Week 36 many babies are getting ready to pull to stand. Kneeling practice now builds strength and balance for pulling to stand (Weeks 37–40).",
-        "translation": ""
+        "translation": "בשבוע 36 תינוקות רבים מתכוננים למשוך את עצמם לעמידה. תרגול עמידה על הברכיים עכשיו בונה כוח ושיווי משקל למשיכה לעמידה (שבועות 37–40)."
       },
       "what_to_watch_for": {
         "en": "Good signs: kneeling at the couch, reaching up, balancing. Make sure furniture is stable and anchored, with no sharp corners.",
-        "translation": ""
+        "translation": "סימנים טובים: עומד על הברכיים ליד הספה, מושיט יד למעלה, שומר על שיווי משקל. ודאו שהרהיטים יציבים ומעוגנים, בלי פינות חדות."
       },
       "materials_needed": {
         "en": [
@@ -42,8 +42,8 @@
           "Toys"
         ],
         "translation": [
-          "",
-          ""
+          "ספה נמוכה או הדום",
+          "צעצועים"
         ]
       },
       "step_by_step_instructions": {
@@ -54,10 +54,10 @@
           "Let them play in kneeling for a moment, then lower back down."
         ],
         "translation": [
-          "",
-          "",
-          "",
-          ""
+          "הניחו צעצוע על ספה נמוכה או על הדום.",
+          "עודדו את התינוק לזחול לשם ולהושיט יד למעלה אליו.",
+          "תמכו בו כשהוא עובר לעמידה זקופה על הברכיים עם הידיים על הספה.",
+          "תנו לו לשחק רגע בעמידה על הברכיים, ואז להתיישב בחזרה."
         ]
       }
     },
@@ -65,19 +65,19 @@
       "exercise_id": "w36_inferior_pincer",
       "title": {
         "en": "Thumb-and-Finger Pick-Up",
-        "translation": ""
+        "translation": "הרמה באגודל ובאצבע"
       },
       "purpose_and_benefits": {
         "en": "Picking up small items between the thumb and the side of the index finger (inferior pincer grasp) builds fine motor control, hand strength and eye–hand coordination. It's also an important self-feeding skill.",
-        "translation": ""
+        "translation": "הרמת פריטים קטנים בין האגודל לצד האצבע המורה (אחיזת פינצטה ראשונית) בונה שליטה מוטורית עדינה, כוח בידיים וקואורדינציה בין עין ליד. זהו גם כישור חשוב לאכילה עצמאית."
       },
       "why_important_this_week": {
         "en": "In Week 36 many babies use an inferior pincer grasp. Practising now leads to the neat pincer (fingertips) around Weeks 41–44 and supports independent eating.",
-        "translation": ""
+        "translation": "בשבוע 36 תינוקות רבים משתמשים באחיזת פינצטה ראשונית. תרגול עכשיו מוביל לאחיזת פינצטה מדויקת (בקצות האצבעות) בסביבות שבועות 41–44 ותומך באכילה עצמאית."
       },
       "what_to_watch_for": {
         "en": "Good signs: using thumb and finger, picking up small pieces. Only offer age-appropriate, dissolvable or soft foods, with your baby upright and supervised.",
-        "translation": ""
+        "translation": "סימנים טובים: משתמש באגודל ובאצבע, מרים חתיכות קטנות. הציעו רק מזונות מתאימים לגיל, נמסים או רכים, כשהתינוק יושב זקוף ובהשגחה."
       },
       "materials_needed": {
         "en": [
@@ -85,8 +85,8 @@
           "High chair tray"
         ],
         "translation": [
-          "",
-          ""
+          "חטיפי תינוקות גדולים ונמסים או אפונה מבושלת רכה, חתוכה כראוי (רק אם הוא אוכל מזון מוצק)",
+          "מגש של כיסא אוכל"
         ]
       },
       "step_by_step_instructions": {
@@ -97,10 +97,10 @@
           "Watch closely while they eat."
         ],
         "translation": [
-          "",
-          "",
-          "",
-          ""
+          "הושיבו את התינוק זקוף בכיסא אוכל.",
+          "הניחו כמה חטיפים על המגש, מפוזרים.",
+          "תנו לו להרים אותם באגודל ובאצבע.",
+          "השגיחו מקרוב בזמן שהוא אוכל."
         ]
       }
     },
@@ -108,26 +108,26 @@
       "exercise_id": "w36_social_referencing",
       "title": {
         "en": "Check-In Look Game",
-        "translation": ""
+        "translation": "משחק מבט בדיקה"
       },
       "purpose_and_benefits": {
         "en": "Looking to a parent for reassurance (social referencing) shows babies are using your emotions to understand situations. Responding calmly helps them feel safe to explore.",
-        "translation": ""
+        "translation": "הסתכלות על ההורה כדי להירגע (התייחסות חברתית) מראה שתינוקות משתמשים ברגשות שלכם כדי להבין מצבים. תגובה רגועה עוזרת להם להרגיש בטוחים לחקור."
       },
       "why_important_this_week": {
         "en": "In Week 36 babies increasingly look to parents in new situations. Encouraging confident exploration now supports emotional security.",
-        "translation": ""
+        "translation": "בשבוע 36 תינוקות מסתכלים יותר ויותר על ההורים במצבים חדשים. עידוד חקירה בטוחה עכשיו תומך בביטחון רגשי."
       },
       "what_to_watch_for": {
         "en": "Good signs: looking at you, then exploring. If they're nervous, give them time.",
-        "translation": ""
+        "translation": "סימנים טובים: מסתכל עליכם, ואז חוקר. אם הוא חושש, תנו לו זמן."
       },
       "materials_needed": {
         "en": [
           "New toy or object"
         ],
         "translation": [
-          ""
+          "צעצוע או חפץ חדש"
         ]
       },
       "step_by_step_instructions": {
@@ -138,10 +138,10 @@
           "Let them explore at their own pace."
         ],
         "translation": [
-          "",
-          "",
-          "",
-          ""
+          "הציגו צעצוע חדש.",
+          "כשהתינוק מסתכל עליכם, חייכו ואמרו 'זה בסדר! תראה!'",
+          "הדגימו משחק רגוע עם הצעצוע.",
+          "תנו לו לחקור בקצב שלו."
         ]
       }
     }

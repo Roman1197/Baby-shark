@@ -6,15 +6,15 @@
   "week": {
     "week_title": {
       "en": "Week 29: Independent Sitting & Fully Hidden Toys",
-      "translation": ""
+      "translation": "שבוע 29: ישיבה עצמאית וצעצועים מוסתרים לגמרי"
     },
     "developmental_stage_summary": {
       "en": "Many babies now sit without hand support for a minute or more and can twist to reach toys. They're beginning to search for toys that are completely hidden, a major step in memory and understanding. They may respond to 'no' and to familiar words.",
-      "translation": ""
+      "translation": "תינוקות רבים יושבים עכשיו בלי תמיכת ידיים דקה או יותר ויכולים להסתובב כדי להגיע לצעצועים. הם מתחילים לחפש צעצועים שמוסתרים לגמרי, צעד גדול בזיכרון ובהבנה. יתכן שיגיבו ל'לא' ולמילים מוכרות."
     },
     "why_this_week_matters": {
       "en": "Independent sitting frees the hands and lets babies explore from a stable base. Finding fully hidden objects shows that memory is maturing, and simple word routines build understanding.",
-      "translation": ""
+      "translation": "ישיבה עצמאית משחררת את הידיים ומאפשרת לתינוקות לחקור מבסיס יציב. מציאת חפצים מוסתרים לגמרי מראה שהזיכרון מבשיל, ושגרות מילים פשוטות בונות הבנה."
     }
   },
   "exercises": [
@@ -22,19 +22,19 @@
       "exercise_id": "w29_sit_reach_recover",
       "title": {
         "en": "Sit, Reach & Recover",
-        "translation": ""
+        "translation": "יושבים, מושיטים ומתייצבים"
       },
       "purpose_and_benefits": {
         "en": "Twisting and reaching while sitting builds trunk rotation, core strength and balance recovery, and teaches babies to shift weight safely. These skills are needed to move from sitting to crawling and back.",
-        "translation": ""
+        "translation": "סיבוב והושטה בישיבה בונים סיבוב של הגו, כוח ליבה והתאוששות של שיווי המשקל, ומלמדים תינוקות להעביר משקל בבטחה. הכישורים האלה נדרשים כדי לעבור מישיבה לזחילה ובחזרה."
       },
       "why_important_this_week": {
         "en": "In Week 29 independent sitting is often emerging. Reaching in different directions now strengthens the balance needed for transitions between sitting and crawling around Weeks 33–40.",
-        "translation": ""
+        "translation": "בשבוע 29 הישיבה העצמאית מופיעה לעיתים קרובות. הושטה לכיוונים שונים עכשיו מחזקת את שיווי המשקל שנדרש למעברים בין ישיבה לזחילה בסביבות שבועות 33–40."
       },
       "what_to_watch_for": {
         "en": "Good signs: twisting, reaching and recovering without falling. Keep the area clear, and stay within reach.",
-        "translation": ""
+        "translation": "סימנים טובים: מסתובב, מושיט יד וחוזר בלי ליפול. שמרו על אזור פנוי, והישארו בהישג יד."
       },
       "materials_needed": {
         "en": [
@@ -42,8 +42,8 @@
           "Toys"
         ],
         "translation": [
-          "",
-          ""
+          "מזרן משחק",
+          "צעצועים"
         ]
       },
       "step_by_step_instructions": {
@@ -55,11 +55,11 @@
           "Practise for 5 minutes."
         ],
         "translation": [
-          "",
-          "",
-          "",
-          "",
-          ""
+          "הושיבו את התינוק על המזרן בלי תמיכה (הישארו קרוב).",
+          "הניחו צעצועים מסביבו לכיוונים שונים, כולל מעט מאחוריו.",
+          "עודדו אותו להסתובב ולהושיט יד, ואז לחזור לישיבה.",
+          "שבחו אותו כשהוא מתייצב אחרי התנדנדות.",
+          "תרגלו 5 דקות."
         ]
       }
     },
@@ -67,19 +67,19 @@
       "exercise_id": "w29_fully_hidden_toy",
       "title": {
         "en": "Hide It All the Way",
-        "translation": ""
+        "translation": "מסתירים עד הסוף"
       },
       "purpose_and_benefits": {
         "en": "Searching for a fully hidden toy shows object permanence, the understanding that things exist even when out of sight. It strengthens working memory and attention.",
-        "translation": ""
+        "translation": "חיפוש צעצוע שמוסתר לגמרי מראה קביעות אובייקט, ההבנה שדברים קיימים גם כשהם מחוץ לטווח הראייה. הוא מחזק זיכרון עבודה וקשב."
       },
       "why_important_this_week": {
         "en": "In Week 29 many babies begin to search for fully hidden objects. Practising now strengthens this cognitive milestone, which underpins problem-solving and understanding that people come back.",
-        "translation": ""
+        "translation": "בשבוע 29 תינוקות רבים מתחילים לחפש חפצים מוסתרים לגמרי. תרגול עכשיו מחזק את אבן הדרך הקוגניטיבית הזאת, שעליה נשענים פתרון בעיות וההבנה שאנשים חוזרים."
       },
       "what_to_watch_for": {
         "en": "Good signs: lifting the cloth, looking for the toy, persistence. If they don't search yet, go back to half-hiding.",
-        "translation": ""
+        "translation": "סימנים טובים: מרים את הבד, מחפש את הצעצוע, מתמיד. אם הוא עדיין לא מחפש, חזרו להסתרה חלקית."
       },
       "materials_needed": {
         "en": [
@@ -87,8 +87,8 @@
           "Toy"
         ],
         "translation": [
-          "",
-          ""
+          "בד קטן",
+          "צעצוע"
         ]
       },
       "step_by_step_instructions": {
@@ -100,11 +100,11 @@
           "Celebrate and repeat."
         ],
         "translation": [
-          "",
-          "",
-          "",
-          "",
-          ""
+          "שבו עם התינוק והראו לו צעצוע אהוב.",
+          "בזמן שהוא מסתכל, כסו את הצעצוע לגמרי בבד.",
+          "שאלו 'לאן הוא נעלם?' וחכו.",
+          "תנו לו להרים את הבד; אם הוא לא מרים, הרימו פינה כדי לעזור.",
+          "חגגו וחזרו על כך."
         ]
       }
     },
@@ -112,26 +112,26 @@
       "exercise_id": "w29_word_routine_understanding",
       "title": {
         "en": "Everyday Word Routines",
-        "translation": ""
+        "translation": "שגרות של מילים יומיומיות"
       },
       "purpose_and_benefits": {
         "en": "Consistent words paired with routines and objects help babies understand words before they can say them (receptive language). This builds memory and comprehension.",
-        "translation": ""
+        "translation": "מילים עקביות שמתלוות לשגרות ולחפצים עוזרות לתינוקות להבין מילים לפני שהם יכולים לומר אותן (שפה קולטת). זה בונה זיכרון והבנה."
       },
       "why_important_this_week": {
         "en": "In Week 29 many babies begin to recognise familiar words in context. Using consistent routine words now builds the understanding that later leads to first spoken words.",
-        "translation": ""
+        "translation": "בשבוע 29 תינוקות רבים מתחילים לזהות מילים מוכרות בהקשר. שימוש במילים עקביות לשגרות עכשיו בונה את ההבנה שמובילה בהמשך למילים המדוברות הראשונות."
       },
       "what_to_watch_for": {
         "en": "Good signs: looking at the right object, lifting arms for 'up', excitement for 'bath'. Understanding grows gradually.",
-        "translation": ""
+        "translation": "סימנים טובים: מסתכל על החפץ הנכון, מרים ידיים ל'למעלה', מתלהב מ'אמבטיה'. ההבנה גדלה בהדרגה."
       },
       "materials_needed": {
         "en": [
           "None"
         ],
         "translation": [
-          ""
+          "אין"
         ]
       },
       "step_by_step_instructions": {
@@ -142,10 +142,10 @@
           "Praise their response."
         ],
         "translation": [
-          "",
-          "",
-          "",
-          ""
+          "השתמשו באותן מילים קצרות לשגרות היומיות: 'אמבטיה', 'חלב', 'למעלה', 'לילה טוב'.",
+          "אמרו את המילה בבירור לפני כל שגרה והראו חפץ או תנועה קשורים.",
+          "עצרו כדי לראות אם הוא מגיב, למשל מסתכל על האמבטיה או מרים ידיים ל'למעלה'.",
+          "שבחו את התגובה שלו."
         ]
       }
     }

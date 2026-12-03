@@ -6,15 +6,15 @@
   "week": {
     "week_title": {
       "en": "Week 33: Crawling Over Soft Obstacles & Raking Grasp",
-      "translation": ""
+      "translation": "שבוע 33: זחילה מעל מכשולים רכים ואחיזת גריפה"
     },
     "developmental_stage_summary": {
       "en": "Many babies are now crawling, whether on the belly or on hands and knees, or getting close. They use a raking grasp, sweeping small objects toward them with their fingers. Babies are imitating gestures like waving.",
-      "translation": ""
+      "translation": "תינוקות רבים זוחלים עכשיו, על הבטן או על הידיים והברכיים, או קרובים לכך. הם משתמשים באחיזת גריפה, וגורפים חפצים קטנים לעברם באצבעות. תינוקות מחקים תנועות כמו נפנוף לשלום."
     },
     "why_this_week_matters": {
       "en": "Crawling over low, soft obstacles builds strength, balance and body awareness. Raking small objects develops the finger skills that lead to the pincer grasp, and imitating gestures builds communication.",
-      "translation": ""
+      "translation": "זחילה מעל מכשולים נמוכים ורכים בונה כוח, שיווי משקל ומודעות לגוף. גריפת חפצים קטנים מפתחת את כישורי האצבעות שמובילים לאחיזת פינצטה, וחיקוי תנועות בונה תקשורת."
     }
   },
   "exercises": [
@@ -22,19 +22,19 @@
       "exercise_id": "w33_soft_obstacle_crawl",
       "title": {
         "en": "Crawl Over Cushions",
-        "translation": ""
+        "translation": "זחילה מעל כריות"
       },
       "purpose_and_benefits": {
         "en": "Crawling over uneven surfaces challenges balance, strength and coordination. It improves body awareness and planning, and strengthens the shoulders and hips.",
-        "translation": ""
+        "translation": "זחילה על משטחים לא אחידים מאתגרת שיווי משקל, כוח וקואורדינציה. היא משפרת מודעות לגוף ותכנון, ומחזקת את הכתפיים והירכיים."
       },
       "why_important_this_week": {
         "en": "In Week 33 many babies are crawling and ready for small challenges. Soft obstacles now build the strength and balance needed for climbing and pulling to stand (Weeks 37–40).",
-        "translation": ""
+        "translation": "בשבוע 33 תינוקות רבים זוחלים ומוכנים לאתגרים קטנים. מכשולים רכים עכשיו בונים את הכוח ואת שיווי המשקל שנדרשים לטיפוס ולמשיכה לעמידה (שבועות 37–40)."
       },
       "what_to_watch_for": {
         "en": "Good signs: crawling over the cushion, problem-solving, persistence. Keep cushions low and soft, and stay close.",
-        "translation": ""
+        "translation": "סימנים טובים: זוחל מעל הכרית, פותר בעיות, מתמיד. השתמשו בכריות נמוכות ורכות, והישארו קרוב."
       },
       "materials_needed": {
         "en": [
@@ -42,8 +42,8 @@
           "Toy"
         ],
         "translation": [
-          "",
-          ""
+          "כריות נמוכות ורכות או שמיכות מקופלות",
+          "צעצוע"
         ]
       },
       "step_by_step_instructions": {
@@ -55,11 +55,11 @@
           "Add a second cushion if they enjoy it."
         ],
         "translation": [
-          "",
-          "",
-          "",
-          "",
-          ""
+          "הניחו כרית נמוכה או שמיכה מקופלת מול התינוק.",
+          "שימו צעצוע בצד השני.",
+          "עודדו אותו לזחול מעל הכרית כדי להגיע אליו.",
+          "הישארו קרוב כדי לתמוך אם הוא נוטה ליפול.",
+          "הוסיפו כרית שנייה אם הוא נהנה."
         ]
       }
     },
@@ -67,19 +67,19 @@
       "exercise_id": "w33_raking_grasp_puffs",
       "title": {
         "en": "Raking Grasp Practice",
-        "translation": ""
+        "translation": "תרגול אחיזת גריפה"
       },
       "purpose_and_benefits": {
         "en": "Raking uses all the fingers to sweep objects, strengthening the hand and preparing for the inferior pincer grasp (thumb and side of the finger). Dissolvable puffs make practice safe and motivating.",
-        "translation": ""
+        "translation": "בגריפה כל האצבעות גורפות חפצים, וזה מחזק את היד ומכין לאחיזת פינצטה ראשונית (אגודל וצד האצבע). חטיפים נמסים לתינוקות הופכים את התרגול לבטוח ומעורר מוטיבציה."
       },
       "why_important_this_week": {
         "en": "In Week 33 the raking grasp is common. Practising now leads to the inferior pincer grasp around Weeks 36–40 and the neat pincer around Weeks 41–44.",
-        "translation": ""
+        "translation": "בשבוע 33 אחיזת הגריפה נפוצה. תרגול עכשיו מוביל לאחיזת פינצטה ראשונית בסביבות שבועות 36–40 ולאחיזת פינצטה מדויקת בסביבות שבועות 41–44."
       },
       "what_to_watch_for": {
         "en": "Good signs: raking puffs, picking them up, bringing them to the mouth. Only use foods that dissolve easily, always with your baby sitting upright and supervised. If you haven't started solids, use a large, safe toy instead.",
-        "translation": ""
+        "translation": "סימנים טובים: גורף חטיפים, מרים אותם, מכניס לפה. השתמשו רק במזונות שנמסים בקלות, ותמיד כשהתינוק יושב זקוף ובהשגחה. אם עדיין לא התחלתם מזון מוצק, השתמשו במקום זה בצעצוע גדול ובטוח."
       },
       "materials_needed": {
         "en": [
@@ -87,8 +87,8 @@
           "High chair tray"
         ],
         "translation": [
-          "",
-          ""
+          "חטיפי תינוקות גדולים ונמסים (רק אם התינוק כבר התחיל מזון מוצק)",
+          "מגש של כיסא אוכל"
         ]
       },
       "step_by_step_instructions": {
@@ -99,10 +99,10 @@
           "Watch closely while they pick them up and eat them."
         ],
         "translation": [
-          "",
-          "",
-          "",
-          ""
+          "הושיבו את התינוק זקוף בכיסא אוכל עם המגש.",
+          "הניחו 2–3 חטיפים גדולים ונמסים על המגש.",
+          "תנו לו לגרוף את החטיפים לעברו באצבעות.",
+          "השגיחו מקרוב בזמן שהוא מרים ואוכל אותם."
         ]
       }
     },
@@ -110,26 +110,26 @@
       "exercise_id": "w33_wave_imitation",
       "title": {
         "en": "Wave Hello & Bye-Bye",
-        "translation": ""
+        "translation": "נפנוף שלום וביי־ביי"
       },
       "purpose_and_benefits": {
         "en": "Waving is one of the first gestures babies learn. It builds imitation, social communication and the link between gestures and words.",
-        "translation": ""
+        "translation": "נפנוף לשלום הוא אחת התנועות הראשונות שתינוקות לומדים. הוא בונה חיקוי, תקשורת חברתית ואת הקשר בין תנועות למילים."
       },
       "why_important_this_week": {
         "en": "In Week 33 many babies start imitating gestures. Practising waving now builds the gesture communication that comes before words.",
-        "translation": ""
+        "translation": "בשבוע 33 תינוקות רבים מתחילים לחקות תנועות. תרגול נפנוף עכשיו בונה את התקשורת בתנועות שמגיעה לפני המילים."
       },
       "what_to_watch_for": {
         "en": "Good signs: watching your wave, trying to wave back. If your baby doesn't use any gestures by 12 months, mention it to your pediatrician.",
-        "translation": ""
+        "translation": "סימנים טובים: מתבונן בנפנוף שלכם, מנסה לנפנף בחזרה. אם התינוק אינו משתמש באף תנועה עד גיל 12 חודשים, ציינו זאת בפני רופא/ת הילדים."
       },
       "materials_needed": {
         "en": [
           "None"
         ],
         "translation": [
-          ""
+          "אין"
         ]
       },
       "step_by_step_instructions": {
@@ -140,10 +140,10 @@
           "Use waving with family members, pets and toys."
         ],
         "translation": [
-          "",
-          "",
-          "",
-          ""
+          "כשאתם מברכים או נפרדים, נפנפו ואמרו 'היי!' או 'ביי־ביי!'",
+          "עודדו את התינוק לנפנף בהזזה עדינה של ידו.",
+          "חגגו כל ניסיון.",
+          "נפנפו לבני משפחה, לחיות מחמד ולצעצועים."
         ]
       }
     }

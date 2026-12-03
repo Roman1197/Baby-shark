@@ -6,15 +6,15 @@
   "week": {
     "week_title": {
       "en": "Week 38: Crawling Obstacle Courses & Wave Bye-Bye",
-      "translation": ""
+      "translation": "שבוע 38: מסלולי מכשולים בזחילה ונפנוף ביי־ביי"
     },
     "developmental_stage_summary": {
       "en": "Your baby may be crawling quickly, pulling to stand and exploring everywhere. They may climb onto low objects. They wave, clap and may start to shake their head for 'no'. Understanding of words keeps growing.",
-      "translation": ""
+      "translation": "יתכן שהתינוק זוחל מהר, מושך את עצמו לעמידה וחוקר בכל מקום. יתכן שיטפס על חפצים נמוכים. הוא מנפנף, מוחא כפיים ויתכן שיתחיל לנענע את הראש ל'לא'. הבנת המילים ממשיכה לגדול."
     },
     "why_this_week_matters": {
       "en": "Obstacle courses build strength, balance and problem-solving. Gesture games build communication skills, and safe exploration supports curiosity and confidence.",
-      "translation": ""
+      "translation": "מסלולי מכשולים בונים כוח, שיווי משקל ופתרון בעיות. משחקי תנועות בונים כישורי תקשורת, וחקירה בטוחה תומכת בסקרנות ובביטחון."
     }
   },
   "exercises": [
@@ -22,19 +22,19 @@
       "exercise_id": "w38_obstacle_course",
       "title": {
         "en": "Mini Obstacle Course",
-        "translation": ""
+        "translation": "מסלול מכשולים קטן"
       },
       "purpose_and_benefits": {
         "en": "Obstacle courses build strength, coordination, balance, motor planning and problem-solving. They also build confidence and spatial awareness.",
-        "translation": ""
+        "translation": "מסלולי מכשולים בונים כוח, קואורדינציה, שיווי משקל, תכנון תנועה ופתרון בעיות. הם גם בונים ביטחון ומודעות מרחבית."
       },
       "why_important_this_week": {
         "en": "In Week 38 crawling and pulling to stand are getting stronger. Obstacle courses now build the strength and planning needed for cruising and walking.",
-        "translation": ""
+        "translation": "בשבוע 38 הזחילה והמשיכה לעמידה מתחזקות. מסלולי מכשולים עכשיו בונים את הכוח ואת התכנון שנדרשים להליכה לצד רהיטים ולהליכה."
       },
       "what_to_watch_for": {
         "en": "Good signs: crawling over, through and up; persistence; fun. Keep it low and soft, and stay close.",
-        "translation": ""
+        "translation": "סימנים טובים: זוחל מעל, דרך ולמעלה; מתמיד; נהנה. שמרו על מסלול נמוך ורך, והישארו קרוב."
       },
       "materials_needed": {
         "en": [
@@ -44,10 +44,10 @@
           "Toys"
         ],
         "translation": [
-          "",
-          "",
-          "",
-          ""
+          "כריות",
+          "מנהרה או קופסה",
+          "הדום נמוך",
+          "צעצועים"
         ]
       },
       "step_by_step_instructions": {
@@ -58,10 +58,10 @@
           "Stay close and change the layout to keep it interesting."
         ],
         "translation": [
-          "",
-          "",
-          "",
-          ""
+          "הקימו מסלול פשוט: זחילה מעל כרית, דרך מנהרה ולמעלה אל הדום.",
+          "הניחו צעצועים לאורך הדרך.",
+          "עודדו את התינוק לעבור את המסלול, ועודדו אותו בקריאות.",
+          "הישארו קרוב ושנו את הסידור כדי לשמור על עניין."
         ]
       }
     },
@@ -69,26 +69,26 @@
       "exercise_id": "w38_gesture_songs",
       "title": {
         "en": "Gesture Songs",
-        "translation": ""
+        "translation": "שירים עם תנועות"
       },
       "purpose_and_benefits": {
         "en": "Gesture songs build imitation, memory and communication. Gestures help babies express themselves before they can talk.",
-        "translation": ""
+        "translation": "שירים עם תנועות בונים חיקוי, זיכרון ותקשורת. תנועות עוזרות לתינוקות להביע את עצמם לפני שהם יכולים לדבר."
       },
       "why_important_this_week": {
         "en": "In Week 38 babies are imitating more gestures. Gesture songs now strengthen communication and social connection.",
-        "translation": ""
+        "translation": "בשבוע 38 תינוקות מחקים יותר תנועות. שירים עם תנועות עכשיו מחזקים תקשורת וחיבור חברתי."
       },
       "what_to_watch_for": {
         "en": "Good signs: imitating gestures, smiling, anticipating. Keep it fun.",
-        "translation": ""
+        "translation": "סימנים טובים: מחקה תנועות, מחייך, מצפה להמשך. שמרו על כיף."
       },
       "materials_needed": {
         "en": [
           "None"
         ],
         "translation": [
-          ""
+          "אין"
         ]
       },
       "step_by_step_instructions": {
@@ -99,10 +99,10 @@
           "Celebrate their gestures."
         ],
         "translation": [
-          "",
-          "",
-          "",
-          ""
+          "שירו שירים עם תנועות פשוטות, כמו נפנוף, מחיאות כפיים או 'כמה גדול' עם ידיים מורמות.",
+          "הדגימו את התנועות לאט.",
+          "עצרו ובדקו אם התינוק עושה אותן.",
+          "חגגו את התנועות שלו."
         ]
       }
     },
@@ -110,19 +110,19 @@
       "exercise_id": "w38_safe_explore_zone",
       "title": {
         "en": "Safe Explore Zone",
-        "translation": ""
+        "translation": "אזור חקירה בטוח"
       },
       "purpose_and_benefits": {
         "en": "Free exploration builds curiosity, problem-solving and sensory processing. Household items offer varied textures, shapes and sounds.",
-        "translation": ""
+        "translation": "חקירה חופשית בונה סקרנות, פתרון בעיות ועיבוד חושי. חפצי בית מציעים מרקמים, צורות וצלילים מגוונים."
       },
       "why_important_this_week": {
         "en": "In Week 38 babies are curious and mobile. A safe explore zone now lets them build independence and learn through play.",
-        "translation": ""
+        "translation": "בשבוע 38 תינוקות סקרנים וניידים. אזור חקירה בטוח עכשיו מאפשר להם לבנות עצמאות וללמוד דרך משחק."
       },
       "what_to_watch_for": {
         "en": "Good signs: exploring, choosing items, focused attention. Check for small objects, cords and sharp edges.",
-        "translation": ""
+        "translation": "סימנים טובים: חוקר, בוחר פריטים, מתרכז. בדקו שאין חפצים קטנים, כבלים ופינות חדות."
       },
       "materials_needed": {
         "en": [
@@ -130,8 +130,8 @@
           "Variety of safe household items (wooden spoon, cups, scarves)"
         ],
         "translation": [
-          "",
-          ""
+          "אזור מוגן לתינוקות",
+          "מגוון חפצי בית בטוחים (כף עץ, כוסות, צעיפים)"
         ]
       },
       "step_by_step_instructions": {
@@ -142,10 +142,10 @@
           "Describe what they're doing: 'You found the spoon!'"
         ],
         "translation": [
-          "",
-          "",
-          "",
-          ""
+          "הכינו אזור בטוח ומוגן לתינוקות.",
+          "הניחו כמה חפצי בית בטוחים.",
+          "תנו לתינוק לחקור בחופשיות בזמן שאתם צופים.",
+          "תארו את מה שהוא עושה: 'מצאת את הכף!'"
         ]
       }
     }

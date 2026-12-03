@@ -6,15 +6,15 @@
   "week": {
     "week_title": {
       "en": "Week 19: Push-Up Reach & First Books",
-      "translation": ""
+      "translation": "שבוע 19: הושטת יד משכיבת סמיכה וספרים ראשונים"
     },
     "developmental_stage_summary": {
       "en": "Your baby is stronger in tummy time and may reach for toys while pushing up on one arm. Vision is now close to adult colour perception, and babies enjoy looking at pictures, especially faces and simple objects. Sounds are becoming more varied, with hints of consonants.",
-      "translation": ""
+      "translation": "התינוק חזק יותר בזמן בטן ויתכן שיושיט יד לצעצועים בזמן שהוא נשען על זרוע אחת. הראייה קרובה עכשיו לתפיסת הצבעים של מבוגר, ותינוקות נהנים להסתכל על תמונות, במיוחד פנים וחפצים פשוטים. הצלילים מגוונים יותר, עם רמזים לעיצורים."
     },
     "why_this_week_matters": {
       "en": "Reaching from a push-up position builds the one-arm stability needed for crawling. Looking at books together builds attention, vocabulary and a lifelong positive association with reading.",
-      "translation": ""
+      "translation": "הושטת יד מתנוחת שכיבת סמיכה בונה את היציבות על זרוע אחת שנדרשת לזחילה. הסתכלות משותפת בספרים בונה קשב, אוצר מילים וקשר חיובי לקריאה לכל החיים."
     }
   },
   "exercises": [
@@ -22,19 +22,19 @@
       "exercise_id": "w19_pushup_reach_toy",
       "title": {
         "en": "Push-Up & Reach",
-        "translation": ""
+        "translation": "שכיבת סמיכה והושטת יד"
       },
       "purpose_and_benefits": {
         "en": "Reaching from a push-up requires one arm to hold all the upper-body weight while the other moves. This builds dynamic shoulder stability, trunk control and balance in the crawling position.",
-        "translation": ""
+        "translation": "הושטת יד משכיבת סמיכה מחייבת זרוע אחת לשאת את כל משקל פלג הגוף העליון בזמן שהשנייה זזה. זה בונה יציבות דינמית של הכתף, שליטה בגו ושיווי משקל בתנוחת הזחילה."
       },
       "why_important_this_week": {
         "en": "In Week 19 your baby's arms are strong enough to briefly support the body on one side. Practising reach-and-shift now builds directly toward pivoting (Weeks 25–28) and crawling (Weeks 33–40).",
-        "translation": ""
+        "translation": "בשבוע 19 הזרועות של התינוק חזקות מספיק כדי לתמוך לרגע בגוף בצד אחד. תרגול של הושטה והעברת משקל עכשיו בונה ישירות לקראת סיבוב על הבטן (שבועות 25–28) וזחילה (שבועות 33–40)."
       },
       "what_to_watch_for": {
         "en": "Good signs: weight shifting, reaching while keeping the head up, grasping the toy. Awake and supervised only. If they collapse, return to forearm-prop reaching.",
-        "translation": ""
+        "translation": "סימנים טובים: העברת משקל, הושטת יד תוך שמירה על ראש מורם, תפיסת הצעצוע. רק כשהתינוק ער ובהשגחה. אם הוא קורס, חזרו להושטה בנשענות על האמות."
       },
       "materials_needed": {
         "en": [
@@ -42,8 +42,8 @@
           "Toy"
         ],
         "translation": [
-          "",
-          ""
+          "מזרן משחק",
+          "צעצוע"
         ]
       },
       "step_by_step_instructions": {
@@ -55,11 +55,11 @@
           "Alternate sides; keep the total to about 5 minutes."
         ],
         "translation": [
-          "",
-          "",
-          "",
-          "",
-          ""
+          "הניחו את התינוק על הבטן, דוחף למעלה על ידיים ישרות או נשען על האמות.",
+          "החזיקו צעצוע מולו מעט לצד אחד, בדיוק בהישג יד.",
+          "עודדו אותו להעביר משקל לזרוע אחת ולהושיט את השנייה.",
+          "תנו לו לתפוס את הצעצוע, ואז לרדת לנוח.",
+          "החליפו צדדים; הגבילו את הזמן הכולל לכ־5 דקות."
         ]
       }
     },
@@ -67,26 +67,26 @@
       "exercise_id": "w19_cross_body_reach_supine",
       "title": {
         "en": "Back-Lying Cross-Body Reach",
-        "translation": ""
+        "translation": "הושטת יד מעבר לגוף בשכיבה על הגב"
       },
       "purpose_and_benefits": {
         "en": "Reaching across the body from lying on the back combines midline crossing with trunk rotation, the first step of rolling from back to tummy. It also strengthens the tummy muscles that lift the shoulders off the floor.",
-        "translation": ""
+        "translation": "הושטת יד מעבר לגוף בשכיבה על הגב משלבת חציית קו האמצע עם סיבוב הגו, הצעד הראשון בהתהפכות מהגב לבטן. היא גם מחזקת את שרירי הבטן שמרימים את הכתפיים מהרצפה."
       },
       "why_important_this_week": {
         "en": "In Week 19 your baby is reaching across the midline more reliably. Placing toys where reaching naturally leads into rotation now sets up back-to-tummy rolling, typically emerging around Weeks 21–24.",
-        "translation": ""
+        "translation": "בשבוע 19 התינוק מושיט יד מעבר לקו האמצע בצורה אמינה יותר. הנחת צעצועים במקום שבו ההושטה מובילה באופן טבעי לסיבוב מכינה עכשיו את ההתהפכות מהגב לבטן, שמופיעה בדרך כלל בסביבות שבועות 21–24."
       },
       "what_to_watch_for": {
         "en": "Good signs: reaching across, turning the head and shoulders, starting to roll. Practise only on the floor.",
-        "translation": ""
+        "translation": "סימנים טובים: הושטה מעבר לגוף, סיבוב הראש והכתפיים, תחילת התהפכות. תרגלו רק על הרצפה."
       },
       "materials_needed": {
         "en": [
           "Toy"
         ],
         "translation": [
-          ""
+          "צעצוע"
         ]
       },
       "step_by_step_instructions": {
@@ -98,11 +98,11 @@
           "Repeat on both sides."
         ],
         "translation": [
-          "",
-          "",
-          "",
-          "",
-          ""
+          "השכיבו את התינוק על הגב.",
+          "החזיקו צעצוע מעל הגוף שלו ולצד אחד, בערך בגובה הכתף.",
+          "עודדו אותו להושיט יד מעבר לגוף ולהסתובב לעברו, מה שעשוי להתחיל התהפכות.",
+          "תנו לו לתפוס את הצעצוע; אם הוא מתחיל להתהפך, אפשרו לו.",
+          "חזרו על כך לשני הצדדים."
         ]
       }
     },
@@ -110,26 +110,26 @@
       "exercise_id": "w19_first_board_books",
       "title": {
         "en": "First Board Books Together",
-        "translation": ""
+        "translation": "ספרי קרטון ראשונים יחד"
       },
       "purpose_and_benefits": {
         "en": "Book sharing builds joint attention, vocabulary and listening, and the warm, close routine creates a positive association with reading. Pointing and naming strengthens the link between pictures, words and objects.",
-        "translation": ""
+        "translation": "קריאה משותפת בונה קשב משותף, אוצר מילים והקשבה, והשגרה החמה והקרובה יוצרת קשר חיובי לקריאה. הצבעה ומתן שמות מחזקים את הקשר בין תמונות, מילים וחפצים."
       },
       "why_important_this_week": {
         "en": "In Week 19 your baby can see colours and details clearly and enjoys looking at pictures. Starting a book routine now, even for just a few minutes, supports language development and attention through the rest of the first year.",
-        "translation": ""
+        "translation": "בשבוע 19 התינוק רואה צבעים ופרטים בבירור ונהנה להסתכל על תמונות. התחלת שגרת ספרים עכשיו, אפילו לכמה דקות בלבד, תומכת בהתפתחות השפה והקשב לאורך שאר השנה הראשונה."
       },
       "what_to_watch_for": {
         "en": "Good signs: looking at pictures, patting the page, babbling, excitement. Chewing books is normal at this age; board books are made for it.",
-        "translation": ""
+        "translation": "סימנים טובים: מסתכל על התמונות, טופח על הדף, ממלמל, מתלהב. לעיסת ספרים היא דבר רגיל בגיל הזה; ספרי קרטון נועדו לכך."
       },
       "materials_needed": {
         "en": [
           "Sturdy board book with simple pictures or baby faces"
         ],
         "translation": [
-          ""
+          "ספר קרטון יציב עם תמונות פשוטות או פני תינוקות"
         ]
       },
       "step_by_step_instructions": {
@@ -141,11 +141,11 @@
           "Stop when they lose interest."
         ],
         "translation": [
-          "",
-          "",
-          "",
-          "",
-          ""
+          "שבו עם התינוק על הברכיים, והחזיקו את הספר במקום שבו הוא רואה אותו בבירור.",
+          "הצביעו על תמונה אחת בכל פעם ותנו לה שם בהתלהבות: 'כדור! כדור אדום.'",
+          "תנו לו לגעת, לטפוח ולהכניס את הספר לפה.",
+          "לכו אחרי העניין שלו. זה בסדר להישאר בדף אחד או לדלג על דפים.",
+          "הפסיקו כשהוא מאבד עניין."
         ]
       }
     }

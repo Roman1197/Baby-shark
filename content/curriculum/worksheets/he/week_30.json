@@ -6,15 +6,15 @@
   "week": {
     "week_title": {
       "en": "Week 30: Getting onto Hands and Knees",
-      "translation": ""
+      "translation": "שבוע 30: עולים על הידיים והברכיים"
     },
     "developmental_stage_summary": {
       "en": "Some babies are beginning to push up onto their hands and knees, while others are still working on belly movement or pivoting. Both are normal. Babies are banging toys together and dropping them to see what happens.",
-      "translation": ""
+      "translation": "חלק מהתינוקות מתחילים לדחוף את עצמם לעמידת שש (על הידיים והברכיים), ואחרים עדיין עובדים על תנועה על הבטן או על הסתובבות. שני המצבים רגילים. תינוקות מקישים צעצועים זה בזה ומפילים אותם כדי לראות מה קורה."
     },
     "why_this_week_matters": {
       "en": "Getting onto hands and knees is the starting position for crawling and builds strength through the shoulders, hips and core. Banging and dropping toys builds coordination and cause-and-effect thinking.",
-      "translation": ""
+      "translation": "העלייה על הידיים והברכיים היא תנוחת המוצא לזחילה ובונה כוח בכתפיים, בירכיים ובליבה. הקשה והפלה של צעצועים בונות קואורדינציה וחשיבה של סיבה ותוצאה."
     }
   },
   "exercises": [
@@ -22,19 +22,19 @@
       "exercise_id": "w30_hands_knees_position",
       "title": {
         "en": "Hands-and-Knees Position Practice",
-        "translation": ""
+        "translation": "תרגול תנוחת עמידת שש"
       },
       "purpose_and_benefits": {
         "en": "The hands-and-knees (quadruped) position strengthens the shoulders, hips and core, and teaches weight-bearing through open hands and knees, which is the base position for crawling.",
-        "translation": ""
+        "translation": "תנוחת הידיים והברכיים (עמידת שש) מחזקת את הכתפיים, הירכיים והליבה, ומלמדת נשיאת משקל על כפות ידיים פתוחות ועל הברכיים, שהיא תנוחת הבסיס לזחילה."
       },
       "why_important_this_week": {
         "en": "In Week 30 many babies are close to getting onto hands and knees themselves. Supported practice now builds strength and familiarity with the position before crawling starts, often between Weeks 33 and 40.",
-        "translation": ""
+        "translation": "בשבוע 30 תינוקות רבים קרובים לעלות בעצמם על הידיים והברכיים. תרגול נתמך עכשיו בונה כוח והיכרות עם התנוחה לפני שהזחילה מתחילה, לעיתים קרובות בין שבועות 33 ל־40."
       },
       "what_to_watch_for": {
         "en": "Good signs: holding the position, open palms, looking up. Some babies skip crawling and bottom-shuffle; that's okay. Awake and supervised only.",
-        "translation": ""
+        "translation": "סימנים טובים: מחזיק את התנוחה, כפות ידיים פתוחות, מבט למעלה. יש תינוקות שמדלגים על זחילה ומתקדמים בישיבה על הטוסיק; זה בסדר. רק כשהתינוק ער ובהשגחה."
       },
       "materials_needed": {
         "en": [
@@ -42,8 +42,8 @@
           "Rolled towel or your leg for support"
         ],
         "translation": [
-          "",
-          ""
+          "מזרן משחק",
+          "מגבת מגולגלת או הרגל שלכם לתמיכה"
         ]
       },
       "step_by_step_instructions": {
@@ -55,11 +55,11 @@
           "Hold for 10–30 seconds, rest and repeat."
         ],
         "translation": [
-          "",
-          "",
-          "",
-          "",
-          ""
+          "הניחו את התינוק על הבטן מעל מגבת מגולגלת או מעל הרגל שלכם, כך שהחזה נתמך והברכיים על הרצפה.",
+          "הניחו את כפות ידיו שטוחות על הרצפה מתחת לכתפיים.",
+          "החזיקו צעצוע מולו כדי שהראש יישאר מורם.",
+          "תמכו באגן אם צריך, כך שהברכיים יהיו מתחת לירכיים.",
+          "החזיקו 10–30 שניות, נוחו וחזרו."
         ]
       }
     },
@@ -67,19 +67,19 @@
       "exercise_id": "w30_drop_and_watch",
       "title": {
         "en": "Drop-and-Watch Game",
-        "translation": ""
+        "translation": "משחק מפילים ומסתכלים"
       },
       "purpose_and_benefits": {
         "en": "Dropping objects teaches releasing on purpose, cause and effect, and early understanding of gravity and where things go. Following the falling object builds visual tracking.",
-        "translation": ""
+        "translation": "הפלת חפצים מלמדת שחרור מכוון, סיבה ותוצאה, והבנה מוקדמת של כוח המשיכה ולאן דברים נופלים. מעקב אחרי החפץ הנופל בונה מעקב חזותי."
       },
       "why_important_this_week": {
         "en": "In Week 30 babies love dropping things to see what happens. Turning this into a game now builds controlled release, needed for putting objects into containers (Weeks 37–40).",
-        "translation": ""
+        "translation": "בשבוע 30 תינוקות אוהבים להפיל דברים כדי לראות מה קורה. הפיכת זה למשחק עכשיו בונה שחרור מבוקר, שנדרש להכנסת חפצים לכלים (שבועות 37–40)."
       },
       "what_to_watch_for": {
         "en": "Good signs: dropping on purpose, looking down to watch, laughing. Use soft objects and expect repetition.",
-        "translation": ""
+        "translation": "סימנים טובים: מפיל בכוונה, מסתכל למטה כדי לעקוב, צוחק. השתמשו בחפצים רכים וצפו לחזרות רבות."
       },
       "materials_needed": {
         "en": [
@@ -88,9 +88,9 @@
           "High chair tray or floor"
         ],
         "translation": [
-          "",
-          "",
-          ""
+          "כדור רך",
+          "כוס פלסטיק",
+          "מגש של כיסא אוכל או הרצפה"
         ]
       },
       "step_by_step_instructions": {
@@ -102,11 +102,11 @@
           "Try dropping it into a cup."
         ],
         "translation": [
-          "",
-          "",
-          "",
-          "",
-          ""
+          "הושיבו את התינוק בכיסא אוכל או נתמך על הרצפה.",
+          "תנו לו כדור רך ותנו לו להפיל אותו.",
+          "אמרו 'אופס! נפל!' והצביעו על המקום שבו נפל.",
+          "החזירו לו ותנו לו לחזור על כך.",
+          "נסו להפיל אותו לתוך כוס."
         ]
       }
     },
@@ -114,26 +114,26 @@
       "exercise_id": "w30_name_and_point",
       "title": {
         "en": "Name-and-Point Play",
-        "translation": ""
+        "translation": "משחק שם והצבעה"
       },
       "purpose_and_benefits": {
         "en": "Pointing and naming build joint attention and receptive vocabulary. Asking 'Where's…?' encourages babies to look at objects when named, an early sign of understanding words.",
-        "translation": ""
+        "translation": "הצבעה ומתן שם בונים קשב משותף ואוצר מילים קולט. השאלה 'איפה...?' מעודדת תינוקות להסתכל על חפצים כשאומרים את שמם, סימן מוקדם להבנת מילים."
       },
       "why_important_this_week": {
         "en": "In Week 30 your baby is beginning to link familiar words with objects. Naming and asking now strengthens word understanding before pointing themselves (Weeks 37–40).",
-        "translation": ""
+        "translation": "בשבוע 30 התינוק מתחיל לקשר מילים מוכרות לחפצים. מתן שמות ושאלות עכשיו מחזקים את הבנת המילים לפני שהוא מצביע בעצמו (שבועות 37–40)."
       },
       "what_to_watch_for": {
         "en": "Good signs: looking at the named object, reaching for it, babbling. Use the same names consistently.",
-        "translation": ""
+        "translation": "סימנים טובים: מסתכל על החפץ שנקרא בשמו, מושיט יד אליו, ממלמל. השתמשו באותם שמות באופן עקבי."
       },
       "materials_needed": {
         "en": [
           "Familiar objects (cup, ball, teddy)"
         ],
         "translation": [
-          ""
+          "חפצים מוכרים (כוס, כדור, דובי)"
         ]
       },
       "step_by_step_instructions": {
@@ -144,10 +144,10 @@
           "Ask 'Where's the ball?' and see if they look at it."
         ],
         "translation": [
-          "",
-          "",
-          "",
-          ""
+          "הניחו 2–3 חפצים מוכרים מול התינוק.",
+          "הצביעו על אחד ותנו לו שם: 'כדור!'",
+          "תנו לו אותו וחזרו על השם.",
+          "שאלו 'איפה הכדור?' ובדקו אם הוא מסתכל עליו."
         ]
       }
     }
