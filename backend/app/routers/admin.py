@@ -7,6 +7,9 @@ from fastapi import APIRouter, Depends, Path, Query, Request, status
 from app.deps import AdminUser, SessionDep, push_sender, require_admin
 from app.schemas.admin import (
     AdminMetrics,
+    AdminParentDetail,
+    AdminParentPage,
+    AdminPremiumGrant,
     AdminStepsReplace,
     AdminWeekDetail,
     AdminWeekExercisesReplace,
@@ -26,6 +29,7 @@ from app.schemas.admin import (
 )
 from app.schemas.common import Domain, LocaleCode, WeekNumber
 from app.schemas.notifications import AdminTestSendOut, AdminTestSendRequest, NotificationDeliveryOut
+from app.services import admin_parents_service as parents_svc
 from app.services import admin_service as svc
 from app.services import content_cache
 from app.services import push_service
@@ -139,6 +143,36 @@ async def media_upload_url(body: UploadUrlRequest) -> UploadUrlResponse:
 @router.get("/metrics", response_model=AdminMetrics)
 async def metrics(session: SessionDep) -> AdminMetrics:
     return await svc.metrics(session)
+
+
+@router.get("/parents", response_model=AdminParentPage)
+async def list_parents(
+    session: SessionDep,
+    q: Annotated[str, Query(max_length=120, description="Part of the e-mail")] = "",
+    offset: Annotated[int, Query(ge=0)] = 0,
+    limit: Annotated[int, Query(ge=1, le=200)] = 50,
+) -> AdminParentPage:
+    return await parents_svc.list_parents(session, q, offset, limit)
+
+
+@router.get("/parents/{user_id}", response_model=AdminParentDetail)
+async def parent_detail(user_id: int, session: SessionDep) -> AdminParentDetail:
+    return await parents_svc.parent_detail(session, user_id)
+
+
+@router.post("/parents/{user_id}/premium", response_model=AdminParentDetail)
+async def grant_premium(user_id: int, body: AdminPremiumGrant, session: SessionDep) -> AdminParentDetail:
+    return await parents_svc.grant_premium(session, user_id, body.days)
+
+
+@router.delete("/parents/{user_id}/premium", response_model=AdminParentDetail)
+async def revoke_premium(user_id: int, session: SessionDep) -> AdminParentDetail:
+    return await parents_svc.revoke_premium(session, user_id)
+
+
+@router.delete("/parents/{user_id}", status_code=status.HTTP_204_NO_CONTENT)
+async def delete_parent(user_id: int, admin: AdminUser, session: SessionDep) -> None:
+    await parents_svc.delete_parent(session, user_id, admin.id)
 
 
 @router.post("/notifications/test-send", response_model=AdminTestSendOut)

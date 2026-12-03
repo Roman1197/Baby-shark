@@ -6,6 +6,7 @@ import { tokens } from "@/lib/api";
 
 const NAV = [
   { href: "/dashboard", label: "Overview" },
+  { href: "/parents", label: "Parents" },
   { href: "/weeks", label: "Weeks 0–52" },
   { href: "/exercises", label: "Exercises" },
   { href: "/milestones", label: "Milestones" },

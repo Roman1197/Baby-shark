@@ -1,6 +1,6 @@
 """Admin portal contracts. Mirror any change in admin-web/src/lib/types.ts."""
 
-from datetime import datetime
+from datetime import date, datetime
 
 from pydantic import BaseModel, Field, model_validator
 
@@ -201,6 +201,16 @@ class WeekBucket(BaseModel):
     count: int
 
 
+class DayCount(BaseModel):
+    date: date
+    count: int
+
+
+class LabelCount(BaseModel):
+    label: str
+    count: int
+
+
 class AdminMetrics(BaseModel):
     registered_parents: int
     babies_total: int
@@ -208,3 +218,67 @@ class AdminMetrics(BaseModel):
     published_weeks: int
     total_weeks: int
     completed_exercises: int
+    # Added for the statistics dashboard (all additive).
+    signups_by_day: list[DayCount] = []  # the last 30 days (UTC), oldest first, empty days included
+    active_parents_7d: int = 0  # opened the app (sign-in or token renewal) in the last 7 days
+    active_parents_30d: int = 0
+    premium_parents: int = 0  # premium right now: trial, paid, or given by an admin
+    subscriptions_by_status: list[LabelCount] = []  # trial, active, cancelled, expired
+    admin_grants: int = 0  # premium given by an admin, still running
+    google_parents: int = 0  # signed in with Google at least once
+    password_parents: int = 0  # have a password
+    languages: list[LabelCount] = []  # app language at the last sign-in
+    care_logs_total: int = 0
+    care_logs_7d: int = 0
+    care_logs_by_kind: list[LabelCount] = []
+    completed_exercises_7d: int = 0
+    premature_babies: int = 0
+
+
+class AdminParentListItem(BaseModel):
+    id: int
+    email: str
+    created_at: datetime
+    last_active_at: datetime | None
+    locale: str | None
+    babies: int
+    subscription_status: str  # none | trial | active | cancelled | expired
+    has_premium: bool
+    google: bool
+
+
+class AdminParentPage(BaseModel):
+    total: int
+    items: list[AdminParentListItem]
+
+
+class AdminParentBaby(BaseModel):
+    id: int
+    name: str
+    birth_date: date
+    is_premature: bool
+    active_week: int | None
+    exercises_done: int
+    care_logs: int
+
+
+class AdminParentDetail(BaseModel):
+    id: int
+    email: str
+    role: str
+    created_at: datetime
+    last_active_at: datetime | None
+    locale: str | None
+    google: bool
+    has_password: bool
+    devices: int
+    babies: list[AdminParentBaby]
+    subscription_status: str
+    subscription_provider: str | None  # revenuecat (a store purchase) or admin (given here)
+    product_id: str | None
+    expires_at: datetime | None
+    has_premium: bool
+
+
+class AdminPremiumGrant(BaseModel):
+    days: int = Field(ge=1, le=3650)

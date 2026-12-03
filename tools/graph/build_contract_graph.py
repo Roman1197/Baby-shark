@@ -35,8 +35,8 @@ def rel(p: Path) -> str:
 
 
 def norm_path(path: str) -> str:
-    """'/babies/{baby_id}/weeks/{week_number}' -> '/babies/{}/weeks/{}'"""
-    return re.sub(r"\{[^}]*\}", "{}", "/" + path.strip("/"))
+    """'/babies/{baby_id}/weeks/{week_number}' -> '/babies/{}/weeks/{}'. A query string is not part of the path."""
+    return re.sub(r"\{[^}]*\}", "{}", "/" + path.split("?", 1)[0].strip("/"))
 
 
 # ------------------------------------------------------------------ scanners

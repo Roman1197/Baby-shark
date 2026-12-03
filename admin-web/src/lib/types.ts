@@ -153,6 +153,16 @@ export interface UploadUrlResponse {
   expires_in: number;
 }
 
+export interface DayCount {
+  date: string; // ISO date (UTC)
+  count: number;
+}
+
+export interface LabelCount {
+  label: string;
+  count: number;
+}
+
 export interface AdminMetrics {
   registered_parents: number;
   babies_total: number;
@@ -160,6 +170,70 @@ export interface AdminMetrics {
   published_weeks: number;
   total_weeks: number;
   completed_exercises: number;
+  signups_by_day: DayCount[]; // last 30 days, oldest first
+  active_parents_7d: number;
+  active_parents_30d: number;
+  premium_parents: number;
+  subscriptions_by_status: LabelCount[];
+  admin_grants: number;
+  google_parents: number;
+  password_parents: number;
+  languages: LabelCount[];
+  care_logs_total: number;
+  care_logs_7d: number;
+  care_logs_by_kind: LabelCount[];
+  completed_exercises_7d: number;
+  premature_babies: number;
+}
+
+// ---------------- parents (backend/app/schemas/admin.py)
+export interface AdminParentListItem {
+  id: number;
+  email: string;
+  created_at: string;
+  last_active_at: string | null;
+  locale: string | null;
+  babies: number;
+  subscription_status: string;
+  has_premium: boolean;
+  google: boolean;
+}
+
+export interface AdminParentPage {
+  total: number;
+  items: AdminParentListItem[];
+}
+
+export interface AdminParentBaby {
+  id: number;
+  name: string;
+  birth_date: string;
+  is_premature: boolean;
+  active_week: number | null;
+  exercises_done: number;
+  care_logs: number;
+}
+
+export interface AdminParentDetail {
+  id: number;
+  email: string;
+  role: string;
+  created_at: string;
+  last_active_at: string | null;
+  locale: string | null;
+  google: boolean;
+  has_password: boolean;
+  devices: number;
+  babies: AdminParentBaby[];
+  subscription_status: string;
+  subscription_provider: string | null;
+  product_id: string | null;
+  expires_at: string | null;
+  has_premium: boolean;
+}
+
+export interface AdminPremiumGrant {
+  days: number;
 }
 
 // ---------------- push notifications (backend/app/schemas/notifications.py)

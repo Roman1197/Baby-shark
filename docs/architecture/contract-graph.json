@@ -139,6 +139,18 @@
       "file": "backend/app/routers/admin.py"
     },
     {
+      "id": "endpoint:DELETE /admin/parents/{user_id}",
+      "kind": "endpoint",
+      "label": "DELETE /admin/parents/{user_id}",
+      "file": "backend/app/routers/admin.py"
+    },
+    {
+      "id": "endpoint:DELETE /admin/parents/{user_id}/premium",
+      "kind": "endpoint",
+      "label": "DELETE /admin/parents/{user_id}/premium",
+      "file": "backend/app/routers/admin.py"
+    },
+    {
       "id": "endpoint:DELETE /babies/{baby_id}/care-logs/{log_id}",
       "kind": "endpoint",
       "label": "DELETE /babies/{baby_id}/care-logs/{log_id}",
@@ -190,6 +202,18 @@
       "id": "endpoint:GET /admin/milestones",
       "kind": "endpoint",
       "label": "GET /admin/milestones",
+      "file": "backend/app/routers/admin.py"
+    },
+    {
+      "id": "endpoint:GET /admin/parents",
+      "kind": "endpoint",
+      "label": "GET /admin/parents",
+      "file": "backend/app/routers/admin.py"
+    },
+    {
+      "id": "endpoint:GET /admin/parents/{user_id}",
+      "kind": "endpoint",
+      "label": "GET /admin/parents/{user_id}",
       "file": "backend/app/routers/admin.py"
     },
     {
@@ -322,6 +346,12 @@
       "id": "endpoint:POST /admin/notifications/test-send",
       "kind": "endpoint",
       "label": "POST /admin/notifications/test-send",
+      "file": "backend/app/routers/admin.py"
+    },
+    {
+      "id": "endpoint:POST /admin/parents/{user_id}/premium",
+      "kind": "endpoint",
+      "label": "POST /admin/parents/{user_id}/premium",
       "file": "backend/app/routers/admin.py"
     },
     {
@@ -514,6 +544,12 @@
       "id": "feature:admin-metrics",
       "kind": "feature",
       "label": "admin-metrics",
+      "file": null
+    },
+    {
+      "id": "feature:admin-parents",
+      "kind": "feature",
+      "label": "admin-parents",
       "file": null
     },
     {
@@ -859,6 +895,36 @@
       "file": "backend/app/schemas/admin.py"
     },
     {
+      "id": "schema:AdminParentBaby",
+      "kind": "schema",
+      "label": "AdminParentBaby",
+      "file": "backend/app/schemas/admin.py"
+    },
+    {
+      "id": "schema:AdminParentDetail",
+      "kind": "schema",
+      "label": "AdminParentDetail",
+      "file": "backend/app/schemas/admin.py"
+    },
+    {
+      "id": "schema:AdminParentListItem",
+      "kind": "schema",
+      "label": "AdminParentListItem",
+      "file": "backend/app/schemas/admin.py"
+    },
+    {
+      "id": "schema:AdminParentPage",
+      "kind": "schema",
+      "label": "AdminParentPage",
+      "file": "backend/app/schemas/admin.py"
+    },
+    {
+      "id": "schema:AdminPremiumGrant",
+      "kind": "schema",
+      "label": "AdminPremiumGrant",
+      "file": "backend/app/schemas/admin.py"
+    },
+    {
       "id": "schema:AdminStepIn",
       "kind": "schema",
       "label": "AdminStepIn",
@@ -991,6 +1057,12 @@
       "file": "backend/app/schemas/parent.py"
     },
     {
+      "id": "schema:DayCount",
+      "kind": "schema",
+      "label": "DayCount",
+      "file": "backend/app/schemas/admin.py"
+    },
+    {
       "id": "schema:DeviceRegister",
       "kind": "schema",
       "label": "DeviceRegister",
@@ -1037,6 +1109,12 @@
       "kind": "schema",
       "label": "GoogleSignInRequest",
       "file": "backend/app/schemas/auth.py"
+    },
+    {
+      "id": "schema:LabelCount",
+      "kind": "schema",
+      "label": "LabelCount",
+      "file": "backend/app/schemas/admin.py"
     },
     {
       "id": "schema:LoginRequest",
@@ -1273,6 +1351,12 @@
       "file": "kmp-app/shared/src/commonMain/kotlin/com/babyshark/app/ui/onboarding/OnboardingScreens.kt"
     },
     {
+      "id": "screen:ParentsPage",
+      "kind": "screen",
+      "label": "ParentsPage",
+      "file": "admin-web/src/app/(admin)/parents/page.tsx"
+    },
+    {
       "id": "screen:PaywallScreen",
       "kind": "screen",
       "label": "PaywallScreen",
@@ -1447,6 +1531,36 @@
       "file": "admin-web/src/lib/types.ts"
     },
     {
+      "id": "ts_type:AdminParentBaby",
+      "kind": "ts_type",
+      "label": "AdminParentBaby",
+      "file": "admin-web/src/lib/types.ts"
+    },
+    {
+      "id": "ts_type:AdminParentDetail",
+      "kind": "ts_type",
+      "label": "AdminParentDetail",
+      "file": "admin-web/src/lib/types.ts"
+    },
+    {
+      "id": "ts_type:AdminParentListItem",
+      "kind": "ts_type",
+      "label": "AdminParentListItem",
+      "file": "admin-web/src/lib/types.ts"
+    },
+    {
+      "id": "ts_type:AdminParentPage",
+      "kind": "ts_type",
+      "label": "AdminParentPage",
+      "file": "admin-web/src/lib/types.ts"
+    },
+    {
+      "id": "ts_type:AdminPremiumGrant",
+      "kind": "ts_type",
+      "label": "AdminPremiumGrant",
+      "file": "admin-web/src/lib/types.ts"
+    },
+    {
       "id": "ts_type:AdminStep",
       "kind": "ts_type",
       "label": "AdminStep",
@@ -1495,6 +1609,12 @@
       "file": "admin-web/src/lib/types.ts"
     },
     {
+      "id": "ts_type:DayCount",
+      "kind": "ts_type",
+      "label": "DayCount",
+      "file": "admin-web/src/lib/types.ts"
+    },
+    {
       "id": "ts_type:DeepLinkRoute",
       "kind": "ts_type",
       "label": "DeepLinkRoute",
@@ -1516,6 +1636,12 @@
       "id": "ts_type:ExerciseInput",
       "kind": "ts_type",
       "label": "ExerciseInput",
+      "file": "admin-web/src/lib/types.ts"
+    },
+    {
+      "id": "ts_type:LabelCount",
+      "kind": "ts_type",
+      "label": "LabelCount",
       "file": "admin-web/src/lib/types.ts"
     },
     {
@@ -2962,22 +3088,22 @@
     },
     {
       "source": "feature:admin-metrics",
+      "target": "schema:DayCount",
+      "relation": "uses_schema"
+    },
+    {
+      "source": "feature:admin-metrics",
+      "target": "schema:LabelCount",
+      "relation": "uses_schema"
+    },
+    {
+      "source": "feature:admin-metrics",
       "target": "schema:WeekBucket",
       "relation": "uses_schema"
     },
     {
       "source": "feature:admin-metrics",
-      "target": "table:users",
-      "relation": "reads_writes"
-    },
-    {
-      "source": "feature:admin-metrics",
       "target": "table:babies",
-      "relation": "reads_writes"
-    },
-    {
-      "source": "feature:admin-metrics",
-      "target": "table:development_weeks",
       "relation": "reads_writes"
     },
     {
@@ -2987,7 +3113,37 @@
     },
     {
       "source": "feature:admin-metrics",
+      "target": "table:care_logs",
+      "relation": "reads_writes"
+    },
+    {
+      "source": "feature:admin-metrics",
+      "target": "table:development_weeks",
+      "relation": "reads_writes"
+    },
+    {
+      "source": "feature:admin-metrics",
+      "target": "table:subscription_states",
+      "relation": "reads_writes"
+    },
+    {
+      "source": "feature:admin-metrics",
+      "target": "table:users",
+      "relation": "reads_writes"
+    },
+    {
+      "source": "feature:admin-metrics",
       "target": "ts_type:AdminMetrics",
+      "relation": "admin_type"
+    },
+    {
+      "source": "feature:admin-metrics",
+      "target": "ts_type:DayCount",
+      "relation": "admin_type"
+    },
+    {
+      "source": "feature:admin-metrics",
+      "target": "ts_type:LabelCount",
       "relation": "admin_type"
     },
     {
@@ -2997,6 +3153,126 @@
     },
     {
       "source": "feature:admin-metrics",
+      "target": "rule:age",
+      "relation": "applies_rule"
+    },
+    {
+      "source": "feature:admin-parents",
+      "target": "endpoint:GET /admin/parents",
+      "relation": "exposes"
+    },
+    {
+      "source": "feature:admin-parents",
+      "target": "endpoint:GET /admin/parents/{user_id}",
+      "relation": "exposes"
+    },
+    {
+      "source": "feature:admin-parents",
+      "target": "endpoint:POST /admin/parents/{user_id}/premium",
+      "relation": "exposes"
+    },
+    {
+      "source": "feature:admin-parents",
+      "target": "endpoint:DELETE /admin/parents/{user_id}/premium",
+      "relation": "exposes"
+    },
+    {
+      "source": "feature:admin-parents",
+      "target": "endpoint:DELETE /admin/parents/{user_id}",
+      "relation": "exposes"
+    },
+    {
+      "source": "feature:admin-parents",
+      "target": "schema:AdminParentPage",
+      "relation": "uses_schema"
+    },
+    {
+      "source": "feature:admin-parents",
+      "target": "schema:AdminParentListItem",
+      "relation": "uses_schema"
+    },
+    {
+      "source": "feature:admin-parents",
+      "target": "schema:AdminParentDetail",
+      "relation": "uses_schema"
+    },
+    {
+      "source": "feature:admin-parents",
+      "target": "schema:AdminParentBaby",
+      "relation": "uses_schema"
+    },
+    {
+      "source": "feature:admin-parents",
+      "target": "schema:AdminPremiumGrant",
+      "relation": "uses_schema"
+    },
+    {
+      "source": "feature:admin-parents",
+      "target": "table:users",
+      "relation": "reads_writes"
+    },
+    {
+      "source": "feature:admin-parents",
+      "target": "table:babies",
+      "relation": "reads_writes"
+    },
+    {
+      "source": "feature:admin-parents",
+      "target": "table:subscription_states",
+      "relation": "reads_writes"
+    },
+    {
+      "source": "feature:admin-parents",
+      "target": "table:care_logs",
+      "relation": "reads_writes"
+    },
+    {
+      "source": "feature:admin-parents",
+      "target": "table:baby_exercise_completions",
+      "relation": "reads_writes"
+    },
+    {
+      "source": "feature:admin-parents",
+      "target": "table:device_push_tokens",
+      "relation": "reads_writes"
+    },
+    {
+      "source": "feature:admin-parents",
+      "target": "ts_type:AdminParentPage",
+      "relation": "admin_type"
+    },
+    {
+      "source": "feature:admin-parents",
+      "target": "ts_type:AdminParentListItem",
+      "relation": "admin_type"
+    },
+    {
+      "source": "feature:admin-parents",
+      "target": "ts_type:AdminParentDetail",
+      "relation": "admin_type"
+    },
+    {
+      "source": "feature:admin-parents",
+      "target": "ts_type:AdminParentBaby",
+      "relation": "admin_type"
+    },
+    {
+      "source": "feature:admin-parents",
+      "target": "ts_type:AdminPremiumGrant",
+      "relation": "admin_type"
+    },
+    {
+      "source": "feature:admin-parents",
+      "target": "screen:ParentsPage",
+      "relation": "shown_in"
+    },
+    {
+      "source": "feature:admin-parents",
+      "target": "rule:access",
+      "relation": "applies_rule"
+    },
+    {
+      "source": "feature:admin-parents",
       "target": "rule:age",
       "relation": "applies_rule"
     },
@@ -3083,6 +3359,31 @@
     {
       "source": "client:admin-web",
       "target": "endpoint:GET /admin/metrics",
+      "relation": "calls"
+    },
+    {
+      "source": "client:admin-web",
+      "target": "endpoint:GET /admin/parents",
+      "relation": "calls"
+    },
+    {
+      "source": "client:admin-web",
+      "target": "endpoint:GET /admin/parents/{user_id}",
+      "relation": "calls"
+    },
+    {
+      "source": "client:admin-web",
+      "target": "endpoint:POST /admin/parents/{user_id}/premium",
+      "relation": "calls"
+    },
+    {
+      "source": "client:admin-web",
+      "target": "endpoint:DELETE /admin/parents/{user_id}/premium",
+      "relation": "calls"
+    },
+    {
+      "source": "client:admin-web",
+      "target": "endpoint:DELETE /admin/parents/{user_id}",
       "relation": "calls"
     },
     {

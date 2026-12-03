@@ -295,3 +295,43 @@ def test_the_web_page_deletes_only_after_the_e_mailed_link_is_confirmed(client, 
     again = client("POST", "/account/delete/confirm", content=f"token={link_token}", headers=form)
     assert "web@example.com" not in again.text and again.text != done.text  # the link is spent
     assert client("GET", "/account/delete/confirm?token=nonsense").status_code == 200
+
+
+def test_admin_statistics_and_parent_management(client):
+    admin = client("POST", "/auth/login", json={"email": "admin@example.com", "password": "admin12345"}).json()[
+        "access_token"]
+    parent = client("POST", "/auth/register", json={"email": "Stats.Mom@example.com", "password": "Sunshine2026"},
+                    headers={"Accept-Language": "ru-RU"}).json()["access_token"]
+    baby = client("POST", "/me/babies", parent, json={
+        "name": "Lev", "birth_date": (date.today() - timedelta(days=3)).isoformat()}).json()
+    from datetime import datetime, timezone
+    client("POST", f"/babies/{baby['id']}/care-logs", parent, json={
+        "kind": "diaper", "diaper": "wet", "started_at": datetime.now(timezone.utc).isoformat()})
+
+    m = client("GET", "/admin/metrics", admin).json()
+    assert len(m["signups_by_day"]) == 30 and m["signups_by_day"][-1]["count"] >= 1
+    assert m["active_parents_7d"] >= 1 and m["care_logs_7d"] >= 1
+    assert any(lang["label"] == "ru" for lang in m["languages"])
+    assert any(k["label"] == "diaper" for k in m["care_logs_by_kind"])
+
+    page = client("GET", "/admin/parents?q=stats.mom", admin).json()
+    assert page["total"] == 1 and page["items"][0]["babies"] == 1 and not page["items"][0]["has_premium"]
+    pid = page["items"][0]["id"]
+    detail = client("GET", f"/admin/parents/{pid}", admin).json()
+    assert detail["babies"][0]["name"] == "Lev" and detail["babies"][0]["care_logs"] == 1 and detail["locale"] == "ru"
+
+    # Free premium for a tester: the parent gets the full plan; ending it takes it away.
+    r = client("POST", f"/admin/parents/{pid}/premium", admin, json={"days": 30})
+    assert r.status_code == 200 and r.json()["has_premium"] and r.json()["subscription_provider"] == "admin"
+    assert client("GET", "/me/subscription", parent).json()["has_premium"]
+    assert client("GET", f"/babies/{baby['id']}/weeks/30", parent).json()["locked"] is False
+    assert client("DELETE", f"/admin/parents/{pid}/premium", admin).json()["has_premium"] is False
+    assert client("POST", f"/admin/parents/{pid}/premium", admin, json={"days": 0}).status_code == 422
+
+    # Only admins; admins can't delete themselves or other admins here.
+    assert client("GET", "/admin/parents", parent).status_code == 403
+    me = client("GET", "/admin/parents?q=admin@example.com", admin).json()
+    assert me["total"] == 0  # the list shows parents only
+    assert client("DELETE", f"/admin/parents/{pid}", admin).status_code == 204
+    assert client("POST", "/auth/login", json={"email": "stats.mom@example.com", "password": "Sunshine2026"}).status_code == 401
+    assert client("GET", f"/admin/parents/{pid}", admin).status_code == 404

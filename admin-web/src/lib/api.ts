@@ -1,6 +1,9 @@
 // Typed client for the FastAPI admin endpoints. All network access goes through request().
 import type {
   AdminMetrics,
+  AdminParentDetail,
+  AdminParentPage,
+  AdminPremiumGrant,
   AdminStepIn,
   AdminTestSendOut,
   AdminTestSendRequest,
@@ -115,6 +118,14 @@ export const api = {
     request<UploadUrlResponse>("POST", "/admin/media/upload-url", { filename, content_type }),
 
   metrics: () => request<AdminMetrics>("GET", "/admin/metrics"),
+
+  listParents: (q: string, offset = 0, limit = 50) =>
+    request<AdminParentPage>("GET", `/admin/parents?q=${encodeURIComponent(q)}&offset=${offset}&limit=${limit}`),
+  getParent: (id: number) => request<AdminParentDetail>("GET", `/admin/parents/${id}`),
+  grantPremium: (id: number, body: AdminPremiumGrant) =>
+    request<AdminParentDetail>("POST", `/admin/parents/${id}/premium`, body),
+  revokePremium: (id: number) => request<AdminParentDetail>("DELETE", `/admin/parents/${id}/premium`),
+  deleteParent: (id: number) => request<void>("DELETE", `/admin/parents/${id}`),
 
   translateExercise: (id: number, locale: LocaleCode, body: Record<string, unknown>) =>
     request<Exercise>("PUT", `/admin/exercises/${id}/translations/${locale}`, body),

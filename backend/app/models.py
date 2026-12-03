@@ -50,6 +50,10 @@ class User(Base):
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
     # Google account id when the parent signs in with Google (app/services/google_auth.py). NULL: never did.
     google_sub: Mapped[str | None] = mapped_column(String(255), unique=True, nullable=True)
+    # When the parent last signed in or the app renewed its token (about every 30 minutes of use): admin statistics.
+    last_active_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True, index=True)
+    # The app's language at that time (Accept-Language), for the admin statistics.
+    locale: Mapped[str | None] = mapped_column(String(8), nullable=True)
     # Refresh tokens issued before this time are refused (set by a password reset). NULL: none refused.
     sessions_valid_after: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
 

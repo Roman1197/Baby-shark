@@ -58,7 +58,7 @@ async def refresh_from_store(session: AsyncSession, user_id: int) -> bool:
     """Overwrite the stored state with RevenueCat's current record. False when RevenueCat isn't configured or
     can't be reached (then nothing changes)."""
     from app.config import get_settings
-    from app.domain.subscription import state_from_subscriber
+    from app.domain.subscription import keeps_state_without_store_record, state_from_subscriber
     from app.services.revenuecat_client import fetch_subscriber
 
     body = await fetch_subscriber(str(user_id))
@@ -67,8 +67,9 @@ async def refresh_from_store(session: AsyncSession, user_id: int) -> bool:
     found = state_from_subscriber(body, get_settings().revenuecat_entitlement)
     st = await get_state(session, user_id)
     if found is None:
-        # No entitlement (never bought, or it moved to another account): end any access we recorded.
-        if st is not None and st.status != "expired":
+        # No entitlement (never bought, or it moved to another account): end any access we recorded,
+        # except premium an admin gave (it isn't a store purchase).
+        if st is not None and st.status != "expired" and not keeps_state_without_store_record(st.provider):
             st.status = "expired"
             await session.commit()
         return True
