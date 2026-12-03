@@ -14,6 +14,12 @@ import androidx.lifecycle.viewModelScope
 import com.babyshark.app.data.dto.ExerciseCard
 import com.babyshark.app.data.dto.TodayResponse
 import com.babyshark.app.data.dto.Unlock
+import com.babyshark.app.data.dto.CareKind
+import com.babyshark.app.ui.calendar.careKindLabel
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.BabyChangingStation
+import androidx.compose.material.icons.filled.Bedtime
+import androidx.compose.material.icons.filled.Restaurant
 import com.babyshark.app.data.repository.AppRepository
 import com.babyshark.app.i18n.I18n
 import com.babyshark.app.i18n.LocalStrings
@@ -95,6 +101,7 @@ fun TodayScreen(
     onUnlock: (babyName: String, week: Int) -> Unit,
     onSignIn: () -> Unit,
     onOpenWeekWithAd: (week: Int) -> Unit = {},
+    onQuickLog: (CareKind) -> Unit = {},
 ) {
     val state by vm.state.collectAsState()
     LaunchedEffect(Unit) { vm.messages.collect { snackbar.showSnackbar(it) } }
@@ -115,7 +122,8 @@ fun TodayScreen(
         UiState.Loading -> LoadingView(LocalStrings.current.preparingToday)
         is UiState.Error -> ErrorView(s.message, onRetry = { vm.refresh() }, onSignIn = if (s.needsSignIn) onSignIn else null)
         is UiState.Ready -> TodayContent(s, onOpen = { onOpenExercise(it, s.data.weekNumber) }, onToggle = vm::toggle,
-            onUnlock = { onUnlock(s.data.babyName, s.data.weekNumber) }, onWatchAd = { onOpenWeekWithAd(s.data.weekNumber) })
+            onUnlock = { onUnlock(s.data.babyName, s.data.weekNumber) }, onWatchAd = { onOpenWeekWithAd(s.data.weekNumber) },
+            onQuickLog = onQuickLog)
     }
 }
 
@@ -126,6 +134,7 @@ private fun TodayContent(
     onToggle: (ExerciseCard) -> Unit,
     onUnlock: () -> Unit,
     onWatchAd: () -> Unit,
+    onQuickLog: (CareKind) -> Unit,
 ) {
     val t = s.data
     val str = LocalStrings.current
@@ -139,6 +148,20 @@ private fun TodayContent(
             t.age.adjustedNote?.let {
                 Spacer(Modifier.height(4.dp))
                 Text(it, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            }
+        }
+        item {
+            // Quick log: one tap opens the entry form at the current time (the Calendar tab shows them all).
+            Text(str.cal.quickLog, style = MaterialTheme.typography.labelLarge)
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                listOf(
+                    CareKind.FEEDING to Icons.Filled.Restaurant,
+                    CareKind.DIAPER to Icons.Filled.BabyChangingStation,
+                    CareKind.SLEEP to Icons.Filled.Bedtime,
+                ).forEach { (kind, icon) ->
+                    AssistChip(onClick = { onQuickLog(kind) }, label = { Text(str.careKindLabel(kind)) },
+                        leadingIcon = { Icon(icon, null, Modifier.size(18.dp)) })
+                }
             }
         }
         t.leapOrStageNote?.let { note ->

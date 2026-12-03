@@ -10,6 +10,10 @@ import com.babyshark.app.i18n.I18n
 import com.babyshark.app.push.PushToken
 import com.babyshark.app.push.PushTokens
 import kotlinx.datetime.Clock
+import kotlinx.datetime.Instant
+import kotlinx.datetime.LocalDate
+import kotlinx.datetime.TimeZone
+import kotlinx.datetime.toLocalDateTime
 import kotlinx.serialization.KSerializer
 
 /** Data that may have come from the offline cache. */
@@ -121,6 +125,55 @@ class AppRepository(
             api.weekJson(babyId, week)
         }
 
+    /**
+     * The calendar from [start] to [end] (ISO dates). Entries saved while offline and not sent yet are shown on
+     * their day, marked pending (negative id), so a quick log shows up straight away.
+     */
+    suspend fun calendar(babyId: Long, start: LocalDate, end: LocalDate, force: Boolean = false): Loaded<CalendarResponse> {
+        val loaded = cached("calendar:$babyId:$start:$end:$lang", CalendarResponse.serializer(), babyId,
+            CachePolicy.TODAY_MS, force) { api.calendarJson(babyId, start.toString(), end.toString()) }
+        val tz = TimeZone.currentSystemDefault()
+        val waiting = q.pendingActions().executeAsList()
+            .filter { it.kind == "care_create" && it.baby_id == babyId }
+            .mapNotNull { a ->
+                runCatching { AppJson.decodeFromString(CareLogCreate.serializer(), a.action_value ?: "") }.getOrNull()
+                    ?.let { c -> -a.id to c }
+            }
+        if (waiting.isEmpty()) return loaded
+        val days = loaded.data.days.map { day ->
+            val mine = waiting.filter { (_, c) ->
+                runCatching { Instant.parse(c.startedAt).toLocalDateTime(tz).date.toString() == day.date }.getOrDefault(false)
+            }.map { (id, c) ->
+                CareLogOut(id, c.kind, c.startedAt, c.endedAt, c.feedingMethod, c.breastSide, c.amountMl, c.diaper, c.mood, c.note)
+            }
+            if (mine.isEmpty()) day else day.copy(
+                care = (day.care + mine).sortedBy { it.startedAt },
+                feedings = day.feedings + mine.count { it.kind == CareKind.FEEDING },
+                diapers = day.diapers + mine.count { it.kind == CareKind.DIAPER },
+            )
+        }
+        return loaded.copy(data = loaded.data.copy(days = days))
+    }
+
+    /** Returns true if it was sent now, false if it was queued for later (shown as pending meanwhile). */
+    suspend fun saveCareLog(babyId: Long, body: CareLogCreate): Boolean {
+        val withId = if (body.clientId != null) body else body.copy(clientId = newClientId())
+        return sendOrQueue("care_create", babyId, 0, null, AppJson.encodeToString(CareLogCreate.serializer(), withId)) {
+            api.createCareLog(babyId, withId)
+        }
+    }
+
+    suspend fun updateCareLog(babyId: Long, logId: Long, body: CareLogUpdate): Boolean =
+        sendOrQueue("care_update", babyId, logId, null, AppJson.encodeToString(CareLogUpdate.serializer(), body)) {
+            api.updateCareLog(babyId, logId, body)
+        }
+
+    suspend fun deleteCareLog(babyId: Long, logId: Long): Boolean =
+        sendOrQueue("care_delete", babyId, logId, null, null) { api.deleteCareLog(babyId, logId) }
+
+    private fun newClientId(): String =
+        "c" + now().toString(36) + (1..12).map { "0123456789abcdefghijklmnopqrstuvwxyz"[kotlin.random.Random.nextInt(36)] }.joinToString("")
+
     // Opened by a rewarded ad: never cached, so opening it again needs another ad.
     suspend fun weekOpenedByAd(babyId: Long, week: Int): WeekDetailResponse = api.weekOpenedByAd(babyId, week)
     suspend fun exerciseOpenedByAd(babyId: Long, exerciseId: Long, week: Int): ExerciseCard =
@@ -194,6 +247,13 @@ class AppRepository(
                     "step_uncomplete" -> api.setStepDone(a.baby_id, a.target_id, false)
                     "milestone_status" -> MilestoneStatus.entries.firstOrNull { it.wire == a.action_value }
                         ?.let { api.setMilestone(a.baby_id, a.target_id, it) }
+                    "care_create" -> a.action_value?.let {
+                        api.createCareLog(a.baby_id, AppJson.decodeFromString(CareLogCreate.serializer(), it))
+                    }
+                    "care_update" -> a.action_value?.let {
+                        api.updateCareLog(a.baby_id, a.target_id, AppJson.decodeFromString(CareLogUpdate.serializer(), it))
+                    }
+                    "care_delete" -> api.deleteCareLog(a.baby_id, a.target_id)
                 }
                 q.deleteAction(a.id)
             } catch (e: ApiException) {

@@ -200,6 +200,21 @@ class BabySharkApi(baseUrl: String, engineClient: HttpClient, private val tokens
     override suspend fun weekJson(babyId: Long, week: Int): String =
         callText { client.get("babies/$babyId/weeks/$week") }
 
+    override suspend fun calendarJson(babyId: Long, start: String, end: String): String =
+        callText { client.get("babies/$babyId/calendar") { parameter("start", start); parameter("end", end) } }
+
+    override suspend fun createCareLog(babyId: Long, body: CareLogCreate): CareLogOut = call {
+        client.post("babies/$babyId/care-logs") { setBody(body) }
+    }
+
+    override suspend fun updateCareLog(babyId: Long, logId: Long, body: CareLogUpdate): CareLogOut = call {
+        client.patch("babies/$babyId/care-logs/$logId") { setBody(body.toPatchJson()) }
+    }
+
+    override suspend fun deleteCareLog(babyId: Long, logId: Long): Unit = call {
+        client.delete("babies/$babyId/care-logs/$logId")
+    }
+
     override suspend fun weekOpenedByAd(babyId: Long, week: Int): WeekDetailResponse = call {
         client.post("babies/$babyId/weeks/$week/ad-unlock")
     }

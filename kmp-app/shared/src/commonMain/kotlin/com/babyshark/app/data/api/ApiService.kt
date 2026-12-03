@@ -35,6 +35,11 @@ interface ApiService {
     suspend fun weekOpenedByAd(babyId: Long, week: Int): WeekDetailResponse
     suspend fun exerciseOpenedByAd(babyId: Long, exerciseId: Long, week: Int): ExerciseCard
 
+    suspend fun calendarJson(babyId: Long, start: String, end: String): String
+    suspend fun createCareLog(babyId: Long, body: CareLogCreate): CareLogOut
+    suspend fun updateCareLog(babyId: Long, logId: Long, body: CareLogUpdate): CareLogOut
+    suspend fun deleteCareLog(babyId: Long, logId: Long)
+
     suspend fun setExerciseDone(babyId: Long, exerciseId: Long, week: Int?, done: Boolean): CompletionOut
     suspend fun setStepDone(babyId: Long, stepId: Long, done: Boolean): StepCompletionOut
     suspend fun setMilestone(babyId: Long, milestoneId: Long, status: MilestoneStatus): MilestoneStatusOut

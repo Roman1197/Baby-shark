@@ -139,6 +139,12 @@
       "file": "backend/app/routers/admin.py"
     },
     {
+      "id": "endpoint:DELETE /babies/{baby_id}/care-logs/{log_id}",
+      "kind": "endpoint",
+      "label": "DELETE /babies/{baby_id}/care-logs/{log_id}",
+      "file": "backend/app/routers/care.py"
+    },
+    {
       "id": "endpoint:DELETE /babies/{baby_id}/exercises/{exercise_id}/complete",
       "kind": "endpoint",
       "label": "DELETE /babies/{baby_id}/exercises/{exercise_id}/complete",
@@ -179,6 +185,12 @@
       "kind": "endpoint",
       "label": "GET /admin/weeks/{week_number}",
       "file": "backend/app/routers/admin.py"
+    },
+    {
+      "id": "endpoint:GET /babies/{baby_id}/calendar",
+      "kind": "endpoint",
+      "label": "GET /babies/{baby_id}/calendar",
+      "file": "backend/app/routers/care.py"
     },
     {
       "id": "endpoint:GET /babies/{baby_id}/roadmap",
@@ -239,6 +251,12 @@
       "kind": "endpoint",
       "label": "PATCH /admin/milestones/{milestone_id}",
       "file": "backend/app/routers/admin.py"
+    },
+    {
+      "id": "endpoint:PATCH /babies/{baby_id}/care-logs/{log_id}",
+      "kind": "endpoint",
+      "label": "PATCH /babies/{baby_id}/care-logs/{log_id}",
+      "file": "backend/app/routers/care.py"
     },
     {
       "id": "endpoint:PATCH /me/babies/{baby_id}",
@@ -311,6 +329,12 @@
       "kind": "endpoint",
       "label": "POST /auth/register",
       "file": "backend/app/routers/auth.py"
+    },
+    {
+      "id": "endpoint:POST /babies/{baby_id}/care-logs",
+      "kind": "endpoint",
+      "label": "POST /babies/{baby_id}/care-logs",
+      "file": "backend/app/routers/care.py"
     },
     {
       "id": "endpoint:POST /babies/{baby_id}/exercises/{exercise_id}/ad-unlock",
@@ -475,6 +499,12 @@
       "file": null
     },
     {
+      "id": "feature:calendar",
+      "kind": "feature",
+      "label": "calendar",
+      "file": null
+    },
+    {
       "id": "feature:completions",
       "kind": "feature",
       "label": "completions",
@@ -544,6 +574,42 @@
       "id": "kt_dto:BabyUpdate",
       "kind": "kt_dto",
       "label": "BabyUpdate",
+      "file": "kmp-app/shared/src/commonMain/kotlin/com/babyshark/app/data/dto/Dtos.kt"
+    },
+    {
+      "id": "kt_dto:CalendarDay",
+      "kind": "kt_dto",
+      "label": "CalendarDay",
+      "file": "kmp-app/shared/src/commonMain/kotlin/com/babyshark/app/data/dto/Dtos.kt"
+    },
+    {
+      "id": "kt_dto:CalendarExercise",
+      "kind": "kt_dto",
+      "label": "CalendarExercise",
+      "file": "kmp-app/shared/src/commonMain/kotlin/com/babyshark/app/data/dto/Dtos.kt"
+    },
+    {
+      "id": "kt_dto:CalendarResponse",
+      "kind": "kt_dto",
+      "label": "CalendarResponse",
+      "file": "kmp-app/shared/src/commonMain/kotlin/com/babyshark/app/data/dto/Dtos.kt"
+    },
+    {
+      "id": "kt_dto:CareLogCreate",
+      "kind": "kt_dto",
+      "label": "CareLogCreate",
+      "file": "kmp-app/shared/src/commonMain/kotlin/com/babyshark/app/data/dto/Dtos.kt"
+    },
+    {
+      "id": "kt_dto:CareLogOut",
+      "kind": "kt_dto",
+      "label": "CareLogOut",
+      "file": "kmp-app/shared/src/commonMain/kotlin/com/babyshark/app/data/dto/Dtos.kt"
+    },
+    {
+      "id": "kt_dto:CareLogUpdate",
+      "kind": "kt_dto",
+      "label": "CareLogUpdate",
       "file": "kmp-app/shared/src/commonMain/kotlin/com/babyshark/app/data/dto/Dtos.kt"
     },
     {
@@ -705,7 +771,7 @@
     {
       "id": "rule:access",
       "kind": "domain_rule",
-      "label": "Premium gating: trial/active and not expired, or free preview",
+      "label": "Premium and free tiers: weeks 0-10 open (first activity free, the rest by ad), 11-25 opened by ad, 26-52 paid",
       "file": "backend/app/domain/access.py"
     },
     {
@@ -713,6 +779,12 @@
       "kind": "domain_rule",
       "label": "Chronological/adjusted age, active week clamped 0..52",
       "file": "backend/app/domain/age.py"
+    },
+    {
+      "id": "rule:care",
+      "kind": "domain_rule",
+      "label": "Care log entries (feeding, diaper, sleep, play, mood, health): fields per kind, times, lengths; calendar days in the parent's time zone",
+      "file": "backend/app/domain/care.py"
     },
     {
       "id": "rule:i18n",
@@ -839,6 +911,42 @@
       "kind": "schema",
       "label": "BabyUpdate",
       "file": "backend/app/schemas/baby.py"
+    },
+    {
+      "id": "schema:CalendarDay",
+      "kind": "schema",
+      "label": "CalendarDay",
+      "file": "backend/app/schemas/care.py"
+    },
+    {
+      "id": "schema:CalendarExercise",
+      "kind": "schema",
+      "label": "CalendarExercise",
+      "file": "backend/app/schemas/care.py"
+    },
+    {
+      "id": "schema:CalendarResponse",
+      "kind": "schema",
+      "label": "CalendarResponse",
+      "file": "backend/app/schemas/care.py"
+    },
+    {
+      "id": "schema:CareLogCreate",
+      "kind": "schema",
+      "label": "CareLogCreate",
+      "file": "backend/app/schemas/care.py"
+    },
+    {
+      "id": "schema:CareLogOut",
+      "kind": "schema",
+      "label": "CareLogOut",
+      "file": "backend/app/schemas/care.py"
+    },
+    {
+      "id": "schema:CareLogUpdate",
+      "kind": "schema",
+      "label": "CareLogUpdate",
+      "file": "backend/app/schemas/care.py"
     },
     {
       "id": "schema:CompletionOut",
@@ -1075,6 +1183,12 @@
       "file": "backend/app/schemas/admin.py"
     },
     {
+      "id": "screen:CalendarScreen",
+      "kind": "screen",
+      "label": "CalendarScreen",
+      "file": "kmp-app/shared/src/commonMain/kotlin/com/babyshark/app/ui/calendar/CalendarScreen.kt"
+    },
+    {
       "id": "screen:DashboardPage",
       "kind": "screen",
       "label": "DashboardPage",
@@ -1204,6 +1318,12 @@
       "id": "table:baby_step_completions",
       "kind": "table",
       "label": "baby_step_completions",
+      "file": "backend/app/models.py"
+    },
+    {
+      "id": "table:care_logs",
+      "kind": "table",
+      "label": "care_logs",
       "file": "backend/app/models.py"
     },
     {
@@ -2345,6 +2465,116 @@
       "relation": "applies_rule"
     },
     {
+      "source": "feature:calendar",
+      "target": "endpoint:GET /babies/{baby_id}/calendar",
+      "relation": "exposes"
+    },
+    {
+      "source": "feature:calendar",
+      "target": "endpoint:POST /babies/{baby_id}/care-logs",
+      "relation": "exposes"
+    },
+    {
+      "source": "feature:calendar",
+      "target": "endpoint:PATCH /babies/{baby_id}/care-logs/{log_id}",
+      "relation": "exposes"
+    },
+    {
+      "source": "feature:calendar",
+      "target": "endpoint:DELETE /babies/{baby_id}/care-logs/{log_id}",
+      "relation": "exposes"
+    },
+    {
+      "source": "feature:calendar",
+      "target": "schema:CalendarResponse",
+      "relation": "uses_schema"
+    },
+    {
+      "source": "feature:calendar",
+      "target": "schema:CalendarDay",
+      "relation": "uses_schema"
+    },
+    {
+      "source": "feature:calendar",
+      "target": "schema:CalendarExercise",
+      "relation": "uses_schema"
+    },
+    {
+      "source": "feature:calendar",
+      "target": "schema:CareLogCreate",
+      "relation": "uses_schema"
+    },
+    {
+      "source": "feature:calendar",
+      "target": "schema:CareLogUpdate",
+      "relation": "uses_schema"
+    },
+    {
+      "source": "feature:calendar",
+      "target": "schema:CareLogOut",
+      "relation": "uses_schema"
+    },
+    {
+      "source": "feature:calendar",
+      "target": "table:care_logs",
+      "relation": "reads_writes"
+    },
+    {
+      "source": "feature:calendar",
+      "target": "table:baby_exercise_completions",
+      "relation": "reads_writes"
+    },
+    {
+      "source": "feature:calendar",
+      "target": "kt_dto:CalendarResponse",
+      "relation": "mobile_dto"
+    },
+    {
+      "source": "feature:calendar",
+      "target": "kt_dto:CalendarDay",
+      "relation": "mobile_dto"
+    },
+    {
+      "source": "feature:calendar",
+      "target": "kt_dto:CalendarExercise",
+      "relation": "mobile_dto"
+    },
+    {
+      "source": "feature:calendar",
+      "target": "kt_dto:CareLogCreate",
+      "relation": "mobile_dto"
+    },
+    {
+      "source": "feature:calendar",
+      "target": "kt_dto:CareLogUpdate",
+      "relation": "mobile_dto"
+    },
+    {
+      "source": "feature:calendar",
+      "target": "kt_dto:CareLogOut",
+      "relation": "mobile_dto"
+    },
+    {
+      "source": "feature:calendar",
+      "target": "screen:CalendarScreen",
+      "relation": "shown_in"
+    },
+    {
+      "source": "feature:calendar",
+      "target": "screen:TodayScreen",
+      "relation": "shown_in"
+    },
+    {
+      "source": "feature:calendar",
+      "target": "rule:care",
+      "relation": "applies_rule"
+    },
+    {
+      "source": "feature:calendar",
+      "target": "rule:i18n",
+      "relation": "applies_rule"
+    },
+    {
       "source": "feature:admin-weeks",
       "target": "endpoint:GET /admin/weeks",
       "relation": "exposes"
@@ -2902,6 +3132,26 @@
     {
       "source": "client:kmp-app",
       "target": "endpoint:GET /babies/{baby_id}/weeks/{week_number}",
+      "relation": "calls"
+    },
+    {
+      "source": "client:kmp-app",
+      "target": "endpoint:GET /babies/{baby_id}/calendar",
+      "relation": "calls"
+    },
+    {
+      "source": "client:kmp-app",
+      "target": "endpoint:POST /babies/{baby_id}/care-logs",
+      "relation": "calls"
+    },
+    {
+      "source": "client:kmp-app",
+      "target": "endpoint:PATCH /babies/{baby_id}/care-logs/{log_id}",
+      "relation": "calls"
+    },
+    {
+      "source": "client:kmp-app",
+      "target": "endpoint:DELETE /babies/{baby_id}/care-logs/{log_id}",
       "relation": "calls"
     },
     {

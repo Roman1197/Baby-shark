@@ -2,6 +2,10 @@ package com.babyshark.app.data.dto
 
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
+import kotlinx.serialization.json.JsonNull
+import kotlinx.serialization.json.JsonObject
+import kotlinx.serialization.json.JsonPrimitive
+import kotlinx.serialization.json.buildJsonObject
 
 // Mirrors backend/app/schemas/{auth,baby,parent}.py. Contract-first: change the backend schema first.
 // Unknown fields are ignored (Json { ignoreUnknownKeys = true }), so additive backend changes are safe.
@@ -291,3 +295,119 @@ data class CompletionOut(
 @Serializable data class MilestoneStatusUpdate(val status: MilestoneStatus)
 @Serializable data class MilestoneStatusOut(@SerialName("milestone_id") val milestoneId: Long, val status: MilestoneStatus)
 @Serializable data class ErrorBody(val detail: kotlinx.serialization.json.JsonElement? = null)
+
+// Calendar tab: daily care entries and the calendar (backend/app/schemas/care.py). Rules: backend/app/domain/care.py.
+
+@Serializable
+enum class CareKind {
+    @SerialName("feeding") FEEDING,
+    @SerialName("diaper") DIAPER,
+    @SerialName("sleep") SLEEP,
+    @SerialName("play") PLAY,
+    @SerialName("mood") MOOD,
+    @SerialName("health") HEALTH;
+
+    /** Kinds that can have an end time (and so a length). */
+    val hasEnd: Boolean get() = this == FEEDING || this == SLEEP || this == PLAY
+}
+
+/** Values the server accepts for the option fields (same lists as backend/app/domain/care.py). */
+object CareOptions {
+    val feedingMethods = listOf("breast", "bottle", "solids")
+    val breastSides = listOf("left", "right", "both")
+    val diaperTypes = listOf("wet", "dirty", "both")
+    val moods = listOf("happy", "calm", "fussy", "crying")
+    const val MAX_NOTE = 500
+    const val MAX_AMOUNT_ML = 1000
+}
+
+@Serializable
+data class CareLogCreate(
+    val kind: CareKind,
+    @SerialName("started_at") val startedAt: String,
+    @SerialName("ended_at") val endedAt: String? = null,
+    @SerialName("feeding_method") val feedingMethod: String? = null,
+    @SerialName("breast_side") val breastSide: String? = null,
+    @SerialName("amount_ml") val amountMl: Int? = null,
+    val diaper: String? = null,
+    val mood: String? = null,
+    val note: String = "",
+    /** Set for every save, so an entry sent again after being offline is kept once. */
+    @SerialName("client_id") val clientId: String? = null,
+)
+
+/** PATCH body. The app always sends every field, so a field set to null on screen is cleared on the server. */
+@Serializable
+data class CareLogUpdate(
+    val kind: CareKind,
+    @SerialName("started_at") val startedAt: String,
+    @SerialName("ended_at") val endedAt: String? = null,
+    @SerialName("feeding_method") val feedingMethod: String? = null,
+    @SerialName("breast_side") val breastSide: String? = null,
+    @SerialName("amount_ml") val amountMl: Int? = null,
+    val diaper: String? = null,
+    val mood: String? = null,
+    val note: String = "",
+) {
+    /** The JSON the server gets: nulls written out (the app's JSON settings would otherwise leave them out). */
+    fun toPatchJson(): JsonObject = buildJsonObject {
+        fun s(v: String?) = v?.let(::JsonPrimitive) ?: JsonNull
+        put("kind", JsonPrimitive(kind.name.lowercase()))
+        put("started_at", JsonPrimitive(startedAt))
+        put("ended_at", s(endedAt))
+        put("feeding_method", s(feedingMethod))
+        put("breast_side", s(breastSide))
+        put("amount_ml", amountMl?.let(::JsonPrimitive) ?: JsonNull)
+        put("diaper", s(diaper))
+        put("mood", s(mood))
+        put("note", JsonPrimitive(note))
+    }
+}
+
+@Serializable
+data class CareLogOut(
+    val id: Long,
+    val kind: CareKind,
+    @SerialName("started_at") val startedAt: String,
+    @SerialName("ended_at") val endedAt: String? = null,
+    @SerialName("feeding_method") val feedingMethod: String? = null,
+    @SerialName("breast_side") val breastSide: String? = null,
+    @SerialName("amount_ml") val amountMl: Int? = null,
+    val diaper: String? = null,
+    val mood: String? = null,
+    val note: String = "",
+    @SerialName("updated_at") val updatedAt: String = "",
+) {
+    /** Saved on this phone while offline and not sent yet (shown, but not editable until it is). */
+    val pending: Boolean get() = id < 0
+}
+
+@Serializable
+data class CalendarExercise(
+    @SerialName("exercise_id") val exerciseId: Long,
+    @SerialName("week_number") val weekNumber: Int,
+    val title: String,
+    val domain: Domain,
+    @SerialName("duration_minutes") val durationMinutes: Int,
+    @SerialName("completed_at") val completedAt: String,
+)
+
+@Serializable
+data class CalendarDay(
+    val date: String,
+    val exercises: List<CalendarExercise> = emptyList(),
+    val care: List<CareLogOut> = emptyList(),
+    val feedings: Int = 0,
+    val diapers: Int = 0,
+    @SerialName("sleep_minutes") val sleepMinutes: Int = 0,
+    val activities: Int = 0,
+)
+
+@Serializable
+data class CalendarResponse(
+    @SerialName("baby_id") val babyId: Long,
+    val start: String,
+    val end: String,
+    val timezone: String = "",
+    val days: List<CalendarDay>,
+)

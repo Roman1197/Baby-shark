@@ -8,11 +8,11 @@ CREATE TABLE cached_response (
 
 CREATE TABLE pending_action (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
-    kind TEXT NOT NULL,          -- exercise_complete | exercise_uncomplete | step_complete | step_uncomplete | milestone_status
+    kind TEXT NOT NULL,          -- exercise_complete | exercise_uncomplete | step_complete | step_uncomplete | milestone_status | care_create | care_update | care_delete
     baby_id INTEGER NOT NULL,
-    target_id INTEGER NOT NULL,  -- exercise_id, step_id or milestone_id
+    target_id INTEGER NOT NULL,  -- exercise_id, step_id, milestone_id or care log id (0 for care_create)
     week_number INTEGER,
-    action_value TEXT,           -- milestone status
+    action_value TEXT,           -- milestone status, or the care log JSON body
     created_at_epoch_ms INTEGER NOT NULL
 );
 
