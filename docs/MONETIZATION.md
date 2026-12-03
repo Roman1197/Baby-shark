@@ -20,7 +20,7 @@ The rules live in `backend/app/domain/access.py`; the demo backend mirrors them.
 | --- | --- | --- |
 | 0–10 | The week is open. Its first activity is free; every other activity opens with a rewarded ad, each time. | Everything, no ads |
 | 11–25 | The week is locked. A rewarded ad opens it (each visit) with its first two activities; the third is paid only. | Everything, no ads |
-| 26–52 | Locked: paid only. | Everything, no ads |
+| 26–52 | Locked. Two rewarded ads in a row open the week for that visit; then each activity opens with one more ad, each time. | Everything, no ads |
 
 Locked activities send only their title, length and domain: no summary, steps or instructions. Ticking an activity
 done is allowed unless it is paid only. Nothing opened by an ad is stored or cached.

@@ -51,6 +51,7 @@ class TodayResponse(BaseModel):
     # The current week isn't open to this parent: no activities are sent.
     week_locked: bool = False
     week_unlock: Unlock = "open"  # "ad": POST .../weeks/{n}/ad-unlock after an ad; "paid": full plan only
+    week_unlock_ads: int = 0  # how many ads in a row open the week ("ad" only): 1 in weeks 11–25, 2 in weeks 26–52
 
 
 class StepProgress(BaseModel):
@@ -86,6 +87,7 @@ class WeekSummary(BaseModel):
     exercises_total: int
     locked: bool = False  # opening it shows only the title and summary
     unlock: Unlock = "open"
+    unlock_ads: int = 0  # ads in a row that open it ("ad" only)
 
 
 class RoadmapResponse(BaseModel):
@@ -117,6 +119,7 @@ class WeekDetailResponse(BaseModel):
     # Not open to this parent: guidance, steps and activities are left out (empty), the totals still count them.
     locked: bool = False
     unlock: Unlock = "open"  # "ad": POST .../weeks/{n}/ad-unlock after an ad opens it; "paid": full plan only
+    unlock_ads: int = 0  # ads in a row that open it ("ad" only): 1 in weeks 11–25, 2 in weeks 26–52
 
 
 class CompletionOut(BaseModel):
