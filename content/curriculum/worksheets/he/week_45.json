@@ -6,15 +6,15 @@
   "week": {
     "week_title": {
       "en": "Week 45: Hands-Free Standing & Nesting Cups",
-      "translation": ""
+      "translation": "שבוע 45: עמידה בלי ידיים וכוסות מקוננות"
     },
     "developmental_stage_summary": {
       "en": "Many babies now stand alone for a few seconds without holding on, often surprising themselves. They enjoy nesting cups, fitting objects inside one another. They may engage in simple pretend play, like feeding a teddy.",
-      "translation": ""
+      "translation": "תינוקות רבים עומדים עכשיו לבד לכמה שניות בלי להיאחז, ולעיתים קרובות מפתיעים את עצמם. הם נהנים מכוסות מקוננות, הכנסת חפצים זה לתוך זה. יתכן שיתחילו במשחק דמיון פשוט, כמו להאכיל דובי."
     },
     "why_this_week_matters": {
       "en": "Standing alone builds balance and confidence, the final step before walking. Nesting cups build problem-solving and size understanding, and pretend play builds imagination and social understanding.",
-      "translation": ""
+      "translation": "עמידה לבד בונה שיווי משקל וביטחון, השלב האחרון לפני הליכה. כוסות מקוננות בונות פתרון בעיות והבנת גדלים, ומשחק דמיון בונה דמיון והבנה חברתית."
     }
   },
   "exercises": [
@@ -22,19 +22,19 @@
       "exercise_id": "w45_hands_free_stand",
       "title": {
         "en": "Hands-Free Standing Moments",
-        "translation": ""
+        "translation": "רגעים של עמידה בלי ידיים"
       },
       "purpose_and_benefits": {
         "en": "Standing without support builds balance reactions in the ankles, knees and hips, and strengthens the core. Holding a toy distracts from fear and encourages independence.",
-        "translation": ""
+        "translation": "עמידה בלי תמיכה בונה תגובות שיווי משקל בקרסוליים, בברכיים ובירכיים, ומחזקת את הליבה. החזקת צעצוע מסיחה את הדעת מפחד ומעודדת עצמאות."
       },
       "why_important_this_week": {
         "en": "In Week 45 many babies can stand alone briefly. Practising now builds the balance needed for first independent steps (Weeks 48–52).",
-        "translation": ""
+        "translation": "בשבוע 45 תינוקות רבים יכולים לעמוד לבד לרגע. תרגול עכשיו בונה את שיווי המשקל שנדרש לצעדים העצמאיים הראשונים (שבועות 48–52)."
       },
       "what_to_watch_for": {
         "en": "Good signs: standing for a few seconds, recovering balance, sitting down safely. Clear the area and stay close.",
-        "translation": ""
+        "translation": "סימנים טובים: עומד כמה שניות, מחזיר את שיווי המשקל, מתיישב בבטחה. פנו את האזור והישארו קרוב."
       },
       "materials_needed": {
         "en": [
@@ -42,8 +42,8 @@
           "Toy"
         ],
         "translation": [
-          "",
-          ""
+          "רהיט יציב",
+          "צעצוע"
         ]
       },
       "step_by_step_instructions": {
@@ -55,11 +55,11 @@
           "Practise a few times a day."
         ],
         "translation": [
-          "",
-          "",
-          "",
-          "",
-          ""
+          "כשהתינוק עומד ליד רהיט, תנו לו צעצוע כך ששתי ידיו עסוקות.",
+          "עודדו אותו לעמוד עם הצעצוע בלי להיאחז.",
+          "ספרו לאט: 'אחת, שתיים, שלוש!'",
+          "הישארו קרוב, מוכנים לתפוס.",
+          "תרגלו כמה פעמים ביום."
         ]
       }
     },
@@ -67,26 +67,26 @@
       "exercise_id": "w45_nesting_cups",
       "title": {
         "en": "Nesting Cups",
-        "translation": ""
+        "translation": "כוסות מקוננות"
       },
       "purpose_and_benefits": {
         "en": "Nesting requires understanding size relationships, planning and trial and error. It builds problem-solving, fine motor control and size vocabulary.",
-        "translation": ""
+        "translation": "קינון מחייב הבנה של יחסי גודל, תכנון וניסוי וטעייה. הוא בונה פתרון בעיות, שליטה מוטורית עדינה ואוצר מילים של גדלים."
       },
       "why_important_this_week": {
         "en": "In Week 45 babies are starting to understand size. Nesting play now builds the problem-solving skills for shape sorters and puzzles.",
-        "translation": ""
+        "translation": "בשבוע 45 תינוקות מתחילים להבין גודל. משחק קינון עכשיו בונה את כישורי פתרון הבעיות לממייני צורות ולפאזלים."
       },
       "what_to_watch_for": {
         "en": "Good signs: fitting cups together, trying different cups, persistence. Mistakes are part of learning.",
-        "translation": ""
+        "translation": "סימנים טובים: מכניס כוסות זו לתוך זו, מנסה כוסות שונות, מתמיד. טעויות הן חלק מהלמידה."
       },
       "materials_needed": {
         "en": [
           "Set of 3–4 nesting cups"
         ],
         "translation": [
-          ""
+          "סט של 3–4 כוסות מקוננות"
         ]
       },
       "step_by_step_instructions": {
@@ -97,10 +97,10 @@
           "Describe sizes: 'Big cup, small cup.'"
         ],
         "translation": [
-          "",
-          "",
-          "",
-          ""
+          "הראו לתינוק איך הכוס הקטנה נכנסת לתוך הכוס הגדולה.",
+          "תנו לו לנסות קודם עם שתי כוסות.",
+          "הוסיפו כוס שלישית כשהוא תופס את הרעיון.",
+          "תארו גדלים: 'כוס גדולה, כוס קטנה.'"
         ]
       }
     },
@@ -108,19 +108,19 @@
       "exercise_id": "w45_pretend_feed_teddy",
       "title": {
         "en": "Feed the Teddy",
-        "translation": ""
+        "translation": "מאכילים את הדובי"
       },
       "purpose_and_benefits": {
         "en": "Simple pretend play builds imagination, imitation and understanding of others' needs (early empathy). It also builds vocabulary.",
-        "translation": ""
+        "translation": "משחק דמיון פשוט בונה דמיון, חיקוי והבנה של צורכי אחרים (אמפתיה מוקדמת). הוא גם בונה אוצר מילים."
       },
       "why_important_this_week": {
         "en": "In Week 45 many babies begin simple pretend play. Encouraging it now supports social and cognitive development.",
-        "translation": ""
+        "translation": "בשבוע 45 תינוקות רבים מתחילים במשחק דמיון פשוט. עידוד שלו עכשיו תומך בהתפתחות חברתית וקוגניטיבית."
       },
       "what_to_watch_for": {
         "en": "Good signs: copying feeding, smiling, babbling to the teddy. Keep it short and fun.",
-        "translation": ""
+        "translation": "סימנים טובים: מחקה האכלה, מחייך, ממלמל לדובי. שמרו על משחק קצר ומהנה."
       },
       "materials_needed": {
         "en": [
@@ -128,8 +128,8 @@
           "Toy spoon and cup"
         ],
         "translation": [
-          "",
-          ""
+          "דובי",
+          "כף וכוס צעצוע"
         ]
       },
       "step_by_step_instructions": {
@@ -140,10 +140,10 @@
           "Let them lead the play."
         ],
         "translation": [
-          "",
-          "",
-          "",
-          ""
+          "הראו לתינוק איך 'מאכילים' את הדובי בכף: 'יאמי!'",
+          "תנו לו את הכף ועודדו אותו לנסות.",
+          "העמידו פנים שהדובי שמח: 'הדובי אומר תודה!'",
+          "תנו לו להוביל את המשחק."
         ]
       }
     }

@@ -6,15 +6,15 @@
   "week": {
     "week_title": {
       "en": "Week 39: Standing at Furniture & Dump-and-Fill",
-      "translation": ""
+      "translation": "שבוע 39: עמידה ליד רהיטים, מילוי ושפיכה"
     },
     "developmental_stage_summary": {
       "en": "Your baby is likely pulling up to stand often and may stand at furniture for longer, sometimes bouncing or shifting weight from foot to foot. They love filling containers and tipping them out again, and they understand simple words like 'no', 'bye-bye' and their own name.",
-      "translation": ""
+      "translation": "התינוק כנראה מושך את עצמו לעמידה לעיתים קרובות ויתכן שיעמוד ליד רהיטים זמן רב יותר, לפעמים יקפץ או יעביר משקל מרגל לרגל. הוא אוהב למלא כלים ולשפוך אותם שוב, ומבין מילים פשוטות כמו 'לא', 'ביי־ביי' ואת שמו."
     },
     "why_this_week_matters": {
       "en": "Standing practice strengthens the legs, hips and ankles and trains balance in the upright position needed for cruising. Filling and dumping builds controlled release and early problem-solving, and simple words with gestures help your baby understand and respond.",
-      "translation": ""
+      "translation": "תרגול עמידה מחזק את הרגליים, הירכיים והקרסוליים ומאמן שיווי משקל בתנוחה הזקופה שנדרשת להליכה לצד רהיטים. מילוי ושפיכה בונים שחרור מבוקר ופתרון בעיות מוקדם, ומילים פשוטות עם תנועות עוזרות לתינוק להבין ולהגיב."
     }
   },
   "exercises": [
@@ -22,19 +22,19 @@
       "exercise_id": "w39_stand_and_play",
       "title": {
         "en": "Stand-and-Play at the Ottoman",
-        "translation": ""
+        "translation": "עומדים ומשחקים ליד ההדום"
       },
       "purpose_and_benefits": {
         "en": "Standing while playing makes the legs, hips and ankles work continuously to keep balance, and shifting weight to reach trains single-leg stability. Learning to lower down by bending the knees builds controlled eccentric strength and safety, not just strength going up.",
-        "translation": ""
+        "translation": "עמידה תוך כדי משחק גורמת לרגליים, לירכיים ולקרסוליים לעבוד ברציפות כדי לשמור על שיווי משקל, והעברת משקל כדי להושיט יד מאמנת יציבות על רגל אחת. ללמוד לרדת בכיפוף הברכיים בונה כוח מבוקר ובטיחות, ולא רק כוח בעלייה."
       },
       "why_important_this_week": {
         "en": "In Week 39 many babies can pull up but get 'stuck' standing or drop down with a bump. Practising standing play and safe lowering now builds the balance and confidence needed for sideways cruising, which typically emerges around Weeks 41–44.",
-        "translation": ""
+        "translation": "בשבוע 39 תינוקות רבים יכולים למשוך את עצמם למעלה אבל 'נתקעים' בעמידה או נופלים בחבטה. תרגול משחק בעמידה וירידה בטוחה עכשיו בונה את שיווי המשקל ואת הביטחון להליכה הצידה לצד רהיטים, שמופיעה בדרך כלל בסביבות שבועות 41–44."
       },
       "what_to_watch_for": {
         "en": "Good signs: standing for longer, shifting weight, reaching with one hand, lowering with bent knees. Make sure furniture is stable and anchored, corners are padded, and the floor is clear. Barefoot gives the best grip and feedback.",
-        "translation": ""
+        "translation": "סימנים טובים: עומד זמן רב יותר, מעביר משקל, מושיט יד אחת, יורד בברכיים כפופות. ודאו שהרהיטים יציבים ומעוגנים, שהפינות מרופדות ושהרצפה פנויה. רגליים יחפות נותנות את האחיזה והתחושה הטובות ביותר."
       },
       "materials_needed": {
         "en": [
@@ -42,8 +42,8 @@
           "2–3 toys"
         ],
         "translation": [
-          "",
-          ""
+          "הדום או ספה נמוכים ויציבים",
+          "2–3 צעצועים"
         ]
       },
       "step_by_step_instructions": {
@@ -55,11 +55,11 @@
           "Practise for a few minutes at a time, barefoot."
         ],
         "translation": [
-          "",
-          "",
-          "",
-          "",
-          ""
+          "הניחו כמה צעצועים על הדום נמוך ויציב.",
+          "כשהתינוק מושך את עצמו למעלה, תנו לו לעמוד ולשחק עם שתי הידיים על המשטח.",
+          "הזיזו צעצוע אחד מעט הצידה כך שיעביר משקל לרגל אחת כדי להגיע אליו.",
+          "הראו לו איך לכופף את הברכיים כדי להתיישב בחזרה בבטחה, תוך הכוונת האגן שלו.",
+          "תרגלו כמה דקות בכל פעם, ברגליים יחפות."
         ]
       }
     },
@@ -67,19 +67,19 @@
       "exercise_id": "w39_fill_and_dump",
       "title": {
         "en": "Fill-and-Dump Basket",
-        "translation": ""
+        "translation": "סל למילוי ולשפיכה"
       },
       "purpose_and_benefits": {
         "en": "Taking items out and putting them back in requires controlled grasp and release, eye–hand coordination and early spatial understanding of in, out, full and empty. Varied shapes and textures also add sensory information and early vocabulary.",
-        "translation": ""
+        "translation": "הוצאת פריטים והחזרתם מחייבות אחיזה ושחרור מבוקרים, קואורדינציה בין עין ליד והבנה מרחבית מוקדמת של פנימה, החוצה, מלא וריק. צורות ומרקמים מגוונים מוסיפים גם מידע חושי ואוצר מילים מוקדם."
       },
       "why_important_this_week": {
         "en": "In Week 39 emptying containers comes naturally, but filling them is harder because it needs precise release. Practising both directions now develops the release control needed for stacking and shape sorting in Weeks 41–48.",
-        "translation": ""
+        "translation": "בשבוע 39 ריקון כלים בא באופן טבעי, אבל מילוי קשה יותר כי הוא דורש שחרור מדויק. תרגול שני הכיוונים עכשיו מפתח את השליטה בשחרור שנדרשת לבנייה ולמיון צורות בשבועות 41–48."
       },
       "what_to_watch_for": {
         "en": "Good signs: pulling items out, putting some back, repeating with delight. All items should be too large to swallow, with no small parts or long cords.",
-        "translation": ""
+        "translation": "סימנים טובים: מוציא פריטים, מחזיר חלק מהם, חוזר על כך בהנאה. כל הפריטים צריכים להיות גדולים מכדי שאפשר יהיה לבלוע אותם, בלי חלקים קטנים או חוטים ארוכים."
       },
       "materials_needed": {
         "en": [
@@ -87,8 +87,8 @@
           "5–6 safe items of different sizes (blocks, soft balls, a wooden spoon, scarves)"
         ],
         "translation": [
-          "",
-          ""
+          "סל או קופסה רדודים",
+          "5–6 פריטים בטוחים בגדלים שונים (קוביות, כדורים רכים, כף עץ, צעיפים)"
         ]
       },
       "step_by_step_instructions": {
@@ -100,11 +100,11 @@
           "Tip it all out together and start again."
         ],
         "translation": [
-          "",
-          "",
-          "",
-          "",
-          ""
+          "שבו עם התינוק ושימו את כל הפריטים בסל.",
+          "תנו לו להוציא הכול, ותארו תוך כדי: 'הנה יוצא הכדור!'",
+          "אחר כך הראו לו איך מחזירים פריט אחד: 'פנימה!'",
+          "תנו לו פריטים אחד אחד כדי שיחזיר אותם פנימה.",
+          "שפכו הכול יחד והתחילו מחדש."
         ]
       }
     },
@@ -112,26 +112,26 @@
       "exercise_id": "w39_no_and_bye_words",
       "title": {
         "en": "Gesture-and-Word Pairs",
-        "translation": ""
+        "translation": "זוגות של תנועה ומילה"
       },
       "purpose_and_benefits": {
         "en": "Pairing words with gestures gives babies two ways to understand the same idea, which strengthens comprehension and memory. Gestures are also something babies can use themselves before they can say the words, so they reduce frustration.",
-        "translation": ""
+        "translation": "צימוד מילים לתנועות נותן לתינוקות שתי דרכים להבין את אותו רעיון, וזה מחזק הבנה וזיכרון. תנועות הן גם משהו שתינוקות יכולים להשתמש בו בעצמם לפני שהם יכולים לומר את המילים, ולכן הן מפחיתות תסכול."
       },
       "why_important_this_week": {
         "en": "In Week 39 many babies understand familiar words when they're paired with gestures and routines. Consistent gesture–word pairs now boost understanding and prepare for baby signs and first words in Weeks 49–52.",
-        "translation": ""
+        "translation": "בשבוע 39 תינוקות רבים מבינים מילים מוכרות כשהן מלוות בתנועות ובשגרות. זוגות עקביים של תנועה ומילה עכשיו מגבירים את ההבנה ומכינים לסימני תינוקות ולמילים ראשונות בשבועות 49–52."
       },
       "what_to_watch_for": {
         "en": "Good signs: waving back, lifting arms for 'up', responding to 'no' by pausing. If your baby doesn't use any gestures by 12 months, mention it to your pediatrician.",
-        "translation": ""
+        "translation": "סימנים טובים: מנפנף בחזרה, מרים ידיים ל'למעלה', עוצר כשאומרים 'לא'. אם התינוק אינו משתמש באף תנועה עד גיל 12 חודשים, ציינו זאת בפני רופא/ת הילדים."
       },
       "materials_needed": {
         "en": [
           "None"
         ],
         "translation": [
-          ""
+          "אין"
         ]
       },
       "step_by_step_instructions": {
@@ -142,10 +142,10 @@
           "Celebrate any response, whether a look, a wave or a sound."
         ],
         "translation": [
-          "",
-          "",
-          "",
-          ""
+          "צמדו מילים פשוטות לתנועות ברורות בכל פעם: נענוע ראש ל'לא', נפנוף ל'ביי־ביי', ידיים למעלה ל'למעלה'.",
+          "השתמשו בהן ברגעים אמיתיים, כמו נפנוף ביי־ביי לאורח או אמירת 'למעלה' לפני הרמה.",
+          "עצרו אחרי התנועה כדי לראות אם התינוק מחקה או מגיב.",
+          "חגגו כל תגובה, בין אם מבט, נפנוף או צליל."
         ]
       }
     }

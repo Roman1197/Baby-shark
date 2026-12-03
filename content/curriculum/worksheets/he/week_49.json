@@ -6,15 +6,15 @@
   "week": {
     "week_title": {
       "en": "Week 49: Squat-to-Stand & Rolling the Ball",
-      "translation": ""
+      "translation": "שבוע 49: מכריעה לעמידה וגלגול הכדור"
     },
     "developmental_stage_summary": {
       "en": "Many babies can now squat to pick something up and stand back up without holding on, or are close to it. They enjoy back-and-forth games like rolling a ball. They may use gestures or signs to ask for things.",
-      "translation": ""
+      "translation": "תינוקות רבים יכולים עכשיו לכרוע כדי להרים משהו ולחזור לעמידה בלי להיאחז, או שהם קרובים לכך. הם נהנים ממשחקי הלוך ושוב כמו גלגול כדור. יתכן שישתמשו בתנועות או בסימנים כדי לבקש דברים."
     },
     "why_this_week_matters": {
       "en": "Squat-to-stand builds the leg strength and balance needed for independent walking. Back-and-forth ball games build turn-taking and social connection, and baby signs give babies a way to communicate before words.",
-      "translation": ""
+      "translation": "מעבר מכריעה לעמידה בונה את הכוח ברגליים ואת שיווי המשקל שנדרשים להליכה עצמאית. משחקי כדור הלוך ושוב בונים תורות וחיבור חברתי, וסימני תינוקות נותנים לתינוקות דרך לתקשר לפני מילים."
     }
   },
   "exercises": [
@@ -22,19 +22,19 @@
       "exercise_id": "w49_squat_to_stand",
       "title": {
         "en": "Squat-to-Stand Practice",
-        "translation": ""
+        "translation": "תרגול מכריעה לעמידה"
       },
       "purpose_and_benefits": {
         "en": "Squatting and standing without support builds strength in the thighs, buttocks and core, and trains balance through a large range of movement. It's a key skill for walking and play.",
-        "translation": ""
+        "translation": "כריעה ועמידה בלי תמיכה בונות כוח בירכיים, בישבן ובליבה, ומאמנות שיווי משקל לאורך טווח תנועה גדול. זהו כישור מרכזי להליכה ולמשחק."
       },
       "why_important_this_week": {
         "en": "In Week 49 many babies are developing squat-to-stand. Practising now builds the strength and balance for walking and for picking things up while walking.",
-        "translation": ""
+        "translation": "בשבוע 49 תינוקות רבים מפתחים מעבר מכריעה לעמידה. תרגול עכשיו בונה את הכוח ואת שיווי המשקל להליכה ולהרמת דברים תוך כדי הליכה."
       },
       "what_to_watch_for": {
         "en": "Good signs: squatting, picking up the toy, standing without support. Stay close and keep the floor clear.",
-        "translation": ""
+        "translation": "סימנים טובים: כורע, מרים את הצעצוע, עומד בלי תמיכה. הישארו קרוב ושמרו על רצפה פנויה."
       },
       "materials_needed": {
         "en": [
@@ -42,8 +42,8 @@
           "Clear, soft floor"
         ],
         "translation": [
-          "",
-          ""
+          "צעצועים רכים",
+          "רצפה פנויה ורכה"
         ]
       },
       "step_by_step_instructions": {
@@ -54,10 +54,10 @@
           "Repeat a few times."
         ],
         "translation": [
-          "",
-          "",
-          "",
-          ""
+          "בזמן שהתינוק עומד, הניחו צעצוע על הרצפה מולו.",
+          "עודדו אותו לכרוע כדי להרים אותו ולחזור לעמידה בלי להיאחז.",
+          "הישארו קרוב, מוכנים לייצב אותו.",
+          "חזרו כמה פעמים."
         ]
       }
     },
@@ -65,26 +65,26 @@
       "exercise_id": "w49_ball_roll_turns",
       "title": {
         "en": "Roll the Ball Back and Forth",
-        "translation": ""
+        "translation": "מגלגלים את הכדור הלוך ושוב"
       },
       "purpose_and_benefits": {
         "en": "Rolling a ball back and forth builds turn-taking, joint attention, social connection and eye–hand coordination. It's one of the first true cooperative games.",
-        "translation": ""
+        "translation": "גלגול כדור הלוך ושוב בונה תורות, קשב משותף, חיבור חברתי וקואורדינציה בין עין ליד. זהו אחד המשחקים השיתופיים האמיתיים הראשונים."
       },
       "why_important_this_week": {
         "en": "In Week 49 many babies can roll or push a ball on purpose. Back-and-forth play now builds turn-taking and social skills.",
-        "translation": ""
+        "translation": "בשבוע 49 תינוקות רבים יכולים לגלגל או לדחוף כדור בכוונה. משחק הלוך ושוב עכשיו בונה תורות וכישורים חברתיים."
       },
       "what_to_watch_for": {
         "en": "Good signs: rolling the ball back, waiting for their turn, laughing. Keep the ball soft and the distance short.",
-        "translation": ""
+        "translation": "סימנים טובים: מגלגל את הכדור בחזרה, מחכה לתור שלו, צוחק. השתמשו בכדור רך ושמרו על מרחק קצר."
       },
       "materials_needed": {
         "en": [
           "Soft ball"
         ],
         "translation": [
-          ""
+          "כדור רך"
         ]
       },
       "step_by_step_instructions": {
@@ -95,10 +95,10 @@
           "Celebrate each turn."
         ],
         "translation": [
-          "",
-          "",
-          "",
-          ""
+          "שבו על הרצפה מול התינוק ברגליים פשוקות.",
+          "גלגלו אליו את הכדור: 'תורך!'",
+          "עודדו אותו לגלגל או לדחוף אותו בחזרה: 'תורי!'",
+          "חגגו כל תור."
         ]
       }
     },
@@ -106,26 +106,26 @@
       "exercise_id": "w49_sign_more",
       "title": {
         "en": "Baby Sign: More",
-        "translation": ""
+        "translation": "סימן תינוקות: עוד"
       },
       "purpose_and_benefits": {
         "en": "Baby signs give babies a way to communicate needs before they can say words, which reduces frustration and supports language development. Signs are always paired with the spoken word.",
-        "translation": ""
+        "translation": "סימני תינוקות נותנים לתינוקות דרך לתקשר צרכים לפני שהם יכולים לומר מילים, וזה מפחית תסכול ותומך בהתפתחות השפה. הסימנים תמיד מלווים במילה המדוברת."
       },
       "why_important_this_week": {
         "en": "In Week 49 babies are using gestures to communicate. Introducing 'more' now gives them a useful tool for requesting.",
-        "translation": ""
+        "translation": "בשבוע 49 תינוקות משתמשים בתנועות כדי לתקשר. הצגת הסימן 'עוד' עכשיו נותנת להם כלי שימושי לבקשה."
       },
       "what_to_watch_for": {
         "en": "Good signs: watching your hands, trying the sign, requesting more. Signs do not delay talking; they support it.",
-        "translation": ""
+        "translation": "סימנים טובים: מתבונן בידיים שלכם, מנסה את הסימן, מבקש עוד. סימנים אינם מעכבים דיבור; הם תומכים בו."
       },
       "materials_needed": {
         "en": [
           "Snack or toy"
         ],
         "translation": [
-          ""
+          "חטיף או צעצוע"
         ]
       },
       "step_by_step_instructions": {
@@ -136,10 +136,10 @@
           "Use the sign consistently."
         ],
         "translation": [
-          "",
-          "",
-          "",
-          ""
+          "בזמן חטיף או משחק, אמרו 'עוד?' ועשו את הסימן: הפגישו את קצות האצבעות של שתי הידיים כמה פעמים.",
+          "עזרו לתינוק לעשות את הסימן אם צריך.",
+          "תנו עוד כשהוא עושה את הסימן או מנסה.",
+          "השתמשו בסימן באופן עקבי."
         ]
       }
     }

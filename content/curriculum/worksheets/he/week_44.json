@@ -6,15 +6,15 @@
   "week": {
     "week_title": {
       "en": "Week 44: Two-Hand-Held Walking & Independent Stacking",
-      "translation": ""
+      "translation": "שבוע 44: הליכה עם החזקת שתי ידיים ובנייה עצמאית"
     },
     "developmental_stage_summary": {
       "en": "Many babies now walk when holding both of your hands, and some may let go of furniture for a few seconds. They may stack two blocks on their own. Many babies now say one or two words with meaning, such as 'mama', 'dada' or 'bye'.",
-      "translation": ""
+      "translation": "תינוקות רבים הולכים עכשיו כשהם מחזיקים בשתי הידיים שלכם, וחלקם עשויים לעזוב את הרהיטים לכמה שניות. יתכן שיבנו שתי קוביות לבד. תינוקות רבים אומרים עכשיו מילה או שתיים עם משמעות, כמו 'מאמא', 'דאדא' או 'ביי'."
     },
     "why_this_week_matters": {
       "en": "Walking with two hands held builds the forward-stepping pattern and balance for independent walking. Stacking on their own shows improving precision, and books build vocabulary and attention.",
-      "translation": ""
+      "translation": "הליכה עם החזקת שתי ידיים בונה את דפוס הצעידה קדימה ואת שיווי המשקל להליכה עצמאית. בנייה לבד מראה דיוק משתפר, וספרים בונים אוצר מילים וקשב."
     }
   },
   "exercises": [
@@ -22,26 +22,26 @@
       "exercise_id": "w44_two_hand_held_walk",
       "title": {
         "en": "Walking with Both Hands Held",
-        "translation": ""
+        "translation": "הליכה עם החזקת שתי הידיים"
       },
       "purpose_and_benefits": {
         "en": "Walking with both hands held lets babies practise forward stepping and weight transfer with balance support. It builds leg strength, coordination and confidence.",
-        "translation": ""
+        "translation": "הליכה עם החזקת שתי הידיים מאפשרת לתינוקות לתרגל צעידה קדימה והעברת משקל עם תמיכה בשיווי המשקל. היא בונה כוח ברגליים, קואורדינציה וביטחון."
       },
       "why_important_this_week": {
         "en": "In Week 44 many babies are ready to take forward steps with support. Practising now builds the walking pattern and confidence for independent steps, often from around Weeks 48–60.",
-        "translation": ""
+        "translation": "בשבוע 44 תינוקות רבים מוכנים לצעוד קדימה עם תמיכה. תרגול עכשיו בונה את דפוס ההליכה ואת הביטחון לצעדים עצמאיים, לעיתים קרובות החל מסביבות שבועות 48–60."
       },
       "what_to_watch_for": {
         "en": "Good signs: stepping forward, alternating feet, enjoying it. Keep the floor clear and soft, and avoid pulling the arms up high, which can strain the shoulders.",
-        "translation": ""
+        "translation": "סימנים טובים: צועד קדימה, מחליף רגליים, נהנה. שמרו על רצפה פנויה ורכה, והימנעו ממשיכת הזרועות גבוה, שעלולה להעמיס על הכתפיים."
       },
       "materials_needed": {
         "en": [
           "Clear, safe floor space"
         ],
         "translation": [
-          ""
+          "שטח רצפה פנוי ובטוח"
         ]
       },
       "step_by_step_instructions": {
@@ -53,11 +53,11 @@
           "Practise for a few minutes."
         ],
         "translation": [
-          "",
-          "",
-          "",
-          "",
-          ""
+          "עמדו או כרעו מאחורי התינוק והחזיקו את שתי ידיו בגובה הכתפיים.",
+          "עודדו אותו לצעוד קדימה, ותנו לו לקבוע את הקצב.",
+          "לכו לאט יחד לעבר צעצוע או בן משפחה.",
+          "החזיקו את ידיו בגובה הכתפיים או מתחת; אל תמשכו אותן למעלה.",
+          "תרגלו כמה דקות."
         ]
       }
     },
@@ -65,26 +65,26 @@
       "exercise_id": "w44_independent_stack",
       "title": {
         "en": "Stack It Yourself",
-        "translation": ""
+        "translation": "בונים לבד"
       },
       "purpose_and_benefits": {
         "en": "Independent stacking requires precise placement, controlled release and balance judgment. It builds fine motor control, eye–hand coordination and persistence.",
-        "translation": ""
+        "translation": "בנייה עצמאית מחייבת הנחה מדויקת, שחרור מבוקר ושיפוט של שיווי משקל. היא בונה שליטה מוטורית עדינה, קואורדינציה בין עין ליד והתמדה."
       },
       "why_important_this_week": {
         "en": "In Week 44 many babies can stack two blocks on their own. Letting them try independently now builds confidence and problem-solving.",
-        "translation": ""
+        "translation": "בשבוע 44 תינוקות רבים יכולים לבנות שתי קוביות לבד. מתן אפשרות לנסות באופן עצמאי עכשיו בונה ביטחון ופתרון בעיות."
       },
       "what_to_watch_for": {
         "en": "Good signs: stacking two blocks, trying again after falls, pride. Use large, light blocks.",
-        "translation": ""
+        "translation": "סימנים טובים: בונה שתי קוביות, מנסה שוב אחרי נפילות, גאה. השתמשו בקוביות גדולות וקלות."
       },
       "materials_needed": {
         "en": [
           "3–4 large, lightweight blocks"
         ],
         "translation": [
-          ""
+          "3–4 קוביות גדולות וקלות"
         ]
       },
       "step_by_step_instructions": {
@@ -95,10 +95,10 @@
           "Celebrate success and let them knock it down."
         ],
         "translation": [
-          "",
-          "",
-          "",
-          ""
+          "הניחו קוביות מול התינוק.",
+          "עודדו אותו להניח אחת על השנייה בעצמו.",
+          "תנו לו זמן; התאפקו מלעזור אלא אם הוא מבקש.",
+          "חגגו הצלחה ותנו לו להפיל."
         ]
       }
     },
@@ -106,26 +106,26 @@
       "exercise_id": "w44_book_point_name",
       "title": {
         "en": "Point-and-Name Book Time",
-        "translation": ""
+        "translation": "שעת ספר עם הצבעה ושמות"
       },
       "purpose_and_benefits": {
         "en": "Asking questions and naming what babies point to builds vocabulary and conversation skills. Pausing gives babies a chance to respond.",
-        "translation": ""
+        "translation": "שאילת שאלות ומתן שם למה שתינוקות מצביעים עליו בונים אוצר מילים וכישורי שיחה. הפסקות נותנות לתינוקות הזדמנות להגיב."
       },
       "why_important_this_week": {
         "en": "In Week 44 babies are pointing more and may say first words. Interactive book reading now builds vocabulary rapidly.",
-        "translation": ""
+        "translation": "בשבוע 44 תינוקות מצביעים יותר ויתכן שיאמרו מילים ראשונות. קריאה אינטראקטיבית בספרים עכשיו בונה אוצר מילים במהירות."
       },
       "what_to_watch_for": {
         "en": "Good signs: pointing, babbling, word attempts. Follow their lead.",
-        "translation": ""
+        "translation": "סימנים טובים: מצביע, ממלמל, מנסה לומר מילים. לכו בעקבותיו."
       },
       "materials_needed": {
         "en": [
           "Board book with simple pictures"
         ],
         "translation": [
-          ""
+          "ספר קרטון עם תמונות פשוטות"
         ]
       },
       "step_by_step_instructions": {
@@ -136,10 +136,10 @@
           "If they make a sound, praise it and say the word clearly."
         ],
         "translation": [
-          "",
-          "",
-          "",
-          ""
+          "קראו יחד ספר קרטון.",
+          "שאלו 'מה זה?' ועצרו.",
+          "אם התינוק מצביע, תנו שם למה שהוא מצביע עליו.",
+          "אם הוא משמיע צליל, שבחו אותו ואמרו את המילה בבירור."
         ]
       }
     }

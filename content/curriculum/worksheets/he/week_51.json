@@ -6,15 +6,15 @@
   "week": {
     "week_title": {
       "en": "Week 51: More Steps & First Words",
-      "translation": ""
+      "translation": "שבוע 51: עוד צעדים ומילים ראשונות"
     },
     "developmental_stage_summary": {
       "en": "Many babies are taking more independent steps or walking short distances. They may say one or more words with meaning and understand many more. They enjoy showing you things and sharing interests.",
-      "translation": ""
+      "translation": "תינוקות רבים עושים יותר צעדים עצמאיים או הולכים מרחקים קצרים. יתכן שיאמרו מילה אחת או יותר עם משמעות ויבינו הרבה יותר. הם נהנים להראות לכם דברים ולשתף בתחומי העניין שלהם."
     },
     "why_this_week_matters": {
       "en": "More walking practice builds strength and balance. First words and sharing attention are key communication milestones, and showing you things builds social connection.",
-      "translation": ""
+      "translation": "יותר תרגול הליכה בונה כוח ושיווי משקל. מילים ראשונות ושיתוף בקשב הם אבני דרך מרכזיות בתקשורת, והראיית דברים לכם בונה חיבור חברתי."
     }
   },
   "exercises": [
@@ -22,19 +22,19 @@
       "exercise_id": "w51_walk_to_target",
       "title": {
         "en": "Walk to the Target",
-        "translation": ""
+        "translation": "הולכים אל המטרה"
       },
       "purpose_and_benefits": {
         "en": "Walking toward a target builds balance, coordination and endurance, and the motivation to move independently. Falling and getting up is part of learning.",
-        "translation": ""
+        "translation": "הליכה לעבר מטרה בונה שיווי משקל, קואורדינציה וסיבולת, ואת המוטיבציה לנוע באופן עצמאי. ליפול ולקום זה חלק מהלמידה."
       },
       "why_important_this_week": {
         "en": "In Week 51 many babies are walking short distances. Practising now builds strength and confidence for longer walks.",
-        "translation": ""
+        "translation": "בשבוע 51 תינוקות רבים הולכים מרחקים קצרים. תרגול עכשיו בונה כוח וביטחון להליכות ארוכות יותר."
       },
       "what_to_watch_for": {
         "en": "Good signs: walking several steps, getting up after falls, enjoying it. Clear the area and pad sharp corners.",
-        "translation": ""
+        "translation": "סימנים טובים: הולך כמה צעדים, קם אחרי נפילות, נהנה. פנו את האזור וריפדו פינות חדות."
       },
       "materials_needed": {
         "en": [
@@ -42,8 +42,8 @@
           "Favourite toy or person as a target"
         ],
         "translation": [
-          "",
-          ""
+          "רצפה פנויה ורכה",
+          "צעצוע אהוב או אדם כמטרה"
         ]
       },
       "step_by_step_instructions": {
@@ -54,10 +54,10 @@
           "Celebrate their effort, not just success."
         ],
         "translation": [
-          "",
-          "",
-          "",
-          ""
+          "הניחו צעצוע או שבו במרחק קצר מהתינוק (1–2 מטרים).",
+          "עודדו אותו ללכת לעברכם או לעבר הצעצוע.",
+          "תנו לו ליפול ולקום שוב בעצמו אם הוא יכול.",
+          "חגגו את המאמץ שלו, לא רק את ההצלחה."
         ]
       }
     },
@@ -65,26 +65,26 @@
       "exercise_id": "w51_word_expansion",
       "title": {
         "en": "Expand Their Words",
-        "translation": ""
+        "translation": "מרחיבים את המילים שלו"
       },
       "purpose_and_benefits": {
         "en": "Expanding your baby's words models slightly more complex language without correcting them. It builds vocabulary and the foundations of combining words.",
-        "translation": ""
+        "translation": "הרחבת המילים של התינוק מדגימה שפה מעט מורכבת יותר בלי לתקן אותו. היא בונה אוצר מילים ואת היסודות לצירוף מילים."
       },
       "why_important_this_week": {
         "en": "In Week 51 many babies are saying first words. Expanding now supports vocabulary growth into the second year.",
-        "translation": ""
+        "translation": "בשבוע 51 תינוקות רבים אומרים מילים ראשונות. הרחבה עכשיו תומכת בצמיחת אוצר המילים אל תוך השנה השנייה."
       },
       "what_to_watch_for": {
         "en": "Good signs: new word attempts, imitation, babbling. Don't correct; just model.",
-        "translation": ""
+        "translation": "סימנים טובים: ניסיונות למילים חדשות, חיקוי, מלמול. אל תתקנו; רק הדגימו."
       },
       "materials_needed": {
         "en": [
           "None"
         ],
         "translation": [
-          ""
+          "אין"
         ]
       },
       "step_by_step_instructions": {
@@ -95,10 +95,10 @@
           "Keep it natural and positive."
         ],
         "translation": [
-          "",
-          "",
-          "",
-          ""
+          "כשהתינוק אומר מילה או צליל דמוי מילה, חזרו עליו בבירור.",
+          "הוסיפו עוד מילה אחת: אם הוא אומר 'כדור', אמרו 'כדור גדול!'",
+          "עצרו כדי לתת לו להגיב.",
+          "שמרו על אווירה טבעית וחיובית."
         ]
       }
     },
@@ -106,26 +106,26 @@
       "exercise_id": "w51_show_and_share",
       "title": {
         "en": "Show and Share",
-        "translation": ""
+        "translation": "מראים ומשתפים"
       },
       "purpose_and_benefits": {
         "en": "Showing objects to share interest (joint attention) is an important social and communication milestone. Responding builds connection and vocabulary.",
-        "translation": ""
+        "translation": "הראיית חפצים כדי לשתף בעניין (קשב משותף) היא אבן דרך חברתית ותקשורתית חשובה. תגובה בונה חיבור ואוצר מילים."
       },
       "why_important_this_week": {
         "en": "In Week 51 babies often show things to share interest. Responding warmly now strengthens social communication.",
-        "translation": ""
+        "translation": "בשבוע 51 תינוקות מראים לעיתים קרובות דברים כדי לשתף בעניין. תגובה חמה עכשיו מחזקת תקשורת חברתית."
       },
       "what_to_watch_for": {
         "en": "Good signs: holding things up to show you, looking between you and the object. If your baby doesn't share attention by 12–15 months, mention it to your pediatrician.",
-        "translation": ""
+        "translation": "סימנים טובים: מרים דברים כדי להראות לכם, מסתכל לסירוגין עליכם ועל החפץ. אם התינוק אינו משתף בקשב עד גיל 12–15 חודשים, ציינו זאת בפני רופא/ת הילדים."
       },
       "materials_needed": {
         "en": [
           "Toys"
         ],
         "translation": [
-          ""
+          "צעצועים"
         ]
       },
       "step_by_step_instructions": {
@@ -136,10 +136,10 @@
           "Show them something too, and take turns."
         ],
         "translation": [
-          "",
-          "",
-          "",
-          ""
+          "כשהתינוק מרים צעצוע כדי להראות לכם, הגיבו בעניין: 'וואו, מכונית!'",
+          "התייחסו למה שהוא מראה.",
+          "שאלו שאלות פשוטות: 'מה המכונית עושה?'",
+          "הראו גם לו משהו, ותנו לכל אחד את התור שלו."
         ]
       }
     }
