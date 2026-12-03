@@ -123,7 +123,8 @@ async def deliver(
     retried; pending, failed and skipped_quiet_hours rows are retried on the next call.
     """
     now = now or _now()
-    lease = now + timedelta(minutes=2)
+    wall = _now()  # leases use the real clock even when the caller simulates another time
+    lease = wall + timedelta(minutes=2)
     row = await session.first(NotificationDelivery, dedup_key=dedup_key)
     if row is None:
         row = NotificationDelivery(
@@ -141,7 +142,7 @@ async def deliver(
     else:
         row = await claim(
             NotificationDelivery, row.id,
-            lambda r: r.status not in rules.FINAL_STATUSES and (r.lease_until is None or r.lease_until <= now),
+            lambda r: r.status not in rules.FINAL_STATUSES and (r.lease_until is None or r.lease_until <= wall),
             lambda r: setattr(r, "lease_until", lease),
         )
         if row is None:  # another worker holds it, or it was just finished

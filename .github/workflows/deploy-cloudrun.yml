@@ -4,8 +4,9 @@ name: Deploy to Cloud Run
 #   babyshark-migrate  Cloud Run job, runs backend/release.sh (migrations + idempotent seed) before each release
 #   babyshark-api      Cloud Run service, the API (scales 0..MAX_INSTANCES)
 #   babyshark-worker   Cloud Run job, one push-notification pass; Cloud Scheduler runs it every 15 minutes
-# It does nothing until the repository has the secret GCP_SA_KEY, the secret CLOUD_RUN_ENV_YAML and the
-# variable GCP_PROJECT_ID.
+# Data: Firestore in the same project (docs/FIREBASE.md). App settings: the Secret Manager secret babyshark-env
+# (written by the "Move to Firebase" workflow from the old server's .env), or the repo secret CLOUD_RUN_ENV_YAML.
+# It does nothing until the repository has the secret GCP_SA_KEY and the variable GCP_PROJECT_ID.
 
 on:
   push:
@@ -41,8 +42,8 @@ jobs:
           KEY: ${{ secrets.GCP_SA_KEY }}
           ENV_YAML: ${{ secrets.CLOUD_RUN_ENV_YAML }}
         run: |
-          if [ -z "$KEY" ] || [ -z "$ENV_YAML" ] || [ -z "$PROJECT" ]; then
-            echo "::notice::Cloud Run deploy skipped: add GCP_SA_KEY, CLOUD_RUN_ENV_YAML and GCP_PROJECT_ID (docs/DEPLOY_CLOUDRUN.md)."
+          if [ -z "$KEY" ] || [ -z "$PROJECT" ]; then
+            echo "::notice::Cloud Run deploy skipped: add GCP_SA_KEY and GCP_PROJECT_ID (docs/FIREBASE.md)."
             echo "ready=false" >> "$GITHUB_OUTPUT"
           else
             echo "ready=true" >> "$GITHUB_OUTPUT"
@@ -83,14 +84,36 @@ jobs:
           echo "IMAGE=$IMAGE" >> "$GITHUB_ENV"
           echo "RUNTIME_SA=$RUNTIME_SA_NAME@$PROJECT.iam.gserviceaccount.com" >> "$GITHUB_ENV"
 
-      - name: Runtime settings (from the CLOUD_RUN_ENV_YAML secret, never printed)
+      - name: Runtime settings (Secret Manager babyshark-env or CLOUD_RUN_ENV_YAML, never printed)
         if: steps.gate.outputs.ready == 'true'
         env:
           ENV_YAML: ${{ secrets.CLOUD_RUN_ENV_YAML }}
+          GOOGLE_WEB_CLIENT_ID: ${{ vars.GOOGLE_WEB_CLIENT_ID }}
+          SMTP_USERNAME: ${{ secrets.SMTP_USERNAME }}
+          SMTP_PASSWORD: ${{ secrets.SMTP_PASSWORD }}
+          SMTP_HOST: ${{ vars.SMTP_HOST }}
+          SMTP_PORT: ${{ vars.SMTP_PORT }}
         run: |
           umask 077
-          printf '%s\n' "$ENV_YAML" > /tmp/env.yaml
-          grep -q '^BS_ENV: *"\?prod' /tmp/env.yaml || { echo "CLOUD_RUN_ENV_YAML must contain BS_ENV: prod"; exit 1; }
+          if [ -n "$ENV_YAML" ]; then
+            printf '%s\n' "$ENV_YAML" > /tmp/env.yaml
+          elif ! gcloud secrets versions access latest --secret babyshark-env --project "$PROJECT" > /tmp/env.yaml 2> /dev/null; then
+            echo "No app settings yet: run the 'Move to Firebase' workflow first (docs/FIREBASE.md)."; exit 1
+          fi
+          set_key() {  # replace or add one YAML line, value quoted
+            grep -v "^$1:" /tmp/env.yaml > /tmp/env.tmp || true
+            printf '%s: "%s"\n' "$1" "$2" >> /tmp/env.tmp && mv /tmp/env.tmp /tmp/env.yaml
+          }
+          set_key BS_FIREBASE_USE_ADC true   # pushes with the runtime account, no key file
+          [ -n "$GOOGLE_WEB_CLIENT_ID" ] && set_key BS_GOOGLE_CLIENT_IDS "$GOOGLE_WEB_CLIENT_ID"
+          if [ -n "$SMTP_USERNAME" ] && [ -n "$SMTP_PASSWORD" ]; then
+            set_key BS_SMTP_HOST "${SMTP_HOST:-smtp.gmail.com}"
+            set_key BS_SMTP_PORT "${SMTP_PORT:-587}"
+            set_key BS_SMTP_USERNAME "$SMTP_USERNAME"
+            set_key BS_SMTP_PASSWORD "${SMTP_PASSWORD// /}"
+            set_key BS_SMTP_FROM "Baby Shark <$SMTP_USERNAME>"
+          fi
+          grep -q '^BS_ENV: *"\?prod' /tmp/env.yaml || { echo "The app settings must contain BS_ENV: prod"; exit 1; }
 
       - name: Migrate and seed (job babyshark-migrate)
         if: steps.gate.outputs.ready == 'true'

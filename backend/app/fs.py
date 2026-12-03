@@ -169,6 +169,7 @@ class FsSession:
     ) -> list[T]:
         """Rows matching every filter. ``where``: (field, op, value) with Firestore ops ('==', '<', 'in', ...);
         ``eq``: field=value shortcuts. ``order_by``: a field, '-field' for descending, or a list of them."""
+        await self._autoflush()
         q = _query(model, where, eq)
         for o in [order_by] if isinstance(order_by, str) else (order_by or []):
             desc = o.startswith("-")
@@ -183,6 +184,7 @@ class FsSession:
         return rows[0] if rows else None
 
     async def count(self, model: type, *where: Filter, **eq: Any) -> int:
+        await self._autoflush()
         res = await _query(model, where, eq).count().get()
         return int(res[0][0].value)
 
@@ -233,6 +235,12 @@ class FsSession:
         for r in rows:
             await self.delete(r)
         return len(rows)
+
+    async def _autoflush(self) -> None:
+        """Like SQL autoflush: write rows added or deleted in this unit of work before a query, so the query sees
+        them. (Firestore has no open transaction to hold them in, so they are saved for good at this point.)"""
+        if self._new or self._deleted:
+            await self.commit()
 
     async def flush(self) -> None:
         """Give new rows their ids (so callers can read obj.id before commit, as with SQL)."""
