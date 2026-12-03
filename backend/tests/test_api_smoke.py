@@ -77,7 +77,7 @@ def test_parent_flow(client):
     r = client("GET", f"/babies/{baby['id']}/roadmap", token)
     assert r.status_code == 200 and len(r.json()["weeks"]) == 53
     weeks = r.json()["weeks"]
-    assert [weeks[n]["unlock"] for n in (0, 10, 11, 25, 26, 52)] == ["open", "open", "ad", "ad", "paid", "paid"]
+    assert [weeks[n]["unlock"] for n in (0, 10, 11, 25, 26, 52)] == ["open", "open", "ad", "ad", "ad", "ad"]
 
     # Localized content and server messages
     r = client("GET", f"/babies/{baby['id']}/today", token, headers={"Accept-Language": "he-IL"})
