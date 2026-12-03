@@ -182,4 +182,9 @@ data class CalendarStrings(
     val careSaved: String,
     val monthNamesCsv: String,
     val weekdaysCsv: String,
+    val errFutureTime: String,
+    val errTooLong: String,
+    val errPickOption: String,
+    val errNoteNeeded: String,
+    val errAmount: String,
 )
