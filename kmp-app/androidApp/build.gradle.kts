@@ -13,12 +13,12 @@ if (file("google-services.json").exists()) {
 
 android {
     namespace = "com.babyshark.android"
-    compileSdk = 35
+    compileSdk = 36
     defaultConfig {
         applicationId = "com.babyshark.android"
         minSdk = 26
-        targetSdk = 35
-        versionName = "0.1.0"
+        targetSdk = 36 // Google Play requires Android 16 (API 36) for new apps and updates
+        versionName = providers.gradleProperty("versionName").orNull?.takeIf { it.isNotBlank() } ?: "0.1.0"
         // Override with -PapiBaseUrl=https://api.example.com (CI sets it for phone builds).
         // Default 10.0.2.2 = host machine from the Android emulator.
         val apiBaseUrl = providers.gradleProperty("apiBaseUrl").orNull?.takeIf { it.isNotBlank() } ?: "http://10.0.2.2:8000"
@@ -48,12 +48,28 @@ android {
     }
     // One fixed debug key for every build (local and CI), so a newer APK installs over an older one.
     // Debug-only and intentionally public; release builds must use a private key from CI secrets.
+    // Release (Google Play upload key): env ANDROID_KEYSTORE_FILE, ANDROID_KEYSTORE_PASSWORD, ANDROID_KEY_ALIAS and
+    // ANDROID_KEY_PASSWORD, set by .github/workflows/release-android.yml from repo secrets (docs/RELEASE_ANDROID.md).
+    val releaseKeystore = providers.environmentVariable("ANDROID_KEYSTORE_FILE").orNull?.takeIf { file(it).exists() }
     signingConfigs {
+        if (releaseKeystore != null) create("release") {
+            storeFile = file(releaseKeystore)
+            storePassword = providers.environmentVariable("ANDROID_KEYSTORE_PASSWORD").orNull
+            keyAlias = providers.environmentVariable("ANDROID_KEY_ALIAS").orNull
+            keyPassword = providers.environmentVariable("ANDROID_KEY_PASSWORD").orNull
+        }
         getByName("debug") {
             storeFile = file("debug.keystore")
             storePassword = "android"
             keyAlias = "androiddebugkey"
             keyPassword = "android"
+        }
+    }
+    buildTypes {
+        getByName("release") {
+            // Unsigned without the upload key: the release workflow refuses to run without it.
+            signingConfig = if (releaseKeystore != null) signingConfigs.getByName("release") else null
+            isMinifyEnabled = false // code shrinking off until its keep rules are tested on a device
         }
     }
     buildFeatures {

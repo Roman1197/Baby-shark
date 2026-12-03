@@ -157,6 +157,24 @@
       "file": "backend/app/routers/parent.py"
     },
     {
+      "id": "endpoint:DELETE /me",
+      "kind": "endpoint",
+      "label": "DELETE /me",
+      "file": "backend/app/routers/me.py"
+    },
+    {
+      "id": "endpoint:GET /account/delete",
+      "kind": "endpoint",
+      "label": "GET /account/delete",
+      "file": "backend/app/routers/account.py"
+    },
+    {
+      "id": "endpoint:GET /account/delete/confirm",
+      "kind": "endpoint",
+      "label": "GET /account/delete/confirm",
+      "file": "backend/app/routers/account.py"
+    },
+    {
       "id": "endpoint:GET /admin/exercises",
       "kind": "endpoint",
       "label": "GET /admin/exercises",
@@ -269,6 +287,18 @@
       "kind": "endpoint",
       "label": "PATCH /notifications/preferences",
       "file": "backend/app/routers/notifications.py"
+    },
+    {
+      "id": "endpoint:POST /account/delete",
+      "kind": "endpoint",
+      "label": "POST /account/delete",
+      "file": "backend/app/routers/account.py"
+    },
+    {
+      "id": "endpoint:POST /account/delete/confirm",
+      "kind": "endpoint",
+      "label": "POST /account/delete/confirm",
+      "file": "backend/app/routers/account.py"
     },
     {
       "id": "endpoint:POST /admin/exercises",
@@ -461,6 +491,12 @@
       "kind": "event",
       "label": "trial_ending_soon",
       "file": "backend/app/worker.py"
+    },
+    {
+      "id": "feature:account-deletion",
+      "kind": "feature",
+      "label": "account-deletion",
+      "file": null
     },
     {
       "id": "feature:ad-unlocks",
@@ -1633,6 +1669,41 @@
       "source": "feature:auth",
       "target": "screen:OnboardingFlow",
       "relation": "shown_in"
+    },
+    {
+      "source": "feature:account-deletion",
+      "target": "endpoint:DELETE /me",
+      "relation": "exposes"
+    },
+    {
+      "source": "feature:account-deletion",
+      "target": "endpoint:GET /account/delete",
+      "relation": "exposes"
+    },
+    {
+      "source": "feature:account-deletion",
+      "target": "endpoint:POST /account/delete",
+      "relation": "exposes"
+    },
+    {
+      "source": "feature:account-deletion",
+      "target": "endpoint:GET /account/delete/confirm",
+      "relation": "exposes"
+    },
+    {
+      "source": "feature:account-deletion",
+      "target": "endpoint:POST /account/delete/confirm",
+      "relation": "exposes"
+    },
+    {
+      "source": "feature:account-deletion",
+      "target": "screen:ProfileScreen",
+      "relation": "shown_in"
+    },
+    {
+      "source": "feature:account-deletion",
+      "target": "rule:i18n",
+      "relation": "applies_rule"
     },
     {
       "source": "feature:baby-profile",
@@ -3052,6 +3123,11 @@
     {
       "source": "client:kmp-app",
       "target": "endpoint:POST /auth/login",
+      "relation": "calls"
+    },
+    {
+      "source": "client:kmp-app",
+      "target": "endpoint:DELETE /me",
       "relation": "calls"
     },
     {

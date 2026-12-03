@@ -250,3 +250,48 @@ def test_calendar_shows_care_entries_and_completed_activities_by_local_day(clien
     assert client("DELETE", f"{b}/care-logs/{log_id}", token).status_code == 204
     assert client("DELETE", f"{b}/care-logs/{log_id}", token).status_code == 404
     assert client("GET", f"{b}/calendar?start={today}&end={today - timedelta(days=1)}", token).status_code == 422
+
+
+def test_deleting_the_account_in_the_app_removes_everything(client):
+    pair = client("POST", "/auth/register", json={"email": "bye@example.com", "password": "Sunshine2026"}).json()
+    token = pair["access_token"]
+    baby = client("POST", "/me/babies", token, json={
+        "name": "Ben", "birth_date": (date.today() - timedelta(days=3)).isoformat()}).json()
+    assert client("DELETE", "/me", token).status_code == 204
+    assert client("POST", "/auth/login", json={"email": "bye@example.com", "password": "Sunshine2026"}).status_code == 401
+    assert client("POST", "/auth/refresh", json={"refresh_token": pair["refresh_token"]}).status_code == 401
+    assert client("GET", f"/babies/{baby['id']}/today", token).status_code == 401
+    # The e-mail can be used again for a new account.
+    assert client("POST", "/auth/register", json={"email": "bye@example.com", "password": "Sunshine2026"}).status_code == 201
+
+
+def test_the_web_page_deletes_only_after_the_e_mailed_link_is_confirmed(client, monkeypatch):
+    import re
+
+    sent = []
+
+    async def fake_send(to, subject, body):
+        sent.append(body)
+        return True
+
+    monkeypatch.setattr("app.services.account_service.send_email", fake_send)
+    client("POST", "/auth/register", json={"email": "web@example.com", "password": "Sunshine2026"})
+    form = {"Content-Type": "application/x-www-form-urlencoded"}
+
+    page = client("GET", "/account/delete?lang=he")
+    assert page.status_code == 200 and 'dir="rtl"' in page.text and 'name="email"' in page.text
+    unknown = client("POST", "/account/delete", content="email=nobody%40example.com", headers=form)
+    known = client("POST", "/account/delete", content="email=web%40example.com", headers=form)
+    assert unknown.text == known.text and len(sent) == 1  # the page can't tell which e-mails have accounts
+
+    link_token = re.search(r"token=([^&\s]+)", sent[0]).group(1)
+    confirm = client("GET", f"/account/delete/confirm?token={link_token}")
+    assert "web@example.com" in confirm.text and 'name="token"' in confirm.text
+    assert client("POST", "/auth/login", json={"email": "web@example.com", "password": "Sunshine2026"}).status_code == 200
+
+    done = client("POST", "/account/delete/confirm", content=f"token={link_token}", headers=form)
+    assert done.status_code == 200
+    assert client("POST", "/auth/login", json={"email": "web@example.com", "password": "Sunshine2026"}).status_code == 401
+    again = client("POST", "/account/delete/confirm", content=f"token={link_token}", headers=form)
+    assert "web@example.com" not in again.text and again.text != done.text  # the link is spent
+    assert client("GET", "/account/delete/confirm?token=nonsense").status_code == 200

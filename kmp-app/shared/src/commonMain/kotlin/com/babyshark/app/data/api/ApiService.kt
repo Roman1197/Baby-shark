@@ -10,6 +10,8 @@ import com.babyshark.app.data.dto.*
 interface ApiService {
     suspend fun register(email: String, password: String): TokenPair
     suspend fun login(email: String, password: String): TokenPair
+    /** Delete the signed-in account and all its data (DELETE /me). */
+    suspend fun deleteAccount()
     /** Sign in or sign up with a Google ID token (an account with the same e-mail is linked). */
     suspend fun googleSignIn(idToken: String): TokenPair
     suspend fun forgotPassword(email: String)

@@ -33,7 +33,7 @@ data class Strings(
     val coversFirstYear: String, val startWithWeek: String, val trustTitle: String, val trust1: String, val trust2: String,
     val trust3: String, val trustDisclaimer: String, val welcomeBack: String, val savePlan: String, val accountSubtitle: String,
     val email: String, val password8: String, val newHereCreate: String, val haveAccount: String, val buildingPlan: String,
-    val pwRuleLength: String, val pwRuleLetterDigit: String, val pwRuleNotGuessable: String, val errWrongCredentials: String, val errEmailTaken: String, val errWeakPassword: String, val errInvalidCode: String, val forgotPassword: String, val recoverTitle: String, val recoverSubtitle: String, val sendCode: String, val codeSentHint: String, val codeLabel: String, val newPasswordLabel: String, val saveNewPassword: String, val passwordChanged: String, val backToSignIn: String, val leaveTitle: String, val leaveMessage: String, val leaveAction: String, val stayAction: String, val weekLockedTitle: String, val weekLockedBody: String, val watchAdToOpen: String, val openWeekWithAd: String, val weekAdTitle: String, val weekAdBody: String, val adUnavailable: String, val continueWithGoogle: String, val orLabel: String, val googleFailed: String, val lockedTitle: String, val lockedSubtitle: String, val unlockAction: String, val biometricSetting: String, val addBabyNotice: String, val cal: CalendarStrings,
+    val pwRuleLength: String, val pwRuleLetterDigit: String, val pwRuleNotGuessable: String, val errWrongCredentials: String, val errEmailTaken: String, val errWeakPassword: String, val errInvalidCode: String, val forgotPassword: String, val recoverTitle: String, val recoverSubtitle: String, val sendCode: String, val codeSentHint: String, val codeLabel: String, val newPasswordLabel: String, val saveNewPassword: String, val passwordChanged: String, val backToSignIn: String, val leaveTitle: String, val leaveMessage: String, val leaveAction: String, val stayAction: String, val weekLockedTitle: String, val weekLockedBody: String, val watchAdToOpen: String, val openWeekWithAd: String, val weekAdTitle: String, val weekAdBody: String, val adUnavailable: String, val continueWithGoogle: String, val orLabel: String, val googleFailed: String, val lockedTitle: String, val lockedSubtitle: String, val unlockAction: String, val biometricSetting: String, val addBabyNotice: String, val cal: CalendarStrings, val account: AccountStrings,
     val editDetails: String,
     // age validation
     val ageFuture: String, val ageDueBeforeBirth: String, val ageGestRange: String, val ageNeedDue: String,
@@ -187,4 +187,13 @@ data class CalendarStrings(
     val errPickOption: String,
     val errNoteNeeded: String,
     val errAmount: String,
+)
+
+/** Account settings (delete account). A group of its own, like [CalendarStrings]. */
+data class AccountStrings(
+    val deleteAccount: String,
+    val deleteAccountTitle: String,
+    val deleteAccountBody: String,
+    val deleteAccountConfirm: String,
+    val accountDeleted: String,
 )

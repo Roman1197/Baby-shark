@@ -74,6 +74,16 @@ class MockApiServiceTest {
         assertTrue(after.days.single().care.isEmpty())
     }
 
+    @Test fun deletingTheAccountRemovesItAndItsBabies() = runTest {
+        val api = MockApiService(MemoryStore(), latencyMs = 0)
+        api.register("bye@example.com", "Sunshine2026")
+        api.createBaby(BabyCreate(name = "Ben", birthDate = daysAgo(3)))
+        api.deleteAccount()
+        assertFailsWith<ApiException.WrongCredentials> { api.login("bye@example.com", "Sunshine2026") }
+        api.register("bye@example.com", "Sunshine2026") // the e-mail is free again
+        assertTrue(api.babies().isEmpty())
+    }
+
     @Test fun fullFlowWithPaywallAndPersistence() = runTest {
         val store = MemoryStore()
         val api = MockApiService(store, latencyMs = 0)

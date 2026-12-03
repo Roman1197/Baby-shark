@@ -1,0 +1,85 @@
+# Google Play release: a signed Android App Bundle (.aab) to upload in Play Console.
+# Run it from Actions → "Android release (Google Play)" → Run workflow. Setup: docs/RELEASE_ANDROID.md.
+name: Android release (Google Play)
+
+on:
+  workflow_dispatch:
+    inputs:
+      version_name:
+        description: "Version shown in the store, e.g. 1.0.0"
+        required: true
+        default: "1.0.0"
+
+permissions:
+  contents: read
+
+jobs:
+  bundle:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    defaults:
+      run: { working-directory: kmp-app }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: "17" }
+      - uses: gradle/actions/setup-gradle@v4
+        with: { gradle-version: "8.10.2" }
+
+      - name: Upload key from secrets
+        env:
+          KEYSTORE_BASE64: ${{ secrets.ANDROID_UPLOAD_KEYSTORE_BASE64 }}
+          KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: |
+          for name in KEYSTORE_BASE64 KEYSTORE_PASSWORD KEY_ALIAS KEY_PASSWORD; do
+            if [ -z "${!name}" ]; then
+              echo "::error::Missing secret for $name. See docs/RELEASE_ANDROID.md (the upload key)."
+              exit 1
+            fi
+          done
+          printf '%s' "$KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/upload.jks"
+          {
+            echo "ANDROID_KEYSTORE_FILE=$RUNNER_TEMP/upload.jks"
+            echo "ANDROID_KEYSTORE_PASSWORD=$KEYSTORE_PASSWORD"
+            echo "ANDROID_KEY_ALIAS=$KEY_ALIAS"
+            echo "ANDROID_KEY_PASSWORD=$KEY_PASSWORD"
+          } >> "$GITHUB_ENV"
+
+      - name: Firebase config for push (optional)
+        env:
+          GOOGLE_SERVICES_JSON: ${{ secrets.GOOGLE_SERVICES_JSON }}
+        run: |
+          if [ -n "$GOOGLE_SERVICES_JSON" ]; then
+            printf '%s' "$GOOGLE_SERVICES_JSON" > androidApp/google-services.json
+            echo "Push enabled"
+          else
+            echo "::warning::No GOOGLE_SERVICES_JSON secret: this release has no push notifications"
+          fi
+
+      - name: Build the signed App Bundle
+        env:
+          API_BASE_URL: ${{ vars.API_BASE_URL }}
+          REVENUECAT_ANDROID_API_KEY: ${{ secrets.REVENUECAT_ANDROID_API_KEY }}
+          ADMOB_APP_ID: ${{ vars.ADMOB_APP_ID }}
+          ADMOB_REWARDED_UNIT_ID: ${{ vars.ADMOB_REWARDED_UNIT_ID }}
+          GOOGLE_WEB_CLIENT_ID: ${{ vars.GOOGLE_WEB_CLIENT_ID }}
+          VERSION_NAME: ${{ inputs.version_name }}
+        run: |
+          case "$API_BASE_URL" in
+            https://*) ;;
+            *) echo "::error::Repo variable API_BASE_URL must be the https production address"; exit 1 ;;
+          esac
+          [ -n "$REVENUECAT_ANDROID_API_KEY" ] || echo "::warning::No RevenueCat key: purchases will not work in this release"
+          [ -n "$ADMOB_REWARDED_UNIT_ID" ] || echo "::warning::No AdMob ids: this release shows Google's test ads"
+          # Play needs a higher version code on every upload; 1000+ keeps it above any test build.
+          VERSION_CODE=$((1000 + GITHUB_RUN_NUMBER))
+          gradle :androidApp:bundleRelease -PapiBaseUrl="$API_BASE_URL" -PversionCode=$VERSION_CODE -PversionName="$VERSION_NAME"
+          echo "### Baby Shark $VERSION_NAME (code $VERSION_CODE): download the .aab below and upload it in Play Console" >> "$GITHUB_STEP_SUMMARY"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: babyshark-${{ inputs.version_name }}-play
+          path: kmp-app/androidApp/build/outputs/bundle/release/*.aab
+          if-no-files-found: error
