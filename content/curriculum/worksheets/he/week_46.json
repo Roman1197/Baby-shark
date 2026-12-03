@@ -6,15 +6,15 @@
   "week": {
     "week_title": {
       "en": "Week 46: Push-Toy Walking & Shape Sorting",
-      "translation": ""
+      "translation": "שבוע 46: הליכה עם צעצוע דחיפה ומיון צורות"
     },
     "developmental_stage_summary": {
       "en": "Many babies now walk confidently with a push toy or with one hand held. They are starting to fit simple shapes into a shape sorter. They love turning pages of board books, often several at once.",
-      "translation": ""
+      "translation": "תינוקות רבים הולכים עכשיו בביטחון עם צעצוע דחיפה או כשמחזיקים להם יד אחת. הם מתחילים להכניס צורות פשוטות לממיין צורות. הם אוהבים לדפדף בספרי קרטון, לעיתים קרובות כמה דפים בבת אחת."
     },
     "why_this_week_matters": {
       "en": "Push-toy walking builds the stepping pattern and balance with support, preparing for independent walking. Shape sorting builds problem-solving and fine motor skills, and turning pages builds finger control and love of books.",
-      "translation": ""
+      "translation": "הליכה עם צעצוע דחיפה בונה את דפוס הצעידה ואת שיווי המשקל עם תמיכה, ומכינה להליכה עצמאית. מיון צורות בונה פתרון בעיות ומוטוריקה עדינה, ודפדוף בונה שליטה באצבעות ואהבה לספרים."
     }
   },
   "exercises": [
@@ -22,19 +22,19 @@
       "exercise_id": "w46_push_toy_walk",
       "title": {
         "en": "Push-Toy Walking",
-        "translation": ""
+        "translation": "הליכה עם צעצוע דחיפה"
       },
       "purpose_and_benefits": {
         "en": "Walking behind a push toy builds the forward-stepping pattern, leg strength and balance while giving some support. It also builds confidence and planning.",
-        "translation": ""
+        "translation": "הליכה מאחורי צעצוע דחיפה בונה את דפוס הצעידה קדימה, כוח ברגליים ושיווי משקל, ונותנת מעט תמיכה. היא גם בונה ביטחון ותכנון."
       },
       "why_important_this_week": {
         "en": "In Week 46 many babies are ready for supported forward walking. Push toys now build the walking pattern and confidence for independent steps (Weeks 48–52).",
-        "translation": ""
+        "translation": "בשבוע 46 תינוקות רבים מוכנים להליכה נתמכת קדימה. צעצועי דחיפה עכשיו בונים את דפוס ההליכה ואת הביטחון לצעדים עצמאיים (שבועות 48–52)."
       },
       "what_to_watch_for": {
         "en": "Good signs: stepping forward, steering, enjoying it. Use a stable push toy (some have resistance settings). Never use wheeled seated walkers, and always stay close.",
-        "translation": ""
+        "translation": "סימנים טובים: צועד קדימה, מכוון, נהנה. השתמשו בצעצוע דחיפה יציב (בחלקם יש הגדרות התנגדות). לעולם אל תשתמשו בהליכונים עם מושב וגלגלים, והישארו תמיד קרוב."
       },
       "materials_needed": {
         "en": [
@@ -42,8 +42,8 @@
           "Clear, flat floor"
         ],
         "translation": [
-          "",
-          ""
+          "צעצוע דחיפה יציב עם בסיס רחב (לא הליכון עם מושב)",
+          "רצפה פנויה ושטוחה"
         ]
       },
       "step_by_step_instructions": {
@@ -55,11 +55,11 @@
           "Practise for a few minutes at a time."
         ],
         "translation": [
-          "",
-          "",
-          "",
-          "",
-          ""
+          "עזרו לתינוק לעמוד כשהוא מחזיק בידית של צעצוע דחיפה יציב.",
+          "עודדו אותו לדחוף אותו קדימה וללכת מאחוריו.",
+          "לכו לצידו, מוכנים לייצב את הצעצוע אם הוא מתגלגל מהר מדי.",
+          "התרחקו ממדרגות, משטיחים מחליקים ממשטחים לא אחידים.",
+          "תרגלו כמה דקות בכל פעם."
         ]
       }
     },
@@ -67,26 +67,26 @@
       "exercise_id": "w46_shape_sorter_circle",
       "title": {
         "en": "First Shape Sorter",
-        "translation": ""
+        "translation": "ממיין צורות ראשון"
       },
       "purpose_and_benefits": {
         "en": "Shape sorting requires matching shapes to holes, rotating objects and trial and error. It builds problem-solving, visual perception and fine motor precision.",
-        "translation": ""
+        "translation": "מיון צורות מחייב התאמת צורות לחורים, סיבוב חפצים וניסוי וטעייה. הוא בונה פתרון בעיות, תפיסה חזותית ודיוק מוטורי עדין."
       },
       "why_important_this_week": {
         "en": "In Week 46 babies can post objects into holes. Starting with one easy shape now builds success and confidence before adding harder shapes in the second year.",
-        "translation": ""
+        "translation": "בשבוע 46 תינוקות יכולים להשחיל חפצים לתוך חורים. התחלה בצורה קלה אחת עכשיו בונה הצלחה וביטחון לפני הוספת צורות קשות יותר בשנה השנייה."
       },
       "what_to_watch_for": {
         "en": "Good signs: fitting the circle, trying to rotate shapes, persistence. Frustration is normal; help a little, then let them try again.",
-        "translation": ""
+        "translation": "סימנים טובים: מכניס את העיגול, מנסה לסובב צורות, מתמיד. תסכול הוא דבר רגיל; עזרו מעט, ואז תנו לו לנסות שוב."
       },
       "materials_needed": {
         "en": [
           "Simple shape sorter (start with just the circle)"
         ],
         "translation": [
-          ""
+          "ממיין צורות פשוט (התחילו רק בעיגול)"
         ]
       },
       "step_by_step_instructions": {
@@ -97,10 +97,10 @@
           "Add the square when they're ready."
         ],
         "translation": [
-          "",
-          "",
-          "",
-          ""
+          "התחילו רק עם צורת העיגול והחור שלה.",
+          "הראו לתינוק איך היא נכנסת.",
+          "תנו לו לנסות, ולסובב את הצורה אם צריך.",
+          "הוסיפו את הריבוע כשהוא מוכן."
         ]
       }
     },
@@ -108,26 +108,26 @@
       "exercise_id": "w46_page_turning",
       "title": {
         "en": "Turn the Page",
-        "translation": ""
+        "translation": "מדפדפים"
       },
       "purpose_and_benefits": {
         "en": "Turning board book pages builds finger isolation and hand control. Letting babies control the pace builds engagement and love of reading, and naming builds vocabulary.",
-        "translation": ""
+        "translation": "דפדוף בספרי קרטון בונה בידוד אצבעות ושליטה בידיים. כשהתינוקות קובעים את הקצב זה בונה מעורבות ואהבה לקריאה, ומתן שמות בונה אוצר מילים."
       },
       "why_important_this_week": {
         "en": "In Week 46 babies are keen to turn pages. Letting them lead now builds fine motor skills and positive associations with books.",
-        "translation": ""
+        "translation": "בשבוע 46 תינוקות משתוקקים לדפדף. מתן אפשרות להוביל עכשיו בונה מוטוריקה עדינה וקשר חיובי לספרים."
       },
       "what_to_watch_for": {
         "en": "Good signs: turning pages, pointing, babbling. Turning several pages at once is normal.",
-        "translation": ""
+        "translation": "סימנים טובים: מדפדף, מצביע, ממלמל. דפדוף של כמה דפים בבת אחת הוא דבר רגיל."
       },
       "materials_needed": {
         "en": [
           "Sturdy board book"
         ],
         "translation": [
-          ""
+          "ספר קרטון יציב"
         ]
       },
       "step_by_step_instructions": {
@@ -138,10 +138,10 @@
           "Let them go back and forth to favourite pages."
         ],
         "translation": [
-          "",
-          "",
-          "",
-          ""
+          "קראו יחד ספר קרטון.",
+          "תנו לתינוק לדפדף, ועזרו אם צריך.",
+          "תנו שם לדבר אחד או שניים בכל דף.",
+          "תנו לו לחזור הלוך ושוב לדפים האהובים."
         ]
       }
     }

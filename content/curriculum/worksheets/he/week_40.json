@@ -6,15 +6,15 @@
   "week": {
     "week_title": {
       "en": "Week 40: First Side-Steps & Simple Instructions",
-      "translation": ""
+      "translation": "שבוע 40: צעדים ראשונים הצידה והוראות פשוטות"
     },
     "developmental_stage_summary": {
       "en": "Many babies begin to take sideways steps while holding onto furniture (cruising), often starting with just one or two steps. They may understand simple one-step instructions with a gesture, such as 'Give me the ball.' Some babies say a first word-like sound with meaning.",
-      "translation": ""
+      "translation": "תינוקות רבים מתחילים לצעוד הצידה כשהם נאחזים ברהיטים (הליכה לצד רהיטים), לעיתים קרובות מתחילים בצעד אחד או שניים בלבד. יתכן שיבינו הוראות פשוטות של שלב אחד בליווי תנועה, כמו 'תן לי את הכדור'. חלק מהתינוקות אומרים צליל ראשון דמוי מילה עם משמעות."
     },
     "why_this_week_matters": {
       "en": "Early cruising strengthens the hip muscles that keep the pelvis level during walking, and teaches weight transfer from one leg to the other. Following simple instructions shows growing understanding and builds cooperation.",
-      "translation": ""
+      "translation": "הליכה מוקדמת לצד רהיטים מחזקת את שרירי הירך ששומרים על האגן ישר בזמן הליכה, ומלמדת העברת משקל מרגל לרגל. ביצוע הוראות פשוטות מראה הבנה הולכת וגדלה ובונה שיתוף פעולה."
     }
   },
   "exercises": [
@@ -22,19 +22,19 @@
       "exercise_id": "w40_first_cruise_steps",
       "title": {
         "en": "First Cruising Steps",
-        "translation": ""
+        "translation": "צעדים ראשונים לצד רהיטים"
       },
       "purpose_and_benefits": {
         "en": "Sideways stepping strengthens the hip abductors (the muscles on the side of the hips), which keep the pelvis stable during walking. It also trains weight transfer between legs and coordination of the hands and feet moving together.",
-        "translation": ""
+        "translation": "צעידה הצידה מחזקת את מרחיקי הירך (השרירים בצד הירכיים), ששומרים על יציבות האגן בזמן הליכה. היא גם מאמנת העברת משקל בין הרגליים ותיאום של הידיים והרגליים שזזות יחד."
       },
       "why_important_this_week": {
         "en": "In Week 40 many babies are standing confidently at furniture. Motivating the first sideways steps now starts cruising, the main way babies practise walking movements before they walk independently, typically between Weeks 44 and 60.",
-        "translation": ""
+        "translation": "בשבוע 40 תינוקות רבים עומדים בביטחון ליד רהיטים. מוטיבציה לצעדים הראשונים הצידה עכשיו מתחילה את ההליכה לצד רהיטים, הדרך העיקרית שבה תינוקות מתרגלים תנועות הליכה לפני שהם הולכים לבד, בדרך כלל בין שבועות 44 ל־60."
       },
       "what_to_watch_for": {
         "en": "Good signs: sliding a foot sideways, moving the hands along the couch, reaching the toy. Keep the path clear and the furniture stable. Never use baby walkers with wheels, which are linked to injuries.",
-        "translation": ""
+        "translation": "סימנים טובים: מחליק רגל הצידה, מזיז את הידיים לאורך הספה, מגיע לצעצוע. שמרו על מסלול פנוי ועל רהיטים יציבים. לעולם אל תשתמשו בהליכונים עם גלגלים, שקשורים לפציעות."
       },
       "materials_needed": {
         "en": [
@@ -42,8 +42,8 @@
           "Favourite toy"
         ],
         "translation": [
-          "",
-          ""
+          "ספה או הדום נמוכים ויציבים",
+          "צעצוע אהוב"
         ]
       },
       "step_by_step_instructions": {
@@ -55,11 +55,11 @@
           "Practise for 5 minutes, with sitting breaks."
         ],
         "translation": [
-          "",
-          "",
-          "",
-          "",
-          ""
+          "כשהתינוק עומד ליד הספה, הניחו צעצוע במרחק צעד קצר לאורך הספה.",
+          "עודדו אותו לצעוד הצידה כדי להגיע אליו: 'בוא תיקח!'",
+          "תמכו בעדינות באגן אם הוא מהסס, אבל תנו לו להזיז את הרגליים בעצמו.",
+          "הרחיקו את הצעצוע מעט יותר בכל פעם, והחליפו כיוונים.",
+          "תרגלו 5 דקות, עם הפסקות לישיבה."
         ]
       }
     },
@@ -67,19 +67,19 @@
       "exercise_id": "w40_give_me_game",
       "title": {
         "en": "Give-Me-the-Ball Game",
-        "translation": ""
+        "translation": "משחק תן לי את הכדור"
       },
       "purpose_and_benefits": {
         "en": "Following a simple instruction combines understanding words, remembering the request and planning an action. It builds receptive language, memory and cooperation, and releasing an object into someone's hand is a precise motor skill.",
-        "translation": ""
+        "translation": "ביצוע הוראה פשוטה משלב הבנת מילים, זכירת הבקשה ותכנון פעולה. הוא בונה שפה קולטת, זיכרון ושיתוף פעולה, ושחרור חפץ לתוך יד של מישהו הוא כישור מוטורי מדויק."
       },
       "why_important_this_week": {
         "en": "In Week 40 many babies start to follow simple instructions with a gesture. Practising now strengthens understanding of object names and action words, which later supports following instructions without gestures (Weeks 49–52).",
-        "translation": ""
+        "translation": "בשבוע 40 תינוקות רבים מתחילים לבצע הוראות פשוטות בליווי תנועה. תרגול עכשיו מחזק את הבנת שמות החפצים ומילות הפעולה, וזה תומך בהמשך בביצוע הוראות בלי תנועות (שבועות 49–52)."
       },
       "what_to_watch_for": {
         "en": "Good signs: looking at the right object, handing it over, smiling. If they keep it, that's okay; try again later.",
-        "translation": ""
+        "translation": "סימנים טובים: מסתכל על החפץ הנכון, מוסר אותו, מחייך. אם הוא שומר אותו אצלו, זה בסדר; נסו שוב מאוחר יותר."
       },
       "materials_needed": {
         "en": [
@@ -88,9 +88,9 @@
           "Cup"
         ],
         "translation": [
-          "",
-          "",
-          ""
+          "כדור",
+          "דובי",
+          "כוס"
         ]
       },
       "step_by_step_instructions": {
@@ -102,11 +102,11 @@
           "Try another object."
         ],
         "translation": [
-          "",
-          "",
-          "",
-          "",
-          ""
+          "שבו מול התינוק עם 2–3 חפצים מוכרים ביניכם.",
+          "הושיטו יד ואמרו בבירור: 'תן לי את הכדור.'",
+          "הצביעו על הכדור אם הוא צריך עזרה.",
+          "כשהוא מוסר לכם אותו, אמרו 'תודה!' והחזירו לו.",
+          "נסו עם חפץ אחר."
         ]
       }
     },
@@ -114,19 +114,19 @@
       "exercise_id": "w40_cup_drinking_practice",
       "title": {
         "en": "Open-Cup Sips",
-        "translation": ""
+        "translation": "לגימות מכוס פתוחה"
       },
       "purpose_and_benefits": {
         "en": "Drinking from an open cup builds lip closure and oral motor control, which also support speech sounds. Holding the cup with both hands builds bilateral coordination, and trying things 'by myself' builds early independence and confidence.",
-        "translation": ""
+        "translation": "שתייה מכוס פתוחה בונה סגירת שפתיים ושליטה מוטורית בפה, שתומכות גם בהפקת צלילי דיבור. החזקת הכוס בשתי ידיים בונה קואורדינציה דו־צדדית, וניסיון לעשות דברים 'לבד' בונה עצמאות וביטחון מוקדמים."
       },
       "why_important_this_week": {
         "en": "In Week 40 many babies have been eating solids for a few months and are keen to do things themselves. Open-cup practice now supports oral motor skills and the move toward self-feeding and independence in the second year.",
-        "translation": ""
+        "translation": "בשבוע 40 תינוקות רבים אוכלים מזון מוצק כבר כמה חודשים ומשתוקקים לעשות דברים בעצמם. תרגול שתייה מכוס פתוחה עכשיו תומך בכישורים המוטוריים של הפה ובמעבר לאכילה עצמאית ולעצמאות בשנה השנייה."
       },
       "what_to_watch_for": {
         "en": "Good signs: closing lips on the cup edge, holding it with both hands, swallowing small sips. Offer only small amounts of water with meals. Follow your pediatrician's advice about drinks before 12 months.",
-        "translation": ""
+        "translation": "סימנים טובים: סוגר את השפתיים על שפת הכוס, מחזיק אותה בשתי ידיים, בולע לגימות קטנות. הציעו רק כמויות קטנות של מים עם הארוחות. פעלו לפי המלצות רופא/ת הילדים לגבי שתייה לפני גיל 12 חודשים."
       },
       "materials_needed": {
         "en": [
@@ -134,8 +134,8 @@
           "A little water (only if your baby is on solids)"
         ],
         "translation": [
-          "",
-          ""
+          "כוס פתוחה קטנה או כוס פתוחה לתינוקות",
+          "מעט מים (רק אם התינוק אוכל מזון מוצק)"
         ]
       },
       "step_by_step_instructions": {
@@ -147,11 +147,11 @@
           "Expect spills, and celebrate the effort."
         ],
         "translation": [
-          "",
-          "",
-          "",
-          "",
-          ""
+          "הושיבו את התינוק זקוף בכיסא האוכל.",
+          "שימו כמות קטנה של מים בכוס פתוחה.",
+          "קרבו את הכוס לשפתיו והטו מעט ללגימה קטנה, ותנו לו להחזיק אותה יחד איתכם.",
+          "תנו לו לנסות להחזיק אותה בשתי ידיים.",
+          "צפו לשפיכות, וחגגו את המאמץ."
         ]
       }
     }

@@ -6,15 +6,15 @@
   "week": {
     "week_title": {
       "en": "Week 52: Happy First Birthday: Walking, Words & Play",
-      "translation": ""
+      "translation": "שבוע 52: יום הולדת ראשון שמח: הליכה, מילים ומשחק"
     },
     "developmental_stage_summary": {
       "en": "At around 12 months, many babies pull to stand, cruise, and may walk a few steps alone. They use gestures like waving and pointing, may say one or more words, and understand simple instructions. Every baby develops at their own pace, so walking and talking can come a little before or after this week.",
-      "translation": ""
+      "translation": "בסביבות גיל 12 חודשים, תינוקות רבים מושכים את עצמם לעמידה, הולכים לצד רהיטים ויתכן שיעשו כמה צעדים לבד. הם משתמשים בתנועות כמו נפנוף והצבעה, יתכן שיאמרו מילה אחת או יותר, ומבינים הוראות פשוטות. כל תינוק מתפתח בקצב שלו, כך שהליכה ודיבור יכולים להגיע מעט לפני השבוע הזה או אחריו."
     },
     "why_this_week_matters": {
       "en": "The first birthday is a time to celebrate how far your baby has come. Continuing to practise walking, communicating and playing together builds on everything they've learned and prepares them for the toddler year ahead.",
-      "translation": ""
+      "translation": "יום ההולדת הראשון הוא זמן לחגוג כמה רחוק התינוק הגיע. המשך התרגול של הליכה, תקשורת ומשחק משותף בונה על כל מה שלמד ומכין אותו לשנת הפעוטות שלפניו."
     }
   },
   "exercises": [
@@ -22,19 +22,19 @@
       "exercise_id": "w52_walk_and_carry",
       "title": {
         "en": "Walk and Carry",
-        "translation": ""
+        "translation": "הולכים ונושאים"
       },
       "purpose_and_benefits": {
         "en": "Carrying an object while walking challenges balance and coordination, because the arms can't help with balance. It builds walking confidence and functional skills.",
-        "translation": ""
+        "translation": "נשיאת חפץ בזמן הליכה מאתגרת שיווי משקל וקואורדינציה, כי הידיים אינן יכולות לעזור בשיווי המשקל. היא בונה ביטחון בהליכה וכישורים תפקודיים."
       },
       "why_important_this_week": {
         "en": "In Week 52 many babies are walking or close to it. Carrying toys now builds balance and confidence for toddler walking.",
-        "translation": ""
+        "translation": "בשבוע 52 תינוקות רבים הולכים או קרובים לכך. נשיאת צעצועים עכשיו בונה שיווי משקל וביטחון להליכה של פעוטות."
       },
       "what_to_watch_for": {
         "en": "Good signs: carrying while walking or cruising, reaching you. If your baby isn't walking yet, that's okay; carrying while cruising works too.",
-        "translation": ""
+        "translation": "סימנים טובים: נושא בזמן הליכה או הליכה לצד רהיטים, מגיע אליכם. אם התינוק עדיין לא הולך, זה בסדר; נשיאה בזמן הליכה לצד רהיטים מתאימה גם היא."
       },
       "materials_needed": {
         "en": [
@@ -42,8 +42,8 @@
           "Clear, soft floor"
         ],
         "translation": [
-          "",
-          ""
+          "צעצוע קל ורך",
+          "רצפה פנויה ורכה"
         ]
       },
       "step_by_step_instructions": {
@@ -54,10 +54,10 @@
           "Repeat with different toys."
         ],
         "translation": [
-          "",
-          "",
-          "",
-          ""
+          "עודדו את התינוק להרים צעצוע רך ולשאת אותו בזמן שהוא הולך או הולך לצד רהיטים אליכם.",
+          "עמדו במרחק קצר עם ידיים פתוחות.",
+          "חגגו כשהוא מגיע.",
+          "חזרו על כך עם צעצועים שונים."
         ]
       }
     },
@@ -65,26 +65,26 @@
       "exercise_id": "w52_simple_instructions",
       "title": {
         "en": "Simple Instruction Games",
-        "translation": ""
+        "translation": "משחקי הוראות פשוטות"
       },
       "purpose_and_benefits": {
         "en": "Following instructions builds receptive language, memory and cooperation. Reducing gestures shows that understanding words is growing.",
-        "translation": ""
+        "translation": "ביצוע הוראות בונה שפה קולטת, זיכרון ושיתוף פעולה. הפחתת התנועות מראה שהבנת המילים גדלה."
       },
       "why_important_this_week": {
         "en": "In Week 52 many babies follow simple instructions. Practising now builds understanding for more complex instructions in the toddler years.",
-        "translation": ""
+        "translation": "בשבוע 52 תינוקות רבים מבצעים הוראות פשוטות. תרגול עכשיו בונה הבנה להוראות מורכבות יותר בשנות הפעוטות."
       },
       "what_to_watch_for": {
         "en": "Good signs: following instructions, enjoying the game. If your baby doesn't seem to understand simple instructions by around 15 months, talk to your pediatrician.",
-        "translation": ""
+        "translation": "סימנים טובים: מבצע הוראות, נהנה מהמשחק. אם נראה שהתינוק אינו מבין הוראות פשוטות עד גיל 15 חודשים בערך, דברו עם רופא/ת הילדים."
       },
       "materials_needed": {
         "en": [
           "Familiar toys"
         ],
         "translation": [
-          ""
+          "צעצועים מוכרים"
         ]
       },
       "step_by_step_instructions": {
@@ -95,10 +95,10 @@
           "Gradually reduce gestures as they understand."
         ],
         "translation": [
-          "",
-          "",
-          "",
-          ""
+          "תנו הוראות פשוטות של שלב אחד בליווי תנועות: 'תן לי את הדובי', 'שים את הכדור בקופסה.'",
+          "חכו שהתינוק יגיב.",
+          "עזרו אם צריך, ואז שבחו.",
+          "הפחיתו בהדרגה את התנועות ככל שהוא מבין."
         ]
       }
     },
@@ -106,19 +106,19 @@
       "exercise_id": "w52_first_year_celebration",
       "title": {
         "en": "First-Year Celebration Play",
-        "translation": ""
+        "translation": "משחק חגיגת השנה הראשונה"
       },
       "purpose_and_benefits": {
         "en": "Revisiting favourite activities and looking at photos supports memory, language and emotional connection. Celebrating builds confidence and joy.",
-        "translation": ""
+        "translation": "חזרה לפעילויות אהובות והסתכלות בתמונות תומכות בזיכרון, בשפה ובחיבור רגשי. חגיגה בונה ביטחון ושמחה."
       },
       "why_important_this_week": {
         "en": "In Week 52 your baby has reached their first birthday. Celebrating their growth now strengthens your bond and their sense of security.",
-        "translation": ""
+        "translation": "בשבוע 52 התינוק הגיע ליום ההולדת הראשון שלו. חגיגת הצמיחה שלו עכשיו מחזקת את הקשר ביניכם ואת תחושת הביטחון שלו."
       },
       "what_to_watch_for": {
         "en": "Good signs: joy, engagement, babbling about photos. This is a time to enjoy, not to test skills.",
-        "translation": ""
+        "translation": "סימנים טובים: שמחה, מעורבות, מלמול על התמונות. זה זמן ליהנות, לא לבדוק כישורים."
       },
       "materials_needed": {
         "en": [
@@ -126,8 +126,8 @@
           "Photos from the past year (optional)"
         ],
         "translation": [
-          "",
-          ""
+          "צעצועים וספרים אהובים",
+          "תמונות מהשנה האחרונה (לא חובה)"
         ]
       },
       "step_by_step_instructions": {
@@ -138,10 +138,10 @@
           "Celebrate how much they've grown."
         ],
         "translation": [
-          "",
-          "",
-          "",
-          ""
+          "הקדישו זמן מיוחד למשחקים האהובים על התינוק מהשנה האחרונה.",
+          "הסתכלו יחד בתמונות ותנו שמות לאנשים ולמקומות.",
+          "שירו את השירים האהובים עליו.",
+          "חגגו כמה הוא גדל."
         ]
       }
     }

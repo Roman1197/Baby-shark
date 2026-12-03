@@ -6,15 +6,15 @@
   "week": {
     "week_title": {
       "en": "Week 42: Stacking Two Blocks & Gap-Crossing",
-      "translation": ""
+      "translation": "שבוע 42: בניית שתי קוביות ומעבר מעל רווח"
     },
     "developmental_stage_summary": {
       "en": "Your baby may now let go of furniture briefly or step across a small gap between two pieces of furniture. They're starting to stack one block on another and enjoy watching it fall. They may imitate sounds and say 'mama' or 'dada' with meaning.",
-      "translation": ""
+      "translation": "יתכן שהתינוק עוזב עכשיו את הרהיטים לרגע או צועד מעל רווח קטן בין שני רהיטים. הוא מתחיל להניח קובייה אחת על אחרת ונהנה לראות אותה נופלת. יתכן שיחקה צלילים ויאמר 'מאמא' או 'דאדא' עם משמעות."
     },
     "why_this_week_matters": {
       "en": "Stepping across gaps builds confidence in brief moments without support, an important step toward independent walking. Stacking builds precise release and planning, and imitation builds speech.",
-      "translation": ""
+      "translation": "צעידה מעל רווחים בונה ביטחון ברגעים קצרים בלי תמיכה, צעד חשוב לקראת הליכה עצמאית. בנייה בקוביות בונה שחרור מדויק ותכנון, וחיקוי בונה דיבור."
     }
   },
   "exercises": [
@@ -22,19 +22,19 @@
       "exercise_id": "w42_gap_crossing",
       "title": {
         "en": "Cross the Gap",
-        "translation": ""
+        "translation": "עוברים את הרווח"
       },
       "purpose_and_benefits": {
         "en": "Crossing a gap requires your baby to let go with one hand and take weight briefly on their legs alone, building balance, confidence and planning. It's a key step between cruising and independent walking.",
-        "translation": ""
+        "translation": "מעבר מעל רווח מחייב את התינוק לעזוב ביד אחת ולשאת לרגע את המשקל על הרגליים בלבד, וזה בונה שיווי משקל, ביטחון ותכנון. זהו צעד מרכזי בין הליכה לצד רהיטים להליכה עצמאית."
       },
       "why_important_this_week": {
         "en": "In Week 42 cruising is often confident. Introducing small gaps now encourages brief independent balance, building toward standing alone and first steps (Weeks 45–52).",
-        "translation": ""
+        "translation": "בשבוע 42 ההליכה לצד רהיטים בטוחה לעיתים קרובות. הצגת רווחים קטנים עכשיו מעודדת שיווי משקל עצמאי קצר, ובונה לקראת עמידה לבד וצעדים ראשונים (שבועות 45–52)."
       },
       "what_to_watch_for": {
         "en": "Good signs: reaching across, stepping over, balancing briefly. Keep the gap small, surfaces stable and the floor soft.",
-        "translation": ""
+        "translation": "סימנים טובים: מושיט יד מעבר לרווח, צועד מעליו, שומר על שיווי משקל לרגע. שמרו על רווח קטן, על משטחים יציבים ועל רצפה רכה."
       },
       "materials_needed": {
         "en": [
@@ -42,8 +42,8 @@
           "Toy"
         ],
         "translation": [
-          "",
-          ""
+          "שני רהיטים יציבים (ספה והדום) במרחק של כ־15–30 ס\"מ זה מזה",
+          "צעצוע"
         ]
       },
       "step_by_step_instructions": {
@@ -55,11 +55,11 @@
           "Increase the gap slightly as they gain confidence."
         ],
         "translation": [
-          "",
-          "",
-          "",
-          "",
-          ""
+          "הניחו שני משטחים יציבים קרוב זה לזה עם רווח קטן ביניהם.",
+          "שימו צעצוע על המשטח השני.",
+          "עודדו את התינוק ללכת עד הקצה ולהושיט יד או לצעוד אל המשטח השני.",
+          "בהתחלה שמרו על רווח קטן והישארו קרוב.",
+          "הגדילו מעט את הרווח ככל שהביטחון שלו גדל."
         ]
       }
     },
@@ -67,26 +67,26 @@
       "exercise_id": "w42_stack_two_blocks",
       "title": {
         "en": "Stack Two Blocks",
-        "translation": ""
+        "translation": "בונים שתי קוביות"
       },
       "purpose_and_benefits": {
         "en": "Stacking requires precise placement and controlled release, as well as planning and eye–hand coordination. Knocking towers down teaches cause and effect and is part of the fun.",
-        "translation": ""
+        "translation": "בנייה בקוביות מחייבת הנחה מדויקת ושחרור מבוקר, וגם תכנון וקואורדינציה בין עין ליד. הפלת מגדלים מלמדת סיבה ותוצאה והיא חלק מהכיף."
       },
       "why_important_this_week": {
         "en": "In Week 42 controlled release is improving. Stacking practice now builds the precision needed for stacking 2 blocks independently (Weeks 43–48) and later for shape sorters and puzzles.",
-        "translation": ""
+        "translation": "בשבוע 42 השחרור המבוקר משתפר. תרגול בנייה עכשיו בונה את הדיוק שנדרש לבניית 2 קוביות לבד (שבועות 43–48) ובהמשך לממייני צורות ולפאזלים."
       },
       "what_to_watch_for": {
         "en": "Good signs: placing a block on top, even if it falls; knocking down with delight. Use large, light blocks.",
-        "translation": ""
+        "translation": "סימנים טובים: מניח קובייה למעלה, גם אם היא נופלת; מפיל בהנאה. השתמשו בקוביות גדולות וקלות."
       },
       "materials_needed": {
         "en": [
           "2–4 large, lightweight blocks"
         ],
         "translation": [
-          ""
+          "2–4 קוביות גדולות וקלות"
         ]
       },
       "step_by_step_instructions": {
@@ -98,11 +98,11 @@
           "Celebrate any attempt, even if it falls."
         ],
         "translation": [
-          "",
-          "",
-          "",
-          "",
-          ""
+          "שבו עם התינוק ליד משטח שטוח.",
+          "הראו לו איך מניחים קובייה אחת על אחרת: 'למעלה!'",
+          "תנו לו להפיל: 'בום!'",
+          "תנו לו קובייה ועודדו אותו להניח אותה על הקובייה שלכם.",
+          "חגגו כל ניסיון, גם אם היא נופלת."
         ]
       }
     },
@@ -110,26 +110,26 @@
       "exercise_id": "w42_sound_imitation",
       "title": {
         "en": "Copy My Sounds",
-        "translation": ""
+        "translation": "תחקה את הצלילים שלי"
       },
       "purpose_and_benefits": {
         "en": "Imitating sounds strengthens the connection between hearing and producing sounds, and builds the motor patterns for speech. Animal and vehicle sounds are often easier than words.",
-        "translation": ""
+        "translation": "חיקוי צלילים מחזק את הקשר בין שמיעת צלילים להפקתם, ובונה את הדפוסים המוטוריים של הדיבור. צלילים של חיות וכלי רכב קלים לעיתים קרובות יותר ממילים."
       },
       "why_important_this_week": {
         "en": "In Week 42 babies are imitating more sounds. Practising now builds the speech skills for first words, often appearing between Weeks 44 and 56.",
-        "translation": ""
+        "translation": "בשבוע 42 תינוקות מחקים יותר צלילים. תרגול עכשיו בונה את כישורי הדיבור למילים הראשונות, שמופיעות לעיתים קרובות בין שבועות 44 ל־56."
       },
       "what_to_watch_for": {
         "en": "Good signs: copying sounds, babbling, laughing. If your baby isn't making many sounds by 12 months, talk to your pediatrician.",
-        "translation": ""
+        "translation": "סימנים טובים: מחקה צלילים, ממלמל, צוחק. אם התינוק אינו משמיע הרבה צלילים עד גיל 12 חודשים, דברו עם רופא/ת הילדים."
       },
       "materials_needed": {
         "en": [
           "None (or animal toys)"
         ],
         "translation": [
-          ""
+          "אין (או חיות צעצוע)"
         ]
       },
       "step_by_step_instructions": {
@@ -140,10 +140,10 @@
           "Use the same sounds each time with the same toys."
         ],
         "translation": [
-          "",
-          "",
-          "",
-          ""
+          "השמיעו צלילים פשוטים עם חיה או חפץ: 'מוּ', 'מֶה', 'בְּרְרְם'.",
+          "עצרו ובדקו אם התינוק מחקה.",
+          "חקו בחזרה כל צליל שהוא משמיע.",
+          "השתמשו באותם צלילים בכל פעם עם אותם צעצועים."
         ]
       }
     }

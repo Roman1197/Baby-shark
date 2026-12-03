@@ -6,15 +6,15 @@
   "week": {
     "week_title": {
       "en": "Week 50: First Independent Steps & 'All Done'",
-      "translation": ""
+      "translation": "שבוע 50: צעדים עצמאיים ראשונים ו'סיימתי'"
     },
     "developmental_stage_summary": {
       "en": "Some babies are now taking their first independent steps, often one or two at a time, while others are still cruising. Both are normal: many babies walk between 9 and 18 months. Babies are using more gestures and signs to communicate.",
-      "translation": ""
+      "translation": "חלק מהתינוקות עושים עכשיו את הצעדים העצמאיים הראשונים, לעיתים קרובות צעד או שניים בכל פעם, ואחרים עדיין הולכים לצד רהיטים. שני המצבים רגילים: תינוקות רבים מתחילים ללכת בין גיל 9 ל־18 חודשים. תינוקות משתמשים ביותר תנועות וסימנים כדי לתקשר."
     },
     "why_this_week_matters": {
       "en": "First steps are a huge milestone. Practising in a safe, encouraging environment builds confidence. The 'all done' sign helps babies communicate when they're finished, and stacking more blocks builds precision.",
-      "translation": ""
+      "translation": "הצעדים הראשונים הם אבן דרך עצומה. תרגול בסביבה בטוחה ומעודדת בונה ביטחון. הסימן 'סיימתי' עוזר לתינוקות לתקשר כשהם גמרו, ובנייה של יותר קוביות בונה דיוק."
     }
   },
   "exercises": [
@@ -22,19 +22,19 @@
       "exercise_id": "w50_first_steps_between",
       "title": {
         "en": "First Steps Between Two People",
-        "translation": ""
+        "translation": "צעדים ראשונים בין שני אנשים"
       },
       "purpose_and_benefits": {
         "en": "Stepping between two adults gives babies a short, motivating distance with safety at each end. It builds balance, coordination and confidence for independent walking.",
-        "translation": ""
+        "translation": "צעידה בין שני מבוגרים נותנת לתינוקות מרחק קצר ומעורר מוטיבציה עם ביטחון בכל קצה. היא בונה שיווי משקל, קואורדינציה וביטחון להליכה עצמאית."
       },
       "why_important_this_week": {
         "en": "In Week 50 many babies are ready for first steps. Short, encouraging practice now builds confidence and strength for walking independently.",
-        "translation": ""
+        "translation": "בשבוע 50 תינוקות רבים מוכנים לצעדים ראשונים. תרגול קצר ומעודד עכשיו בונה ביטחון וכוח להליכה עצמאית."
       },
       "what_to_watch_for": {
         "en": "Good signs: taking 1–3 steps, wide-based steps, arms out for balance. Barefoot is best. If your baby isn't walking by 18 months, talk to your pediatrician.",
-        "translation": ""
+        "translation": "סימנים טובים: עושה 1–3 צעדים, צעדים בבסיס רחב, ידיים פרושות לשיווי משקל. עדיף יחפים. אם התינוק אינו הולך עד גיל 18 חודשים, דברו עם רופא/ת הילדים."
       },
       "materials_needed": {
         "en": [
@@ -42,8 +42,8 @@
           "Two adults"
         ],
         "translation": [
-          "",
-          ""
+          "רצפה פנויה ורכה",
+          "שני מבוגרים"
         ]
       },
       "step_by_step_instructions": {
@@ -55,11 +55,11 @@
           "Increase the distance slightly as they gain confidence."
         ],
         "translation": [
-          "",
-          "",
-          "",
-          "",
-          ""
+          "כרעו מול מבוגר נוסף, במרחק של כ־30–60 ס\"מ זה מזה.",
+          "העמידו את התינוק כשהוא מחזיק בידי מבוגר אחד, ועזבו כשהוא יציב.",
+          "עודדו אותו לצעוד אל המבוגר השני עם ידיים פתוחות.",
+          "תפסו אותו וחגגו!",
+          "הגדילו מעט את המרחק ככל שהביטחון שלו גדל."
         ]
       }
     },
@@ -67,26 +67,26 @@
       "exercise_id": "w50_stack_three",
       "title": {
         "en": "Stack Three Blocks",
-        "translation": ""
+        "translation": "בונים שלוש קוביות"
       },
       "purpose_and_benefits": {
         "en": "Stacking three blocks requires even more precise placement and controlled release. It builds fine motor precision, planning and persistence.",
-        "translation": ""
+        "translation": "בניית שלוש קוביות מחייבת הנחה מדויקת עוד יותר ושחרור מבוקר. היא בונה דיוק מוטורי עדין, תכנון והתמדה."
       },
       "why_important_this_week": {
         "en": "In Week 50 stacking is improving. Building taller towers now builds precision and patience, which support later skills like drawing and dressing.",
-        "translation": ""
+        "translation": "בשבוע 50 הבנייה משתפרת. בניית מגדלים גבוהים יותר עכשיו בונה דיוק וסבלנות, שתומכים בכישורים מאוחרים יותר כמו ציור והתלבשות."
       },
       "what_to_watch_for": {
         "en": "Good signs: stacking two or three blocks, persistence after falls. Use large, light blocks.",
-        "translation": ""
+        "translation": "סימנים טובים: בונה שתיים או שלוש קוביות, מתמיד אחרי נפילות. השתמשו בקוביות גדולות וקלות."
       },
       "materials_needed": {
         "en": [
           "4–5 large, lightweight blocks"
         ],
         "translation": [
-          ""
+          "4–5 קוביות גדולות וקלות"
         ]
       },
       "step_by_step_instructions": {
@@ -97,10 +97,10 @@
           "Repeat as many times as they like."
         ],
         "translation": [
-          "",
-          "",
-          "",
-          ""
+          "הראו לתינוק איך בונים שלוש קוביות.",
+          "תנו לו לנסות, ולהניח כל קובייה בזהירות.",
+          "חגגו את המגדל שלו ותנו לו להפיל אותו.",
+          "חזרו כמה פעמים שהוא רוצה."
         ]
       }
     },
@@ -108,26 +108,26 @@
       "exercise_id": "w50_sign_all_done",
       "title": {
         "en": "Baby Sign: All Done",
-        "translation": ""
+        "translation": "סימן תינוקות: סיימתי"
       },
       "purpose_and_benefits": {
         "en": "The 'all done' sign helps babies tell you when they're finished, reducing frustration and building communication. Pairing it with the words supports talking.",
-        "translation": ""
+        "translation": "הסימן 'סיימתי' עוזר לתינוקות לומר לכם מתי הם גמרו, מפחית תסכול ובונה תקשורת. צימוד שלו למילים תומך בדיבור."
       },
       "why_important_this_week": {
         "en": "In Week 50 babies are using more gestures. 'All done' now gives them a way to communicate an important message.",
-        "translation": ""
+        "translation": "בשבוע 50 תינוקות משתמשים ביותר תנועות. 'סיימתי' עכשיו נותן להם דרך להעביר מסר חשוב."
       },
       "what_to_watch_for": {
         "en": "Good signs: watching, copying the sign, using it to end meals. Signs support speech development.",
-        "translation": ""
+        "translation": "סימנים טובים: מתבונן, מחקה את הסימן, משתמש בו כדי לסיים ארוחות. סימנים תומכים בהתפתחות הדיבור."
       },
       "materials_needed": {
         "en": [
           "Mealtime or play"
         ],
         "translation": [
-          ""
+          "זמן ארוחה או משחק"
         ]
       },
       "step_by_step_instructions": {
@@ -138,10 +138,10 @@
           "Use it consistently."
         ],
         "translation": [
-          "",
-          "",
-          "",
-          ""
+          "כשהתינוק מסיים לאכול או לשחק, אמרו 'סיימתי!' ועשו את הסימן: כפות ידיים פונות אליכם, ואז סובבו אותן החוצה בניעור קטן.",
+          "עזרו לו לעשות את הסימן.",
+          "הגיבו בסיום הפעילות.",
+          "השתמשו בו באופן עקבי."
         ]
       }
     }

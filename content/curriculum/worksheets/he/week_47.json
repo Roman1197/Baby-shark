@@ -6,15 +6,15 @@
   "week": {
     "week_title": {
       "en": "Week 47: One-Hand-Held Walking & Lid Puzzles",
-      "translation": ""
+      "translation": "שבוע 47: הליכה עם החזקת יד אחת ופאזלים של מכסים"
     },
     "developmental_stage_summary": {
       "en": "Your baby may now walk holding just one of your hands and may take a few unsupported steps. They're experimenting with taking lids off and putting them back on, and they enjoy helping with simple tasks like putting toys away.",
-      "translation": ""
+      "translation": "יתכן שהתינוק הולך עכשיו כשהוא מחזיק רק באחת מהידיים שלכם ויתכן שיעשה כמה צעדים בלי תמיכה. הוא מתנסה בהורדת מכסים ובהחזרתם, ונהנה לעזור במשימות פשוטות כמו סידור צעצועים."
     },
     "why_this_week_matters": {
       "en": "Walking with one hand held requires more balance, preparing for independent walking. Lid puzzles build problem-solving and hand strength, and tidy-up routines build cooperation and following directions.",
-      "translation": ""
+      "translation": "הליכה עם החזקת יד אחת דורשת יותר שיווי משקל ומכינה להליכה עצמאית. פאזלים של מכסים בונים פתרון בעיות וכוח בידיים, ושגרות סידור בונות שיתוף פעולה וביצוע הוראות."
     }
   },
   "exercises": [
@@ -22,26 +22,26 @@
       "exercise_id": "w47_one_hand_walk",
       "title": {
         "en": "Walking with One Hand Held",
-        "translation": ""
+        "translation": "הליכה עם החזקת יד אחת"
       },
       "purpose_and_benefits": {
         "en": "Walking with one hand held requires more balance and independent weight transfer than two hands. It builds leg strength, balance and confidence for walking alone.",
-        "translation": ""
+        "translation": "הליכה עם החזקת יד אחת דורשת יותר שיווי משקל והעברת משקל עצמאית מאשר עם שתי ידיים. היא בונה כוח ברגליים, שיווי משקל וביטחון להליכה לבד."
       },
       "why_important_this_week": {
         "en": "In Week 47 many babies are ready for less support. Practising one-hand walking now builds balance and confidence for first independent steps.",
-        "translation": ""
+        "translation": "בשבוע 47 תינוקות רבים מוכנים לפחות תמיכה. תרגול הליכה עם יד אחת עכשיו בונה שיווי משקל וביטחון לצעדים העצמאיים הראשונים."
       },
       "what_to_watch_for": {
         "en": "Good signs: walking steadily, letting go briefly, confidence. Keep the floor clear and soft.",
-        "translation": ""
+        "translation": "סימנים טובים: הולך ביציבות, עוזב לרגע, בטוח בעצמו. שמרו על רצפה פנויה ורכה."
       },
       "materials_needed": {
         "en": [
           "Clear, safe floor space"
         ],
         "translation": [
-          ""
+          "שטח רצפה פנוי ובטוח"
         ]
       },
       "step_by_step_instructions": {
@@ -52,10 +52,10 @@
           "Walk toward a toy or person to give them a goal."
         ],
         "translation": [
-          "",
-          "",
-          "",
-          ""
+          "החזיקו יד אחת של התינוק בערך בגובה הכתף שלו.",
+          "לכו לאט יחד, ותנו לו לקבוע את הקצב.",
+          "החליפו ידיים מדי פעם.",
+          "לכו לעבר צעצוע או אדם כדי לתת לו מטרה."
         ]
       }
     },
@@ -63,19 +63,19 @@
       "exercise_id": "w47_lid_puzzle",
       "title": {
         "en": "Lid On, Lid Off",
-        "translation": ""
+        "translation": "מכסה עליו, מכסה ממנו"
       },
       "purpose_and_benefits": {
         "en": "Taking lids off and putting them on requires problem-solving, hand strength and bilateral coordination. Finding the toy inside reinforces object permanence.",
-        "translation": ""
+        "translation": "הורדת מכסים והחזרתם מחייבות פתרון בעיות, כוח בידיים וקואורדינציה דו־צדדית. מציאת הצעצוע בפנים מחזקת את קביעות האובייקט."
       },
       "why_important_this_week": {
         "en": "In Week 47 babies are exploring how things work. Lid play now builds problem-solving and hand skills for everyday tasks.",
-        "translation": ""
+        "translation": "בשבוע 47 תינוקות חוקרים איך דברים עובדים. משחק מכסים עכשיו בונה פתרון בעיות וכישורי ידיים למשימות יומיומיות."
       },
       "what_to_watch_for": {
         "en": "Good signs: lifting lids, finding the toy, trying to replace the lid. Supervise and use safe containers.",
-        "translation": ""
+        "translation": "סימנים טובים: מרים מכסים, מוצא את הצעצוע, מנסה להחזיר את המכסה. השגיחו והשתמשו בכלים בטוחים."
       },
       "materials_needed": {
         "en": [
@@ -83,8 +83,8 @@
           "Small toy inside (too large to swallow)"
         ],
         "translation": [
-          "",
-          ""
+          "קופסת פלסטיק עם מכסה שקל להוריד",
+          "צעצוע קטן בפנים (גדול מכדי שאפשר יהיה לבלוע אותו)"
         ]
       },
       "step_by_step_instructions": {
@@ -95,10 +95,10 @@
           "Show them how to put the lid back on."
         ],
         "translation": [
-          "",
-          "",
-          "",
-          ""
+          "שימו צעצוע בתוך קופסה וסגרו את המכסה בצורה רופפת.",
+          "הראו לתינוק איך מרימים את המכסה כדי למצוא את הצעצוע.",
+          "תנו לו לנסות לפתוח.",
+          "הראו לו איך מחזירים את המכסה."
         ]
       }
     },
@@ -106,19 +106,19 @@
       "exercise_id": "w47_tidy_up_song",
       "title": {
         "en": "Tidy-Up Song",
-        "translation": ""
+        "translation": "שיר הסידור"
       },
       "purpose_and_benefits": {
         "en": "Tidy-up routines build cooperation, following simple instructions and a sense of contributing. Songs make routines predictable and fun.",
-        "translation": ""
+        "translation": "שגרות סידור בונות שיתוף פעולה, ביצוע הוראות פשוטות ותחושה של תרומה. שירים הופכים שגרות לצפויות ומהנות."
       },
       "why_important_this_week": {
         "en": "In Week 47 babies enjoy helping and can follow simple directions. Tidy-up routines now build cooperation and independence.",
-        "translation": ""
+        "translation": "בשבוע 47 תינוקות נהנים לעזור ויכולים לבצע הוראות פשוטות. שגרות סידור עכשיו בונות שיתוף פעולה ועצמאות."
       },
       "what_to_watch_for": {
         "en": "Good signs: putting toys in the basket, smiling, joining in. Keep expectations low and praise effort.",
-        "translation": ""
+        "translation": "סימנים טובים: שם צעצועים בסל, מחייך, מצטרף. שמרו על ציפיות נמוכות ושבחו את המאמץ."
       },
       "materials_needed": {
         "en": [
@@ -126,8 +126,8 @@
           "Toys"
         ],
         "translation": [
-          "",
-          ""
+          "סל",
+          "צעצועים"
         ]
       },
       "step_by_step_instructions": {
@@ -138,10 +138,10 @@
           "Make it a daily routine."
         ],
         "translation": [
-          "",
-          "",
-          "",
-          ""
+          "שירו שיר סידור פשוט.",
+          "תנו לתינוק צעצוע והצביעו על הסל: 'לתוך הסל!'",
+          "חגגו כל צעצוע שהוא מסדר.",
+          "הפכו את זה לשגרה יומית."
         ]
       }
     }

@@ -6,15 +6,15 @@
   "week": {
     "week_title": {
       "en": "Week 41: Cruising Along Furniture & Neat Pincer Grasp",
-      "translation": ""
+      "translation": "שבוע 41: הליכה לאורך רהיטים ואחיזת פינצטה מדויקת"
     },
     "developmental_stage_summary": {
       "en": "Cruising is becoming more confident, and many babies move along the full length of a couch. Fingers are becoming more precise, and the neat pincer grasp (picking up small items with the tips of the thumb and index finger) is emerging. Babies may enjoy simple games of 'where is…?'",
-      "translation": ""
+      "translation": "ההליכה לצד רהיטים נעשית בטוחה יותר, ותינוקות רבים עוברים לאורך כל הספה. האצבעות נעשות מדויקות יותר, ואחיזת הפינצטה המדויקת (הרמת פריטים קטנים בקצות האגודל והאצבע המורה) מתחילה להופיע. יתכן שתינוקות ייהנו ממשחקי 'איפה...?' פשוטים."
     },
     "why_this_week_matters": {
       "en": "Longer cruising builds walking strength and balance. The neat pincer grasp is a major fine-motor milestone for self-feeding and later skills like drawing, and receptive language games build understanding of object names.",
-      "translation": ""
+      "translation": "הליכה ארוכה יותר לצד רהיטים בונה כוח ושיווי משקל להליכה. אחיזת הפינצטה המדויקת היא אבן דרך גדולה במוטוריקה העדינה לאכילה עצמאית ולכישורים מאוחרים יותר כמו ציור, ומשחקי שפה קולטת בונים הבנה של שמות חפצים."
     }
   },
   "exercises": [
@@ -22,19 +22,19 @@
       "exercise_id": "w41_couch_cruise_path",
       "title": {
         "en": "Couch-Length Cruising",
-        "translation": ""
+        "translation": "הליכה לאורך כל הספה"
       },
       "purpose_and_benefits": {
         "en": "Cruising longer distances builds endurance in the hip and leg muscles and improves balance during weight transfer. Turning around at the end adds a rotational challenge that prepares the body for changing direction in walking.",
-        "translation": ""
+        "translation": "הליכה למרחקים ארוכים יותר לצד רהיטים בונה סיבולת בשרירי הירכיים והרגליים ומשפרת את שיווי המשקל בזמן העברת משקל. הסתובבות בסוף מוסיפה אתגר של סיבוב שמכין את הגוף לשינוי כיוון בהליכה."
       },
       "why_important_this_week": {
         "en": "In Week 41 cruising is often more confident. Increasing the distance now builds the endurance and balance for standing alone and taking first independent steps (Weeks 45–52).",
-        "translation": ""
+        "translation": "בשבוע 41 ההליכה לצד רהיטים בטוחה לעיתים קרובות יותר. הגדלת המרחק עכשיו בונה את הסיבולת ואת שיווי המשקל לעמידה לבד ולצעדים העצמאיים הראשונים (שבועות 45–52)."
       },
       "what_to_watch_for": {
         "en": "Good signs: cruising further, both directions, turning. Keep furniture stable and remove trip hazards. Barefoot is best.",
-        "translation": ""
+        "translation": "סימנים טובים: הולך רחוק יותר, לשני הכיוונים, מסתובב. שמרו על רהיטים יציבים והרחיקו מפגעים שאפשר למעוד עליהם. עדיף יחפים."
       },
       "materials_needed": {
         "en": [
@@ -42,8 +42,8 @@
           "3 toys"
         ],
         "translation": [
-          "",
-          ""
+          "ספה ארוכה ויציבה",
+          "3 צעצועים"
         ]
       },
       "step_by_step_instructions": {
@@ -55,11 +55,11 @@
           "Stay close, ready to support at the hips."
         ],
         "translation": [
-          "",
-          "",
-          "",
-          "",
-          ""
+          "הניחו שלושה צעצועים במרווחים לאורך כריות הספה.",
+          "עזרו לתינוק לעמוד בקצה אחד.",
+          "עודדו אותו ללכת לאורך הספה אל כל צעצוע.",
+          "בסוף, עודדו אותו להסתובב וללכת בחזרה.",
+          "הישארו קרוב, מוכנים לתמוך באגן."
         ]
       }
     },
@@ -67,19 +67,19 @@
       "exercise_id": "w41_neat_pincer",
       "title": {
         "en": "Fingertip Pick-Up",
-        "translation": ""
+        "translation": "הרמה בקצות האצבעות"
       },
       "purpose_and_benefits": {
         "en": "Picking small items out of a small space encourages the tips of the thumb and index finger to work together (neat pincer grasp). This builds precise finger control, hand strength and eye–hand coordination, which are needed for self-feeding and later tool use.",
-        "translation": ""
+        "translation": "הוצאת פריטים קטנים ממקום קטן מעודדת את קצות האגודל והאצבע המורה לעבוד יחד (אחיזת פינצטה מדויקת). זה בונה שליטה מדויקת באצבעות, כוח בידיים וקואורדינציה בין עין ליד, שנדרשים לאכילה עצמאית ולשימוש בכלים בהמשך."
       },
       "why_important_this_week": {
         "en": "In Week 41 the neat pincer grasp is commonly emerging. The tray cups make the task just hard enough to encourage fingertip use rather than raking, refining a skill that's important for independence.",
-        "translation": ""
+        "translation": "בשבוע 41 אחיזת הפינצטה המדויקת מופיעה לעיתים קרובות. השקעים בתבנית הופכים את המשימה לקשה בדיוק במידה כדי לעודד שימוש בקצות האצבעות במקום גריפה, ומשכללים כישור חשוב לעצמאות."
       },
       "what_to_watch_for": {
         "en": "Good signs: fingertip pick-ups, concentration, eating independently. Only offer soft or dissolvable foods, cut appropriately, with your baby upright and supervised.",
-        "translation": ""
+        "translation": "סימנים טובים: הרמה בקצות האצבעות, ריכוז, אכילה עצמאית. הציעו רק מזונות רכים או נמסים, חתוכים כראוי, כשהתינוק יושב זקוף ובהשגחה."
       },
       "materials_needed": {
         "en": [
@@ -87,8 +87,8 @@
           "Ice cube tray or muffin tin"
         ],
         "translation": [
-          "",
-          ""
+          "חטיפי תינוקות רכים ונמסים או אפונה מבושלת רכה (רק אם הוא אוכל מזון מוצק)",
+          "תבנית קרח או תבנית מאפינס"
         ]
       },
       "step_by_step_instructions": {
@@ -99,10 +99,10 @@
           "Watch closely while they eat."
         ],
         "translation": [
-          "",
-          "",
-          "",
-          ""
+          "הושיבו את התינוק זקוף בכיסא האוכל.",
+          "הניחו חטיף אחד בכל שקע של תבנית קרח, וזה מעודד שימוש בקצות האצבעות.",
+          "תנו לו להוציא כל אחד בקצות האגודל והאצבע המורה.",
+          "השגיחו מקרוב בזמן שהוא אוכל."
         ]
       }
     },
@@ -110,26 +110,26 @@
       "exercise_id": "w41_where_is_game",
       "title": {
         "en": "Where Is the Ball?",
-        "translation": ""
+        "translation": "איפה הכדור?"
       },
       "purpose_and_benefits": {
         "en": "Finding an object from its name alone shows true word understanding (receptive vocabulary), without relying on pointing. It builds listening, memory and the link between words and things.",
-        "translation": ""
+        "translation": "מציאת חפץ לפי השם בלבד מראה הבנת מילים אמיתית (אוצר מילים קולט), בלי להסתמך על הצבעה. זה בונה הקשבה, זיכרון ואת הקשר בין מילים לדברים."
       },
       "why_important_this_week": {
         "en": "In Week 41 many babies understand the names of familiar objects. Asking without pointing now tests and strengthens this understanding, which typically grows rapidly before first words.",
-        "translation": ""
+        "translation": "בשבוע 41 תינוקות רבים מבינים את השמות של חפצים מוכרים. שאלה בלי הצבעה עכשיו בודקת ומחזקת את ההבנה הזאת, שבדרך כלל גדלה במהירות לפני המילים הראשונות."
       },
       "what_to_watch_for": {
         "en": "Good signs: looking at or touching the right object. If your baby doesn't seem to understand any words by 12 months, mention it to your pediatrician.",
-        "translation": ""
+        "translation": "סימנים טובים: מסתכל על החפץ הנכון או נוגע בו. אם נראה שהתינוק אינו מבין אף מילה עד גיל 12 חודשים, ציינו זאת בפני רופא/ת הילדים."
       },
       "materials_needed": {
         "en": [
           "3 familiar objects"
         ],
         "translation": [
-          ""
+          "3 חפצים מוכרים"
         ]
       },
       "step_by_step_instructions": {
@@ -141,11 +141,11 @@
           "Try different objects."
         ],
         "translation": [
-          "",
-          "",
-          "",
-          "",
-          ""
+          "הניחו 3 חפצים מוכרים מול התינוק.",
+          "שאלו 'איפה הכדור?' בלי להצביע.",
+          "חכו שיסתכל עליו או יגע בו.",
+          "אם לא, הצביעו ואמרו 'הנה הכדור!'",
+          "נסו עם חפצים שונים."
         ]
       }
     }

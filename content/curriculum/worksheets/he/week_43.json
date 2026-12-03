@@ -6,15 +6,15 @@
   "week": {
     "week_title": {
       "en": "Week 43: Cruising Corners & Posting Play",
-      "translation": ""
+      "translation": "שבוע 43: פינות בהליכה לצד רהיטים ומשחקי השחלה"
     },
     "developmental_stage_summary": {
       "en": "Your baby may now cruise around corners of furniture and along different surfaces. Finger control is precise enough to push objects through openings. They understand more words, including names of body parts and family members.",
-      "translation": ""
+      "translation": "יתכן שהתינוק הולך עכשיו לצד רהיטים גם סביב פינות ולאורך משטחים שונים. השליטה באצבעות מדויקת מספיק כדי לדחוף חפצים דרך פתחים. הוא מבין יותר מילים, כולל שמות של חלקי גוף ושל בני משפחה."
     },
     "why_this_week_matters": {
       "en": "Turning corners while cruising builds balance and coordination for changing direction. Posting objects through openings builds precision and problem-solving, and body-part games expand understanding of words.",
-      "translation": ""
+      "translation": "פנייה בפינות בהליכה לצד רהיטים בונה שיווי משקל וקואורדינציה לשינוי כיוון. השחלת חפצים דרך פתחים בונה דיוק ופתרון בעיות, ומשחקי חלקי גוף מרחיבים את הבנת המילים."
     }
   },
   "exercises": [
@@ -22,19 +22,19 @@
       "exercise_id": "w43_cruise_corners",
       "title": {
         "en": "Cruise Around the Corner",
-        "translation": ""
+        "translation": "הליכה סביב הפינה"
       },
       "purpose_and_benefits": {
         "en": "Turning a corner requires changing direction, rotating the hips and shifting weight in a new pattern. It builds balance, hip control and planning, all needed for walking in real-world spaces.",
-        "translation": ""
+        "translation": "פנייה בפינה מחייבת שינוי כיוון, סיבוב הירכיים והעברת משקל בדפוס חדש. היא בונה שיווי משקל, שליטה בירכיים ותכנון, שכולם נדרשים להליכה במרחבים אמיתיים."
       },
       "why_important_this_week": {
         "en": "In Week 43 cruising is confident on straight paths. Adding corners now builds the coordination needed for turning while walking, which babies use as soon as they take independent steps.",
-        "translation": ""
+        "translation": "בשבוע 43 ההליכה לצד רהיטים בטוחה במסלולים ישרים. הוספת פינות עכשיו בונה את הקואורדינציה שנדרשת לפנייה בזמן הליכה, שתינוקות משתמשים בה מיד כשהם מתחילים לצעוד לבד."
       },
       "what_to_watch_for": {
         "en": "Good signs: navigating the corner, changing hand positions, reaching the toy. Ensure furniture is stable and corners padded.",
-        "translation": ""
+        "translation": "סימנים טובים: עובר את הפינה, משנה את מיקום הידיים, מגיע לצעצוע. ודאו שהרהיטים יציבים ושהפינות מרופדות."
       },
       "materials_needed": {
         "en": [
@@ -42,8 +42,8 @@
           "Toy"
         ],
         "translation": [
-          "",
-          ""
+          "ספה פינתית או שני רהיטים יציבים שיוצרים פינה",
+          "צעצוע"
         ]
       },
       "step_by_step_instructions": {
@@ -55,11 +55,11 @@
           "Repeat in the other direction."
         ],
         "translation": [
-          "",
-          "",
-          "",
-          "",
-          ""
+          "עזרו לתינוק לעמוד בצד אחד של ספה פינתית או של פינת רהיטים.",
+          "הניחו צעצוע מעבר לפינה, בצד השני.",
+          "עודדו אותו ללכת לאורך הרהיט ולהקיף את הפינה.",
+          "תמכו בעדינות באגן אם הוא מהסס בפנייה.",
+          "חזרו על כך לכיוון השני."
         ]
       }
     },
@@ -67,19 +67,19 @@
       "exercise_id": "w43_posting_pom_poms",
       "title": {
         "en": "Posting Through a Hole",
-        "translation": ""
+        "translation": "השחלה דרך חור"
       },
       "purpose_and_benefits": {
         "en": "Posting requires aiming, precise release and adjusting the object to fit the hole. It builds fine motor precision, eye–hand coordination and early problem-solving, and seeing items disappear and reappear reinforces object permanence.",
-        "translation": ""
+        "translation": "השחלה מחייבת כיוון, שחרור מדויק והתאמת החפץ לחור. היא בונה דיוק מוטורי עדין, קואורדינציה בין עין ליד ופתרון בעיות מוקדם, וראיית פריטים שנעלמים ומופיעים מחדש מחזקת את קביעות האובייקט."
       },
       "why_important_this_week": {
         "en": "In Week 43 precise finger control and release are developing. Posting play now builds toward shape sorters and puzzles in Weeks 45–48.",
-        "translation": ""
+        "translation": "בשבוע 43 השליטה המדויקת באצבעות ובשחרור מתפתחת. משחקי השחלה עכשיו בונים לקראת ממייני צורות ופאזלים בשבועות 45–48."
       },
       "what_to_watch_for": {
         "en": "Good signs: aiming, pushing through, looking for the items. Use items too large to swallow, and check the hole edges are smooth.",
-        "translation": ""
+        "translation": "סימנים טובים: מכוון, דוחף פנימה, מחפש את הפריטים. השתמשו בפריטים גדולים מכדי שאפשר יהיה לבלוע אותם, ובדקו ששולי החור חלקים."
       },
       "materials_needed": {
         "en": [
@@ -88,9 +88,9 @@
           "Craft knife (adult use only) to cut a hole in the lid"
         ],
         "translation": [
-          "",
-          "",
-          ""
+          "קופסה ריקה עם מכסה",
+          "פונפונים או קוביות גדולים (יותר מ־4 ס\"מ)",
+          "סכין חיתוך (לשימוש מבוגרים בלבד) כדי לחתוך חור במכסה"
         ]
       },
       "step_by_step_instructions": {
@@ -101,10 +101,10 @@
           "Open the lid to reveal them all, then start again."
         ],
         "translation": [
-          "",
-          "",
-          "",
-          ""
+          "חתכו חור במכסה של קופסה, גדול בדיוק מספיק כדי שהפונפונים יעברו דרכו.",
+          "הראו לתינוק איך דוחפים פונפון פנימה: 'הנה הוא נכנס!'",
+          "תנו לו לנסות.",
+          "פתחו את המכסה כדי לגלות את כולם, והתחילו מחדש."
         ]
       }
     },
@@ -112,26 +112,26 @@
       "exercise_id": "w43_where_is_nose",
       "title": {
         "en": "Where's Your Nose?",
-        "translation": ""
+        "translation": "איפה האף שלך?"
       },
       "purpose_and_benefits": {
         "en": "Body-part games build receptive vocabulary, body awareness and listening. Pointing to body parts on request shows understanding of words.",
-        "translation": ""
+        "translation": "משחקי חלקי גוף בונים אוצר מילים קולט, מודעות לגוף והקשבה. הצבעה על חלקי גוף לפי בקשה מראה הבנת מילים."
       },
       "why_important_this_week": {
         "en": "In Week 43 babies understand more words. Body-part games now build understanding, and many babies begin to point to one or two body parts in the second year.",
-        "translation": ""
+        "translation": "בשבוע 43 תינוקות מבינים יותר מילים. משחקי חלקי גוף עכשיו בונים הבנה, ותינוקות רבים מתחילים להצביע על חלק גוף אחד או שניים בשנה השנייה."
       },
       "what_to_watch_for": {
         "en": "Good signs: looking at or touching the right body part, laughing. Keep it playful.",
-        "translation": ""
+        "translation": "סימנים טובים: מסתכל על חלק הגוף הנכון או נוגע בו, צוחק. שמרו על אווירה משחקית."
       },
       "materials_needed": {
         "en": [
           "None (or a mirror)"
         ],
         "translation": [
-          ""
+          "אין (או מראה)"
         ]
       },
       "step_by_step_instructions": {
@@ -142,10 +142,10 @@
           "Over time, wait to see if they point themselves."
         ],
         "translation": [
-          "",
-          "",
-          "",
-          ""
+          "שאלו את התינוק 'איפה האף שלך?'",
+          "הצביעו על האף שלו ואמרו 'הנה הוא!'",
+          "חזרו על כך עם הבטן, אצבעות הרגליים, האוזניים והידיים.",
+          "עם הזמן, חכו לראות אם הוא מצביע בעצמו."
         ]
       }
     }

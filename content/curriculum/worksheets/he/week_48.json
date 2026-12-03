@@ -6,15 +6,15 @@
   "week": {
     "week_title": {
       "en": "Week 48: Standing Balance & Pull-the-Cloth Problem Solving",
-      "translation": ""
+      "translation": "שבוע 48: שיווי משקל בעמידה ופתרון בעיות במשיכת הבד"
     },
     "developmental_stage_summary": {
       "en": "Many babies now stand alone for longer and may bend down to pick something up while holding on. They're solving simple problems, like pulling a cloth to bring a toy closer. Word understanding is growing quickly, and some babies say a few words.",
-      "translation": ""
+      "translation": "תינוקות רבים עומדים עכשיו לבד זמן רב יותר ויתכן שיתכופפו להרים משהו כשהם נאחזים. הם פותרים בעיות פשוטות, כמו משיכת בד כדי לקרב צעצוע. הבנת המילים גדלה במהירות, וחלק מהתינוקות אומרים כמה מילים."
     },
     "why_this_week_matters": {
       "en": "Standing balance and controlled bending build the strength needed for squatting and walking. Using a tool, such as pulling a cloth to get a toy, is early problem-solving, and labelling everyday things builds vocabulary.",
-      "translation": ""
+      "translation": "שיווי משקל בעמידה וכיפוף מבוקר בונים את הכוח שנדרש לכריעה ולהליכה. שימוש בכלי, כמו משיכת בד כדי להשיג צעצוע, הוא פתרון בעיות מוקדם, ומתן שמות לדברים יומיומיים בונה אוצר מילים."
     }
   },
   "exercises": [
@@ -22,19 +22,19 @@
       "exercise_id": "w48_stand_reach_down",
       "title": {
         "en": "Stand, Bend & Pick Up",
-        "translation": ""
+        "translation": "עומדים, מתכופפים ומרימים"
       },
       "purpose_and_benefits": {
         "en": "Bending down and returning to standing builds leg strength, especially the thighs and buttocks, as well as balance and coordination. It's the first step toward squat-to-stand without support.",
-        "translation": ""
+        "translation": "התכופפות וחזרה לעמידה בונות כוח ברגליים, במיוחד בירכיים ובישבן, וגם שיווי משקל וקואורדינציה. זהו הצעד הראשון לקראת מעבר מכריעה לעמידה בלי תמיכה."
       },
       "why_important_this_week": {
         "en": "In Week 48 many babies stand steadily while holding on. Practising bending and returning to standing now builds the strength for squat-to-stand and walking (Weeks 49–52).",
-        "translation": ""
+        "translation": "בשבוע 48 תינוקות רבים עומדים ביציבות כשהם נאחזים. תרגול התכופפות וחזרה לעמידה עכשיו בונה את הכוח למעבר מכריעה לעמידה ולהליכה (שבועות 49–52)."
       },
       "what_to_watch_for": {
         "en": "Good signs: bending down, picking up the toy, standing back up. Stay close and keep the floor soft and clear.",
-        "translation": ""
+        "translation": "סימנים טובים: מתכופף, מרים את הצעצוע, חוזר לעמידה. הישארו קרוב ושמרו על רצפה רכה ופנויה."
       },
       "materials_needed": {
         "en": [
@@ -42,8 +42,8 @@
           "Soft toys on the floor"
         ],
         "translation": [
-          "",
-          ""
+          "רהיט יציב",
+          "צעצועים רכים על הרצפה"
         ]
       },
       "step_by_step_instructions": {
@@ -54,10 +54,10 @@
           "Gradually place toys slightly further away."
         ],
         "translation": [
-          "",
-          "",
-          "",
-          ""
+          "בזמן שהתינוק עומד ונאחז ברהיט, הניחו צעצוע רך על הרצפה ליד כפות רגליו.",
+          "עודדו אותו להתכופף, להרים אותו ולחזור לעמידה, כשהוא נאחז ביד אחת.",
+          "שבחו אותו, ואז הניחו שוב את הצעצוע.",
+          "הרחיקו בהדרגה את הצעצועים מעט יותר."
         ]
       }
     },
@@ -65,19 +65,19 @@
       "exercise_id": "w48_pull_cloth_toy",
       "title": {
         "en": "Pull the Cloth to Get the Toy",
-        "translation": ""
+        "translation": "מושכים את הבד כדי להשיג את הצעצוע"
       },
       "purpose_and_benefits": {
         "en": "Pulling a cloth to get a toy is early tool use and means-end problem-solving: understanding that one action leads to a goal. It builds planning and cause-and-effect thinking.",
-        "translation": ""
+        "translation": "משיכת בד כדי להשיג צעצוע היא שימוש מוקדם בכלי ופתרון בעיות של אמצעי ומטרה: הבנה שפעולה אחת מובילה למטרה. זה בונה תכנון וחשיבה של סיבה ותוצאה."
       },
       "why_important_this_week": {
         "en": "In Week 48 babies are starting to use objects to reach goals. This game now builds the problem-solving skills behind using tools later in the second year.",
-        "translation": ""
+        "translation": "בשבוע 48 תינוקות מתחילים להשתמש בחפצים כדי להגיע למטרות. המשחק הזה עכשיו בונה את כישורי פתרון הבעיות שעומדים מאחורי שימוש בכלים בהמשך השנה השנייה."
       },
       "what_to_watch_for": {
         "en": "Good signs: pulling the cloth, getting the toy, repeating. If they try to crawl for the toy instead, show them again.",
-        "translation": ""
+        "translation": "סימנים טובים: מושך את הבד, משיג את הצעצוע, חוזר על כך. אם הוא מנסה במקום זה לזחול אל הצעצוע, הראו לו שוב."
       },
       "materials_needed": {
         "en": [
@@ -85,8 +85,8 @@
           "Toy"
         ],
         "translation": [
-          "",
-          ""
+          "שמיכה קטנה או בד",
+          "צעצוע"
         ]
       },
       "step_by_step_instructions": {
@@ -98,11 +98,11 @@
           "Celebrate when they get it."
         ],
         "translation": [
-          "",
-          "",
-          "",
-          "",
-          ""
+          "הניחו צעצוע בקצה הרחוק של בד, מחוץ להישג ידו של התינוק.",
+          "הניחו את הקצה הקרוב של הבד מולו.",
+          "הראו לו איך משיכת הבד מקרבת את הצעצוע.",
+          "תנו לו לנסות.",
+          "חגגו כשהוא מצליח."
         ]
       }
     },
@@ -110,26 +110,26 @@
       "exercise_id": "w48_everyday_labels",
       "title": {
         "en": "Label Everything",
-        "translation": ""
+        "translation": "נותנים שם לכל דבר"
       },
       "purpose_and_benefits": {
         "en": "Single-word labels make it easy for babies to pick out and learn words. Repetition and pauses encourage them to try saying words themselves.",
-        "translation": ""
+        "translation": "שמות של מילה אחת מקלים על תינוקות לזהות וללמוד מילים. חזרה והפסקות מעודדות אותם לנסות לומר מילים בעצמם."
       },
       "why_important_this_week": {
         "en": "In Week 48 many babies are close to saying, or already saying, first words. Clear labels now support vocabulary growth.",
-        "translation": ""
+        "translation": "בשבוע 48 תינוקות רבים קרובים לומר מילים ראשונות, או שכבר אומרים אותן. שמות ברורים עכשיו תומכים בצמיחת אוצר המילים."
       },
       "what_to_watch_for": {
         "en": "Good signs: word attempts, pointing, babbling. If your baby has no words by around 15–18 months, check in with your pediatrician.",
-        "translation": ""
+        "translation": "סימנים טובים: ניסיונות לומר מילים, הצבעה, מלמול. אם לתינוק אין מילים עד גיל 15–18 חודשים בערך, התייעצו עם רופא/ת הילדים."
       },
       "materials_needed": {
         "en": [
           "Everyday objects"
         ],
         "translation": [
-          ""
+          "חפצים יומיומיים"
         ]
       },
       "step_by_step_instructions": {
@@ -140,10 +140,10 @@
           "Celebrate any attempt, even if it's not quite right."
         ],
         "translation": [
-          "",
-          "",
-          "",
-          ""
+          "לאורך היום, תנו שם לדברים שהתינוק מסתכל עליהם או נוגע בהם במילה ברורה אחת: 'כוס!', 'נעל!', 'כלב!'",
+          "חזרו על המילה כמה פעמים.",
+          "עצרו כדי לתת לו הזדמנות לנסות את המילה.",
+          "חגגו כל ניסיון, גם אם הוא לא מדויק."
         ]
       }
     }
