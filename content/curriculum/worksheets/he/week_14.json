@@ -6,15 +6,15 @@
   "week": {
     "week_title": {
       "en": "Week 14: Toys at the Middle & Gentle Assisted Rolling",
-      "translation": ""
+      "translation": "שבוע 14: צעצועים בקו האמצע והתהפכות עדינה בעזרה"
     },
     "developmental_stage_summary": {
       "en": "Your baby can often bring both hands together at the chest and may hold a toy there to look at it. Many babies begin rocking onto their side or rolling from tummy to back by accident. Vocal play now includes squeals, raspberries and varied pitch.",
-      "translation": ""
+      "translation": "התינוק יכול לעיתים קרובות לקרב את שתי הידיים יחד באזור החזה ואולי להחזיק שם צעצוע כדי להסתכל עליו. תינוקות רבים מתחילים להתנדנד אל הצד או להתהפך מהבטן לגב במקרה. המשחק הקולי כולל כעת צהלות, \"רסברי\" (נשיפת אוויר בשפתיים רוטטות) ושינויי גובה קול."
     },
     "why_this_week_matters": {
       "en": "Bringing a toy to the middle of the chest combines vision, both hands and the mouth, which is the core of early object exploration. Guiding rolls from the hips teaches the twisting body movement (rotation) used for rolling and many later transitions.",
-      "translation": ""
+      "translation": "הבאת צעצוע למרכז החזה משלבת ראייה, שתי ידיים והפה — וזהו הבסיס לחקירה מוקדמת של חפצים. הובלת התהפכות מהאגן מלמדת את תנועת הפיתול של הגוף המשמשת להתהפכות ולהמעברים רבים בהמשך."
     }
   },
   "exercises": [
@@ -22,26 +22,26 @@
       "exercise_id": "w14_chest_toy_hold",
       "title": {
         "en": "Hold-It-at-the-Middle Play",
-        "translation": ""
+        "translation": "משחק בהחזקה בקו האמצע"
       },
       "purpose_and_benefits": {
         "en": "Holding a toy with both hands at the midline builds bilateral coordination and strengthens the chest and shoulder muscles. Looking at the toy while holding it links vision with touch, so your baby learns how objects look and feel at once.",
-        "translation": ""
+        "translation": "החזקת צעצוע בשתי ידיים בקו האמצע מפתחת קואורדינציה דו-צדדית ומחזקת את שרירי החזה והכתפיים. הסתכלות על הצעצוע תוך כדי החזקתו מחברת בין ראייה למגע, כך שהתינוק לומד בו-זמנית איך חפצים נראים ואיך הם מרגישים."
       },
       "why_important_this_week": {
         "en": "In Week 14 hands-to-midline is emerging as a key milestone. Practising with toys now strengthens it, preparing for passing toys from hand to hand around Weeks 21–24.",
-        "translation": ""
+        "translation": "בשבוע 14 הבאת הידיים לקו האמצע מתבססת כאבן דרך מרכזית. תרגול עם צעצועים עכשיו מחזק זאת ומכין להעברת צעצועים מיד ליד סביב שבועות 21–24."
       },
       "what_to_watch_for": {
         "en": "Good signs: both hands on the toy, looking at it, bringing it to the mouth. Use light, safe toys that won't hurt if dropped on the face.",
-        "translation": ""
+        "translation": "סימנים טובים: שתי הידיים על הצעצוע, מבט אליו, הבאתו לפה. יש להשתמש בצעצועים קלים ובטוחים שלא יכאיבו אם ייפלו על הפנים."
       },
       "materials_needed": {
         "en": [
           "Light rattle or soft block"
         ],
         "translation": [
-          ""
+          "רעשן קל או קובייה רכה"
         ]
       },
       "step_by_step_instructions": {
@@ -53,11 +53,11 @@
           "Repeat with 2–3 different toys."
         ],
         "translation": [
-          "",
-          "",
-          "",
-          "",
-          ""
+          "השכיבו את התינוק על הגב.",
+          "הניחו צעצוע קל על החזה בקו האמצע, או הגישו לו אותו שם.",
+          "עודדו אותו להחזיק אותו בשתי ידיים ולהסתכל עליו.",
+          "הנחו בעדינות את שתי הידיים אל הצעצוע אם רק יד אחת מחזיקה בו.",
+          "חזרו על כך עם 2–3 צעצועים שונים."
         ]
       }
     },
@@ -65,19 +65,19 @@
       "exercise_id": "w14_assisted_roll_hip_lead",
       "title": {
         "en": "Gentle Assisted Roll (Hip-Led)",
-        "translation": ""
+        "translation": "התהפכות עדינה בעזרה (בהובלת האגן)"
       },
       "purpose_and_benefits": {
         "en": "Leading the roll from the hip teaches segmental rolling, where the hips and shoulders turn one after the other. This develops trunk rotation, oblique muscles and body awareness, and it's safer and more natural than pulling the arms.",
-        "translation": ""
+        "translation": "הובלת ההתהפכות מהאגן מלמדת התהפכות מקטעית, שבה האגן והכתפיים מסתובבים זה אחר זה. זה מפתח סיבוב של פלג הגוף, את שרירי האלכסון ואת המודעות הגופנית, והיא בטוחה וטבעית יותר ממשיכה בזרועות."
       },
       "why_important_this_week": {
         "en": "In Week 14 your baby is strong enough to help with rolling but may not yet have worked out the movement. Gentle guided rolls now help them discover the pattern before independent rolling usually appears between Weeks 16 and 24.",
-        "translation": ""
+        "translation": "בשבוע 14 התינוק חזק מספיק כדי לסייע בהתהפכות, אך ייתכן שעדיין לא פענח את התנועה. התהפכויות מודרכות ועדינות עכשיו עוזרות לו לגלות את דפוס התנועה לפני שהתהפכות עצמאית מופיעה בדרך כלל בין שבועות 16 ל-24."
       },
       "what_to_watch_for": {
         "en": "Good signs: turning the head toward the toy, helping with the roll, pushing up after landing on the tummy. Never pull on the arms. Stop if they resist or become upset.",
-        "translation": ""
+        "translation": "סימנים טובים: סיבוב הראש לכיוון הצעצוע, סיוע בהתהפכות, דחיפה למעלה לאחר הנחיתה על הבטן. לעולם אין למשוך בזרועות. יש לעצור אם התינוק מתנגד או מתוסכל."
       },
       "materials_needed": {
         "en": [
@@ -85,8 +85,8 @@
           "Toy"
         ],
         "translation": [
-          "",
-          ""
+          "מזרן פעילות",
+          "צעצוע"
         ]
       },
       "step_by_step_instructions": {
@@ -98,11 +98,11 @@
           "Practise 2–3 times each way, then rest."
         ],
         "translation": [
-          "",
-          "",
-          "",
-          "",
-          ""
+          "השכיבו את התינוק על הגב. הניחו צעצוע בצד אחד כך שיסובב את הראש אליו.",
+          "כפפו בעדינות את הברך הנגדית והעבירו אותה מעבר לגוף לכיוון הצד שבו נמצא הצעצוע.",
+          "הובילו לאט מהאגן כך שהגוף ימשיך בעקבותיו — קודם אל הצד ואז אל הבטן.",
+          "תנו לתינוק לבצע כמה שיותר מהתנועה בעצמו; עזרו רק לפי הצורך.",
+          "תרגלו 2–3 פעמים לכל כיוון ואז נוחו."
         ]
       }
     },
@@ -110,26 +110,26 @@
       "exercise_id": "w14_raspberry_sound_play",
       "title": {
         "en": "Raspberry & Lip Sound Play",
-        "translation": ""
+        "translation": "משחק צלילי \"רסברי\" ושפתיים"
       },
       "purpose_and_benefits": {
         "en": "Raspberries and lip sounds build strength and coordination in the lips, tongue and jaw, the same muscles used for consonants like 'm', 'b' and 'p'. Copying games also strengthen imitation and turn-taking.",
-        "translation": ""
+        "translation": "צלילי \"רסברי\" וצלילי שפתיים בונים כוח וקואורדינציה בשפתיים, בלשון ובלסת — אותם שרירים שבהם משתמשים לעיצורים כמו מ', ב' ו-פ'. משחקי חיקוי מחזקים גם את החיקוי ואת החלפת התורות."
       },
       "why_important_this_week": {
         "en": "In Week 14 many babies discover blowing raspberries. Encouraging lip sounds now exercises the speech muscles just before consonant babbling ('ba-ba', 'ma-ma') emerges around Weeks 21–28.",
-        "translation": ""
+        "translation": "בשבוע 14 תינוקות רבים מגלים איך לנשוף \"רסברי\". עידוד צלילי שפתיים עכשיו מפעיל את שרירי הדיבור רגע לפני שמלמול עיצורים (\"בה-בה\", \"מה-מה\") מופיע סביב שבועות 21–28."
       },
       "what_to_watch_for": {
         "en": "Good signs: watching your lips, trying raspberries, squeals, laughter. Some babies dribble a lot during this play, which is perfectly normal.",
-        "translation": ""
+        "translation": "סימנים טובים: התבוננות בשפתיים שלכם, ניסיונות לעשות \"רסברי\", צהלות, צחוק. תינוקות מסוימים מריירים הרבה בזמן המשחק הזה, וזה תקין לחלוטין."
       },
       "materials_needed": {
         "en": [
           "None"
         ],
         "translation": [
-          ""
+          "אין"
         ]
       },
       "step_by_step_instructions": {
@@ -140,10 +140,10 @@
           "Celebrate any attempt with a smile and copy it back."
         ],
         "translation": [
-          "",
-          "",
-          "",
-          ""
+          "היו מול התינוק ונשפו \"רסברי\" עדין בשפתיים.",
+          "עצרו להפסקה והמתינו שינסה לחקות אתכם.",
+          "נסו צלילי שפתיים נוספים: \"מממ\", \"בב-בב\", צלילי פקיעה של השפתיים.",
+          "שמחו על כל ניסיון בחיוך וחקו אותו בחזרה."
         ]
       }
     }

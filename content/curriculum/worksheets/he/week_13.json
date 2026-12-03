@@ -6,15 +6,15 @@
   "week": {
     "week_title": {
       "en": "Week 13: Grasping Rings & Side-Lying Play",
-      "translation": ""
+      "translation": "שבוע 13: אחיזת טבעות ומשחק בשכיבה על הצד"
     },
     "developmental_stage_summary": {
       "en": "Your baby is entering a stage of active hand use: reaching, grasping briefly and bringing everything to the mouth. Head control is strong in most positions, and many babies are now laughing or squealing during play. A period of sleep changes or extra clinginess around 3–4 months is common.",
-      "translation": ""
+      "translation": "התינוק נכנס לשלב של שימוש פעיל בידיים: הושטת יד, אחיזה קצרה והבאת כל דבר לפה. השליטה בראש חזקה ברוב התנוחות, ותינוקות רבים צוחקים או צוהלים בזמן משחק. תקופה של שינויים בשינה או הצמדות יתר סביב גיל 3–4 חודשים היא שכיחה."
     },
     "why_this_week_matters": {
       "en": "Mouthing and grasping are how babies learn about objects. Side-lying is the 'in-between' position for rolling, letting babies bring both hands together and see them easily. Playful laughter games strengthen emotional connection and attention.",
-      "translation": ""
+      "translation": "הכנסת חפצים לפה ואחיזתם הן הדרך שבה תינוקות לומדים על חפצים. שכיבה על הצד היא תנוחת הביניים להתהפכות, שמאפשרת לתינוק לקרב את שתי הידיים יחד ולראות אותן בקלות. משחקים מעוררי צחוק מחזקים את הקשר הרגשי ואת הקשב."
     }
   },
   "exercises": [
@@ -22,19 +22,19 @@
       "exercise_id": "w13_ring_grasp_mouth",
       "title": {
         "en": "Grasp-and-Mouth Ring Play",
-        "translation": ""
+        "translation": "משחק בטבעת: אחיזה והבאה לפה"
       },
       "purpose_and_benefits": {
         "en": "Grasping a ring builds grip strength in the palm and fingers, and moving it to the mouth practises hand–mouth coordination. Mouthing gives the brain rich sensory information (shape, texture, temperature), an important way babies learn about objects at this age.",
-        "translation": ""
+        "translation": "אחיזת טבעת בונה כוח אחיזה בכף היד ובאצבעות, והעברתה לפה מתרגלת תיאום בין היד לפה. הכנסת חפצים לפה מספקת למוח מידע חושי עשיר — צורה, מרקם וטמפרטורה — שהיא דרך חשובה שבה תינוקות לומדים על חפצים בגיל זה."
       },
       "why_important_this_week": {
         "en": "In Week 13 hands are opening reliably and reaching is becoming purposeful. Offering an easy-to-grasp ring now turns random swipes into successful grasps, which builds confidence and the hand control needed for transferring objects between hands around Weeks 21–24.",
-        "translation": ""
+        "translation": "בשבוע 13 הידיים נפתחות באופן יציב והושטת היד הופכת למכוונת. הצעת טבעת שקל לאחוז הופכת נפנופי ידיים אקראיים לאחיזות מוצלחות, מה שבונה ביטחון ואת השליטה ביד הנחוצה להעברת חפצים מיד ליד סביב שבועות 21–24."
       },
       "what_to_watch_for": {
         "en": "Good signs: reaching with one or both hands, holding the ring for a few seconds, mouthing. Use only clean, sturdy toys larger than the opening of a toilet-paper tube, with no small parts.",
-        "translation": ""
+        "translation": "סימנים טובים: הושטת יד אחת או שתי ידיים, החזקת הטבעת לכמה שניות, הכנסה לפה. יש להשתמש רק בצעצועים נקיים ויציבים הגדולים מפתח של גליל נייר טואלט, ללא חלקים קטנים."
       },
       "materials_needed": {
         "en": [
@@ -42,8 +42,8 @@
           "Play mat"
         ],
         "translation": [
-          "",
-          ""
+          "טבעת נשיקה גדולה מפלסטיק או מסיליקון (גדולה מדי כדי להיכנס כולה לפה)",
+          "מזרן פעילות"
         ]
       },
       "step_by_step_instructions": {
@@ -55,11 +55,11 @@
           "Offer it to the other hand next time."
         ],
         "translation": [
-          "",
-          "",
-          "",
-          "",
-          ""
+          "השכיבו את התינוק על הגב או הושיבו אותו בהטיה לאחור עם תמיכה.",
+          "החזיקו את הטבעת בגובה החזה, בקו האמצע של הגוף, במרחק של כ-20 ס\"מ.",
+          "המתינו שיושיט יד; אם צריך, גע בעזרת הטבעת בגב כף היד כדי לעודד אחיזה.",
+          "תנו לתינוק להחזיק אותה, להסתכל עליה ולהביא אותה לפה.",
+          "בפעם הבאה הציעו אותה ליד השנייה."
         ]
       }
     },
@@ -67,19 +67,19 @@
       "exercise_id": "w13_side_lying_play",
       "title": {
         "en": "Side-Lying Play",
-        "translation": ""
+        "translation": "משחק בשכיבה על הצד"
       },
       "purpose_and_benefits": {
         "en": "Side-lying lets gravity bring both hands together naturally, supporting midline play, and it works the trunk muscles on the sides of the body (obliques). It's the transition position used in rolling and helps your baby feel how to move between back and tummy.",
-        "translation": ""
+        "translation": "שכיבה על הצד מאפשרת לכוח הכובד לקרב את שתי הידיים יחד באופן טבעי, תומכת במשחק בקו האמצע ומפעילה את שרירי הליבה בצידי הגוף. זוהי תנוחת המעבר המשמשת להתהפכות ועוזרת לתינוק לחוש כיצד לעבור בין הגב לבטן."
       },
       "why_important_this_week": {
         "en": "In Week 13 your baby is starting to bring their hands together and may be close to rolling. Side-lying practice now builds the trunk control and body awareness needed for rolling tummy-to-back around Weeks 16–20.",
-        "translation": ""
+        "translation": "בשבוע 13 התינוק מתחיל לקרב את ידיו יחד ואולי קרוב להתהפכות. תרגול שכיבה על הצד עכשיו בונה את השליטה בפלג הגוף ואת המודעות הגופנית הנחוצות להתהפכות מהבטן לגב סביב שבועות 16–20."
       },
       "what_to_watch_for": {
         "en": "Good signs: both hands reaching for the toy, looking at their hands, staying comfortably on their side. Never leave your baby in side-lying unattended, and never use it for sleep.",
-        "translation": ""
+        "translation": "סימנים טובים: שתי הידיים מושיטות יד לצעצוע, מבט אל הידיים, הישארות נינוחה על הצד. אין להשאיר את התינוק בשכיבה על הצד ללא השגחה, ולעולם אין להשתמש בתנוחה זו לשינה."
       },
       "materials_needed": {
         "en": [
@@ -88,9 +88,9 @@
           "Toy"
         ],
         "translation": [
-          "",
-          "",
-          ""
+          "מזרן פעילות",
+          "שמיכה קטנה מגולגלת לתמיכה בגב",
+          "צעצוע"
         ]
       },
       "step_by_step_instructions": {
@@ -102,11 +102,11 @@
           "Stay with them the whole time."
         ],
         "translation": [
-          "",
-          "",
-          "",
-          "",
-          ""
+          "השכיבו את התינוק על הצד על המזרן, כשהיד התחתונה קדימה ושתי הברכיים כפופות מעט.",
+          "הניחו שמיכה מגולגלת מאחורי הגב כדי למנוע התהפכות לאחור.",
+          "החזיקו צעצוע מול הידיים כך ששתי הידיים יוכלו להושיט יד יחד.",
+          "אחרי 1–2 דקות עברו לצד השני.",
+          "הישארו ליד התינוק לאורך כל הזמן."
         ]
       }
     },
@@ -114,26 +114,26 @@
       "exercise_id": "w13_belly_laugh_games",
       "title": {
         "en": "Belly-Laugh Games",
-        "translation": ""
+        "translation": "משחקי צחוק מתגלגל"
       },
       "purpose_and_benefits": {
         "en": "Laughter is social communication. It shows your baby understands that something is playful and unexpected. Shared laughter releases feel-good hormones, strengthens attachment and builds attention to faces and voices.",
-        "translation": ""
+        "translation": "צחוק הוא תקשורת חברתית. הוא מראה שהתינוק מבין שמשהו הוא שובבי ובלתי צפוי. צחוק משותף משחרר הורמונים מעוררי תחושה טובה, מחזק את ההתקשרות ובונה קשב לפנים ולקולות."
       },
       "why_important_this_week": {
         "en": "In Week 13 many babies laugh out loud for the first time, or more often. Playing laughter games now reinforces this new social skill and shows your baby that play is a two-way exchange, which supports the turn-taking games of the coming months.",
-        "translation": ""
+        "translation": "בשבוע 13 תינוקות רבים צוחקים בקול רם בפעם הראשונה, או לעיתים קרובות יותר. משחקי צחוק עכשיו מחזקים את המיומנות החברתית החדשה ומראים לתינוק שמשחק הוא שיח דו-צדדי, מה שתומך במשחקי תורות בחודשים הקרובים."
       },
       "what_to_watch_for": {
         "en": "Good signs: laughs, squeals, kicking with excitement. If they look away, frown or cry, the game is too much. Slow down or take a break.",
-        "translation": ""
+        "translation": "סימנים טובים: צחוק, צהלות, בעיטות התלהבות. אם התינוק מסיט מבט, מכווץ מצח או בוכה, המשחק אינטנסיבי מדי עבורו. האטו או קחו הפסקה."
       },
       "materials_needed": {
         "en": [
           "None"
         ],
         "translation": [
-          ""
+          "אין"
         ]
       },
       "step_by_step_instructions": {
@@ -144,10 +144,10 @@
           "Keep it gentle and stop while it's still fun."
         ],
         "translation": [
-          "",
-          "",
-          "",
-          ""
+          "השכיבו את התינוק על הגב והתכופפו מעליו פנים אל פנים.",
+          "נסו צליל שובבי, כמו \"קו-קו!\" עדין, \"אופס\" מצחיק או צלילי נשיקה, ואז עצרו להפסקה.",
+          "התבוננו בתגובה. אם התינוק צוחק, חזרו על אותו דבר.",
+          "שמרו על משחק עדין ועצרו בזמן שעדיין כיף."
         ]
       }
     }
