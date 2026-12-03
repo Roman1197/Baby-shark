@@ -6,15 +6,15 @@
   "week": {
     "week_title": {
       "en": "Week 20: Supported Sitting Reach & Cause-and-Effect Discovery",
-      "translation": ""
+      "translation": "שבוע 20: הושטת יד בישיבה נתמכת וגילוי של סיבה ותוצאה"
     },
     "developmental_stage_summary": {
       "en": "Your baby may now sit with light support, propping on their hands for a few seconds. They love making things happen: banging, shaking and dropping toys. They respond to emotions in voices and faces, and may get upset when you leave the room.",
-      "translation": ""
+      "translation": "יתכן שהתינוק יושב עכשיו עם תמיכה קלה, נשען על הידיים לכמה שניות. הוא אוהב לגרום לדברים לקרות: לדפוק, לנער ולהפיל צעצועים. הוא מגיב לרגשות בקולות ובפנים, ויתכן שיתעצב כשאתם יוצאים מהחדר."
     },
     "why_this_week_matters": {
       "en": "Reaching while sitting challenges balance in a new way. Repeated cause-and-effect play builds early problem-solving, and responding warmly to emotions helps your baby feel secure enough to explore.",
-      "translation": ""
+      "translation": "הושטת יד בישיבה מאתגרת את שיווי המשקל בדרך חדשה. משחק חוזר של סיבה ותוצאה בונה פתרון בעיות מוקדם, ותגובה חמה לרגשות עוזרת לתינוק להרגיש בטוח מספיק כדי לחקור."
     }
   },
   "exercises": [
@@ -22,19 +22,19 @@
       "exercise_id": "w20_supported_sitting_reach",
       "title": {
         "en": "Supported Sitting Reach",
-        "translation": ""
+        "translation": "הושטת יד בישיבה נתמכת"
       },
       "purpose_and_benefits": {
         "en": "Reaching while sitting makes the trunk muscles constantly adjust to stay balanced, building core stability and balance reactions. It also teaches babies to use their hands for play rather than only for support.",
-        "translation": ""
+        "translation": "הושטת יד בישיבה גורמת לשרירי הגו להסתגל כל הזמן כדי לשמור על איזון, ובונה יציבות של שרירי הליבה ותגובות שיווי משקל. היא גם מלמדת תינוקות להשתמש בידיים למשחק ולא רק לתמיכה."
       },
       "why_important_this_week": {
         "en": "In Week 20 many babies can sit briefly with support or by propping on their hands. Reaching practice now strengthens the balance needed for tripod and independent sitting in Weeks 25–32.",
-        "translation": ""
+        "translation": "בשבוע 20 תינוקות רבים יכולים לשבת לרגע עם תמיכה או בנשענות על הידיים. תרגול הושטה עכשיו מחזק את שיווי המשקל שנדרש לישיבת חצובה ולישיבה עצמאית בשבועות 25–32."
       },
       "what_to_watch_for": {
         "en": "Good signs: reaching without falling, recovering balance, sitting longer. Always stay within arm's reach. Never leave your baby propped on cushions unattended, and never let them sleep in a sitting position.",
-        "translation": ""
+        "translation": "סימנים טובים: מושיט יד בלי ליפול, מחזיר את שיווי המשקל, יושב זמן רב יותר. הישארו תמיד במרחק יד. לעולם אל תשאירו את התינוק נשען על כריות בלי השגחה, ולעולם אל תתנו לו לישון בתנוחת ישיבה."
       },
       "materials_needed": {
         "en": [
@@ -42,8 +42,8 @@
           "Toys"
         ],
         "translation": [
-          "",
-          ""
+          "כרית יציבה או כרית הנקה מאחורי התינוק ומסביבו",
+          "צעצועים"
         ]
       },
       "step_by_step_instructions": {
@@ -55,11 +55,11 @@
           "Practise for up to 5 minutes, then lay them down to rest."
         ],
         "translation": [
-          "",
-          "",
-          "",
-          "",
-          ""
+          "שבו על הרצפה והושיבו את התינוק בין הרגליים שלכם, או עם כרית מאחוריו ומסביבו לתמיכה.",
+          "הניחו צעצועים ממש מולו, בהישג יד.",
+          "עודדו אותו להושיט יד לצעצוע תוך שהוא נשאר זקוף.",
+          "החזיקו את הידיים קרוב כדי לייצב אותו אם הוא מתחיל ליפול.",
+          "תרגלו עד 5 דקות, ואז השכיבו אותו לנוח."
         ]
       }
     },
@@ -67,19 +67,19 @@
       "exercise_id": "w20_bang_and_drop_discovery",
       "title": {
         "en": "Bang-and-Drop Discovery",
-        "translation": ""
+        "translation": "גילוי של דפיקה והפלה"
       },
       "purpose_and_benefits": {
         "en": "Banging and dropping teach cause and effect, how actions create sounds and movement. They also build grip strength, arm control and the beginning of using one object to act on another (early tool use).",
-        "translation": ""
+        "translation": "דפיקה והפלה מלמדות סיבה ותוצאה, איך פעולות יוצרות צלילים ותנועה. הן גם בונות כוח אחיזה, שליטה בזרוע ואת ההתחלה של שימוש בחפץ אחד כדי לפעול על חפץ אחר (שימוש מוקדם בכלים)."
       },
       "why_important_this_week": {
         "en": "In Week 20 your baby is fascinated by making things happen. Simple banging and dropping now supports the problem-solving and object exploration that lead to container play and object permanence in Weeks 29–40.",
-        "translation": ""
+        "translation": "בשבוע 20 התינוק מוקסם מהיכולת לגרום לדברים לקרות. דפיקה והפלה פשוטות עכשיו תומכות בפתרון הבעיות ובחקירת החפצים שמובילים למשחק עם כלים ולקביעות האובייקט בשבועות 29–40."
       },
       "what_to_watch_for": {
         "en": "Good signs: intentional banging, watching what happens, repeating. Expect noise and dropped items. It's all part of the learning.",
-        "translation": ""
+        "translation": "סימנים טובים: דפיקה מכוונת, צפייה במה שקורה, חזרה. צפו לרעש ולחפצים שנופלים. הכול חלק מהלמידה."
       },
       "materials_needed": {
         "en": [
@@ -88,9 +88,9 @@
           "Soft ball"
         ],
         "translation": [
-          "",
-          "",
-          ""
+          "כוס או קופסה מפלסטיק",
+          "כף עץ",
+          "כדור רך"
         ]
       },
       "step_by_step_instructions": {
@@ -102,11 +102,11 @@
           "Let them explore by banging, dropping and looking."
         ],
         "translation": [
-          "",
-          "",
-          "",
-          "",
-          ""
+          "הושיבו את התינוק נתמך בכיסא אוכל או על הרצפה, עם מגש או מזרן לפניו.",
+          "הראו לו איך לדפוק בעדינות עם הכף על הכוס ולהשמיע צליל.",
+          "תנו לו לנסות, והגיבו: 'בום, בום!'",
+          "הפילו כדור רך לתוך הכוס והראו לו שהוא בפנים.",
+          "תנו לו לחקור בדפיקה, בהפלה ובהסתכלות."
         ]
       }
     },
@@ -114,26 +114,26 @@
       "exercise_id": "w20_emotion_mirroring",
       "title": {
         "en": "Feelings Mirror",
-        "translation": ""
+        "translation": "מראה של רגשות"
       },
       "purpose_and_benefits": {
         "en": "Mirroring and naming emotions helps your baby feel understood and begins to build emotional vocabulary and self-regulation. Responsive comfort teaches them that big feelings can be managed with support.",
-        "translation": ""
+        "translation": "שיקוף רגשות ומתן שם להם עוזרים לתינוק להרגיש מובן ומתחילים לבנות אוצר מילים רגשי וויסות עצמי. נחמה מגיבה מלמדת אותו שאפשר להתמודד עם רגשות גדולים בעזרת תמיכה."
       },
       "why_important_this_week": {
         "en": "In Week 20 your baby is showing a wider range of emotions, including frustration and early separation awareness. Mirroring and naming feelings now lays the foundation for emotional regulation and secure attachment.",
-        "translation": ""
+        "translation": "בשבוע 20 התינוק מראה מגוון רחב יותר של רגשות, כולל תסכול ומודעות מוקדמת לפרידה. שיקוף רגשות ומתן שם להם עכשיו מניחים את היסודות לוויסות רגשי ולהתקשרות בטוחה."
       },
       "what_to_watch_for": {
         "en": "Good signs: calming when comforted, watching your face, smiling when you share their joy. Comforting is never 'spoiling' at this age.",
-        "translation": ""
+        "translation": "סימנים טובים: נרגע כשמנחמים אותו, מתבונן בפנים שלכם, מחייך כשאתם שותפים לשמחה שלו. נחמה לעולם אינה 'פינוק' בגיל הזה."
       },
       "materials_needed": {
         "en": [
           "None"
         ],
         "translation": [
-          ""
+          "אין"
         ]
       },
       "step_by_step_instructions": {
@@ -144,10 +144,10 @@
           "Pause and see how they respond."
         ],
         "translation": [
-          "",
-          "",
-          "",
-          ""
+          "כשהתינוק מראה רגש (התלהבות, תסכול, שמחה), שקפו אותו בעדינות בפנים ובקול שלכם.",
+          "תנו לו שם: 'אתה מתלהב!' או 'זה היה מתסכל, נכון?'",
+          "אם הוא נסער, רככו את הקול והציעו נחמה.",
+          "עצרו וראו איך הוא מגיב."
         ]
       }
     }

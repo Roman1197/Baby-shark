@@ -6,15 +6,15 @@
   "week": {
     "week_title": {
       "en": "Week 25: Tripod Sitting & Peek-a-Boo",
-      "translation": ""
+      "translation": "שבוע 25: ישיבת חצובה וקוקו"
     },
     "developmental_stage_summary": {
       "en": "Your baby is building the balance to sit by leaning forward on their hands in a 'tripod' position. They may start to pivot in circles on their tummy. Memory is improving, and many babies begin to enjoy peek-a-boo because they're starting to understand that things still exist when they can't see them.",
-      "translation": ""
+      "translation": "התינוק בונה את שיווי המשקל כדי לשבת בהישענות קדימה על הידיים בתנוחת 'חצובה'. יתכן שיתחיל להסתובב במעגלים על הבטן. הזיכרון משתפר, ותינוקות רבים מתחילים ליהנות מקוקו כי הם מתחילים להבין שדברים ממשיכים להתקיים גם כשאינם רואים אותם."
     },
     "why_this_week_matters": {
       "en": "Tripod sitting is the bridge to independent sitting, which frees the hands for play. Peek-a-boo builds early object permanence and anticipation, and self-touch in the mirror builds body awareness and self-recognition foundations.",
-      "translation": ""
+      "translation": "ישיבת חצובה היא הגשר לישיבה עצמאית, שמשחררת את הידיים למשחק. קוקו בונה קביעות אובייקט מוקדמת וציפייה, ונגיעה עצמית מול המראה בונה מודעות לגוף ויסודות לזיהוי עצמי."
     }
   },
   "exercises": [
@@ -22,19 +22,19 @@
       "exercise_id": "w25_tripod_sitting",
       "title": {
         "en": "Tripod Sitting Balance",
-        "translation": ""
+        "translation": "שיווי משקל בישיבת חצובה"
       },
       "purpose_and_benefits": {
         "en": "Tripod sitting builds back strength, balance and protective arm reactions. Leaning on the hands lets babies practise upright sitting while staying stable, and lifting one hand to touch a toy challenges balance further.",
-        "translation": ""
+        "translation": "ישיבת חצובה בונה כוח בגב, שיווי משקל ותגובות הגנה של הזרועות. ההישענות על הידיים מאפשרת לתינוקות לתרגל ישיבה זקופה תוך שמירה על יציבות, והרמת יד אחת כדי לגעת בצעצוע מאתגרת עוד יותר את שיווי המשקל."
       },
       "why_important_this_week": {
         "en": "In Week 25 many babies can tripod sit briefly. Practising now strengthens the trunk and balance reactions needed for independent sitting, typically emerging around Weeks 26–32.",
-        "translation": ""
+        "translation": "בשבוע 25 תינוקות רבים יכולים לשבת בתנוחת חצובה לרגע. תרגול עכשיו מחזק את הגו ואת תגובות שיווי המשקל שנדרשות לישיבה עצמאית, שמופיעה בדרך כלל בסביבות שבועות 26–32."
       },
       "what_to_watch_for": {
         "en": "Good signs: holding the tripod position, lifting one hand briefly, recovering balance. Stay within arm's reach. Cushions are for soft landings during supervised play only.",
-        "translation": ""
+        "translation": "סימנים טובים: שומר על תנוחת החצובה, מרים יד אחת לרגע, מחזיר את שיווי המשקל. הישארו במרחק יד. הכריות נועדו לנחיתות רכות במשחק בהשגחה בלבד."
       },
       "materials_needed": {
         "en": [
@@ -43,9 +43,9 @@
           "Toy"
         ],
         "translation": [
-          "",
-          "",
-          ""
+          "מזרן משחק",
+          "כריות מסביב לתינוק",
+          "צעצוע"
         ]
       },
       "step_by_step_instructions": {
@@ -57,11 +57,11 @@
           "Practise for a few minutes at a time."
         ],
         "translation": [
-          "",
-          "",
-          "",
-          "",
-          ""
+          "הושיבו את התינוק על הרצפה כשהרגליים פשוקות ב־'V' רחב.",
+          "הניחו את ידיו על הרצפה בין רגליו כך שהוא נוטה מעט קדימה בתנוחת חצובה.",
+          "הניחו צעצוע על הרצפה מולו כדי שיסתכל עליו ויגע בו.",
+          "הישארו קרוב, מוכנים לתמוך באגן.",
+          "תרגלו כמה דקות בכל פעם."
         ]
       }
     },
@@ -69,19 +69,19 @@
       "exercise_id": "w25_tummy_pivot_circle",
       "title": {
         "en": "Pivot-in-a-Circle Game",
-        "translation": ""
+        "translation": "משחק סיבוב במעגל"
       },
       "purpose_and_benefits": {
         "en": "Pivoting all the way round uses coordinated arm and leg pushes, weight shifting and planning. It builds the strength and coordination needed for crawling, and teaches babies to move their whole body toward a goal.",
-        "translation": ""
+        "translation": "הסתובבות של סיבוב שלם משתמשת בדחיפות מתואמות של הידיים והרגליים, בהעברת משקל ובתכנון. היא בונה את הכוח והקואורדינציה שנדרשים לזחילה, ומלמדת תינוקות להזיז את כל הגוף לעבר מטרה."
       },
       "why_important_this_week": {
         "en": "In Week 25 pivoting is becoming more purposeful. Encouraging full circles now strengthens the movement patterns used in belly crawling and hands-and-knees crawling from Weeks 33 onward.",
-        "translation": ""
+        "translation": "בשבוע 25 ההסתובבות נעשית מכוונת יותר. עידוד מעגלים שלמים עכשיו מחזק את דפוסי התנועה שמשמשים בזחילה על הבטן ובזחילה על הידיים והברכיים משבוע 33 והלאה."
       },
       "what_to_watch_for": {
         "en": "Good signs: turning further each time, reaching toys, persistence. Awake and supervised only. Keep the area clear of small objects.",
-        "translation": ""
+        "translation": "סימנים טובים: מסתובב רחוק יותר בכל פעם, מגיע לצעצועים, מתמיד. רק כשהתינוק ער ובהשגחה. שמרו על אזור נקי מחפצים קטנים."
       },
       "materials_needed": {
         "en": [
@@ -89,8 +89,8 @@
           "3 toys"
         ],
         "translation": [
-          "",
-          ""
+          "מזרן משחק",
+          "3 צעצועים"
         ]
       },
       "step_by_step_instructions": {
@@ -102,11 +102,11 @@
           "Keep it to about 5 minutes."
         ],
         "translation": [
-          "",
-          "",
-          "",
-          "",
-          ""
+          "הניחו את התינוק על הבטן במרכז המזרן.",
+          "הניחו צעצועים בנקודות שונות מסביבו, מעט מחוץ להישג יד.",
+          "עודדו אותו להסתובב לעבר צעצוע אחד, ואז לעבר צעצוע אחר.",
+          "עזרו לו בדחיפה עדינה באגן אם הוא נתקע.",
+          "הגבילו לכ־5 דקות."
         ]
       }
     },
@@ -114,19 +114,19 @@
       "exercise_id": "w25_peekaboo_intro",
       "title": {
         "en": "Peek-a-Boo & Mirror Touch",
-        "translation": ""
+        "translation": "קוקו ונגיעה מול המראה"
       },
       "purpose_and_benefits": {
         "en": "Peek-a-boo builds object permanence (understanding that things exist when unseen), anticipation and memory, and it's a joyful social game. Mirror touch helps link their body with the image they see, supporting body awareness and early self-recognition.",
-        "translation": ""
+        "translation": "קוקו בונה קביעות אובייקט (הבנה שדברים קיימים גם כשאינם נראים), ציפייה וזיכרון, והוא משחק חברתי משמח. נגיעה מול המראה עוזרת לקשר בין הגוף לדמות שהוא רואה, ותומכת במודעות לגוף ובזיהוי עצמי מוקדם."
       },
       "why_important_this_week": {
         "en": "In Week 25 your baby is starting to understand that hidden things still exist. Peek-a-boo now supports this developing memory and prepares for finding fully hidden toys around Weeks 29–32.",
-        "translation": ""
+        "translation": "בשבוע 25 התינוק מתחיל להבין שדברים מוסתרים ממשיכים להתקיים. קוקו עכשיו תומך בזיכרון המתפתח ומכין למציאת צעצועים מוסתרים לגמרי בסביבות שבועות 29–32."
       },
       "what_to_watch_for": {
         "en": "Good signs: laughing, looking for your face, pulling the cloth, smiling at the mirror. If your baby gets upset when you hide, keep the hiding very short.",
-        "translation": ""
+        "translation": "סימנים טובים: צוחק, מחפש את הפנים שלכם, מושך את הבד, מחייך למראה. אם התינוק נסער כשאתם מתחבאים, קצרו מאוד את ההסתתרות."
       },
       "materials_needed": {
         "en": [
@@ -134,8 +134,8 @@
           "Unbreakable mirror"
         ],
         "translation": [
-          "",
-          ""
+          "בד רך",
+          "מראה שאינה נשברת"
         ]
       },
       "step_by_step_instructions": {
@@ -146,10 +146,10 @@
           "Finish at the mirror: touch your baby's nose, then point to the nose in the mirror: 'Nose!'"
         ],
         "translation": [
-          "",
-          "",
-          "",
-          ""
+          "שבו מול התינוק והסתירו את הפנים מאחורי הבד.",
+          "אמרו 'איפה אמא/אבא?', ואז הורידו את הבד לאט: 'קוקו!'",
+          "חזרו כמה פעמים, ואז נסו להסתיר צעצוע מתחת לבד כשפינה שלו מציצה.",
+          "סיימו מול המראה: געו באף של התינוק, ואז הצביעו על האף במראה: 'אף!'"
         ]
       }
     }

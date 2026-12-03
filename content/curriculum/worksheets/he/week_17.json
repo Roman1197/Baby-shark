@@ -6,15 +6,15 @@
   "week": {
     "week_title": {
       "en": "Week 17: Straight-Arm Push-Ups & Reaching Across",
-      "translation": ""
+      "translation": "שבוע 17: שכיבות סמיכה על ידיים ישרות והושטת יד לצד השני"
     },
     "developmental_stage_summary": {
       "en": "Your baby is getting stronger through the shoulders and may push up on straight arms during tummy time, lifting the chest well off the floor. Reaching is more accurate, and they're starting to reach across the body to the opposite side. They read your facial expressions with growing interest.",
-      "translation": ""
+      "translation": "התינוק מתחזק באזור הכתפיים ויתכן שידחף את עצמו למעלה על ידיים ישרות בזמן בטן, ויריים את החזה הרחק מהרצפה. ההושטה מדויקת יותר, והוא מתחיל להושיט יד מעבר לגוף אל הצד הנגדי. הוא קורא את הבעות הפנים שלכם בעניין הולך וגובר."
     },
     "why_this_week_matters": {
       "en": "Straight-arm propping builds the shoulder and arm strength needed for crawling and for catching themselves when they tip over in sitting. Reaching across the midline connects the two sides of the brain, which is important for coordination, and noticing emotions supports social understanding.",
-      "translation": ""
+      "translation": "נשענות על ידיים ישרות בונה את כוח הכתפיים והזרועות שנדרש לזחילה ולבלימת נפילה כשהוא מתנדנד בישיבה. הושטת יד מעבר לקו האמצע מחברת בין שני צדי המוח, דבר חשוב לקואורדינציה, ושימת לב לרגשות תומכת בהבנה חברתית."
     }
   },
   "exercises": [
@@ -22,19 +22,19 @@
       "exercise_id": "w17_straight_arm_press",
       "title": {
         "en": "Mini Push-Ups on Straight Arms",
-        "translation": ""
+        "translation": "מיני שכיבות סמיכה על ידיים ישרות"
       },
       "purpose_and_benefits": {
         "en": "Pushing up on straight arms strengthens the triceps, shoulder stabilisers and upper back, and stretches the front of the hips and trunk. It also prepares the hands for weight-bearing with open palms, which is needed for crawling and for protective reactions in sitting.",
-        "translation": ""
+        "translation": "דחיפה למעלה על ידיים ישרות מחזקת את שרירי הזרוע האחוריים, את מייצבי הכתף ואת הגב העליון, ומותחת את חזית הירכיים והגו. היא גם מכינה את הידיים לנשיאת משקל עם כפות פתוחות, דבר שנדרש לזחילה ולתגובות הגנה בישיבה."
       },
       "why_important_this_week": {
         "en": "In Week 17 many babies are strong enough to start straight-arm pushing. Practising now, while it's fun with a raised toy, builds the strength they'll need for pivoting and crawling from around Weeks 25–36.",
-        "translation": ""
+        "translation": "בשבוע 17 תינוקות רבים חזקים מספיק כדי להתחיל לדחוף על ידיים ישרות. תרגול עכשיו, כשזה כיף עם צעצוע מורם, בונה את הכוח שיצטרכו לסיבוב על הבטן ולזחילה, בערך משבועות 25–36."
       },
       "what_to_watch_for": {
         "en": "Good signs: arms straightening, chest lifting, open hands on the floor, looking up. Awake and supervised only. Stop if they collapse often or fuss; try again later.",
-        "translation": ""
+        "translation": "סימנים טובים: הידיים מתיישרות, החזה מתרומם, כפות פתוחות על הרצפה, מבט למעלה. רק כשהתינוק ער ובהשגחה. הפסיקו אם הוא קורס לעיתים קרובות או מתבכיין, ונסו שוב מאוחר יותר."
       },
       "materials_needed": {
         "en": [
@@ -42,8 +42,8 @@
           "Toy or mirror"
         ],
         "translation": [
-          "",
-          ""
+          "מזרן משחק",
+          "צעצוע או מראה"
         ]
       },
       "step_by_step_instructions": {
@@ -55,11 +55,11 @@
           "Keep sessions to about 5 minutes, with rests."
         ],
         "translation": [
-          "",
-          "",
-          "",
-          "",
-          ""
+          "הניחו את התינוק על הבטן על הרצפה.",
+          "החזיקו צעצוע או מראה מעט גבוה מהרגיל, כדי שיסתכל למעלה וידחוף גבוה יותר.",
+          "עודדו אותו ליישר את הידיים ולהרים את החזה מהרצפה.",
+          "אם קשה לו, הניחו יד בעדינות מתחת לחזה לתמיכה קלה.",
+          "הגבילו את התרגול לכ־5 דקות, עם הפסקות."
         ]
       }
     },
@@ -67,26 +67,26 @@
       "exercise_id": "w17_reach_across_midline",
       "title": {
         "en": "Reach Across the Middle",
-        "translation": ""
+        "translation": "הושטת יד מעבר לאמצע"
       },
       "purpose_and_benefits": {
         "en": "Crossing the body's midline requires the two sides of the brain to communicate. It strengthens bilateral coordination, trunk rotation and visual–motor planning, and it's linked to later skills like crawling, writing and dressing.",
-        "translation": ""
+        "translation": "חציית קו האמצע של הגוף מחייבת את שני צדי המוח לתקשר. היא מחזקת קואורדינציה דו־צדדית, סיבוב של הגו ותכנון חזותי־מוטורי, וקשורה לכישורים מאוחרים יותר כמו זחילה, כתיבה והתלבשות."
       },
       "why_important_this_week": {
         "en": "In Week 17 reaching is accurate enough to start challenging it. Offering toys to the opposite side now builds the rotation and coordination needed for rolling back to tummy (Weeks 21–24) and for crawling.",
-        "translation": ""
+        "translation": "בשבוע 17 ההושטה מדויקת מספיק כדי להתחיל לאתגר אותה. הצעת צעצועים לצד הנגדי עכשיו בונה את הסיבוב והקואורדינציה שנדרשים להתהפכות מהגב לבטן (שבועות 21–24) ולזחילה."
       },
       "what_to_watch_for": {
         "en": "Good signs: reaching across with either hand, turning the trunk slightly, grasping. Expect some reaches with the nearer hand, which is fine. Keep it playful.",
-        "translation": ""
+        "translation": "סימנים טובים: הושטה מעבר לגוף בכל אחת מהידיים, סיבוב קל של הגו, אחיזה. צפו שלפעמים יושיט את היד הקרובה יותר, וזה בסדר. שמרו על אווירה משחקית."
       },
       "materials_needed": {
         "en": [
           "Two toys"
         ],
         "translation": [
-          ""
+          "שני צעצועים"
         ]
       },
       "step_by_step_instructions": {
@@ -98,11 +98,11 @@
           "Repeat 3–4 times each side."
         ],
         "translation": [
-          "",
-          "",
-          "",
-          "",
-          ""
+          "הושיבו את התינוק נתמך על הברכיים שלכם, או השכיבו אותו על הגב.",
+          "החזיקו צעצוע מעט לשמאלו, כך שסביר שיושיט את יד ימין.",
+          "חכו שיושיט יד מעבר לגוף כדי לתפוס אותו.",
+          "אחר כך הציעו צעצוע מימין, כדי לעודד את יד שמאל לחצות.",
+          "חזרו 3–4 פעמים לכל צד."
         ]
       }
     },
@@ -110,26 +110,26 @@
       "exercise_id": "w17_emotion_faces",
       "title": {
         "en": "Name the Feeling Faces",
-        "translation": ""
+        "translation": "פרצופים של רגשות ושמותיהם"
       },
       "purpose_and_benefits": {
         "en": "Seeing and hearing emotions named builds early emotional awareness and helps the brain link facial expressions to feelings and words. This is the beginning of empathy and emotional vocabulary.",
-        "translation": ""
+        "translation": "לראות ולשמוע רגשות שמקבלים שם בונה מודעות רגשית מוקדמת ועוזר למוח לקשר הבעות פנים לרגשות ולמילים. זו ההתחלה של אמפתיה ושל אוצר מילים רגשי."
       },
       "why_important_this_week": {
         "en": "In Week 17 your baby is closely watching your face for emotional cues. Naming clear, positive expressions now supports the emotional reading that becomes 'social referencing' (checking your face for reassurance) around Weeks 36–44.",
-        "translation": ""
+        "translation": "בשבוע 17 התינוק מתבונן היטב בפנים שלכם כדי לקלוט רמזים רגשיים. מתן שם להבעות ברורות וחיוביות עכשיו תומך בקריאה הרגשית שהופכת ל'התייחסות חברתית' (בדיקת הפנים שלכם כדי להירגע) בסביבות שבועות 36–44."
       },
       "what_to_watch_for": {
         "en": "Good signs: watching intently, smiling back, copying expressions. Keep expressions gentle; very sad or angry faces can upset babies.",
-        "translation": ""
+        "translation": "סימנים טובים: מתבונן בריכוז, מחייך בחזרה, מחקה הבעות. שמרו על הבעות עדינות; פנים עצובות או כועסות מאוד עלולות להבהיל תינוקות."
       },
       "materials_needed": {
         "en": [
           "None (or a board book with baby faces)"
         ],
         "translation": [
-          ""
+          "אין (או ספר קרטון עם פני תינוקות)"
         ]
       },
       "step_by_step_instructions": {
@@ -140,10 +140,10 @@
           "Watch for your baby's response, then show another expression."
         ],
         "translation": [
-          "",
-          "",
-          "",
-          ""
+          "החזיקו את התינוק פנים מול פנים או הראו לו ספר עם פני תינוקות.",
+          "עשו הבעה ברורה ואיטית (שמחה, הפתעה, ישנוניות) ותנו לה שם: 'שמח!'",
+          "החזיקו אותה כמה שניות, ואז הרפו את הפנים.",
+          "שימו לב לתגובה של התינוק, ואז הראו הבעה אחרת."
         ]
       }
     }

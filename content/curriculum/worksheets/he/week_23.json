@@ -6,15 +6,15 @@
   "week": {
     "week_title": {
       "en": "Week 23: Feet Discovery & Babble Stories",
-      "translation": ""
+      "translation": "שבוע 23: גילוי כפות הרגליים וסיפורי מלמול"
     },
     "developmental_stage_summary": {
       "en": "Your baby is fascinated by their own body, especially their feet, and enjoys new textures and sensations. Balance reactions are improving, and many babies can sit briefly with hands on the floor for support. Interest in voices, songs and books keeps growing.",
-      "translation": ""
+      "translation": "התינוק מוקסם מהגוף שלו, במיוחד מכפות הרגליים, ונהנה ממרקמים ותחושות חדשים. תגובות שיווי המשקל משתפרות, ותינוקות רבים יכולים לשבת לרגע כשהידיים על הרצפה לתמיכה. העניין בקולות, בשירים ובספרים ממשיך לגדול."
     },
     "why_this_week_matters": {
       "en": "Sensory exploration of the feet and body builds body awareness for crawling and walking. Short sitting practice with hand support builds balance, and simple books with sound words encourage babbling and listening.",
-      "translation": ""
+      "translation": "חקירה חושית של כפות הרגליים והגוף בונה מודעות לגוף לקראת זחילה והליכה. תרגול קצר של ישיבה עם תמיכת ידיים בונה שיווי משקל, וספרים פשוטים עם מילות צליל מעודדים מלמול והקשבה."
     }
   },
   "exercises": [
@@ -22,26 +22,26 @@
       "exercise_id": "w23_texture_feet_play",
       "title": {
         "en": "Texture Feet Play",
-        "translation": ""
+        "translation": "משחק מרקמים לכפות הרגליים"
       },
       "purpose_and_benefits": {
         "en": "The soles of the feet have many touch receptors. Different textures stimulate sensory processing and help the brain map the feet, which is important for later balance and walking. It also introduces texture words.",
-        "translation": ""
+        "translation": "בכפות הרגליים יש קולטני מגע רבים. מרקמים שונים מגרים עיבוד חושי ועוזרים למוח למפות את כפות הרגליים, דבר חשוב לשיווי המשקל ולהליכה בהמשך. זה גם מציג מילים של מרקמים."
       },
       "why_important_this_week": {
         "en": "In Week 23 your baby is very interested in their feet. Varied foot sensations now build the sensory awareness needed for weight-bearing on the feet in supported standing (Weeks 37–48).",
-        "translation": ""
+        "translation": "בשבוע 23 התינוק מתעניין מאוד בכפות הרגליים שלו. תחושות מגוונות בכפות הרגליים עכשיו בונות את המודעות החושית שנדרשת לנשיאת משקל על הרגליים בעמידה נתמכת (שבועות 37–48)."
       },
       "what_to_watch_for": {
         "en": "Good signs: curious looks, toes spreading or curling, pushing against textures. Avoid rough or sharp textures and check items are clean.",
-        "translation": ""
+        "translation": "סימנים טובים: מבטים סקרנים, אצבעות שנפרשות או מתכופפות, דחיפה נגד המרקמים. הימנעו ממרקמים מחוספסים או חדים ובדקו שהפריטים נקיים."
       },
       "materials_needed": {
         "en": [
           "A few safe textures: soft towel, crinkly paper, smooth tray, faux grass mat"
         ],
         "translation": [
-          ""
+          "כמה מרקמים בטוחים: מגבת רכה, נייר מרשרש, מגש חלק, שטיחון דשא סינתטי"
         ]
       },
       "step_by_step_instructions": {
@@ -52,10 +52,10 @@
           "Watch their reaction and repeat the favourite."
         ],
         "translation": [
-          "",
-          "",
-          "",
-          ""
+          "הושיבו את התינוק נתמך או השכיבו אותו על הגב.",
+          "געו בעדינות בכפות רגליו בכל מרקם ותנו לו שם.",
+          "תנו לו ללחוץ את כפות רגליו על המרקמים, או הניחו אותן על שטיחון מרקם כשהוא נתמך בישיבה.",
+          "שימו לב לתגובה שלו וחזרו על המרקם האהוב."
         ]
       }
     },
@@ -63,19 +63,19 @@
       "exercise_id": "w23_prop_sit_balance",
       "title": {
         "en": "Hands-Down Prop Sitting",
-        "translation": ""
+        "translation": "ישיבה בנשענות על הידיים"
       },
       "purpose_and_benefits": {
         "en": "Prop sitting (sitting with hands on the floor) builds balance, back and neck strength, and the protective arm reactions that catch the body when it tips. A wide leg base makes balance easier.",
-        "translation": ""
+        "translation": "ישיבה בנשענות (ישיבה עם הידיים על הרצפה) בונה שיווי משקל, כוח בגב ובצוואר, ואת תגובות ההגנה של הזרועות שבולמות את הגוף כשהוא נוטה. בסיס רגליים רחב מקל על שיווי המשקל."
       },
       "why_important_this_week": {
         "en": "In Week 23 your baby's trunk control is improving, and propping on the hands is the first step to independent sitting. Practising now prepares for tripod sitting (Weeks 25–28) and sitting without support (Weeks 29–32).",
-        "translation": ""
+        "translation": "בשבוע 23 השליטה בגו משתפרת, והנשענות על הידיים היא הצעד הראשון לישיבה עצמאית. תרגול עכשיו מכין לישיבת חצובה (שבועות 25–28) ולישיבה בלי תמיכה (שבועות 29–32)."
       },
       "what_to_watch_for": {
         "en": "Good signs: staying up for several seconds, leaning on the hands, looking at the toy. Stay within arm's reach. Cushions are for soft landings during supervised play only.",
-        "translation": ""
+        "translation": "סימנים טובים: נשאר זקוף כמה שניות, נשען על הידיים, מסתכל על הצעצוע. הישארו במרחק יד. הכריות נועדו לנחיתות רכות במשחק בהשגחה בלבד."
       },
       "materials_needed": {
         "en": [
@@ -84,9 +84,9 @@
           "Toy"
         ],
         "translation": [
-          "",
-          "",
-          ""
+          "מזרן משחק",
+          "כריות מסביב לתינוק לנחיתות רכות",
+          "צעצוע"
         ]
       },
       "step_by_step_instructions": {
@@ -98,11 +98,11 @@
           "Practise for a few minutes at a time."
         ],
         "translation": [
-          "",
-          "",
-          "",
-          "",
-          ""
+          "הושיבו את התינוק על הרצפה כשהרגליים פשוקות ב־'V' רחב וכריות מסביבו.",
+          "הניחו את ידיו על הרצפה מולו לתמיכה.",
+          "הניחו צעצוע בין ידיו כדי שיסתכל עליו.",
+          "הישארו קרוב ותמכו בו באגן אם הוא נוטה.",
+          "תרגלו כמה דקות בכל פעם."
         ]
       }
     },
@@ -110,26 +110,26 @@
       "exercise_id": "w23_sound_word_book",
       "title": {
         "en": "Sound-Word Book Time",
-        "translation": ""
+        "translation": "שעת ספר עם מילות צליל"
       },
       "purpose_and_benefits": {
         "en": "Sound words ('moo', 'vroom') are easier for babies to imitate than real words and help connect sounds to meanings. Repetition and pauses encourage babbling and build listening, attention and early vocabulary.",
-        "translation": ""
+        "translation": "לתינוקות קל יותר לחקות מילות צליל ('מוּ', 'בְּרוּם') מאשר מילים אמיתיות, והן עוזרות לחבר צלילים למשמעויות. חזרה והפסקות מעודדות מלמול ובונות הקשבה, קשב ואוצר מילים מוקדם."
       },
       "why_important_this_week": {
         "en": "In Week 23 babies are babbling more and enjoy repeated sounds. Sound-word books now give them simple, fun sounds to practise, which often become some of the first 'words' later in the year.",
-        "translation": ""
+        "translation": "בשבוע 23 תינוקות ממלמלים יותר ונהנים מצלילים חוזרים. ספרים עם מילות צליל עכשיו נותנים להם צלילים פשוטים ומהנים לתרגל, ולעיתים קרובות אלה הופכים לחלק מ'המילים' הראשונות בהמשך השנה."
       },
       "what_to_watch_for": {
         "en": "Good signs: watching the pictures, babbling during pauses, excitement at favourite pages. Follow their interest; there's no need to finish the book.",
-        "translation": ""
+        "translation": "סימנים טובים: מתבונן בתמונות, ממלמל בהפסקות, מתלהב בדפים האהובים. לכו אחרי העניין שלו; אין צורך לסיים את הספר."
       },
       "materials_needed": {
         "en": [
           "Board book with animals or vehicles"
         ],
         "translation": [
-          ""
+          "ספר קרטון עם חיות או כלי רכב"
         ]
       },
       "step_by_step_instructions": {
@@ -140,10 +140,10 @@
           "Repeat their favourite page."
         ],
         "translation": [
-          "",
-          "",
-          "",
-          ""
+          "שבו עם התינוק על הברכיים ופתחו את הספר.",
+          "הצביעו על כל תמונה והשמיעו את הצליל שלה: 'פרה, מוּ!', 'מכונית, בְּרוּם!'",
+          "עצרו אחרי כל צליל וחכו שהתינוק ימלמל.",
+          "חזרו על הדף האהוב עליו."
         ]
       }
     }

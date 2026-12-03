@@ -6,15 +6,15 @@
   "week": {
     "week_title": {
       "en": "Week 22: Hand-to-Hand Transfers & Rolling Both Ways",
-      "translation": ""
+      "translation": "שבוע 22: העברה מיד ליד והתהפכות לשני הכיוונים"
     },
     "developmental_stage_summary": {
       "en": "Your baby is learning to pass toys from one hand to the other, a sign that both sides of the brain are working together. Many babies roll in both directions now and may roll to get to toys. Babbling is becoming more frequent and expressive.",
-      "translation": ""
+      "translation": "התינוק לומד להעביר צעצועים מיד אחת לשנייה, סימן לכך ששני צדי המוח עובדים יחד. תינוקות רבים מתהפכים עכשיו לשני הכיוונים ויתכן שיתהפכו כדי להגיע לצעצועים. המלמול נעשה תכוף ומבטא יותר."
     },
     "why_this_week_matters": {
       "en": "Transferring objects between hands is a key fine-motor milestone that leads to banging two toys together, stacking and feeding. Rolling both ways gives your baby independent movement, and responsive babbling builds language.",
-      "translation": ""
+      "translation": "העברת חפצים בין הידיים היא אבן דרך מרכזית במוטוריקה העדינה שמובילה להקשת שני צעצועים זה בזה, לבנייה ולאכילה. התהפכות לשני הכיוונים נותנת לתינוק תנועה עצמאית, ומלמול שמקבל תגובה בונה שפה."
     }
   },
   "exercises": [
@@ -22,26 +22,26 @@
       "exercise_id": "w22_hand_to_hand_transfer",
       "title": {
         "en": "Pass It to the Other Hand",
-        "translation": ""
+        "translation": "תעביר ליד השנייה"
       },
       "purpose_and_benefits": {
         "en": "Passing a toy between hands requires coordinated grasp and release, bilateral coordination and visual attention. It's an early sign of the two sides of the brain communicating well, and a foundation for manipulating objects.",
-        "translation": ""
+        "translation": "העברת צעצוע בין הידיים מחייבת אחיזה ושחרור מתואמים, קואורדינציה דו־צדדית וקשב חזותי. זהו סימן מוקדם לכך ששני צדי המוח מתקשרים היטב, ובסיס לתפעול חפצים."
       },
       "why_important_this_week": {
         "en": "In Week 22 many babies begin transferring objects between hands. Offering a second toy now gives them a reason to pass the first one over, which speeds up learning this milestone.",
-        "translation": ""
+        "translation": "בשבוע 22 תינוקות רבים מתחילים להעביר חפצים בין הידיים. הצעת צעצוע שני עכשיו נותנת להם סיבה להעביר את הראשון, וזה מזרז את הלמידה של אבן הדרך הזאת."
       },
       "what_to_watch_for": {
         "en": "Good signs: passing toys between hands, looking at both hands, holding two toys. Use toys large enough not to be swallowed.",
-        "translation": ""
+        "translation": "סימנים טובים: מעביר צעצועים בין הידיים, מסתכל על שתי הידיים, מחזיק שני צעצועים. השתמשו בצעצועים גדולים מספיק כדי שאי אפשר יהיה לבלוע אותם."
       },
       "materials_needed": {
         "en": [
           "2–3 small, easy-to-hold toys (blocks, rings)"
         ],
         "translation": [
-          ""
+          "2–3 צעצועים קטנים שקל להחזיק (קוביות, טבעות)"
         ]
       },
       "step_by_step_instructions": {
@@ -53,11 +53,11 @@
           "Repeat a few times, letting them explore."
         ],
         "translation": [
-          "",
-          "",
-          "",
-          "",
-          ""
+          "הושיבו את התינוק נתמך מולכם.",
+          "תנו לו צעצוע ביד אחת.",
+          "הציעו צעצוע שני לאותה יד, כדי לעודד אותו להעביר את הראשון ליד השנייה.",
+          "הראו לו איך מעבירים צעצוע בין הידיים שלכם, ואמרו 'העברה!'",
+          "חזרו כמה פעמים, ותנו לו לחקור."
         ]
       }
     },
@@ -65,19 +65,19 @@
       "exercise_id": "w22_rolling_both_ways_game",
       "title": {
         "en": "Roll-to-Reach Circle Game",
-        "translation": ""
+        "translation": "משחק מעגל: מתהפכים ומגיעים"
       },
       "purpose_and_benefits": {
         "en": "Rolling in both directions to reach toys builds symmetry, core strength and motor planning, and turns rolling into a way of moving around. It also improves spatial awareness and goal-directed movement.",
-        "translation": ""
+        "translation": "התהפכות לשני הכיוונים כדי להגיע לצעצועים בונה סימטריה, כוח ליבה ותכנון תנועה, והופכת את ההתהפכות לדרך להתנייד. היא גם משפרת מודעות מרחבית ותנועה מכוונת מטרה."
       },
       "why_important_this_week": {
         "en": "In Week 22 your baby may roll one way more easily than the other. Encouraging rolls in both directions now builds balanced strength before sitting and pivoting take over in Weeks 25–32.",
-        "translation": ""
+        "translation": "בשבוע 22 יתכן שהתינוק מתהפך בקלות רבה יותר לכיוון אחד. עידוד התהפכות לשני הכיוונים עכשיו בונה כוח מאוזן לפני שהישיבה והסיבוב על הבטן תופסים את מקומם בשבועות 25–32."
       },
       "what_to_watch_for": {
         "en": "Good signs: rolling both ways, reaching after rolling, persistence. If your baby always rolls to one side only, mention it at their next check-up. Keep the area clear and safe.",
-        "translation": ""
+        "translation": "סימנים טובים: מתהפך לשני הכיוונים, מושיט יד אחרי ההתהפכות, מתמיד. אם התינוק מתהפך תמיד רק לצד אחד, ציינו זאת בבדיקה הבאה. שמרו על אזור פנוי ובטוח."
       },
       "materials_needed": {
         "en": [
@@ -85,8 +85,8 @@
           "3–4 toys"
         ],
         "translation": [
-          "",
-          ""
+          "מזרן משחק",
+          "3–4 צעצועים"
         ]
       },
       "step_by_step_instructions": {
@@ -98,11 +98,11 @@
           "Keep the session to about 5 minutes."
         ],
         "translation": [
-          "",
-          "",
-          "",
-          "",
-          ""
+          "השכיבו את התינוק על הגב במרכז המזרן.",
+          "הניחו צעצועים מסביבו במרחקים ובכיוונים שונים.",
+          "עודדו אותו להתהפך לעבר צעצוע, ואז להושיט יד אליו.",
+          "כשהוא מגיע לצעצוע אחד, הזיזו צעצוע אחר כך שיתהפך לכיוון ההפוך.",
+          "הגבילו את המשחק לכ־5 דקות."
         ]
       }
     },
@@ -110,26 +110,26 @@
       "exercise_id": "w22_ma_ma_da_da_echo",
       "title": {
         "en": "Babble Echo Conversations",
-        "translation": ""
+        "translation": "שיחות הד של מלמול"
       },
       "purpose_and_benefits": {
         "en": "Echoing and varying babble encourages your baby to experiment with new sounds and teaches the rhythm of conversation. It also shows them their sounds have an effect, motivating more vocal practice.",
-        "translation": ""
+        "translation": "הד וגיוון של המלמול מעודדים את התינוק להתנסות בצלילים חדשים ומלמדים את קצב השיחה. הם גם מראים לו שלצלילים שלו יש השפעה, וזה מניע לתרגול קולי נוסף."
       },
       "why_important_this_week": {
         "en": "In Week 22 babbling is becoming more varied and frequent. Responsive echo conversations now increase the amount and variety of babbling, which is linked to earlier first words around Weeks 40–52.",
-        "translation": ""
+        "translation": "בשבוע 22 המלמול נעשה מגוון ותכוף יותר. שיחות הד מגיבות עכשיו מגדילות את כמות המלמול ואת הגיוון שלו, דבר שקשור למילים ראשונות מוקדמות יותר בסביבות שבועות 40–52."
       },
       "what_to_watch_for": {
         "en": "Good signs: varied syllables, babbling back, excitement. Babble isn't a 'word' yet, even 'ma-ma'. Enjoy it as practice.",
-        "translation": ""
+        "translation": "סימנים טובים: הברות מגוונות, ממלמל בחזרה, מתלהב. מלמול הוא עדיין לא 'מילה', אפילו 'מה־מה'. תיהנו ממנו כתרגול."
       },
       "materials_needed": {
         "en": [
           "None"
         ],
         "translation": [
-          ""
+          "אין"
         ]
       },
       "step_by_step_instructions": {
@@ -140,10 +140,10 @@
           "Continue for several turns, keeping it fun."
         ],
         "translation": [
-          "",
-          "",
-          "",
-          ""
+          "כשהתינוק ממלמל ('מה־מה', 'דה־דה', 'גה־גה'), הגיבו מיד בעניין.",
+          "הדהדו את הצלילים שלו, ואז הוסיפו וריאציה: 'מה־מה־מה? בה־בה־בה!'",
+          "עצרו וחכו לתשובה שלו.",
+          "המשיכו כמה תורות, ושמרו על כיף."
         ]
       }
     }

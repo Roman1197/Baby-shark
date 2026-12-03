@@ -6,15 +6,15 @@
   "week": {
     "week_title": {
       "en": "Week 21: Back-to-Belly Rolling & Discovering Feet",
-      "translation": ""
+      "translation": "שבוע 21: התהפכות מהגב לבטן וגילוי כפות הרגליים"
     },
     "developmental_stage_summary": {
       "en": "Your baby's tummy muscles are getting stronger, so they can lift their legs high and may grab their feet. Many babies are working on rolling from back to tummy. Babbling with consonant sounds such as 'ba', 'da' and 'ma' often begins around now.",
-      "translation": ""
+      "translation": "שרירי הבטן של התינוק מתחזקים, כך שהוא יכול להרים את הרגליים גבוה ויתכן שיתפוס את כפות הרגליים. תינוקות רבים עובדים על התהפכות מהגב לבטן. מלמול עם עיצורים כמו 'בה', 'דה' ו'מה' מתחיל לעיתים קרובות בתקופה הזאת."
     },
     "why_this_week_matters": {
       "en": "Rolling from back to tummy is the first truly independent way to change position and explore. Grabbing the feet strengthens the core and hip flexors and builds body awareness, and consonant babbling is a key step toward first words.",
-      "translation": ""
+      "translation": "ההתהפכות מהגב לבטן היא הדרך העצמאית הראשונה באמת לשנות תנוחה ולחקור. תפיסת כפות הרגליים מחזקת את שרירי הליבה ומכופפי הירך ובונה מודעות לגוף, ומלמול עם עיצורים הוא צעד מרכזי לקראת המילים הראשונות."
     }
   },
   "exercises": [
@@ -22,19 +22,19 @@
       "exercise_id": "w21_back_to_belly_roll",
       "title": {
         "en": "Back-to-Belly Rolling Motivation",
-        "translation": ""
+        "translation": "מוטיבציה להתהפכות מהגב לבטן"
       },
       "purpose_and_benefits": {
         "en": "Rolling from back to tummy requires the tummy muscles to lift and rotate the shoulders against gravity, coordinated with the hips. It builds core strength, trunk rotation and motor planning, and it gives your baby a way to reach things they want.",
-        "translation": ""
+        "translation": "התהפכות מהגב לבטן מחייבת את שרירי הבטן להרים ולסובב את הכתפיים נגד כוח המשיכה, בתיאום עם הירכיים. היא בונה כוח ליבה, סיבוב של הגו ותכנון תנועה, ונותנת לתינוק דרך להגיע לדברים שהוא רוצה."
       },
       "why_important_this_week": {
         "en": "In Week 21 your baby's core strength and reaching across the midline have usually developed enough for back-to-tummy rolling. Motivating them with toys now helps it become a reliable, deliberate movement in both directions.",
-        "translation": ""
+        "translation": "בשבוע 21 כוח הליבה וההושטה מעבר לקו האמצע התפתחו בדרך כלל מספיק להתהפכות מהגב לבטן. מוטיבציה בעזרת צעצועים עכשיו עוזרת לה להפוך לתנועה אמינה ומכוונת לשני הכיוונים."
       },
       "what_to_watch_for": {
         "en": "Good signs: turning toward the toy, rolling with little help, pushing up after landing. Practise only on the floor. Rolling babies can move quickly; keep floors clear of hazards.",
-        "translation": ""
+        "translation": "סימנים טובים: מסתובב לעבר הצעצוע, מתהפך עם מעט עזרה, דוחף למעלה אחרי הנחיתה. תרגלו רק על הרצפה. תינוקות שמתהפכים יכולים לזוז מהר; שמרו על רצפה נקייה ממפגעים."
       },
       "materials_needed": {
         "en": [
@@ -42,8 +42,8 @@
           "Favourite toy"
         ],
         "translation": [
-          "",
-          ""
+          "מזרן משחק",
+          "צעצוע אהוב"
         ]
       },
       "step_by_step_instructions": {
@@ -55,11 +55,11 @@
           "Practise toward both sides."
         ],
         "translation": [
-          "",
-          "",
-          "",
-          "",
-          ""
+          "השכיבו את התינוק על הגב על הרצפה.",
+          "הניחו צעצוע לצד אחד, מעט מחוץ להישג יד, כך שיצטרך להסתובב כדי להגיע אליו.",
+          "עודדו אותו להושיט יד מעבר לגוף ולהתהפך. אם צריך, עזרו בכיפוף עדין של הרגל העליונה מעבר לגוף.",
+          "תנו לו להתהפך על הבטן ולהושיט יד לצעצוע.",
+          "תרגלו לשני הצדדים."
         ]
       }
     },
@@ -67,26 +67,26 @@
       "exercise_id": "w21_feet_grab_play",
       "title": {
         "en": "Hands-to-Feet Play",
-        "translation": ""
+        "translation": "משחק ידיים ורגליים"
       },
       "purpose_and_benefits": {
         "en": "Lifting the legs and reaching for the feet strengthens the lower tummy muscles and hip flexors, and improves hip flexibility. Exploring their own feet builds body awareness, a key part of motor planning for sitting, crawling and walking.",
-        "translation": ""
+        "translation": "הרמת הרגליים והושטת יד לכפות הרגליים מחזקות את שרירי הבטן התחתונים ומכופפי הירך, ומשפרות את גמישות הירכיים. חקירת כפות הרגליים שלו בונה מודעות לגוף, חלק מרכזי בתכנון התנועה לישיבה, לזחילה ולהליכה."
       },
       "why_important_this_week": {
         "en": "In Week 21 many babies discover their feet. Encouraging this play now strengthens the core muscles needed for back-to-tummy rolling and balance in sitting during Weeks 21–32.",
-        "translation": ""
+        "translation": "בשבוע 21 תינוקות רבים מגלים את כפות הרגליים שלהם. עידוד המשחק הזה עכשיו מחזק את שרירי הליבה שנדרשים להתהפכות מהגב לבטן ולשיווי משקל בישיבה בשבועות 21–32."
       },
       "what_to_watch_for": {
         "en": "Good signs: grabbing feet, pulling them toward the mouth, laughing. Remove anything with strings or small parts afterwards. Never put foot rattles on a sleeping baby.",
-        "translation": ""
+        "translation": "סימנים טובים: תופס את כפות הרגליים, מושך אותן לכיוון הפה, צוחק. הורידו אחר כך כל דבר עם חוטים או חלקים קטנים. לעולם אל תשימו רעשני רגליים על תינוק ישן."
       },
       "materials_needed": {
         "en": [
           "Brightly coloured socks or foot rattles (optional)"
         ],
         "translation": [
-          ""
+          "גרביים בצבעים בוהקים או רעשני רגליים (לא חובה)"
         ]
       },
       "step_by_step_instructions": {
@@ -98,11 +98,11 @@
           "Remove foot rattles after play."
         ],
         "translation": [
-          "",
-          "",
-          "",
-          "",
-          ""
+          "השכיבו את התינוק על הגב.",
+          "שימו על רגליו גרביים בוהקות או רעשני רגליים רכים כדי למשוך את תשומת ליבו.",
+          "הרימו בעדינות את רגליו וקרבו את כפות הרגליים לידיים.",
+          "תנו לו לתפוס ולחקור את כפות רגליו, כולל לקרב אותן לפה.",
+          "הורידו את רעשני הרגליים אחרי המשחק."
         ]
       }
     },
@@ -110,26 +110,26 @@
       "exercise_id": "w21_babble_ba_ba",
       "title": {
         "en": "Ba-Ba Babble Back",
-        "translation": ""
+        "translation": "מלמול בה־בה בחזרה"
       },
       "purpose_and_benefits": {
         "en": "Repeated consonant–vowel syllables (canonical babbling) are a crucial step toward first words. Copying games strengthen the mouth movements, auditory feedback and turn-taking needed for speech.",
-        "translation": ""
+        "translation": "הברות חוזרות של עיצור ותנועה (מלמול קנוני) הן צעד חיוני לקראת המילים הראשונות. משחקי חיקוי מחזקים את תנועות הפה, את המשוב השמיעתי ואת התורות שנדרשים לדיבור."
       },
       "why_important_this_week": {
         "en": "In Week 21 many babies begin canonical babbling. Responding to and modelling babble now supports its development; babies who babble more tend to use words earlier.",
-        "translation": ""
+        "translation": "בשבוע 21 תינוקות רבים מתחילים מלמול קנוני. תגובה למלמול והדגמה שלו עכשיו תומכות בהתפתחותו; תינוקות שממלמלים יותר נוטים להשתמש במילים מוקדם יותר."
       },
       "what_to_watch_for": {
         "en": "Good signs: repeated syllables, watching your mouth, babbling back. If your baby isn't babbling or responding to sounds by around 9 months, talk to your pediatrician.",
-        "translation": ""
+        "translation": "סימנים טובים: הברות חוזרות, מתבונן בפה שלכם, ממלמל בחזרה. אם התינוק אינו ממלמל או אינו מגיב לצלילים עד גיל 9 חודשים בערך, דברו עם רופא/ת הילדים."
       },
       "materials_needed": {
         "en": [
           "None"
         ],
         "translation": [
-          ""
+          "אין"
         ]
       },
       "step_by_step_instructions": {
@@ -141,11 +141,11 @@
           "Try other syllables, such as 'ma-ma', 'da-da' and 'ga-ga'."
         ],
         "translation": [
-          "",
-          "",
-          "",
-          "",
-          ""
+          "שבו פנים מול פנים עם התינוק.",
+          "אמרו הברה פשוטה וחוזרת לאט ובבירור: 'בה־בה־בה'.",
+          "עצרו וחכו שהתינוק ישמיע צלילים.",
+          "כשהוא ממלמל, חקו את הצלילים שלו וחייכו.",
+          "נסו הברות אחרות, כמו 'מה־מה', 'דה־דה' ו'גה־גה'."
         ]
       }
     }

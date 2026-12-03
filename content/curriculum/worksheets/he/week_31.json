@@ -6,15 +6,15 @@
   "week": {
     "week_title": {
       "en": "Week 31: Rocking on Hands and Knees & Bilateral Banging",
-      "translation": ""
+      "translation": "שבוע 31: נדנוד על הידיים והברכיים והקשה בשתי ידיים"
     },
     "developmental_stage_summary": {
       "en": "Many babies now rock back and forth on hands and knees, a sign that crawling may be coming. They bang two objects together deliberately and may imitate simple actions. Stranger wariness may be more noticeable.",
-      "translation": ""
+      "translation": "תינוקות רבים מתנדנדים עכשיו קדימה ואחורה על הידיים והברכיים, סימן שהזחילה אולי בדרך. הם מקישים שני חפצים זה בזה בכוונה ויתכן שיחקו פעולות פשוטות. הרתיעה מזרים עשויה להיות בולטת יותר."
     },
     "why_this_week_matters": {
       "en": "Rocking builds the strength and balance needed to move forward. Banging two objects together builds coordination and timing, and gentle exposure to new people helps babies feel safe with others.",
-      "translation": ""
+      "translation": "הנדנוד בונה את הכוח ואת שיווי המשקל שנדרשים כדי להתקדם. הקשת שני חפצים זה בזה בונה קואורדינציה ותזמון, וחשיפה עדינה לאנשים חדשים עוזרת לתינוקות להרגיש בטוחים עם אחרים."
     }
   },
   "exercises": [
@@ -22,19 +22,19 @@
       "exercise_id": "w31_hands_knees_rocking",
       "title": {
         "en": "Hands-and-Knees Rocking",
-        "translation": ""
+        "translation": "נדנוד בעמידת שש"
       },
       "purpose_and_benefits": {
         "en": "Rocking on hands and knees strengthens the shoulders, hips and core and trains the balance system for weight shifting. It prepares the body for alternating arm and leg movements in crawling.",
-        "translation": ""
+        "translation": "נדנוד על הידיים והברכיים מחזק את הכתפיים, הירכיים והליבה ומאמן את מערכת שיווי המשקל להעברת משקל. הוא מכין את הגוף לתנועות הידיים והרגליים לסירוגין בזחילה."
       },
       "why_important_this_week": {
         "en": "In Week 31 many babies rock on hands and knees before crawling. Encouraging rocking now helps build the strength and balance for crawling, often starting around Weeks 33–40.",
-        "translation": ""
+        "translation": "בשבוע 31 תינוקות רבים מתנדנדים על הידיים והברכיים לפני הזחילה. עידוד הנדנוד עכשיו עוזר לבנות את הכוח ואת שיווי המשקל לזחילה, שמתחילה לעיתים קרובות בסביבות שבועות 33–40."
       },
       "what_to_watch_for": {
         "en": "Good signs: rocking forward and back, reaching for the toy. Some babies move straight to crawling or bottom-shuffling; that's okay. Awake and supervised only.",
-        "translation": ""
+        "translation": "סימנים טובים: מתנדנד קדימה ואחורה, מושיט יד לצעצוע. יש תינוקות שעוברים ישר לזחילה או לתנועה בישיבה על הטוסיק; זה בסדר. רק כשהתינוק ער ובהשגחה."
       },
       "materials_needed": {
         "en": [
@@ -42,8 +42,8 @@
           "Toy"
         ],
         "translation": [
-          "",
-          ""
+          "מזרן משחק",
+          "צעצוע"
         ]
       },
       "step_by_step_instructions": {
@@ -55,11 +55,11 @@
           "Keep it short, 1–2 minutes at a time."
         ],
         "translation": [
-          "",
-          "",
-          "",
-          "",
-          ""
+          "עזרו לתינוק לעלות על הידיים והברכיים, או חכו שיגיע לשם בעצמו.",
+          "הניחו צעצוע ממש מולו, מעט מחוץ להישג יד.",
+          "עודדו נדנוד עדין קדימה ואחורה בהנחת הידיים על האגן שלו ובתזוזה קלה מאוד.",
+          "תנו לו להתנדנד בעצמו אם הוא יכול.",
+          "שמרו על זמן קצר, 1–2 דקות בכל פעם."
         ]
       }
     },
@@ -67,26 +67,26 @@
       "exercise_id": "w31_bang_blocks_together",
       "title": {
         "en": "Bang-Bang Blocks",
-        "translation": ""
+        "translation": "קוביות בום־בום"
       },
       "purpose_and_benefits": {
         "en": "Banging two blocks together builds bilateral coordination, timing and imitation, and strengthens grip. Imitating rhythms supports attention and memory.",
-        "translation": ""
+        "translation": "הקשת שתי קוביות זו בזו בונה קואורדינציה דו־צדדית, תזמון וחיקוי, ומחזקת את האחיזה. חיקוי קצבים תומך בקשב ובזיכרון."
       },
       "why_important_this_week": {
         "en": "In Week 31 babies are more deliberate in banging objects together. Practising and copying rhythms now prepares for clapping, stacking and imitation games in Weeks 33–44.",
-        "translation": ""
+        "translation": "בשבוע 31 תינוקות מקישים חפצים זה בזה בכוונה רבה יותר. תרגול וחיקוי קצבים עכשיו מכינים למחיאות כפיים, לבנייה ולמשחקי חיקוי בשבועות 33–44."
       },
       "what_to_watch_for": {
         "en": "Good signs: banging on purpose, copying rhythm, smiling. Supervise to avoid pinched fingers.",
-        "translation": ""
+        "translation": "סימנים טובים: מקיש בכוונה, מחקה קצב, מחייך. השגיחו כדי למנוע צביטת אצבעות."
       },
       "materials_needed": {
         "en": [
           "Two wooden or plastic blocks"
         ],
         "translation": [
-          ""
+          "שתי קוביות מעץ או מפלסטיק"
         ]
       },
       "step_by_step_instructions": {
@@ -97,10 +97,10 @@
           "Try different rhythms (slow, fast) and see if they imitate."
         ],
         "translation": [
-          "",
-          "",
-          "",
-          ""
+          "הושיבו את התינוק ותנו לו קובייה בכל יד.",
+          "הראו לו איך אתם מקישים את הקוביות שלכם זו בזו לאט.",
+          "עודדו אותו לחקות.",
+          "נסו קצבים שונים (לאט, מהר) ובדקו אם הוא מחקה."
         ]
       }
     },
@@ -108,26 +108,26 @@
       "exercise_id": "w31_new_face_warmup",
       "title": {
         "en": "Slow Warm-Up to New Faces",
-        "translation": ""
+        "translation": "התחממות איטית לפנים חדשות"
       },
       "purpose_and_benefits": {
         "en": "Seeing you relaxed with someone new helps your baby feel safe (social referencing). Letting them warm up at their own pace supports emotional regulation and trust.",
-        "translation": ""
+        "translation": "כשהתינוק רואה אתכם רגועים עם מישהו חדש, זה עוזר לו להרגיש בטוח (התייחסות חברתית). מתן אפשרות להתחמם בקצב שלו תומך בוויסות רגשי ובאמון."
       },
       "why_important_this_week": {
         "en": "In Week 31 many babies become wary of strangers, a sign of healthy attachment. Gentle introductions now help them build confidence with new people.",
-        "translation": ""
+        "translation": "בשבוע 31 תינוקות רבים נרתעים מזרים, סימן להתקשרות בריאה. היכרויות עדינות עכשיו עוזרות להם לבנות ביטחון עם אנשים חדשים."
       },
       "what_to_watch_for": {
         "en": "Good signs: watching the visitor, relaxing, smiling. Clinging is normal. Never force interaction.",
-        "translation": ""
+        "translation": "סימנים טובים: מתבונן באורח, נרגע, מחייך. היצמדות היא דבר רגיל. לעולם אל תכפו אינטראקציה."
       },
       "materials_needed": {
         "en": [
           "None"
         ],
         "translation": [
-          ""
+          "אין"
         ]
       },
       "step_by_step_instructions": {
@@ -138,10 +138,10 @@
           "Let your baby choose when to engage."
         ],
         "translation": [
-          "",
-          "",
-          "",
-          ""
+          "כשפוגשים מישהו חדש, החזיקו את התינוק וברכו קודם אתם את האדם בחום.",
+          "תנו לתינוק לצפות בכם מתקשרים, מתוך הזרועות שלכם.",
+          "בקשו מהאורח לחייך ולדבר בשקט בלי להושיט מיד ידיים לתינוק.",
+          "תנו לתינוק לבחור מתי להתחבר."
         ]
       }
     }

@@ -6,15 +6,15 @@
   "week": {
     "week_title": {
       "en": "Week 37: Pulling to Stand & Into the Bowl",
-      "translation": ""
+      "translation": "שבוע 37: משיכה לעמידה ולתוך הקערה"
     },
     "developmental_stage_summary": {
       "en": "Many babies now pull themselves up to stand at furniture, and some may stand holding on. They put objects into containers and take them out. They point at things they want and understand simple instructions with gestures.",
-      "translation": ""
+      "translation": "תינוקות רבים מושכים עכשיו את עצמם לעמידה ליד רהיטים, וחלקם עומדים כשהם נאחזים. הם מכניסים חפצים לכלים ומוציאים אותם. הם מצביעים על דברים שהם רוצים ומבינים הוראות פשוטות בליווי תנועות."
     },
     "why_this_week_matters": {
       "en": "Pulling to stand builds leg strength and balance for walking. Container play develops release, understanding of 'in' and 'out', and problem-solving, and pointing is a powerful communication tool.",
-      "translation": ""
+      "translation": "משיכה לעמידה בונה כוח ברגליים ושיווי משקל להליכה. משחק עם כלים מפתח שחרור, הבנה של 'פנימה' ו'החוצה' ופתרון בעיות, והצבעה היא כלי תקשורת רב עוצמה."
     }
   },
   "exercises": [
@@ -22,19 +22,19 @@
       "exercise_id": "w37_pull_to_stand",
       "title": {
         "en": "Pull to Stand at the Couch",
-        "translation": ""
+        "translation": "משיכה לעמידה ליד הספה"
       },
       "purpose_and_benefits": {
         "en": "Pulling to stand builds leg, hip and core strength, balance and coordination, and gives babies a new perspective. Learning to lower themselves safely is just as important.",
-        "translation": ""
+        "translation": "משיכה לעמידה בונה כוח ברגליים, בירכיים ובליבה, שיווי משקל וקואורדינציה, ונותנת לתינוקות נקודת מבט חדשה. ללמוד לרדת בבטחה חשוב לא פחות."
       },
       "why_important_this_week": {
         "en": "In Week 37 many babies start pulling to stand. Practising now builds strength and confidence for cruising (Weeks 41–44) and standing alone (Weeks 45–48).",
-        "translation": ""
+        "translation": "בשבוע 37 תינוקות רבים מתחילים למשוך את עצמם לעמידה. תרגול עכשיו בונה כוח וביטחון להליכה לצד רהיטים (שבועות 41–44) ולעמידה לבד (שבועות 45–48)."
       },
       "what_to_watch_for": {
         "en": "Good signs: pulling up, standing with support, lowering safely. Anchor furniture and remove anything they could pull down. Barefoot is best indoors.",
-        "translation": ""
+        "translation": "סימנים טובים: מושך את עצמו למעלה, עומד עם תמיכה, יורד בבטחה. עגנו רהיטים והרחיקו כל דבר שהוא יכול למשוך עליו. בבית עדיף יחפים."
       },
       "materials_needed": {
         "en": [
@@ -42,8 +42,8 @@
           "Toys on top"
         ],
         "translation": [
-          "",
-          ""
+          "ספה נמוכה ויציבה או הדום",
+          "צעצועים מלמעלה"
         ]
       },
       "step_by_step_instructions": {
@@ -54,10 +54,10 @@
           "Let them stand and play, then help them lower back down by bending their knees."
         ],
         "translation": [
-          "",
-          "",
-          "",
-          ""
+          "הניחו צעצועים על ספה נמוכה ויציבה.",
+          "עודדו את התינוק לעמוד על הברכיים ואז למשוך את עצמו לעמידה.",
+          "תמכו באגן אם צריך.",
+          "תנו לו לעמוד ולשחק, ואז עזרו לו לרדת בחזרה בכיפוף הברכיים."
         ]
       }
     },
@@ -65,19 +65,19 @@
       "exercise_id": "w37_blocks_in_bowl",
       "title": {
         "en": "In-the-Bowl, Out-the-Bowl",
-        "translation": ""
+        "translation": "פנימה לקערה, החוצה מהקערה"
       },
       "purpose_and_benefits": {
         "en": "Putting objects in and taking them out develops controlled release, eye–hand coordination and understanding of space and containment. Hearing 'in' and 'out' builds early concept words.",
-        "translation": ""
+        "translation": "הכנסת חפצים והוצאתם מפתחות שחרור מבוקר, קואורדינציה בין עין ליד והבנה של מרחב ושל הכלה. שמיעת 'פנימה' ו'החוצה' בונה מילות מושג מוקדמות."
       },
       "why_important_this_week": {
         "en": "In Week 37 babies love container play. Practising now builds the fine motor and cognitive skills for stacking, posting shapes and problem-solving (Weeks 41–48).",
-        "translation": ""
+        "translation": "בשבוע 37 תינוקות אוהבים משחק עם כלים. תרגול עכשיו בונה את הכישורים המוטוריים העדינים והקוגניטיביים לבנייה, להשחלת צורות ולפתרון בעיות (שבועות 41–48)."
       },
       "what_to_watch_for": {
         "en": "Good signs: dropping blocks in, dumping out, repeating. Use blocks too large to swallow.",
-        "translation": ""
+        "translation": "סימנים טובים: מפיל קוביות פנימה, שופך החוצה, חוזר על כך. השתמשו בקוביות גדולות מכדי שאפשר יהיה לבלוע אותן."
       },
       "materials_needed": {
         "en": [
@@ -85,8 +85,8 @@
           "4–5 large blocks"
         ],
         "translation": [
-          "",
-          ""
+          "קערה רחבה",
+          "4–5 קוביות גדולות"
         ]
       },
       "step_by_step_instructions": {
@@ -97,10 +97,10 @@
           "Repeat and let them lead."
         ],
         "translation": [
-          "",
-          "",
-          "",
-          ""
+          "הראו לתינוק איך מפילים קובייה לתוך הקערה: 'פנימה!'",
+          "תנו לו לחקות.",
+          "הטו את הקערה כדי לשפוך אותן: 'החוצה!'",
+          "חזרו על כך ותנו לו להוביל."
         ]
       }
     },
@@ -108,26 +108,26 @@
       "exercise_id": "w37_point_and_name",
       "title": {
         "en": "Point-and-Name Together",
-        "translation": ""
+        "translation": "מצביעים ונותנים שם יחד"
       },
       "purpose_and_benefits": {
         "en": "Pointing is a key communication milestone: it means 'look at that'. Naming what your baby points at teaches words exactly when they're interested, which strongly supports vocabulary.",
-        "translation": ""
+        "translation": "הצבעה היא אבן דרך מרכזית בתקשורת: היא אומרת 'תסתכל על זה'. מתן שם למה שהתינוק מצביע עליו מלמד מילים בדיוק כשהוא מתעניין, וזה תומך מאוד באוצר המילים."
       },
       "why_important_this_week": {
         "en": "In Week 37 many babies begin pointing. Responding to their points now builds joint attention and vocabulary, leading to first words.",
-        "translation": ""
+        "translation": "בשבוע 37 תינוקות רבים מתחילים להצביע. תגובה להצבעות שלהם עכשיו בונה קשב משותף ואוצר מילים, ומובילה למילים ראשונות."
       },
       "what_to_watch_for": {
         "en": "Good signs: pointing, looking between you and the object, babbling. If your baby doesn't point or use gestures by 12 months, mention it to your pediatrician.",
-        "translation": ""
+        "translation": "סימנים טובים: מצביע, מסתכל לסירוגין עליכם ועל החפץ, ממלמל. אם התינוק אינו מצביע או משתמש בתנועות עד גיל 12 חודשים, ציינו זאת בפני רופא/ת הילדים."
       },
       "materials_needed": {
         "en": [
           "Picture book or objects around the room"
         ],
         "translation": [
-          ""
+          "ספר תמונות או חפצים בחדר"
         ]
       },
       "step_by_step_instructions": {
@@ -138,10 +138,10 @@
           "Follow their pointing; it's their way of starting conversations."
         ],
         "translation": [
-          "",
-          "",
-          "",
-          ""
+          "הצביעו על חפץ ותנו לו שם: 'כלב!'",
+          "עודדו את התינוק להצביע בהושטת האצבע המורה שלכם.",
+          "כשהוא מצביע, תנו שם למה שהוא מצביע עליו.",
+          "לכו אחרי ההצבעות שלו; זו הדרך שלו לפתוח שיחה."
         ]
       }
     }

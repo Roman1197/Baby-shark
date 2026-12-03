@@ -6,15 +6,15 @@
   "week": {
     "week_title": {
       "en": "Week 34: Crawling Confidence & Clapping",
-      "translation": ""
+      "translation": "שבוע 34: ביטחון בזחילה ומחיאות כפיים"
     },
     "developmental_stage_summary": {
       "en": "Your baby may be crawling more confidently and exploring further. They are learning to move between sitting and crawling. Gestures such as clapping and waving are emerging, and babbling sounds more like conversation.",
-      "translation": ""
+      "translation": "יתכן שהתינוק זוחל בביטחון רב יותר וחוקר רחוק יותר. הוא לומד לעבור בין ישיבה לזחילה. תנועות כמו מחיאות כפיים ונפנוף מתחילות להופיע, והמלמול נשמע יותר כמו שיחה."
     },
     "why_this_week_matters": {
       "en": "Moving between positions builds strength and coordination. Clapping and gesture games build imitation, communication and fun, and conversational babble shows growing language skills.",
-      "translation": ""
+      "translation": "מעבר בין תנוחות בונה כוח וקואורדינציה. משחקי מחיאות כפיים ותנועות בונים חיקוי, תקשורת וכיף, ומלמול דמוי שיחה מראה כישורי שפה מתפתחים."
     }
   },
   "exercises": [
@@ -22,19 +22,19 @@
       "exercise_id": "w34_sit_to_crawl_transition",
       "title": {
         "en": "Sit-to-Crawl Transitions",
-        "translation": ""
+        "translation": "מעברים מישיבה לזחילה"
       },
       "purpose_and_benefits": {
         "en": "Moving between sitting and crawling builds trunk rotation, hip mobility, balance and motor planning. These transitions make babies more independent explorers.",
-        "translation": ""
+        "translation": "מעבר בין ישיבה לזחילה בונה סיבוב של הגו, ניידות בירכיים, שיווי משקל ותכנון תנועה. המעברים האלה הופכים את התינוקות לחוקרים עצמאיים יותר."
       },
       "why_important_this_week": {
         "en": "In Week 34 many babies are learning to transition. Practising now builds the coordination needed for pulling to stand and cruising (Weeks 37–44).",
-        "translation": ""
+        "translation": "בשבוע 34 תינוקות רבים לומדים לעבור בין תנוחות. תרגול עכשיו בונה את הקואורדינציה שנדרשת למשיכה לעמידה ולהליכה לצד רהיטים (שבועות 37–44)."
       },
       "what_to_watch_for": {
         "en": "Good signs: moving smoothly into crawling, returning to sitting. Stay close and keep the floor clear.",
-        "translation": ""
+        "translation": "סימנים טובים: עובר בצורה חלקה לזחילה, חוזר לישיבה. הישארו קרוב ושמרו על רצפה פנויה."
       },
       "materials_needed": {
         "en": [
@@ -42,8 +42,8 @@
           "Toys"
         ],
         "translation": [
-          "",
-          ""
+          "מזרן משחק",
+          "צעצועים"
         ]
       },
       "step_by_step_instructions": {
@@ -55,11 +55,11 @@
           "Repeat a few times."
         ],
         "translation": [
-          "",
-          "",
-          "",
-          "",
-          ""
+          "הושיבו את התינוק על המזרן.",
+          "הניחו צעצוע מעט לצד ולפנים, מחוץ להישג יד.",
+          "עודדו אותו להישען על הידיים ולעבור לזחילה כדי להגיע אליו.",
+          "אחר כך עזרו לו לחזור לישיבה בכיפוף הברכיים לצד.",
+          "חזרו כמה פעמים."
         ]
       }
     },
@@ -67,26 +67,26 @@
       "exercise_id": "w34_clap_game",
       "title": {
         "en": "Clap Hands Game",
-        "translation": ""
+        "translation": "משחק מחיאות כפיים"
       },
       "purpose_and_benefits": {
         "en": "Clapping builds imitation, bilateral coordination and social engagement, and it's a joyful way to celebrate.",
-        "translation": ""
+        "translation": "מחיאות כפיים בונות חיקוי, קואורדינציה דו־צדדית ומעורבות חברתית, והן דרך משמחת לחגוג."
       },
       "why_important_this_week": {
         "en": "In Week 34 babies are imitating gestures more. Clapping games now strengthen imitation and coordination, which help with communication and play.",
-        "translation": ""
+        "translation": "בשבוע 34 תינוקות מחקים יותר תנועות. משחקי מחיאות כפיים עכשיו מחזקים חיקוי וקואורדינציה, שעוזרים לתקשורת ולמשחק."
       },
       "what_to_watch_for": {
         "en": "Good signs: clapping or trying to, smiling. Keep it light and fun.",
-        "translation": ""
+        "translation": "סימנים טובים: מוחא כפיים או מנסה, מחייך. שמרו על אווירה קלילה ומהנה."
       },
       "materials_needed": {
         "en": [
           "None"
         ],
         "translation": [
-          ""
+          "אין"
         ]
       },
       "step_by_step_instructions": {
@@ -97,10 +97,10 @@
           "Celebrate their clapping."
         ],
         "translation": [
-          "",
-          "",
-          "",
-          ""
+          "שבו מול התינוק ומחאו כפיים לאט תוך כדי שירה.",
+          "עצרו ובדקו אם הוא מוחא כפיים.",
+          "עזרו לו למחוא כפיים בהנחיה עדינה של ידיו.",
+          "חגגו את מחיאות הכפיים שלו."
         ]
       }
     },
@@ -108,26 +108,26 @@
       "exercise_id": "w34_babble_conversation",
       "title": {
         "en": "Babble Conversations",
-        "translation": ""
+        "translation": "שיחות מלמול"
       },
       "purpose_and_benefits": {
         "en": "Responding to babble as conversation teaches turn-taking, intonation and the social purpose of language. It boosts babbling frequency and variety.",
-        "translation": ""
+        "translation": "תגובה למלמול כאילו היה שיחה מלמדת תורות, אינטונציה ואת המטרה החברתית של השפה. היא מגבירה את התדירות והגיוון של המלמול."
       },
       "why_important_this_week": {
         "en": "In Week 34 babble sounds more conversational, with rises and falls. Engaging in 'conversations' now encourages babies to keep practising, supporting first words around Weeks 40–52.",
-        "translation": ""
+        "translation": "בשבוע 34 המלמול נשמע יותר כמו שיחה, עם עליות וירידות. השתתפות ב'שיחות' עכשיו מעודדת את התינוקות להמשיך לתרגל, ותומכת במילים ראשונות בסביבות שבועות 40–52."
       },
       "what_to_watch_for": {
         "en": "Good signs: babbling back, looking at your face, gesturing. Pauses are important.",
-        "translation": ""
+        "translation": "סימנים טובים: ממלמל בחזרה, מסתכל על הפנים שלכם, משתמש בתנועות. ההפסקות חשובות."
       },
       "materials_needed": {
         "en": [
           "None"
         ],
         "translation": [
-          ""
+          "אין"
         ]
       },
       "step_by_step_instructions": {
@@ -138,10 +138,10 @@
           "Keep the back-and-forth going for several turns."
         ],
         "translation": [
-          "",
-          "",
-          "",
-          ""
+          "הגיבו למלמול של התינוק כאילו זו שיחה אמיתית.",
+          "השתמשו בהבעות פנים ובתנועות: 'באמת? ספר לי עוד!'",
+          "עצרו וחכו לתשובה שלו.",
+          "המשיכו את ההלוך ושוב כמה תורות."
         ]
       }
     }

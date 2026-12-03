@@ -6,15 +6,15 @@
   "week": {
     "week_title": {
       "en": "Week 18: Belly-to-Back Rolling Cues & Back-and-Forth Play",
-      "translation": ""
+      "translation": "שבוע 18: רמזים להתהפכות מהבטן לגב ומשחקי הלוך ושוב"
     },
     "developmental_stage_summary": {
       "en": "Many babies now roll from tummy to back, sometimes surprising themselves. Grasping is strong, and toys are explored with hands, eyes and mouth. Your baby enjoys simple social routines and may become frustrated when a toy is out of reach.",
-      "translation": ""
+      "translation": "תינוקות רבים מתהפכים עכשיו מהבטן לגב, ולפעמים מפתיעים את עצמם. האחיזה חזקה, וצעצועים נחקרים בידיים, בעיניים ובפה. התינוק נהנה משגרות חברתיות פשוטות ויתכן שיתוסכל כשצעצוע רחוק מהישג ידו."
     },
     "why_this_week_matters": {
       "en": "Rolling gives babies their first way to change position on their own. Practising both directions builds confidence and symmetry. Simple give-and-take play introduces turn-taking with objects, an early step toward cooperation and communication.",
-      "translation": ""
+      "translation": "ההתהפכות נותנת לתינוקות את הדרך הראשונה לשנות תנוחה בעצמם. תרגול לשני הכיוונים בונה ביטחון וסימטריה. משחק פשוט של נתינה וקבלה מציג תורות עם חפצים, צעד מוקדם לקראת שיתוף פעולה ותקשורת."
     }
   },
   "exercises": [
@@ -22,19 +22,19 @@
       "exercise_id": "w18_belly_to_back_cue",
       "title": {
         "en": "Belly-to-Back Rolling Cue",
-        "translation": ""
+        "translation": "רמז להתהפכות מהבטן לגב"
       },
       "purpose_and_benefits": {
         "en": "Following the toy over the shoulder shifts weight to one side and starts rotation. Tucking the elbow removes the 'block' so the body can roll. This builds the coordination of head, shoulders and trunk needed for independent rolling.",
-        "translation": ""
+        "translation": "מעקב אחרי הצעצוע מעל הכתף מעביר משקל לצד אחד ומתחיל סיבוב. קירוב המרפק לגוף מסיר את ה'חסימה' כך שהגוף יכול להתגלגל. זה בונה את התיאום בין הראש, הכתפיים והגו שנדרש להתהפכות עצמאית."
       },
       "why_important_this_week": {
         "en": "In Week 18 tummy-to-back rolling is commonly emerging. Gentle cues now help your baby find the movement on both sides, supporting balanced development before they start rolling back-to-tummy in Weeks 21–24.",
-        "translation": ""
+        "translation": "בשבוע 18 ההתהפכות מהבטן לגב מופיעה לעיתים קרובות. רמזים עדינים עכשיו עוזרים לתינוק למצוא את התנועה לשני הצדדים, ותומכים בהתפתחות מאוזנת לפני שיתחיל להתהפך מהגב לבטן בשבועות 21–24."
       },
       "what_to_watch_for": {
         "en": "Good signs: turning to follow the toy, tipping over with little help, looking pleased. Practise only on the floor. Once your baby rolls, always keep a hand on them on raised surfaces like changing tables.",
-        "translation": ""
+        "translation": "סימנים טובים: מסתובב כדי לעקוב אחרי הצעצוע, מתהפך עם מעט עזרה, נראה מרוצה. תרגלו רק על הרצפה. ברגע שהתינוק מתהפך, החזיקו תמיד יד עליו על משטחים מוגבהים כמו שידת החתלה."
       },
       "materials_needed": {
         "en": [
@@ -42,8 +42,8 @@
           "Toy"
         ],
         "translation": [
-          "",
-          ""
+          "מזרן משחק",
+          "צעצוע"
         ]
       },
       "step_by_step_instructions": {
@@ -55,11 +55,11 @@
           "Practise toward both sides, 2–3 times each."
         ],
         "translation": [
-          "",
-          "",
-          "",
-          "",
-          ""
+          "הניחו את התינוק על הבטן, נשען על האמות.",
+          "הזיזו צעצוע לאט למעלה ומעל הכתף שלו, כך שיסובב את הראש כדי לעקוב אחריו.",
+          "כשהוא מסתובב, קרבו בעדינות את המרפק באותו צד אל הגוף כדי לעזור לו להתהפך.",
+          "תנו לו להתגלגל על הגב, וחגגו.",
+          "תרגלו לשני הצדדים, 2–3 פעמים לכל צד."
         ]
       }
     },
@@ -67,26 +67,26 @@
       "exercise_id": "w18_shake_and_listen_toys",
       "title": {
         "en": "Different Sounds, Different Toys",
-        "translation": ""
+        "translation": "צלילים שונים, צעצועים שונים"
       },
       "purpose_and_benefits": {
         "en": "Linking specific sounds with specific objects builds auditory discrimination and early categorisation. Hearing a sound word repeated with an action supports the connection between sounds and meaning.",
-        "translation": ""
+        "translation": "קישור צלילים מסוימים לחפצים מסוימים בונה הבחנה שמיעתית וסיווג מוקדם. שמיעת מילת צליל שחוזרת יחד עם פעולה תומכת בקשר בין צלילים למשמעות."
       },
       "why_important_this_week": {
         "en": "In Week 18 your baby can grasp and shake toys deliberately and is noticing differences between sounds. Pairing sounds with objects and words now strengthens the listening skills that underpin understanding first words.",
-        "translation": ""
+        "translation": "בשבוע 18 התינוק יכול לתפוס ולנער צעצועים בכוונה ומבחין בהבדלים בין צלילים. צימוד צלילים לחפצים ולמילים עכשיו מחזק את כישורי ההקשבה שעליהם נשענת הבנת המילים הראשונות."
       },
       "what_to_watch_for": {
         "en": "Good signs: shaking or squeezing toys to make sounds, looking toward the right toy, babbling. Squeaky toys should be made for babies, without removable squeakers.",
-        "translation": ""
+        "translation": "סימנים טובים: מנער או לוחץ צעצועים כדי להשמיע צלילים, מסתכל לעבר הצעצוע הנכון, ממלמל. צעצועים מצפצפים צריכים להיות מיועדים לתינוקות, בלי מצפצף שאפשר להוציא."
       },
       "materials_needed": {
         "en": [
           "3 sound toys: rattle, crinkly fabric, soft squeaky toy"
         ],
         "translation": [
-          ""
+          "3 צעצועים משמיעי צלילים: רעשן, בד מרשרש, צעצוע רך מצפצף"
         ]
       },
       "step_by_step_instructions": {
@@ -98,11 +98,11 @@
           "See if they look at the right toy when you make its sound again."
         ],
         "translation": [
-          "",
-          "",
-          "",
-          "",
-          ""
+          "הושיבו את התינוק נתמך מולכם.",
+          "השמיעו צליל עם צעצוע אחד ותנו לו שם: 'רשרוש, רשרוש!'",
+          "תנו את הצעצוע לתינוק ותנו לו להשמיע את הצליל.",
+          "הציגו את הצעצוע הבא ותנו שם לצליל שלו.",
+          "בדקו אם הוא מסתכל על הצעצוע הנכון כשאתם משמיעים שוב את הצליל שלו."
         ]
       }
     },
@@ -110,26 +110,26 @@
       "exercise_id": "w18_give_and_take_toy",
       "title": {
         "en": "Your Turn, My Turn Toy Game",
-        "translation": ""
+        "translation": "משחק צעצוע: תורך, תורי"
       },
       "purpose_and_benefits": {
         "en": "This simple exchange teaches turn-taking, joint attention (both looking at the same toy) and early cooperation. Releasing an object on purpose is also a new fine-motor skill.",
-        "translation": ""
+        "translation": "ההחלפה הפשוטה הזאת מלמדת תורות, קשב משותף (שניכם מסתכלים על אותו צעצוע) ושיתוף פעולה מוקדם. שחרור חפץ בכוונה הוא גם כישור מוטורי עדין חדש."
       },
       "why_important_this_week": {
         "en": "In Week 18 your baby is grasping firmly and starting to learn to let go. Turn-taking with objects now builds social routines that lead to back-and-forth games like rolling a ball in Weeks 49–52.",
-        "translation": ""
+        "translation": "בשבוע 18 התינוק אוחז בחוזקה ומתחיל ללמוד לשחרר. משחק תורות עם חפצים עכשיו בונה שגרות חברתיות שמובילות למשחקי הלוך ושוב כמו גלגול כדור בשבועות 49–52."
       },
       "what_to_watch_for": {
         "en": "Good signs: holding out the toy, looking at your face, smiling during the exchange. Most babies can't release on purpose yet, so don't pull the toy away.",
-        "translation": ""
+        "translation": "סימנים טובים: מושיט את הצעצוע, מסתכל על הפנים שלכם, מחייך במהלך ההחלפה. רוב התינוקות עדיין לא יכולים לשחרר בכוונה, אז אל תמשכו את הצעצוע ממנו."
       },
       "materials_needed": {
         "en": [
           "One easy-to-hold toy"
         ],
         "translation": [
-          ""
+          "צעצוע אחד שקל להחזיק"
         ]
       },
       "step_by_step_instructions": {
@@ -141,11 +141,11 @@
           "If they don't release it, that's fine. Keep it light and playful."
         ],
         "translation": [
-          "",
-          "",
-          "",
-          "",
-          ""
+          "שבו מול התינוק, כשהוא נתמך בישיבה.",
+          "תנו לו צעצוע: 'תורך!'",
+          "אחרי כמה שניות, הושיטו יד: 'תורי?' אם הוא משחרר, אמרו 'תודה!'",
+          "החזירו לו מיד: 'שוב תורך!'",
+          "אם הוא לא משחרר, זה בסדר. שמרו על אווירה קלילה ומשחקית."
         ]
       }
     }

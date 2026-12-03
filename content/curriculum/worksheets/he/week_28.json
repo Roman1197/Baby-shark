@@ -6,15 +6,15 @@
   "week": {
     "week_title": {
       "en": "Week 28: Steady Sitting & Two-Handed Exploration",
-      "translation": ""
+      "translation": "שבוע 28: ישיבה יציבה וחקירה בשתי ידיים"
     },
     "developmental_stage_summary": {
       "en": "Many babies now sit steadily for longer, sometimes without using their hands. They explore toys by turning, shaking, banging and passing them between hands. They may get upset when a familiar person leaves, which is a sign of attachment.",
-      "translation": ""
+      "translation": "תינוקות רבים יושבים עכשיו ביציבות זמן רב יותר, לפעמים בלי להשתמש בידיים. הם חוקרים צעצועים בסיבוב, בניעור, בדפיקה ובהעברה בין הידיים. יתכן שיתעצבו כשאדם מוכר עוזב, וזה סימן להתקשרות."
     },
     "why_this_week_matters": {
       "en": "Steady sitting lets babies use both hands freely for exploring. Two-handed play builds coordination, and gentle goodbye routines help babies manage separation.",
-      "translation": ""
+      "translation": "ישיבה יציבה מאפשרת לתינוקות להשתמש בשתי הידיים בחופשיות לחקירה. משחק בשתי ידיים בונה קואורדינציה, ושגרות פרידה עדינות עוזרות לתינוקות להתמודד עם פרידה."
     }
   },
   "exercises": [
@@ -22,19 +22,19 @@
       "exercise_id": "w28_side_reach_sitting",
       "title": {
         "en": "Sideways Reach in Sitting",
-        "translation": ""
+        "translation": "הושטה הצידה בישיבה"
       },
       "purpose_and_benefits": {
         "en": "Reaching to the side challenges sideways balance and trunk rotation, and trains the sideways protective reaction, where a hand goes out to the side to stop a fall.",
-        "translation": ""
+        "translation": "הושטה הצידה מאתגרת את שיווי המשקל לצדדים ואת סיבוב הגו, ומאמנת את תגובת ההגנה הצידית, שבה יד נשלחת הצידה כדי לבלום נפילה."
       },
       "why_important_this_week": {
         "en": "In Week 28 forward balance is usually good, and sideways balance is developing. Practising now builds the stability needed to sit independently and move from sitting to crawling.",
-        "translation": ""
+        "translation": "בשבוע 28 שיווי המשקל קדימה בדרך כלל טוב, ושיווי המשקל לצדדים מתפתח. תרגול עכשיו בונה את היציבות שנדרשת לישיבה עצמאית ולמעבר מישיבה לזחילה."
       },
       "what_to_watch_for": {
         "en": "Good signs: reaching to the side, catching themselves with one hand, returning upright. Stay close and keep hard furniture edges out of the way.",
-        "translation": ""
+        "translation": "סימנים טובים: מושיט יד הצידה, בולם את עצמו ביד אחת, חוזר לזקיפות. הישארו קרוב והרחיקו פינות קשות של רהיטים."
       },
       "materials_needed": {
         "en": [
@@ -43,9 +43,9 @@
           "Cushions"
         ],
         "translation": [
-          "",
-          "",
-          ""
+          "מזרן משחק",
+          "צעצועים",
+          "כריות"
         ]
       },
       "step_by_step_instructions": {
@@ -57,11 +57,11 @@
           "Stay close and practise for a few minutes."
         ],
         "translation": [
-          "",
-          "",
-          "",
-          "",
-          ""
+          "הושיבו את התינוק על המזרן עם כריות מסביב.",
+          "הניחו צעצועים משמאלו ומימינו, מעט מחוץ להישג יד.",
+          "עודדו אותו להושיט יד הצידה, ואז לחזור לישיבה.",
+          "שימו לב אם הוא שולח יד כדי לבלום את עצמו.",
+          "הישארו קרוב ותרגלו כמה דקות."
         ]
       }
     },
@@ -69,26 +69,26 @@
       "exercise_id": "w28_explore_turn_shake",
       "title": {
         "en": "Turn, Shake, Explore",
-        "translation": ""
+        "translation": "מסובבים, מנערים, חוקרים"
       },
       "purpose_and_benefits": {
         "en": "Turning and manipulating objects builds wrist rotation, finger control and bilateral coordination. Exploring shapes and weights builds early understanding of object properties.",
-        "translation": ""
+        "translation": "סיבוב ותפעול חפצים בונים סיבוב של שורש כף היד, שליטה באצבעות וקואורדינציה דו־צדדית. חקירת צורות ומשקלים בונה הבנה מוקדמת של תכונות חפצים."
       },
       "why_important_this_week": {
         "en": "In Week 28 your baby is actively exploring objects with both hands. Offering varied shapes now builds the skills needed for posting, stacking and container play in Weeks 37–44.",
-        "translation": ""
+        "translation": "בשבוע 28 התינוק חוקר חפצים באופן פעיל בשתי ידיים. הצעת צורות מגוונות עכשיו בונה את הכישורים שנדרשים להשחלה דרך פתחים, לבנייה ולמשחק עם כלים בשבועות 37–44."
       },
       "what_to_watch_for": {
         "en": "Good signs: turning objects, passing them between hands, focused exploration. Objects should be too large to swallow.",
-        "translation": ""
+        "translation": "סימנים טובים: מסובב חפצים, מעביר אותם בין הידיים, חוקר בריכוז. החפצים צריכים להיות גדולים מכדי שאפשר יהיה לבלוע אותם."
       },
       "materials_needed": {
         "en": [
           "3 safe objects with different shapes (ball, block, ring)"
         ],
         "translation": [
-          ""
+          "3 חפצים בטוחים בצורות שונות (כדור, קובייה, טבעת)"
         ]
       },
       "step_by_step_instructions": {
@@ -99,10 +99,10 @@
           "Offer the next object when they lose interest."
         ],
         "translation": [
-          "",
-          "",
-          "",
-          ""
+          "הושיבו את התינוק והציעו חפץ אחד בכל פעם.",
+          "תנו לו להפוך אותו, לנער אותו, לדפוק בו ולהעביר אותו בין הידיים.",
+          "תארו את מה שהוא עושה: 'אתה מסובב אותו!'",
+          "הציעו את החפץ הבא כשהוא מאבד עניין."
         ]
       }
     },
@@ -110,26 +110,26 @@
       "exercise_id": "w28_goodbye_routine",
       "title": {
         "en": "Gentle Goodbye Routine",
-        "translation": ""
+        "translation": "שגרת פרידה עדינה"
       },
       "purpose_and_benefits": {
         "en": "Predictable goodbyes and returns build trust, help your baby learn that you come back, and support emotional regulation during separation. Waving also introduces gestures.",
-        "translation": ""
+        "translation": "פרידות וחזרות צפויות בונות אמון, עוזרות לתינוק ללמוד שאתם חוזרים, ותומכות בוויסות רגשי בזמן פרידה. נפנוף לשלום גם מציג תנועות."
       },
       "why_important_this_week": {
         "en": "In Week 28 many babies begin to show separation anxiety. Gentle, consistent goodbye routines now help them cope with this normal stage, which often peaks around Weeks 36–52.",
-        "translation": ""
+        "translation": "בשבוע 28 תינוקות רבים מתחילים להראות חרדת פרידה. שגרות פרידה עדינות ועקביות עכשיו עוזרות להם להתמודד עם השלב הרגיל הזה, שמגיע לעיתים קרובות לשיאו בסביבות שבועות 36–52."
       },
       "what_to_watch_for": {
         "en": "Good signs: calming when you return, beginning to watch for your wave. Some crying is normal. Avoid sneaking out, which can increase anxiety.",
-        "translation": ""
+        "translation": "סימנים טובים: נרגע כשאתם חוזרים, מתחיל לחכות לנפנוף שלכם. מעט בכי הוא דבר רגיל. הימנעו מהתגנבות החוצה, שעלולה להגביר את החרדה."
       },
       "materials_needed": {
         "en": [
           "None"
         ],
         "translation": [
-          ""
+          "אין"
         ]
       },
       "step_by_step_instructions": {
@@ -140,10 +140,10 @@
           "Repeat regularly so it becomes predictable."
         ],
         "translation": [
-          "",
-          "",
-          "",
-          ""
+          "כשאתם יוצאים מהחדר, אמרו לתינוק ברוגע: 'אני הולך/ת למטבח. אני כבר חוזר/ת.'",
+          "נפנפו ואמרו 'ביי־ביי!'",
+          "חזרו אחרי זמן קצר ואמרו 'חזרתי!' עם חיוך.",
+          "חזרו על כך באופן קבוע כדי שזה יהיה צפוי."
         ]
       }
     }

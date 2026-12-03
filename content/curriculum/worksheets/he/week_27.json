@@ -6,15 +6,15 @@
   "week": {
     "week_title": {
       "en": "Week 27: Pivoting for Toys & Half-Hidden Finds",
-      "translation": ""
+      "translation": "שבוע 27: הסתובבות אל צעצועים ומציאת חפצים מוסתרים למחצה"
     },
     "developmental_stage_summary": {
       "en": "Your baby is likely pivoting on their tummy and may scoot backward before they can go forward. They are starting to search for a toy that's partly hidden, showing growing memory and understanding of objects. Babbling is longer and more varied.",
-      "translation": ""
+      "translation": "התינוק כנראה מסתובב על הבטן ויתכן שיזחל אחורה לפני שיוכל להתקדם. הוא מתחיל לחפש צעצוע שמוסתר בחלקו, ומראה זיכרון והבנה הולכים וגדלים של חפצים. המלמול ארוך ומגוון יותר."
     },
     "why_this_week_matters": {
       "en": "Purposeful movement toward toys builds strength and problem-solving. Searching for partly hidden objects strengthens memory and object permanence, and longer babble chains prepare for word-like sounds.",
-      "translation": ""
+      "translation": "תנועה מכוונת לעבר צעצועים בונה כוח ופתרון בעיות. חיפוש חפצים מוסתרים למחצה מחזק את הזיכרון ואת קביעות האובייקט, ושרשראות מלמול ארוכות יותר מכינות לצלילים דמויי מילים."
     }
   },
   "exercises": [
@@ -22,19 +22,19 @@
       "exercise_id": "w27_pivot_to_reach",
       "title": {
         "en": "Pivot-to-Reach Challenge",
-        "translation": ""
+        "translation": "אתגר הסתובבות והושטה"
       },
       "purpose_and_benefits": {
         "en": "Pivoting to toys at wider angles requires stronger arm pushes and bigger weight shifts, building the shoulder strength and body control used for crawling.",
-        "translation": ""
+        "translation": "הסתובבות אל צעצועים בזוויות רחבות יותר מחייבת דחיפות זרועות חזקות יותר והעברות משקל גדולות יותר, ובונה את כוח הכתפיים ואת השליטה בגוף שמשמשים לזחילה."
       },
       "why_important_this_week": {
         "en": "In Week 27 pivoting is becoming more confident. Increasing the challenge now builds strength for moving forward on the tummy or hands and knees, often starting around Weeks 33–40.",
-        "translation": ""
+        "translation": "בשבוע 27 ההסתובבות נעשית בטוחה יותר. הגברת האתגר עכשיו בונה כוח להתקדמות על הבטן או על הידיים והברכיים, שמתחילה לעיתים קרובות בסביבות שבועות 33–40."
       },
       "what_to_watch_for": {
         "en": "Good signs: turning further, persisting, grabbing toys. Awake and supervised only. Backward scooting is normal and is a sign of developing strength.",
-        "translation": ""
+        "translation": "סימנים טובים: מסתובב רחוק יותר, מתמיד, תופס צעצועים. רק כשהתינוק ער ובהשגחה. זחילה אחורה היא דבר רגיל וסימן לכוח מתפתח."
       },
       "materials_needed": {
         "en": [
@@ -42,8 +42,8 @@
           "2 favourite toys"
         ],
         "translation": [
-          "",
-          ""
+          "מזרן משחק",
+          "2 צעצועים אהובים"
         ]
       },
       "step_by_step_instructions": {
@@ -55,11 +55,11 @@
           "Keep the session to about 5 minutes."
         ],
         "translation": [
-          "",
-          "",
-          "",
-          "",
-          ""
+          "הניחו את התינוק על הבטן.",
+          "הניחו צעצוע אחד לצידו ואחר מעט מאחוריו, מעט מחוץ להישג יד.",
+          "עודדו אותו להסתובב לעבר הצעצוע הראשון, ואז לעבר השני.",
+          "עזרו בדחיפה עדינה באגן רק אם הוא נתקע.",
+          "הגבילו את התרגול לכ־5 דקות."
         ]
       }
     },
@@ -67,19 +67,19 @@
       "exercise_id": "w27_half_hidden_toy",
       "title": {
         "en": "Find the Half-Hidden Toy",
-        "translation": ""
+        "translation": "מצאו את הצעצוע המוסתר למחצה"
       },
       "purpose_and_benefits": {
         "en": "Searching for a partly hidden toy builds early object permanence, the understanding that objects still exist when covered. It also practises memory, attention and purposeful hand use.",
-        "translation": ""
+        "translation": "חיפוש צעצוע שמוסתר בחלקו בונה קביעות אובייקט מוקדמת, ההבנה שחפצים ממשיכים להתקיים כשהם מכוסים. הוא גם מתרגל זיכרון, קשב ושימוש מכוון בידיים."
       },
       "why_important_this_week": {
         "en": "In Week 27 your baby is beginning to understand that a partly visible toy is still there. Practising now builds toward finding fully hidden toys around Weeks 29–32.",
-        "translation": ""
+        "translation": "בשבוע 27 התינוק מתחיל להבין שצעצוע שנראה בחלקו עדיין שם. תרגול עכשיו בונה לקראת מציאת צעצועים מוסתרים לגמרי בסביבות שבועות 29–32."
       },
       "what_to_watch_for": {
         "en": "Good signs: pulling the cloth, looking pleased, repeating. If they lose interest, show more of the toy.",
-        "translation": ""
+        "translation": "סימנים טובים: מושך את הבד, נראה מרוצה, חוזר על כך. אם הוא מאבד עניין, חשפו חלק גדול יותר מהצעצוע."
       },
       "materials_needed": {
         "en": [
@@ -87,8 +87,8 @@
           "Favourite toy"
         ],
         "translation": [
-          "",
-          ""
+          "בד קטן",
+          "צעצוע אהוב"
         ]
       },
       "step_by_step_instructions": {
@@ -100,11 +100,11 @@
           "Celebrate: 'You found it!'"
         ],
         "translation": [
-          "",
-          "",
-          "",
-          "",
-          ""
+          "הושיבו את התינוק נתמך והראו לו צעצוע.",
+          "בזמן שהוא מסתכל, כסו את הצעצוע בבד והשאירו חלק ממנו גלוי.",
+          "שאלו 'איפה הצעצוע?' וחכו.",
+          "תנו לו למשוך את הבד כדי למצוא אותו.",
+          "חגגו: 'מצאת!'"
         ]
       }
     },
@@ -112,26 +112,26 @@
       "exercise_id": "w27_babble_chains",
       "title": {
         "en": "Babble Chains",
-        "translation": ""
+        "translation": "שרשראות מלמול"
       },
       "purpose_and_benefits": {
         "en": "Longer syllable chains train breath control and rapid mouth movements. Responding and expanding encourages variety, which is linked to later vocabulary.",
-        "translation": ""
+        "translation": "שרשראות הברות ארוכות יותר מאמנות שליטה בנשימה ותנועות פה מהירות. תגובה והרחבה מעודדות גיוון, שקשור לאוצר מילים בהמשך."
       },
       "why_important_this_week": {
         "en": "In Week 27 babble is longer and more varied. Building on it now supports the move toward word-like sounds later in the year.",
-        "translation": ""
+        "translation": "בשבוע 27 המלמול ארוך ומגוון יותר. בנייה עליו עכשיו תומכת במעבר לצלילים דמויי מילים בהמשך השנה."
       },
       "what_to_watch_for": {
         "en": "Good signs: long babbles, babbling back. If babbling seems to stop or regress, mention it to your pediatrician.",
-        "translation": ""
+        "translation": "סימנים טובים: מלמולים ארוכים, ממלמל בחזרה. אם נראה שהמלמול נפסק או נסוג, ציינו זאת בפני רופא/ת הילדים."
       },
       "materials_needed": {
         "en": [
           "None"
         ],
         "translation": [
-          ""
+          "אין"
         ]
       },
       "step_by_step_instructions": {
@@ -142,10 +142,10 @@
           "Copy their babble, adding one new syllable."
         ],
         "translation": [
-          "",
-          "",
-          "",
-          ""
+          "שבו פנים מול פנים.",
+          "אמרו שרשראות מלמול ארוכות יותר לאט: 'בה־בה־בה־בה', 'דה־דה־דה'.",
+          "עצרו לתור של התינוק.",
+          "חקו את המלמול שלו, והוסיפו הברה חדשה אחת."
         ]
       }
     }
