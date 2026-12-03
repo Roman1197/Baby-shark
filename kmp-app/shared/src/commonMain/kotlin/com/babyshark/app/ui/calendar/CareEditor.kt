@@ -15,6 +15,7 @@ import com.babyshark.app.data.dto.CareLogCreate
 import com.babyshark.app.data.dto.CareLogOut
 import com.babyshark.app.data.dto.CareLogUpdate
 import com.babyshark.app.data.dto.CareOptions
+import com.babyshark.app.i18n.CalendarStrings
 import com.babyshark.app.i18n.LocalStrings
 import com.babyshark.app.i18n.Strings
 import kotlinx.datetime.Clock
@@ -54,22 +55,24 @@ data class CareDraft(
     private val amountMl: Int? get() = amount.trim().toIntOrNull()
     private val usesAmount get() = kind == CareKind.FEEDING && (method == "bottle" || method == "solids")
 
-    /** Same rules as backend/app/domain/care.py, so Save is only offered for what the server accepts. */
-    val valid: Boolean
-        get() {
-            val soon = Clock.System.now() + 10.minutes
-            val fieldsOk = when (kind) {
-                CareKind.FEEDING -> method != null && (!usesAmount || amount.isBlank() || (amountMl ?: 0) in 1..CareOptions.MAX_AMOUNT_ML)
-                CareKind.DIAPER -> diaper != null
-                CareKind.MOOD -> mood != null
-                CareKind.HEALTH -> note.isNotBlank()
-                else -> true
-            }
-            val end = endAt
-            val lengthOk = end == null || (end - startAt) <= (if (kind == CareKind.SLEEP) 16 * 60 else 3 * 60).minutes
-            return fieldsOk && lengthOk && startAt <= soon && (end == null || end <= soon) &&
-                note.length <= CareOptions.MAX_NOTE
+    /**
+     * Why the server would refuse this entry (same rules as backend/app/domain/care.py), or null when it can be
+     * saved. Shown above the buttons, so a greyed-out Save always says why.
+     */
+    fun problem(s: CalendarStrings): String? {
+        val soon = Clock.System.now() + 10.minutes
+        val end = endAt
+        return when {
+            startAt > soon || (end != null && end > soon) -> s.errFutureTime
+            end != null && (end - startAt) > (if (kind == CareKind.SLEEP) 16 * 60 else 3 * 60).minutes -> s.errTooLong
+            kind == CareKind.FEEDING && method == null -> s.errPickOption
+            kind == CareKind.FEEDING && usesAmount && amount.isNotBlank() && (amountMl ?: 0) !in 1..CareOptions.MAX_AMOUNT_ML -> s.errAmount
+            kind == CareKind.DIAPER && diaper == null -> s.errPickOption
+            kind == CareKind.MOOD && mood == null -> s.errPickOption
+            kind == CareKind.HEALTH && note.isBlank() -> s.errNoteNeeded
+            else -> null
         }
+    }
 
     fun toCreate(): CareLogCreate = CareLogCreate(
         kind = kind, startedAt = startAt.toString(), endedAt = endAt?.toString(),
@@ -174,6 +177,7 @@ fun CareEditorDialog(initial: CareDraft, onSave: (CareDraft) -> Unit, onDelete: 
                     else -> Unit
                 }
 
+                d.problem(t.cal)?.let { Text(it, color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.bodySmall) }
                 OutlinedTextField(
                     value = d.note, onValueChange = { v -> d = d.copy(note = v.take(CareOptions.MAX_NOTE)) },
                     label = { Text(if (d.kind == CareKind.HEALTH) t.cal.noteRequired else t.cal.noteLabel) },
@@ -181,7 +185,7 @@ fun CareEditorDialog(initial: CareDraft, onSave: (CareDraft) -> Unit, onDelete: 
                 )
             }
         },
-        confirmButton = { TextButton(onClick = { onSave(d) }, enabled = d.valid) { Text(t.cal.saveLabel) } },
+        confirmButton = { TextButton(onClick = { onSave(d) }, enabled = d.problem(t.cal) == null) { Text(t.cal.saveLabel) } },
         dismissButton = {
             Row {
                 if (onDelete != null) TextButton(onClick = onDelete) { Text(t.cal.deleteLabel, color = MaterialTheme.colorScheme.error) }
