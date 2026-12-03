@@ -103,18 +103,19 @@ fun DomainChip(domain: Domain) {
  * ad that opens the week once; [Unlock.PAID] weeks (26–52) open only with the full plan.
  */
 @Composable
-fun LockedWeekCard(unlock: Unlock, onUnlock: () -> Unit, onWatchAd: () -> Unit, busy: Boolean = false) {
+fun LockedWeekCard(unlock: Unlock, onUnlock: () -> Unit, onWatchAd: () -> Unit, busy: Boolean = false, ads: Int = 1) {
     val s = LocalStrings.current
     val byAd = unlock == Unlock.AD
+    val two = ads >= 2  // weeks 26–52: two ads open the week, then one per activity
     Card(colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant)) {
         Column(Modifier.fillMaxWidth().padding(20.dp), horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.spacedBy(8.dp)) {
             Icon(Icons.Filled.Lock, null, tint = MaterialTheme.colorScheme.primary)
-            Text(if (byAd) s.weekAdTitle else s.weekLockedTitle, style = MaterialTheme.typography.titleMedium, textAlign = TextAlign.Center)
-            Text(if (byAd) s.weekAdBody else s.weekLockedBody, textAlign = TextAlign.Center, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            Text(if (two) s.weekTwoAdsTitle else if (byAd) s.weekAdTitle else s.weekLockedTitle, style = MaterialTheme.typography.titleMedium, textAlign = TextAlign.Center)
+            Text(if (two) s.weekTwoAdsBody else if (byAd) s.weekAdBody else s.weekLockedBody, textAlign = TextAlign.Center, color = MaterialTheme.colorScheme.onSurfaceVariant)
             if (byAd) {
                 Button(onClick = onWatchAd, enabled = !busy, modifier = Modifier.fillMaxWidth()) {
-                    Icon(Icons.Filled.PlayCircle, null); Spacer(Modifier.width(8.dp)); Text(s.openWeekWithAd)
+                    Icon(Icons.Filled.PlayCircle, null); Spacer(Modifier.width(8.dp)); Text(if (two) s.openWeekWithTwoAds else s.openWeekWithAd)
                 }
                 OutlinedButton(onClick = onUnlock, modifier = Modifier.fillMaxWidth()) { Text(s.unlockFullPlan) }
             } else {

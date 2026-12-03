@@ -10,7 +10,7 @@ from dataclasses import dataclass
 
 from fastapi import HTTPException, status
 
-from app.domain.access import Access, can_tick, exercise_access, week_access
+from app.domain.access import Access, can_tick, exercise_access, week_access, week_ads_required
 from app.domain.age import MAX_WEEK, MIN_WEEK
 from app.domain.plan import Candidate, normalize_budget, select_daily_exercises
 from app.domain.progress import StepInfo, domain_breakdown, is_step_done, week_status
@@ -200,6 +200,7 @@ async def today(session: FsSession, baby: Baby, locale: str = DEFAULT) -> TodayR
         medical_disclaimer=msg(locale, "disclaimer"),
         week_locked=locked,
         week_unlock=w_access if locked else "open",
+        week_unlock_ads=week_ads_required(age.active_week, premium) if locked else 0,
     )
 
 
@@ -240,6 +241,7 @@ async def roadmap(session: FsSession, baby: Baby, locale: str = DEFAULT) -> Road
             exercises_total=len(ex_ids),
             locked=week_access(n, premium) != "open",
             unlock=week_access(n, premium),
+            unlock_ads=week_ads_required(n, premium),
         ))
 
     completed_ex_ids = [e for _, e in completed]
@@ -312,6 +314,7 @@ async def week_detail(
             medical_disclaimer=msg(locale, "disclaimer"),
             locked=True,
             unlock=w_access,
+            unlock_ads=week_ads_required(week_number, premium),
         )
     return WeekDetailResponse(
         week_number=week_number,

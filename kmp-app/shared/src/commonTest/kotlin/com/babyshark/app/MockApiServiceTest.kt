@@ -110,11 +110,14 @@ class MockApiServiceTest {
             assertFailsWith<ApiException.PaymentRequired> { api.setExerciseDone(baby.id, third.id, 11, true) }
         }
 
-        // Weeks 26–52: paid only, no ad opens them.
+        // Weeks 26–52: two ads open the week, then each activity opens with one more ad.
         val week26 = AppJson.decodeFromString(WeekDetailResponse.serializer(), api.weekJson(baby.id, 26))
-        assertTrue(week26.locked && week26.unlock == Unlock.PAID)
-        assertFailsWith<ApiException.PaymentRequired> { api.weekOpenedByAd(baby.id, 26) }
+        assertTrue(week26.locked && week26.unlock == Unlock.AD && week26.unlockAds == 2)
         assertTrue(week26.exercises.isEmpty() && week26.exercisesTotal > 0)
+        val opened26 = api.weekOpenedByAd(baby.id, 26)
+        assertTrue(!opened26.locked && opened26.exercises.all { it.unlock == Unlock.AD && it.instructions == null })
+        val one = api.exerciseOpenedByAd(baby.id, opened26.exercises.first().id, 26)
+        assertTrue(!one.locked && !one.instructions.isNullOrEmpty())
 
         MockBillingService(api).purchase("annual")
         assertTrue(api.subscription().hasPremium)

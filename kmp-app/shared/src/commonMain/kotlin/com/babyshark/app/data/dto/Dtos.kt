@@ -211,6 +211,8 @@ data class TodayResponse(
     /** The current week is part of the full plan: no activities are sent. */
     @SerialName("week_locked") val weekLocked: Boolean = false,
     @SerialName("week_unlock") val weekUnlock: Unlock = Unlock.OPEN,
+    /** Ads in a row that open the week: 1 in weeks 11–25, 2 in weeks 26–52. */
+    @SerialName("week_unlock_ads") val weekUnlockAds: Int = 0,
 )
 
 @Serializable
@@ -249,6 +251,7 @@ data class WeekSummary(
     @SerialName("exercises_total") val exercisesTotal: Int,
     val locked: Boolean = false,
     val unlock: Unlock = Unlock.OPEN,
+    @SerialName("unlock_ads") val unlockAds: Int = 0,
 )
 
 @Serializable
@@ -282,6 +285,8 @@ data class WeekDetailResponse(
     /** Not open to this parent: guidance, steps and activities are empty; the totals still count them. */
     val locked: Boolean = false,
     val unlock: Unlock = Unlock.OPEN,
+    /** Ads in a row that open the week: 1 in weeks 11–25, 2 in weeks 26–52. */
+    @SerialName("unlock_ads") val unlockAds: Int = 0,
 )
 
 @Serializable
