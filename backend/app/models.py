@@ -74,6 +74,8 @@ class Baby:
     primary_goal: str | None = None
     current_challenge: str | None = None
     created_at: datetime = field(default_factory=_now)
+    # When the push worker next needs to look at this baby (app/worker.py). None: never (curriculum done).
+    push_due_at: datetime | None = field(default_factory=_now)
 
 
 @model

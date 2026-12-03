@@ -15,7 +15,7 @@ from uuid import uuid4
 from app.fs import FsSession, IntegrityError, claim
 
 from app.domain import notifications as rules
-from app.models import DevicePushToken, NotificationDelivery, NotificationPreference, User
+from app.models import Baby, DevicePushToken, NotificationDelivery, NotificationPreference, User
 from app.schemas.notifications import NotificationPreferencesUpdate, PushDeviceRegister
 from app.services.notifications import PushMessage, PushSender
 
@@ -87,6 +87,8 @@ async def update_preferences(
     for field, value in body.model_dump(exclude_unset=True).items():
         if value is not None:
             setattr(pref, field, value)
+    for baby in await session.find(Baby, user_id=user.id):  # new time zone or quiet hours: re-plan their pushes
+        baby.push_due_at = _now()
     await session.commit()
     await session.refresh(pref)
     return pref

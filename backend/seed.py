@@ -138,6 +138,7 @@ async def main(demo: bool, publish_curriculum: bool = False, translate_curriculu
         tr_counts = await apply_translations(session) if translate_curriculum else None
         await seed_users(session, demo)
         await session.commit()
+        await content_cache.changed(session)  # new content version: running API processes reload
     print(f"Seeded weeks 0–{MAX_WEEK} ({len(WEEKS)} rich), {len(EXERCISES)} exercises, {len(MILESTONES)} milestones.")
     print(f"Curriculum: {counts['imported']} weeks imported (published: {publish_curriculum}), "
           f"{counts['kept']} kept as they are, {counts['seed_owned']} owned by the seed.")

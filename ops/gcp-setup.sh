@@ -57,6 +57,7 @@ index() {
 }
 index care_logs baby_id started_at
 index baby_exercise_completions baby_id completed_at
+index subscription_states status expires_at
 gcloud firestore backups schedules list --database="(default)" 2>/dev/null | grep -q retention \
   || gcloud firestore backups schedules create --database="(default)" --recurrence=daily --retention=7d > /dev/null
 gcloud iam service-accounts add-iam-policy-binding "$RUN_SA" \

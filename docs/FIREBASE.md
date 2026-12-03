@@ -58,16 +58,25 @@ copied back.
 
 ## What it costs
 
-| Part | Free each month | Baby Shark at a few thousand parents |
-|---|---|---|
-| Firestore | 50,000 reads and 20,000 writes a day, 1 GB | inside, roughly up to 1,000 daily active parents |
-| Cloud Run (API, admin, jobs) | 2 million requests, 180,000 vCPU-seconds | inside |
-| Firebase Hosting | 10 GB storage, 360 MB/day transfer | inside (JSON is small) |
-| Firestore backups | billed per GB stored | cents |
-| Secret Manager | 6 secret versions, 10,000 accesses | inside |
+Built to stay inside the free quotas as long as possible:
 
-The first cost to appear is Firestore reads, as parents grow past the free daily reads. A Today screen reads the
-baby, its progress (three small queries) and the cached curriculum. Watch Firebase console → Firestore → Usage.
+- A screen costs about 3–5 Firestore reads: the baby, one progress summary per baby (`baby_progress`,
+  `app/services/progress_store.py`) and the subscription. The curriculum is kept in memory; one small version
+  document says when to reload it (`_meta/content`).
+- The push worker reads only the babies whose `push_due_at` has come (about once a day each), never all of them.
+- "Last active" is written at most twice a day per parent. Responses are gzip-compressed (Hosting transfer).
+- Nothing runs when nobody uses the app (Cloud Run scales to zero; no minimum instances).
+
+| Daily active parents (≈ 3× registered) | Firestore | Cloud Run | Hosting | About per month |
+|---|---|---|---|---|
+| up to ~500 | free | free | free | **$0** |
+| 1,000 | < $1 | $0–2 | free | **~$2** |
+| 10,000 | ~$13 | ~$30 | ~$1 | **~$45** |
+| 100,000 | ~$135 | ~$250 | ~$25 | **~$400** |
+
+Rough guesses: per active parent a day about 90 reads, 20 writes and 30 API calls (daily pushes count for every
+registered baby). Firebase console → Usage and billing shows the real numbers; set budget alerts at $1 and $10.
+Firestore backups (daily, 7 days) cost cents; turn them off in the Firebase console if you want exactly $0.
 
 ## Good to know
 

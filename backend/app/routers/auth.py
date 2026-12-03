@@ -1,5 +1,5 @@
 import asyncio
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 
 from fastapi import APIRouter, HTTPException, Request, status
 from app.fs import IntegrityError
@@ -25,10 +25,13 @@ router = APIRouter(prefix="/auth", tags=["auth"])
 
 
 async def _seen(session: SessionDep, user: User, request: Request) -> None:
-    """Record that the parent is using the app now, and in which language (admin statistics)."""
-    user.last_active_at = datetime.now(timezone.utc)
+    """Record that the parent is using the app now, and in which language (admin statistics). At most one write
+    per 12 hours per parent (the statistics count days), so token refreshes stay free."""
+    now = datetime.now(timezone.utc)
+    if user.last_active_at is None or now - user.last_active_at > timedelta(hours=12):
+        user.last_active_at = now
     user.locale = resolve_locale(None, request.headers.get("accept-language"))
-    await session.commit()
+    await session.commit()  # writes nothing when neither changed
 
 
 def _pair(user: User) -> TokenPair:

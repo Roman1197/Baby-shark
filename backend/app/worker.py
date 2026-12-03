@@ -33,7 +33,7 @@ from app.domain.age import AgeInputError
 from app.i18n import localized
 from app.i18n.messages import msg
 from app.models import Baby, DevelopmentWeek, NotificationDelivery, NotificationPreference, SubscriptionState
-from app.services import push_service
+from app.services import content_cache, push_service
 from app.services.baby_service import infant_age
 from app.services.notifications import PushSender, get_push_sender
 
@@ -48,15 +48,49 @@ class Event:
     kwargs: dict[str, Any] = field(default_factory=dict)  # the rest of push_service.deliver's arguments
 
 
-async def _preferences(session: FsSession) -> dict[int, NotificationPreference]:
-    return {p.user_id: p for p in await session.find(NotificationPreference)}
+async def _preferences(session: FsSession, babies: list[Baby] | None = None) -> dict[int, NotificationPreference]:
+    """Push settings by user: of the given babies' parents only, or of everyone."""
+    if babies is None:
+        return {p.user_id: p for p in await session.find(NotificationPreference)}
+    ids = sorted({b.user_id for b in babies})
+    out: dict[int, NotificationPreference] = {}
+    for i in range(0, len(ids), 30):  # Firestore 'in' takes at most 30 values
+        out |= {p.user_id: p for p in await session.find(NotificationPreference, ("user_id", "in", ids[i:i + 30]))}
+    return out
 
 
-async def _published(session: FsSession) -> dict[int, DevelopmentWeek]:
-    return {
-        w.week_number: w
-        for w in await session.find(DevelopmentWeek, is_published=True)
-    }
+async def _published(session: FsSession, weeks: set[int] | None = None) -> dict[int, DevelopmentWeek]:
+    """Published weeks: only the given week numbers (one read for the list, then those weeks), or all of them."""
+    if weeks is None:
+        return {w.week_number: w for w in await session.find(DevelopmentWeek, is_published=True)}
+    wanted = sorted(weeks & await content_cache.published_weeks(session))
+    out: dict[int, DevelopmentWeek] = {}
+    for i in range(0, len(wanted), 30):
+        out |= {w.week_number: w for w in await session.find(DevelopmentWeek, ("week_number", "in", wanted[i:i + 30]))}
+    return out
+
+
+async def _due(session: FsSession, now: datetime) -> list[Baby]:
+    """Babies whose push_due_at has come: the only ones a pass reads (not every baby every 15 minutes)."""
+    return await session.find(Baby, ("push_due_at", "<=", now), order_by="push_due_at", limit=BATCH)
+
+
+def next_due(baby: Baby, pref: NotificationPreference, now: datetime) -> datetime | None:
+    """The next moment this baby may need a push: its daily-plan minute, or the morning its next week starts
+    (at the end of quiet hours, so the weekly message isn't held back). None once the curriculum is done."""
+    local = rules.local_now(now, pref.timezone)
+    try:
+        age = infant_age(baby, today=local.date())
+    except AgeInputError:
+        return now + timedelta(days=1)
+    if age.curriculum_complete:
+        return None
+    slot = rules.DAILY_PLAN_LOCAL_HOUR * 60 + baby.id % rules.DAILY_PLAN_SPREAD_MINUTES
+    daily = local.replace(hour=slot // 60, minute=slot % 60, second=0, microsecond=0)
+    if daily <= local:
+        daily += timedelta(days=1)
+    start = datetime.combine(local.date() + timedelta(days=7 - age.day_in_week), pref.quiet_hours_end, local.tzinfo)
+    return min(daily, start).astimezone(timezone.utc)
 
 
 async def _babies(session: FsSession) -> AsyncIterator[list[Baby]]:
@@ -68,6 +102,14 @@ async def _babies(session: FsSession) -> AsyncIterator[list[Baby]]:
             return
         yield rows
         last_id = rows[-1].id
+
+
+async def _batches(session: FsSession, babies: list[Baby] | None) -> AsyncIterator[list[Baby]]:
+    if babies is not None:
+        yield babies
+        return
+    async for batch in _babies(session):
+        yield batch
 
 
 async def _already_final(keys: list[str]) -> set[str]:
@@ -104,7 +146,7 @@ async def deliver_all(sender: PushSender, events: list[Event], concurrency: int 
 
 
 async def check_and_emit_weekly_advancements(
-    session: FsSession, sender: PushSender, now: datetime | None = None
+    session: FsSession, sender: PushSender, now: datetime | None = None, babies: list[Baby] | None = None
 ) -> int:
     """Emit baby_week_advanced for each baby whose current week (0..52) hasn't been notified yet.
 
@@ -112,16 +154,22 @@ async def check_and_emit_weekly_advancements(
     local date. Only published weeks are announced, so the deep link never lands on "coming soon".
     """
     now = now or datetime.now(timezone.utc)
-    prefs, published = await _preferences(session), await _published(session)
+    prefs = await _preferences(session, babies)
+    published = await _published(session) if babies is None else None
     sent = 0
-    async for babies in _babies(session):
-        events: list[Event] = []
-        for baby in babies:
+    async for batch in _batches(session, babies):
+        ages = []
+        for baby in batch:
             pref = prefs.get(baby.user_id) or push_service.default_preferences(baby.user_id)
             try:
-                age = infant_age(baby, today=rules.local_now(now, pref.timezone).date())
+                ages.append((baby, pref, infant_age(baby, today=rules.local_now(now, pref.timezone).date())))
             except AgeInputError:
                 continue
+        if babies is not None:
+            published = await _published(session, {a.active_week for _, _, a in ages})
+        assert published is not None
+        events: list[Event] = []
+        for baby, pref, age in ages:
             week = age.active_week
             if age.curriculum_complete or not rules.valid_week(week) or week not in published:
                 continue
@@ -139,17 +187,20 @@ async def check_and_emit_weekly_advancements(
     return sent
 
 
-async def emit_daily_plan_ready(session: FsSession, sender: PushSender, now: datetime | None = None) -> int:
+async def emit_daily_plan_ready(
+    session: FsSession, sender: PushSender, now: datetime | None = None, babies: list[Baby] | None = None
+) -> int:
     """Emit daily_plan_ready once per baby per local day, from the baby's slot in 09:00–09:44 local time.
 
     Skipped on the first day of a week when the weekly notification is on (that one already says it).
     """
     now = now or datetime.now(timezone.utc)
-    prefs, published = await _preferences(session), await _published(session)
+    prefs = await _preferences(session, babies)
+    published = set(await _published(session)) if babies is None else await content_cache.published_weeks(session)
     sent = 0
-    async for babies in _babies(session):
+    async for batch in _batches(session, babies):
         events: list[Event] = []
-        for baby in babies:
+        for baby in batch:
             pref = prefs.get(baby.user_id) or push_service.default_preferences(baby.user_id)
             local = rules.local_now(now, pref.timezone)
             if not rules.daily_plan_due(local, baby.id):
@@ -178,8 +229,9 @@ async def emit_daily_plan_ready(session: FsSession, sender: PushSender, now: dat
 async def trial_reminders(session: FsSession, sender: PushSender, now: datetime | None = None) -> int:
     now = now or datetime.now(timezone.utc)
     prefs = await _preferences(session)
-    rows = [st for st in await session.find(SubscriptionState, status="trial")
-            if st.expires_at is not None and now < st.expires_at <= now + TRIAL_REMINDER_WINDOW]
+    # Composite index (status, expires_at): firestore.indexes.json. Reads only the trials ending soon.
+    rows = await session.find(SubscriptionState, ("expires_at", ">", now),
+                              ("expires_at", "<=", now + TRIAL_REMINDER_WINDOW), status="trial")
     events = [
         Event(
             rules.trial_ending_key(st.user_id, st.expires_at.date().isoformat()),  # type: ignore[union-attr]
@@ -201,10 +253,21 @@ async def trial_reminders(session: FsSession, sender: PushSender, now: datetime 
 async def run_once(sender: PushSender | None = None) -> None:
     sender = sender or get_push_sender()
     started = datetime.now(timezone.utc)
+    w = d = 0
     async with SessionLocal() as session:
-        w = await check_and_emit_weekly_advancements(session, sender)
-        d = await emit_daily_plan_ready(session, sender)
-        t = await trial_reminders(session, sender)
+        # Only babies whose push_due_at has come, then each gets its next due time: a pass with nothing due
+        # costs two reads, whatever the number of parents.
+        while due := await _due(session, started):
+            w += await check_and_emit_weekly_advancements(session, sender, started, babies=due)
+            d += await emit_daily_plan_ready(session, sender, started, babies=due)
+            prefs = await _preferences(session, due)
+            for baby in due:
+                pref = prefs.get(baby.user_id) or push_service.default_preferences(baby.user_id)
+                baby.push_due_at = next_due(baby, pref, started)
+            await session.commit()
+            if len(due) < BATCH:
+                break
+        t = await trial_reminders(session, sender, started)
     secs = (datetime.now(timezone.utc) - started).total_seconds()
     log.info("worker pass: %d weekly, %d daily, %d trial notifications sent in %.1fs", w, d, t, secs)
 

@@ -15,10 +15,12 @@ from __future__ import annotations
 import asyncio
 import time
 from dataclasses import dataclass, field
+from datetime import datetime, timezone
 from typing import Any
+from uuid import uuid4
 
 from app.config import get_settings
-from app.fs import FsSession
+from app.fs import FsSession, client
 from app.models import DevelopmentWeek, Exercise, Milestone, WeekExercise, WeekStep
 
 
@@ -199,17 +201,51 @@ def invalidate() -> None:
     _generation += 1
 
 
+_version: str | None = None  # the _meta/content version the snapshot was loaded at
+
+
+async def _remote_version() -> str | None:
+    """The content version (one document read). None when unknown, which means "reload"."""
+    try:
+        snap = await client().collection("_meta").document("content").get()
+        return snap.get("version") if snap.exists else None
+    except Exception:  # no database here (unit tests) or a hiccup: just reload
+        return None
+
+
+async def changed(session: FsSession) -> None:
+    """Content was written: record a new version and the published weeks. This process reloads now; the others
+    see the new version at their next check (content_cache_seconds) and reload then. The worker reads the
+    published weeks from here (one read instead of every week)."""
+    published = sorted(w.week_number for w in await session.find(DevelopmentWeek, is_published=True))
+    await client().collection("_meta").document("content").set(
+        {"version": uuid4().hex, "published": published, "at": datetime.now(timezone.utc)})
+    invalidate()
+
+
+async def published_weeks(session: FsSession) -> set[int]:
+    snap = await client().collection("_meta").document("content").get()
+    if snap.exists and snap.get("published") is not None:
+        return set(snap.get("published"))
+    return {w.week_number for w in await session.find(DevelopmentWeek, is_published=True)}
+
+
 async def get(session: FsSession) -> Content:
-    """The current snapshot, reloading it when it is older than the TTL. One reload at a time per process."""
-    global _content, _loaded_at
+    """The current snapshot. After content_cache_seconds one small read checks the content version, and only a
+    new version reloads the curriculum (about 600 documents). One reload at a time per process."""
+    global _content, _loaded_at, _version
     ttl = get_settings().content_cache_seconds
     if _content is not None and ttl > 0 and time.monotonic() - _loaded_at < ttl:
         return _content
     async with _reload_lock():
         if _content is not None and ttl > 0 and time.monotonic() - _loaded_at < ttl:
-            return _content  # another request reloaded it while we waited
+            return _content  # another request checked or reloaded it while we waited
         generation = _generation
+        remote = await _remote_version()
+        if _content is not None and remote is not None and remote == _version:
+            _loaded_at = time.monotonic()  # unchanged: keep the snapshot
+            return _content
         fresh = await load(session)
         if generation == _generation:  # not invalidated while loading
-            _content, _loaded_at = fresh, time.monotonic()
+            _content, _loaded_at, _version = fresh, time.monotonic(), remote
         return fresh

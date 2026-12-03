@@ -31,6 +31,7 @@ from app.models import (
 )
 from app.services.mailer import send_email
 from app.i18n.messages import msg
+from app.services import progress_store
 
 log = logging.getLogger("babyshark.account")
 
@@ -48,6 +49,7 @@ async def delete_baby_data(session: FsSession, baby_id: int) -> None:
     """Mark a baby's progress, care log and pending pushes deleted (written on commit)."""
     for model in _BY_BABY:
         await session.delete_where(model, baby_id=baby_id)
+    await progress_store.forget(baby_id)
     await session.delete_where(NotificationDelivery, baby_id=baby_id)
 
 

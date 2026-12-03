@@ -191,3 +191,40 @@ def test_admin_test_send(env):
 
     r = call("POST", "/admin/notifications/test-send", admin, json={"user_id": user_id, "baby_id": 999999})
     assert r.status_code == 404
+
+
+def test_worker_pass_reads_only_due_babies_and_plans_the_next_push(env):
+    from app.models import Baby
+    from app.worker import run_once
+
+    call, sender = env["call"], env["sender"]
+    token, baby = _parent(call, "push9@example.com")
+    call("POST", "/notifications/devices/register", token, json={"platform": "android", "fcm_token": "tok-push9-aaaa"})
+
+    async def one_pass(s, sender_, now):
+        await run_once(sender_)
+        return (await s.get(Baby, baby["id"])).push_due_at
+
+    due = env["run"](one_pass)
+    assert due > datetime.now(timezone.utc)  # planned for later, so the next passes skip this baby
+    (_,) = env["deliveries"](dedup_key=f"baby_week_advanced:{baby['id']}:week_2")  # its week was announced once
+    before = len(sender.sent)
+    env["run"](one_pass)
+    assert len(sender.sent) == before  # nothing due: nothing read, nothing sent
+
+
+def test_next_due_is_the_daily_minute_or_the_next_week_morning():
+    from app.models import Baby
+    from app.services.push_service import default_preferences
+    from app.worker import next_due
+
+    baby = Baby(id=10, user_id=1, name="Noa", birth_date=date(2026, 1, 1))  # slot 09:10 (10 % 45)
+    pref = default_preferences(1)
+    at_8 = datetime(2026, 1, 20, 8, 0, tzinfo=timezone.utc)  # day 19: week 2, day 5
+    assert next_due(baby, pref, at_8) == datetime(2026, 1, 20, 9, 10, tzinfo=timezone.utc)
+    at_10 = datetime(2026, 1, 20, 10, 0, tzinfo=timezone.utc)
+    assert next_due(baby, pref, at_10) == datetime(2026, 1, 21, 9, 10, tzinfo=timezone.utc)
+    sat = datetime(2026, 1, 21, 22, 0, tzinfo=timezone.utc)  # day 20 (week 2, day 6): week 3 starts tomorrow
+    assert next_due(baby, pref, sat) == datetime(2026, 1, 22, 8, 30, tzinfo=timezone.utc)  # end of quiet hours
+    done = Baby(id=11, user_id=1, name="Ari", birth_date=date(2024, 1, 1))
+    assert next_due(done, pref, at_8) is None

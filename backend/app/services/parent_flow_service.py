@@ -6,7 +6,6 @@ it to the response schemas.
 
 from __future__ import annotations
 
-import asyncio
 from dataclasses import dataclass
 
 from fastapi import HTTPException, status
@@ -41,7 +40,7 @@ from app.schemas.parent import (
     WeekDetailResponse,
     WeekSummary,
 )
-from app.services import content_cache
+from app.services import content_cache, progress_store
 from app.services.baby_service import infant_age, to_baby_age
 from app.services.content_cache import ExerciseSnap, WeekSnap
 from app.services.subscription_service import user_has_premium
@@ -62,18 +61,12 @@ class _Progress:
 
 
 async def _progress(session: FsSession, baby_id: int) -> _Progress:
-    """All of one baby's progress: exercise ticks, step ticks, milestone statuses."""
-    ex, st, ms = await asyncio.gather(
-        session.find(BabyExerciseCompletion, baby_id=baby_id),
-        session.find(BabyStepCompletion, baby_id=baby_id),
-        session.find(BabyMilestoneStatus, baby_id=baby_id),
-    )
-    return _Progress({(r.week_number, r.exercise_id) for r in ex}, {r.step_id for r in st},
-                     {r.milestone_id: r.status for r in ms})
+    """All of one baby's progress: exercise ticks, step ticks, milestone statuses (one summary read)."""
+    return _Progress(*await progress_store.load(session, baby_id))
 
 
 async def _completed_pairs(session: FsSession, baby_id: int) -> set[tuple[int, int]]:
-    return {(r.week_number, r.exercise_id) for r in await session.find(BabyExerciseCompletion, baby_id=baby_id)}
+    return (await progress_store.load(session, baby_id))[0]
 
 
 async def _milestone_items(
@@ -356,6 +349,7 @@ async def set_exercise_completion(
     if exercise is None:
         raise HTTPException(status.HTTP_404_NOT_FOUND, "Exercise not found")
 
+    cleared: list[int] = []
     if done:
         premium = await user_has_premium(session, baby.user_id)
         await _require_tick_allowed(session, wk, exercise_id, premium, locale)
@@ -369,8 +363,11 @@ async def set_exercise_completion(
         week_row = await session.first(DevelopmentWeek, week_number=wk)
         if week_row is not None:
             for step in await session.find(WeekStep, week_id=week_row.id, exercise_id=exercise_id, step_type="activity"):
-                await session.delete_where(BabyStepCompletion, baby_id=baby.id, step_id=step.id)
+                if await session.delete_where(BabyStepCompletion, baby_id=baby.id, step_id=step.id):
+                    cleared.append(step.id)
     await _commit_idempotent(session)
+    await progress_store.exercise(baby.id, wk, exercise_id, done)
+    await progress_store.steps(baby.id, cleared, False)
     row = await session.first(BabyExerciseCompletion, baby_id=baby.id, exercise_id=exercise_id, week_number=wk)
     return CompletionOut(exercise_id=exercise_id, week_number=wk, completed=row is not None,
                          completed_at=row.completed_at if row else None)
@@ -395,6 +392,7 @@ async def set_step_completion(
     else:
         await session.delete_where(BabyStepCompletion, baby_id=baby.id, step_id=step_id)
     await _commit_idempotent(session)
+    await progress_store.steps(baby.id, [step_id], done)
     return StepCompletionOut(step_id=step_id, done=done)
 
 
@@ -409,6 +407,8 @@ async def set_milestone_status(session: FsSession, baby: Baby, milestone_id: int
         row.status = value
     await _commit_idempotent(session)
     row = await session.first(BabyMilestoneStatus, baby_id=baby.id, milestone_id=milestone_id)
+    if row is not None:
+        await progress_store.milestone(baby.id, milestone_id, row.status)
     return MilestoneStatusOut(milestone_id=milestone_id, status=value, updated_at=row.updated_at if row else None)  # type: ignore[arg-type]
 
 

@@ -102,6 +102,7 @@ async def update_baby(session: FsSession, baby: Baby, data: BabyUpdate) -> Baby:
         baby.expected_due_date = None
         baby.gestational_weeks_at_birth = None
     _validate_age_inputs(baby)
+    baby.push_due_at = datetime.now(timezone.utc)  # the age may have changed: the worker re-plans its pushes
     await session.commit()
     await session.refresh(baby)
     return baby
