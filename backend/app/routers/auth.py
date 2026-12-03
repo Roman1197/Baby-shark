@@ -2,8 +2,7 @@ import asyncio
 from datetime import datetime, timezone
 
 from fastapi import APIRouter, HTTPException, Request, status
-from sqlalchemy.exc import IntegrityError
-from sqlalchemy import select
+from app.fs import IntegrityError
 
 from app.deps import Locale, SessionDep
 from app.i18n import resolve_locale
@@ -45,7 +44,7 @@ async def register(body: RegisterRequest, request: Request, session: SessionDep)
     email = body.email.lower()
     check_auth_attempt(request, email)
     _require_strong_password(body.password, email)
-    if await session.scalar(select(User).where(User.email == email)):
+    if await session.first(User, email=email):
         raise HTTPException(status.HTTP_409_CONFLICT, "An account with this email already exists")
     # scrypt takes ~50 ms of CPU and releases the GIL: run it off the event loop so other requests keep flowing.
     password_hash = await asyncio.to_thread(hash_password, body.password)
@@ -73,7 +72,7 @@ def _require_strong_password(password: str, email: str) -> None:
 @router.post("/login", response_model=TokenPair)
 async def login(body: LoginRequest, request: Request, session: SessionDep) -> TokenPair:
     check_auth_attempt(request, body.email)
-    user = await session.scalar(select(User).where(User.email == body.email.lower()))
+    user = await session.first(User, email=body.email.lower())
     # Check a password even when there is no account, so the answer takes as long either way and its
     # timing can't tell which e-mails are registered.
     stored = user.password_hash if user is not None else await _dummy_hash()
@@ -115,7 +114,7 @@ async def forgot_password(
     """E-mail a reset code. Always answers the same way, so it cannot reveal which e-mails have accounts."""
     email = body.email.lower()
     check_auth_attempt(request, email)
-    user = await session.scalar(select(User).where(User.email == email))
+    user = await session.first(User, email=email)
     if user is not None:
         await password_recovery.request_code(session, user, locale)
     return {"status": "sent"}
@@ -126,7 +125,7 @@ async def reset_password(body: ResetPasswordRequest, request: Request, session: 
     email = body.email.lower()
     check_auth_attempt(request, email)
     _require_strong_password(body.new_password, email)  # checked first, so a weak try does not use up the code
-    user = await session.scalar(select(User).where(User.email == email))
+    user = await session.first(User, email=email)
     if user is None or not await password_recovery.consume_code(session, user, body.code):
         raise HTTPException(status.HTTP_400_BAD_REQUEST, "The code is wrong or has expired")
     user.password_hash = await asyncio.to_thread(hash_password, body.new_password)

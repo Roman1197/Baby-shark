@@ -8,7 +8,10 @@ class Settings(BaseSettings):
     model_config = SettingsConfigDict(env_file=".env", env_prefix="BS_", extra="ignore")
 
     env: str = "dev"
-    database_url: str = "postgresql+asyncpg://babyshark:babyshark@localhost:5432/babyshark"
+    # Firestore (app/fs.py). Empty project: GOOGLE_CLOUD_PROJECT, which Cloud Run sets. Locally and in tests
+    # FIRESTORE_EMULATOR_HOST points the client at the emulator.
+    firestore_project: str = ""
+    firestore_database: str = "(default)"
 
     jwt_secret: str = "change-me-in-production"
     jwt_algorithm: str = "HS256"
@@ -63,20 +66,6 @@ class Settings(BaseSettings):
     seed_admin_email: str = "admin@example.com"
     seed_admin_password: str = "admin12345"
 
-    # ---- capacity (see docs/SCALING.md). Each API process has its own pool, so the total number of
-    # Postgres connections is processes × (pool_size + max_overflow) plus the worker's.
-    db_pool_size: int = 10
-    db_max_overflow: int = 10
-    db_pool_timeout_seconds: int = 10
-    db_pool_pre_ping: bool = False
-    # Behind a transaction pooler (Supabase Supavisor port 6543, PgBouncer): no prepared-statement cache and
-    # a unique name per statement, because consecutive statements may run on different server connections.
-    db_transaction_pooler: bool = False
-    # TLS to the database (required by Supabase and most hosted Postgres).
-    db_ssl: bool = False
-    # Migrations need a session connection: Supabase's session pooler (port 5432) or a direct URL.
-    # Empty means use database_url.
-    migration_database_url: str = ""
     # Shared curriculum content (weeks, steps, exercises, milestones) is kept in memory for this long.
     # Admin edits clear it at once in the process that made them; other processes pick it up within this time.
     content_cache_seconds: int = 60
@@ -103,8 +92,6 @@ class Settings(BaseSettings):
             problems.append("BS_REVENUECAT_WEBHOOK_SECRET is still a placeholder")
         if self.seed_admin_password in ("admin12345",) or self.seed_admin_password.startswith("CHANGE_ME"):
             problems.append("BS_SEED_ADMIN_PASSWORD is still a placeholder")
-        if "CHANGE_ME" in self.database_url:
-            problems.append("BS_DATABASE_URL / POSTGRES_PASSWORD is still a placeholder")
         if any("localhost" in o for o in self.cors_origins):
             problems.append("BS_CORS_ORIGINS still allows localhost")
         return problems

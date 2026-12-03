@@ -1,8 +1,9 @@
-"""End-to-end smoke test against a real PostgreSQL database.
+"""End-to-end smoke test against Firestore (the emulator).
 
-Runs only when BS_TEST_DATABASE_URL is set, for example in CI:
+Runs only when FIRESTORE_EMULATOR_HOST is set, for example in CI:
 
-    BS_TEST_DATABASE_URL=postgresql+asyncpg://babyshark:babyshark@localhost:5432/babyshark_test pytest
+    gcloud emulators firestore start --host-port=localhost:8085 &
+    FIRESTORE_EMULATOR_HOST=localhost:8085 pytest
 """
 
 import asyncio
@@ -11,30 +12,29 @@ from datetime import date, timedelta
 
 import pytest
 
-TEST_DB = os.environ.get("BS_TEST_DATABASE_URL")
-pytestmark = pytest.mark.skipif(not TEST_DB, reason="BS_TEST_DATABASE_URL not set")
+TEST_DB = os.environ.get("FIRESTORE_EMULATOR_HOST")
+pytestmark = pytest.mark.skipif(not TEST_DB, reason="FIRESTORE_EMULATOR_HOST not set")
 
 
 @pytest.fixture(scope="module")
 def client():
     os.environ["BS_DATABASE_URL"] = TEST_DB  # type: ignore[assignment]
     httpx = pytest.importorskip("httpx")
-    from app.db import Base, SessionLocal, engine
+    from app.db import SessionLocal
+    from tests.fs_testing import reset_firestore
     from app.main import app
     from app.services.curriculum_import import import_curriculum
     from seed import seed_content, seed_users
 
     async def setup():
-        async with engine.begin() as conn:
-            await conn.run_sync(Base.metadata.drop_all)
-            await conn.run_sync(Base.metadata.create_all)
+        await reset_firestore()
         async with SessionLocal() as s:
             await seed_content(s)
             await import_curriculum(s, publish=True)  # weeks 5–52, so every access tier has content
             await seed_users(s, demo=False)
             await s.commit()
 
-    # One event loop for the whole module: the async engine's pooled connections are bound to it.
+    # One event loop for the whole module: the Firestore client is bound to it.
     loop = asyncio.new_event_loop()
     loop.run_until_complete(setup())
     transport = httpx.ASGITransport(app=app)
@@ -49,7 +49,6 @@ def client():
 
     call.run = loop.run_until_complete  # type: ignore[attr-defined]  # database steps on the same event loop
     yield call
-    loop.run_until_complete(engine.dispose())
     loop.close()
 
 
@@ -187,14 +186,12 @@ def test_a_removed_account_is_told_to_sign_in_again(client):
         "name": "Ori", "birth_date": (date.today() - timedelta(days=3)).isoformat()}).json()
     assert client("GET", f"/babies/{baby['id'] + 999}/today", token).status_code == 404  # someone else's or no baby
 
-    from sqlalchemy import delete
-
     from app.db import SessionLocal
     from app.models import User
 
     async def remove():
         async with SessionLocal() as s:
-            await s.execute(delete(User).where(User.email == "gone@example.com"))
+            await s.delete_where(User, email="gone@example.com")
             await s.commit()
 
     client.run(remove())

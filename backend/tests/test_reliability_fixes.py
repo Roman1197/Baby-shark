@@ -1,5 +1,5 @@
 """Regression tests for the reliability fixes: parent's time zone, RevenueCat webhook ordering/transfers/unknown
-users, and the sign-up race. Needs PostgreSQL (BS_TEST_DATABASE_URL), like the other API tests."""
+users, and the sign-up race. Needs the Firestore emulator (FIRESTORE_EMULATOR_HOST), like the other API tests."""
 
 import asyncio
 import os
@@ -8,21 +8,19 @@ from zoneinfo import ZoneInfo
 
 import pytest
 
-TEST_DB = os.environ.get("BS_TEST_DATABASE_URL")
-pytestmark = pytest.mark.skipif(not TEST_DB, reason="BS_TEST_DATABASE_URL not set")
+TEST_DB = os.environ.get("FIRESTORE_EMULATOR_HOST")
+pytestmark = pytest.mark.skipif(not TEST_DB, reason="FIRESTORE_EMULATOR_HOST not set")
 
 
 @pytest.fixture(scope="module")
 def call():
     os.environ["BS_DATABASE_URL"] = TEST_DB  # type: ignore[assignment]
     httpx = pytest.importorskip("httpx")
-    from app.db import Base, engine
+    from tests.fs_testing import reset_firestore
     from app.main import app
 
     async def setup():
-        async with engine.begin() as conn:
-            await conn.run_sync(Base.metadata.drop_all)
-            await conn.run_sync(Base.metadata.create_all)
+        await reset_firestore()
 
     loop = asyncio.new_event_loop()
     loop.run_until_complete(setup())
@@ -38,7 +36,6 @@ def call():
 
     go.loop = loop
     yield go
-    loop.run_until_complete(engine.dispose())
     loop.close()
 
 

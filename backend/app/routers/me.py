@@ -1,5 +1,4 @@
 from fastapi import APIRouter, status
-from sqlalchemy import select
 
 from app.deps import CurrentUser, Locale, OwnedBaby, SessionDep
 from app.models import DeviceToken
@@ -44,7 +43,7 @@ async def sync_subscription(user: CurrentUser, session: SessionDep) -> Subscript
 
 @router.put("/devices", status_code=status.HTTP_204_NO_CONTENT)
 async def register_device(body: DeviceRegister, user: CurrentUser, session: SessionDep) -> None:
-    dev = await session.scalar(select(DeviceToken).where(DeviceToken.token == body.token))
+    dev = await session.first(DeviceToken, token=body.token)
     if dev is None:
         dev = DeviceToken(token=body.token)
         session.add(dev)

@@ -11,11 +11,24 @@ import logging
 from datetime import datetime, timedelta, timezone
 
 import jwt
-from sqlalchemy import delete, select
-from sqlalchemy.ext.asyncio import AsyncSession
+from app.fs import FsSession
 
 from app.config import get_settings
-from app.models import User
+from app.models import (
+    Baby,
+    BabyExerciseCompletion,
+    BabyMilestoneStatus,
+    BabyStepCompletion,
+    CareLog,
+    DevicePushToken,
+    DeviceToken,
+    NotificationDelivery,
+    NotificationLog,
+    NotificationPreference,
+    PasswordResetCode,
+    SubscriptionState,
+    User,
+)
 from app.services.mailer import send_email
 from app.i18n.messages import msg
 
@@ -25,8 +38,26 @@ DELETE_LINK_MINUTES = 60
 _TYPE = "account_delete"
 
 
-async def delete_user(session: AsyncSession, user_id: int) -> None:
-    await session.execute(delete(User).where(User.id == user_id))
+# Everything a parent owns, by owner field (what SQL's ON DELETE CASCADE did).
+_BY_USER = (PasswordResetCode, SubscriptionState, DeviceToken, NotificationLog, DevicePushToken,
+            NotificationPreference, NotificationDelivery)
+_BY_BABY = (BabyExerciseCompletion, BabyStepCompletion, BabyMilestoneStatus, CareLog)
+
+
+async def delete_baby_data(session: FsSession, baby_id: int) -> None:
+    """Mark a baby's progress, care log and pending pushes deleted (written on commit)."""
+    for model in _BY_BABY:
+        await session.delete_where(model, baby_id=baby_id)
+    await session.delete_where(NotificationDelivery, baby_id=baby_id)
+
+
+async def delete_user(session: FsSession, user_id: int) -> None:
+    for baby in await session.find(Baby, user_id=user_id):
+        await delete_baby_data(session, baby.id)
+        await session.delete(baby)
+    for model in _BY_USER:
+        await session.delete_where(model, user_id=user_id)
+    await session.delete_where(User, id=user_id)
     await session.commit()
     log.info("account %s deleted", user_id)
 
@@ -38,7 +69,7 @@ def deletion_token(user: User, now: datetime | None = None) -> str:
                        "exp": now + timedelta(minutes=DELETE_LINK_MINUTES)}, s.jwt_secret, algorithm=s.jwt_algorithm)
 
 
-async def user_for_token(session: AsyncSession, token: str) -> User | None:
+async def user_for_token(session: FsSession, token: str) -> User | None:
     """The account a deletion link is for, or None when the link is wrong, expired or for an account that changed."""
     s = get_settings()
     try:
@@ -51,9 +82,9 @@ async def user_for_token(session: AsyncSession, token: str) -> User | None:
     return user if user is not None and user.email == claims.get("email") else None
 
 
-async def send_deletion_link(session: AsyncSession, email: str, base_url: str, locale: str) -> None:
+async def send_deletion_link(session: FsSession, email: str, base_url: str, locale: str) -> None:
     """E-mail a confirmation link when the account exists. Callers answer the same way either way."""
-    user = await session.scalar(select(User).where(User.email == email))
+    user = await session.first(User, email=email)
     if user is None:
         return
     link = f"{base_url.rstrip('/')}/account/delete/confirm?token={deletion_token(user)}&lang={locale}"

@@ -1,9 +1,8 @@
 from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
-from sqlalchemy import text
 
 from app.config import get_settings
-from app.db import engine
+from app.fs import client
 from app.domain.notifications import is_valid_timezone
 from app.http_cache import ETagMiddleware
 from app.observability import init_error_reporting
@@ -76,8 +75,7 @@ async def health() -> dict[str, str]:
 async def ready() -> dict[str, str]:
     """Readiness: the database answers. Use this for deploy checks and uptime monitors."""
     try:
-        async with engine.connect() as conn:
-            await conn.execute(text("SELECT 1"))
+        await client().collection("_counters").document("users").get()
     except Exception:
         raise HTTPException(503, "database unavailable")
     return {"status": "ready"}

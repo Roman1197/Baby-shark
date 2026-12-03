@@ -12,9 +12,8 @@ from dataclasses import dataclass
 from functools import lru_cache
 
 import jwt
-from sqlalchemy import select
-from sqlalchemy.exc import IntegrityError
-from sqlalchemy.ext.asyncio import AsyncSession
+from app.fs import IntegrityError
+from app.fs import FsSession
 
 from app.config import get_settings
 from app.models import User
@@ -66,12 +65,12 @@ async def verify(token: str) -> GoogleIdentity:
     return await asyncio.to_thread(identity_from_token, token, audiences())
 
 
-async def user_for(session: AsyncSession, who: GoogleIdentity) -> User:
+async def user_for(session: FsSession, who: GoogleIdentity) -> User:
     """The account for this Google identity: already linked, linked now by e-mail, or new."""
-    user = await session.scalar(select(User).where(User.google_sub == who.subject))
+    user = await session.first(User, google_sub=who.subject)
     if user is not None:
         return user
-    user = await session.scalar(select(User).where(User.email == who.email))
+    user = await session.first(User, email=who.email)
     if user is not None:
         user.google_sub = who.subject  # Google verified the e-mail, so this is the same parent
     else:
@@ -81,7 +80,7 @@ async def user_for(session: AsyncSession, who: GoogleIdentity) -> User:
         await session.commit()
     except IntegrityError:  # the same first sign-in on two phones at once
         await session.rollback()
-        user = await session.scalar(select(User).where(User.google_sub == who.subject))
+        user = await session.first(User, google_sub=who.subject)
         if user is None:
             raise
     await session.refresh(user)

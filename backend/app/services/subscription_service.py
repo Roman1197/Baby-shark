@@ -4,8 +4,7 @@ from __future__ import annotations
 
 from datetime import datetime, timezone
 
-from sqlalchemy import select
-from sqlalchemy.ext.asyncio import AsyncSession
+from app.fs import FsSession
 
 from app.domain.access import has_premium
 from app.models import SubscriptionState, User
@@ -26,11 +25,11 @@ _RC_EVENT_STATUS: dict[str, str] = {
 }
 
 
-async def get_state(session: AsyncSession, user_id: int) -> SubscriptionState | None:
-    return await session.scalar(select(SubscriptionState).where(SubscriptionState.user_id == user_id))
+async def get_state(session: FsSession, user_id: int) -> SubscriptionState | None:
+    return await session.first(SubscriptionState, user_id=user_id)
 
 
-async def user_has_premium(session: AsyncSession, user_id: int) -> bool:
+async def user_has_premium(session: FsSession, user_id: int) -> bool:
     st = await get_state(session, user_id)
     if st is None:
         return False
@@ -39,7 +38,7 @@ async def user_has_premium(session: AsyncSession, user_id: int) -> bool:
     return has_premium(status, st.expires_at)
 
 
-async def subscription_out(session: AsyncSession, user_id: int) -> SubscriptionOut:
+async def subscription_out(session: FsSession, user_id: int) -> SubscriptionOut:
     st = await get_state(session, user_id)
     if st is None:
         return SubscriptionOut(
@@ -54,7 +53,7 @@ async def subscription_out(session: AsyncSession, user_id: int) -> SubscriptionO
     )
 
 
-async def refresh_from_store(session: AsyncSession, user_id: int) -> bool:
+async def refresh_from_store(session: FsSession, user_id: int) -> bool:
     """Overwrite the stored state with RevenueCat's current record. False when RevenueCat isn't configured or
     can't be reached (then nothing changes)."""
     from app.config import get_settings
@@ -81,7 +80,7 @@ async def refresh_from_store(session: AsyncSession, user_id: int) -> bool:
     return True
 
 
-async def sync_from_store(session: AsyncSession, user_id: int) -> SubscriptionOut:
+async def sync_from_store(session: FsSession, user_id: int) -> SubscriptionOut:
     """Refresh from RevenueCat right after a purchase or restore. Falls back to the stored state."""
     await refresh_from_store(session, user_id)
     return await subscription_out(session, user_id)
@@ -96,7 +95,7 @@ def _user_ids(event: dict) -> list[int]:
     return sorted({int(x) for x in raw if isinstance(x, (str, int)) and str(x).isdigit()})
 
 
-async def handle_revenuecat_webhook(session: AsyncSession, event: dict) -> None:
+async def handle_revenuecat_webhook(session: FsSession, event: dict) -> None:
     """Webhooks can arrive late, twice or out of order, and TRANSFER moves access between accounts. So when the
     RevenueCat secret key is set, every event just triggers a re-read of each named user's real state. Without the
     key (or when RevenueCat can't be reached), the event itself is applied."""
@@ -105,7 +104,7 @@ async def handle_revenuecat_webhook(session: AsyncSession, event: dict) -> None:
     ids = _user_ids(event)
     if not ids:
         return
-    known = set(await session.scalars(select(User.id).where(User.id.in_(ids))))  # test events, deleted accounts
+    known = set(await session.get_many(User, ids))  # test events, deleted accounts
     if not known:
         return
     if get_settings().revenuecat_secret_key:
@@ -114,7 +113,7 @@ async def handle_revenuecat_webhook(session: AsyncSession, event: dict) -> None:
     await apply_revenuecat_event(session, event, known)
 
 
-async def apply_revenuecat_event(session: AsyncSession, event: dict, known_users: set[int] | None = None) -> None:
+async def apply_revenuecat_event(session: FsSession, event: dict, known_users: set[int] | None = None) -> None:
     """Upsert subscription_states from a RevenueCat webhook ``event`` object (used when the REST key isn't set).
 
     The mobile app sets RevenueCat ``appUserID`` to our ``users.id``.

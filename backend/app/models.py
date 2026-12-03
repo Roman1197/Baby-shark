@@ -1,33 +1,15 @@
-"""SQLAlchemy 2.0 ORM models. Table names match the product spec.
+"""Data models, stored in Firestore (app/fs.py). Collection names match the former SQL tables.
 
-Tables added beyond the spec (all additive): ``week_exercises`` (assigns library
-exercises to a week), ``baby_step_completions`` (check-in or milestone-focus
-steps), ``device_tokens`` and ``notification_log`` (push delivery and idempotency).
+Each model is a keyword-only dataclass with an integer ``id`` (given on first commit). ``__unique__`` lists the
+field groups that must be unique; app/fs.py enforces them with claim documents.
+Relationship fields (``week.steps``, ``step.exercise`` ...) are not stored: app/services/content_cache.py fills them.
 """
 
 from __future__ import annotations
 
-from datetime import date, datetime, time
-from typing import Any
-
-from sqlalchemy import (
-    JSON,
-    Boolean,
-    CheckConstraint,
-    Date,
-    DateTime,
-    ForeignKey,
-    Index,
-    Integer,
-    String,
-    Text,
-    Time,
-    UniqueConstraint,
-    func,
-)
-from sqlalchemy.orm import Mapped, mapped_column, relationship
-
-from app.db import Base
+from dataclasses import dataclass, field
+from datetime import date, datetime, time, timezone
+from typing import Any, ClassVar
 
 DOMAIN_VALUES = ("motor", "sensory", "language", "social")
 STEP_TYPES = ("activity", "check_in", "milestone_focus")
@@ -35,271 +17,248 @@ MILESTONE_STATUSES = ("not_yet", "in_progress", "achieved")
 SUBSCRIPTION_STATUSES = ("none", "trial", "active", "expired", "cancelled")
 
 
-def _in(col: str, values: tuple[str, ...]) -> str:
-    return f"{col} IN ({', '.join(repr(v) for v in values)})"
+def _now() -> datetime:
+    return datetime.now(timezone.utc)
 
 
-class User(Base):
-    __tablename__ = "users"
-    __table_args__ = (CheckConstraint("role IN ('parent', 'admin')", name="ck_users_role"),)
+model = dataclass(kw_only=True, eq=False)
 
-    id: Mapped[int] = mapped_column(primary_key=True)
-    email: Mapped[str] = mapped_column(String(320), unique=True, index=True)
-    password_hash: Mapped[str] = mapped_column(String(255))
-    role: Mapped[str] = mapped_column(String(16), default="parent")
-    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
+
+
+@model
+class User:
+    __collection__: ClassVar[str] = "users"
+    __unique__: ClassVar[tuple[tuple[str, ...], ...]] = (('email',), ('google_sub',))
+
+    id: int | None = None
+    email: str | None = None
+    password_hash: str | None = None
+    role: str = "parent"
+    created_at: datetime = field(default_factory=_now)
     # Google account id when the parent signs in with Google (app/services/google_auth.py). NULL: never did.
-    google_sub: Mapped[str | None] = mapped_column(String(255), unique=True, nullable=True)
+    google_sub: str | None = None
     # When the parent last signed in or the app renewed its token (about every 30 minutes of use): admin statistics.
-    last_active_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True, index=True)
+    last_active_at: datetime | None = None
     # The app's language at that time (Accept-Language), for the admin statistics.
-    locale: Mapped[str | None] = mapped_column(String(8), nullable=True)
+    locale: str | None = None
     # Refresh tokens issued before this time are refused (set by a password reset). NULL: none refused.
-    sessions_valid_after: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
-
-    babies: Mapped[list[Baby]] = relationship(back_populates="user", cascade="all, delete-orphan")
+    sessions_valid_after: datetime | None = None
 
 
-class PasswordResetCode(Base):
+@model
+class PasswordResetCode:
     """A one-time 6-digit code e-mailed for password recovery. Only an HMAC of the code is stored."""
 
-    __tablename__ = "password_reset_codes"
+    __collection__: ClassVar[str] = "password_reset_codes"
 
-    id: Mapped[int] = mapped_column(primary_key=True)
-    user_id: Mapped[int] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"), index=True)
-    code_hash: Mapped[str] = mapped_column(String(64))
-    expires_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
-    attempts: Mapped[int] = mapped_column(default=0)
-    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
-
-
-class Baby(Base):
-    __tablename__ = "babies"
-    __table_args__ = (CheckConstraint("preferred_minutes IN (5, 10, 15)", name="ck_babies_minutes"),)
-
-    id: Mapped[int] = mapped_column(primary_key=True)
-    user_id: Mapped[int] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"), index=True)
-    name: Mapped[str] = mapped_column(String(80))
-    birth_date: Mapped[date] = mapped_column(Date)
-    is_premature: Mapped[bool] = mapped_column(Boolean, default=False)
-    expected_due_date: Mapped[date | None] = mapped_column(Date, nullable=True)
-    gestational_weeks_at_birth: Mapped[int | None] = mapped_column(Integer, nullable=True)
-    preferred_minutes: Mapped[int] = mapped_column(Integer, default=10)
-    primary_goal: Mapped[str | None] = mapped_column(String(40), nullable=True)
-    current_challenge: Mapped[str | None] = mapped_column(String(40), nullable=True)
-    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
-
-    user: Mapped[User] = relationship(back_populates="babies")
+    id: int | None = None
+    user_id: int | None = None
+    code_hash: str | None = None
+    expires_at: datetime | None = None
+    attempts: int = 0
+    created_at: datetime = field(default_factory=_now)
 
 
-class DevelopmentWeek(Base):
-    __tablename__ = "development_weeks"
-    __table_args__ = (CheckConstraint("week_number BETWEEN 0 AND 52", name="ck_weeks_range"),)
+@model
+class Baby:
+    __collection__: ClassVar[str] = "babies"
 
-    id: Mapped[int] = mapped_column(primary_key=True)
-    week_number: Mapped[int] = mapped_column(Integer, unique=True, index=True)
-    title: Mapped[str] = mapped_column(String(160))
-    summary: Mapped[str] = mapped_column(Text, default="")
-    parent_guidance: Mapped[str] = mapped_column(Text, default="")
-    leap_or_stage_note: Mapped[str] = mapped_column(Text, default="")
-    is_published: Mapped[bool] = mapped_column(Boolean, default=False)
-    # {locale: {title, summary, parent_guidance, leap_or_stage_note}}; English lives in the columns above
-    translations: Mapped[dict[str, Any]] = mapped_column(JSON, default=dict)
-    updated_at: Mapped[datetime] = mapped_column(
-        DateTime(timezone=True), server_default=func.now(), onupdate=func.now()
-    )
-
-    steps: Mapped[list[WeekStep]] = relationship(
-        back_populates="week", cascade="all, delete-orphan", order_by="WeekStep.step_order"
-    )
-    week_exercises: Mapped[list[WeekExercise]] = relationship(
-        back_populates="week", cascade="all, delete-orphan", order_by="WeekExercise.sort_order"
-    )
+    id: int | None = None
+    user_id: int | None = None
+    name: str | None = None
+    birth_date: date | None = None
+    is_premature: bool = False
+    expected_due_date: date | None = None
+    gestational_weeks_at_birth: int | None = None
+    preferred_minutes: int = 10
+    primary_goal: str | None = None
+    current_challenge: str | None = None
+    created_at: datetime = field(default_factory=_now)
 
 
-class Exercise(Base):
-    __tablename__ = "exercises"
-    __table_args__ = (
-        CheckConstraint(_in("domain", DOMAIN_VALUES), name="ck_exercises_domain"),
-        CheckConstraint("duration_minutes BETWEEN 1 AND 15", name="ck_exercises_duration"),
-    )
+@model
+class DevelopmentWeek:
+    __collection__: ClassVar[str] = "development_weeks"
+    __unique__: ClassVar[tuple[tuple[str, ...], ...]] = (('week_number',),)
 
-    id: Mapped[int] = mapped_column(primary_key=True)
-    title: Mapped[str] = mapped_column(String(160))
-    short_summary: Mapped[str] = mapped_column(String(300), default="")
-    instructions_json: Mapped[list[str]] = mapped_column(JSON, default=list)
-    what_to_watch_for: Mapped[str] = mapped_column(Text, default="")
-    duration_minutes: Mapped[int] = mapped_column(Integer, default=3)
-    domain: Mapped[str] = mapped_column(String(16))
-    materials: Mapped[list[str]] = mapped_column(JSON, default=list)
-    media_url: Mapped[str | None] = mapped_column(String(500), nullable=True)
-    is_free_preview: Mapped[bool] = mapped_column(Boolean, default=False)
-    animation_key: Mapped[str | None] = mapped_column(String(32), nullable=True)
-    # {locale: {title, short_summary, instructions_json, what_to_watch_for, materials}}
-    translations: Mapped[dict[str, Any]] = mapped_column(JSON, default=dict)
+    id: int | None = None
+    week_number: int | None = None
+    title: str | None = None
+    summary: str = ""
+    parent_guidance: str = ""
+    leap_or_stage_note: str = ""
+    is_published: bool = False
+    # {locale: {title, summary, parent_guidance, leap_or_stage_note}}; English lives in the fields above
+    translations: dict[str, Any] = field(default_factory=dict)
+    updated_at: datetime = field(default_factory=_now)
+
+    steps: list[WeekStep] = field(default_factory=list, init=False, repr=False)  # not stored
+    week_exercises: list[WeekExercise] = field(default_factory=list, init=False, repr=False)  # not stored
 
 
-class WeekStep(Base):
-    __tablename__ = "week_steps"
-    __table_args__ = (
-        UniqueConstraint("week_id", "step_order", name="uq_week_steps_order"),
-        CheckConstraint(_in("step_type", STEP_TYPES), name="ck_week_steps_type"),
-    )
+@model
+class Exercise:
+    __collection__: ClassVar[str] = "exercises"
 
-    id: Mapped[int] = mapped_column(primary_key=True)
-    week_id: Mapped[int] = mapped_column(ForeignKey("development_weeks.id", ondelete="CASCADE"), index=True)
-    step_order: Mapped[int] = mapped_column(Integer)
-    title: Mapped[str] = mapped_column(String(160))
-    description: Mapped[str] = mapped_column(Text, default="")
-    step_type: Mapped[str] = mapped_column(String(20))
-    exercise_id: Mapped[int | None] = mapped_column(ForeignKey("exercises.id", ondelete="SET NULL"), nullable=True)
-    translations: Mapped[dict[str, Any]] = mapped_column(JSON, default=dict)  # {locale: {title, description}}
-
-    week: Mapped[DevelopmentWeek] = relationship(back_populates="steps")
-    exercise: Mapped[Exercise | None] = relationship()
+    id: int | None = None
+    title: str | None = None
+    short_summary: str = ""
+    instructions_json: list[str] = field(default_factory=list)
+    what_to_watch_for: str = ""
+    duration_minutes: int = 3
+    domain: str | None = None
+    materials: list[str] = field(default_factory=list)
+    media_url: str | None = None
+    is_free_preview: bool = False
+    animation_key: str | None = None
+    translations: dict[str, Any] = field(default_factory=dict)
 
 
-class WeekExercise(Base):
+@model
+class WeekStep:
+    __collection__: ClassVar[str] = "week_steps"
+    __unique__: ClassVar[tuple[tuple[str, ...], ...]] = (('week_id', 'step_order'),)
+
+    id: int | None = None
+    week_id: int | None = None
+    step_order: int | None = None
+    title: str | None = None
+    description: str = ""
+    step_type: str | None = None
+    exercise_id: int | None = None
+    translations: dict[str, Any] = field(default_factory=dict)  # {locale: {title, description}}
+
+    exercise: Exercise | None = field(default=None, init=False, repr=False)  # not stored
+
+
+@model
+class WeekExercise:
     """Exercises assigned to a week; these feed the Today plan."""
 
-    __tablename__ = "week_exercises"
-    __table_args__ = (UniqueConstraint("week_id", "exercise_id", name="uq_week_exercises"),)
+    __collection__: ClassVar[str] = "week_exercises"
+    __unique__: ClassVar[tuple[tuple[str, ...], ...]] = (('week_id', 'exercise_id'),)
 
-    id: Mapped[int] = mapped_column(primary_key=True)
-    week_id: Mapped[int] = mapped_column(ForeignKey("development_weeks.id", ondelete="CASCADE"), index=True)
-    exercise_id: Mapped[int] = mapped_column(ForeignKey("exercises.id", ondelete="CASCADE"))
-    sort_order: Mapped[int] = mapped_column(Integer, default=0)
+    id: int | None = None
+    week_id: int | None = None
+    exercise_id: int | None = None
+    sort_order: int = 0
 
-    week: Mapped[DevelopmentWeek] = relationship(back_populates="week_exercises")
-    exercise: Mapped[Exercise] = relationship()
-
-
-class Milestone(Base):
-    __tablename__ = "milestones"
-    __table_args__ = (
-        CheckConstraint(_in("domain", DOMAIN_VALUES), name="ck_milestones_domain"),
-        CheckConstraint(
-            "typical_week_start BETWEEN 0 AND 52 AND typical_week_end BETWEEN 0 AND 52 "
-            "AND typical_week_start <= typical_week_end",
-            name="ck_milestones_range",
-        ),
-    )
-
-    id: Mapped[int] = mapped_column(primary_key=True)
-    title: Mapped[str] = mapped_column(String(160))
-    description: Mapped[str] = mapped_column(Text, default="")
-    domain: Mapped[str] = mapped_column(String(16))
-    typical_week_start: Mapped[int] = mapped_column(Integer)
-    typical_week_end: Mapped[int] = mapped_column(Integer)
-    supportive_note: Mapped[str] = mapped_column(Text, default="")
-    translations: Mapped[dict[str, Any]] = mapped_column(JSON, default=dict)  # {locale: {title, description, supportive_note}}
+    exercise: Exercise | None = field(default=None, init=False, repr=False)  # not stored
 
 
-class BabyExerciseCompletion(Base):
-    __tablename__ = "baby_exercise_completions"
-    __table_args__ = (UniqueConstraint("baby_id", "exercise_id", "week_number", name="uq_baby_ex_week"),)
+@model
+class Milestone:
+    __collection__: ClassVar[str] = "milestones"
 
-    id: Mapped[int] = mapped_column(primary_key=True)
-    baby_id: Mapped[int] = mapped_column(ForeignKey("babies.id", ondelete="CASCADE"), index=True)
-    exercise_id: Mapped[int] = mapped_column(ForeignKey("exercises.id", ondelete="CASCADE"))
-    week_number: Mapped[int] = mapped_column(Integer)
-    completed_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
+    id: int | None = None
+    title: str | None = None
+    description: str = ""
+    domain: str | None = None
+    typical_week_start: int | None = None
+    typical_week_end: int | None = None
+    supportive_note: str = ""
+    translations: dict[str, Any] = field(default_factory=dict)  # {locale: {title, description, supportive_note}}
 
 
-class CareLog(Base):
+@model
+class BabyExerciseCompletion:
+    __collection__: ClassVar[str] = "baby_exercise_completions"
+    __unique__: ClassVar[tuple[tuple[str, ...], ...]] = (('baby_id', 'exercise_id', 'week_number'),)
+
+    id: int | None = None
+    baby_id: int | None = None
+    exercise_id: int | None = None
+    week_number: int | None = None
+    completed_at: datetime = field(default_factory=_now)
+
+
+@model
+class CareLog:
     """One daily-care entry for a baby: a feeding, diaper, sleep, play, mood or health note (app/domain/care.py)."""
 
-    __tablename__ = "care_logs"
-    __table_args__ = (
-        CheckConstraint("kind IN ('feeding', 'diaper', 'sleep', 'play', 'mood', 'health')", name="ck_care_logs_kind"),
-        UniqueConstraint("baby_id", "client_id", name="uq_care_logs_client"),  # an offline save replayed twice
-        Index("ix_care_logs_baby_started", "baby_id", "started_at"),
-    )
+    __collection__: ClassVar[str] = "care_logs"
+    __unique__: ClassVar[tuple[tuple[str, ...], ...]] = (('baby_id', 'client_id'),)
 
-    id: Mapped[int] = mapped_column(primary_key=True)
-    baby_id: Mapped[int] = mapped_column(ForeignKey("babies.id", ondelete="CASCADE"))
-    client_id: Mapped[str | None] = mapped_column(String(64), nullable=True)
-    kind: Mapped[str] = mapped_column(String(16))
-    started_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
-    ended_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
-    feeding_method: Mapped[str | None] = mapped_column(String(16), nullable=True)
-    breast_side: Mapped[str | None] = mapped_column(String(8), nullable=True)
-    amount_ml: Mapped[int | None] = mapped_column(Integer, nullable=True)
-    diaper: Mapped[str | None] = mapped_column(String(8), nullable=True)
-    mood: Mapped[str | None] = mapped_column(String(8), nullable=True)
-    note: Mapped[str] = mapped_column(Text, default="")
-    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
-    updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now(), onupdate=func.now())
+    id: int | None = None
+    baby_id: int | None = None
+    client_id: str | None = None
+    kind: str | None = None
+    started_at: datetime | None = None
+    ended_at: datetime | None = None
+    feeding_method: str | None = None
+    breast_side: str | None = None
+    amount_ml: int | None = None
+    diaper: str | None = None
+    mood: str | None = None
+    note: str = ""
+    created_at: datetime = field(default_factory=_now)
+    updated_at: datetime = field(default_factory=_now)
 
 
-class BabyStepCompletion(Base):
-    __tablename__ = "baby_step_completions"
-    __table_args__ = (UniqueConstraint("baby_id", "step_id", name="uq_baby_step"),)
+@model
+class BabyStepCompletion:
+    __collection__: ClassVar[str] = "baby_step_completions"
+    __unique__: ClassVar[tuple[tuple[str, ...], ...]] = (('baby_id', 'step_id'),)
 
-    id: Mapped[int] = mapped_column(primary_key=True)
-    baby_id: Mapped[int] = mapped_column(ForeignKey("babies.id", ondelete="CASCADE"), index=True)
-    step_id: Mapped[int] = mapped_column(ForeignKey("week_steps.id", ondelete="CASCADE"))
-    completed_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
-
-
-class BabyMilestoneStatus(Base):
-    __tablename__ = "baby_milestone_statuses"
-    __table_args__ = (
-        UniqueConstraint("baby_id", "milestone_id", name="uq_baby_milestone"),
-        CheckConstraint(_in("status", MILESTONE_STATUSES), name="ck_baby_milestone_status"),
-    )
-
-    id: Mapped[int] = mapped_column(primary_key=True)
-    baby_id: Mapped[int] = mapped_column(ForeignKey("babies.id", ondelete="CASCADE"), index=True)
-    milestone_id: Mapped[int] = mapped_column(ForeignKey("milestones.id", ondelete="CASCADE"))
-    status: Mapped[str] = mapped_column(String(16), default="not_yet")
-    updated_at: Mapped[datetime] = mapped_column(
-        DateTime(timezone=True), server_default=func.now(), onupdate=func.now()
-    )
+    id: int | None = None
+    baby_id: int | None = None
+    step_id: int | None = None
+    completed_at: datetime = field(default_factory=_now)
 
 
-class SubscriptionState(Base):
-    __tablename__ = "subscription_states"
-    __table_args__ = (CheckConstraint(_in("status", SUBSCRIPTION_STATUSES), name="ck_subscription_status"),)
+@model
+class BabyMilestoneStatus:
+    __collection__: ClassVar[str] = "baby_milestone_statuses"
+    __unique__: ClassVar[tuple[tuple[str, ...], ...]] = (('baby_id', 'milestone_id'),)
 
-    id: Mapped[int] = mapped_column(primary_key=True)
-    user_id: Mapped[int] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"), unique=True)
-    provider: Mapped[str] = mapped_column(String(32), default="revenuecat")
-    product_id: Mapped[str | None] = mapped_column(String(120), nullable=True)
-    status: Mapped[str] = mapped_column(String(16), default="none")
-    expires_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
-    updated_at: Mapped[datetime] = mapped_column(
-        DateTime(timezone=True), server_default=func.now(), onupdate=func.now()
-    )
+    id: int | None = None
+    baby_id: int | None = None
+    milestone_id: int | None = None
+    status: str = "not_yet"
+    updated_at: datetime = field(default_factory=_now)
 
 
-class DeviceToken(Base):
-    __tablename__ = "device_tokens"
-    __table_args__ = (UniqueConstraint("token", name="uq_device_token"),)
+@model
+class SubscriptionState:
+    __collection__: ClassVar[str] = "subscription_states"
+    __unique__: ClassVar[tuple[tuple[str, ...], ...]] = (('user_id',),)
 
-    id: Mapped[int] = mapped_column(primary_key=True)
-    user_id: Mapped[int] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"), index=True)
-    platform: Mapped[str] = mapped_column(String(10))  # ios | android
-    token: Mapped[str] = mapped_column(String(512))
-    weekly_updates: Mapped[bool] = mapped_column(Boolean, default=True)
-    daily_reminder: Mapped[bool] = mapped_column(Boolean, default=True)
-    locale: Mapped[str] = mapped_column(String(8), default="en")  # language for push notifications
-    updated_at: Mapped[datetime] = mapped_column(
-        DateTime(timezone=True), server_default=func.now(), onupdate=func.now()
-    )
+    id: int | None = None
+    user_id: int | None = None
+    provider: str = "revenuecat"
+    product_id: str | None = None
+    status: str = "none"
+    expires_at: datetime | None = None
+    updated_at: datetime = field(default_factory=_now)
 
 
-class NotificationLog(Base):
+@model
+class DeviceToken:
+    __collection__: ClassVar[str] = "device_tokens"
+    __unique__: ClassVar[tuple[tuple[str, ...], ...]] = (('token',),)
+
+    id: int | None = None
+    user_id: int | None = None
+    platform: str | None = None  # ios | android
+    token: str | None = None
+    weekly_updates: bool = True
+    daily_reminder: bool = True
+    locale: str = "en"  # language for push notifications
+    updated_at: datetime = field(default_factory=_now)
+
+
+@model
+class NotificationLog:
     """Makes sure each worker notification is sent once (for example 'baby 7 reached week 12')."""
 
-    __tablename__ = "notification_log"
-    __table_args__ = (UniqueConstraint("user_id", "dedupe_key", name="uq_notification_dedupe"),)
+    __collection__: ClassVar[str] = "notification_log"
+    __unique__: ClassVar[tuple[tuple[str, ...], ...]] = (('user_id', 'dedupe_key'),)
 
-    id: Mapped[int] = mapped_column(primary_key=True)
-    user_id: Mapped[int] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"))
-    dedupe_key: Mapped[str] = mapped_column(String(120))
-    payload: Mapped[dict[str, Any]] = mapped_column(JSON, default=dict)
-    sent_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
+    id: int | None = None
+    user_id: int | None = None
+    dedupe_key: str | None = None
+    payload: dict[str, Any] = field(default_factory=dict)
+    sent_at: datetime = field(default_factory=_now)
 
 
 # ---------------------------------------------------------------- push notifications (FCM)
@@ -307,63 +266,58 @@ PUSH_PLATFORMS = ("android", "ios")
 DELIVERY_STATUSES = ("pending", "sent", "failed", "skipped_quiet_hours", "skipped_disabled")
 
 
-class DevicePushToken(Base):
+@model
+class DevicePushToken:
     """One FCM registration token per app install. Deactivated (not deleted) when FCM rejects it."""
 
-    __tablename__ = "device_push_tokens"
-    __table_args__ = (
-        UniqueConstraint("fcm_token", name="uq_device_push_token"),
-        CheckConstraint("platform IN ('android','ios')", name="ck_push_platform"),
-    )
+    __collection__: ClassVar[str] = "device_push_tokens"
+    __unique__: ClassVar[tuple[tuple[str, ...], ...]] = (('fcm_token',),)
 
-    id: Mapped[int] = mapped_column(primary_key=True)
-    user_id: Mapped[int] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"), index=True)
-    platform: Mapped[str] = mapped_column(String(10))
-    fcm_token: Mapped[str] = mapped_column(String(512))
-    device_id: Mapped[str | None] = mapped_column(String(128))
-    locale: Mapped[str] = mapped_column(String(8), default="en")  # language of the notification text
-    is_active: Mapped[bool] = mapped_column(Boolean, default=True)
-    last_seen_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
-    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
-    updated_at: Mapped[datetime] = mapped_column(
-        DateTime(timezone=True), server_default=func.now(), onupdate=func.now()
-    )
+    id: int | None = None
+    user_id: int | None = None
+    platform: str | None = None
+    fcm_token: str | None = None
+    device_id: str | None = None
+    locale: str = "en"  # language of the notification text
+    is_active: bool = True
+    last_seen_at: datetime = field(default_factory=_now)
+    created_at: datetime = field(default_factory=_now)
+    updated_at: datetime = field(default_factory=_now)
 
 
-class NotificationPreference(Base):
+@model
+class NotificationPreference:
     """Per-parent push settings. A missing row means the defaults below."""
 
-    __tablename__ = "notification_preferences"
+    __collection__: ClassVar[str] = "notification_preferences"
+    __unique__: ClassVar[tuple[tuple[str, ...], ...]] = (('user_id',),)
 
-    id: Mapped[int] = mapped_column(primary_key=True)
-    user_id: Mapped[int] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"), unique=True)
-    weekly_stage_enabled: Mapped[bool] = mapped_column(Boolean, default=True)
-    daily_exercises_enabled: Mapped[bool] = mapped_column(Boolean, default=True)
-    quiet_hours_start: Mapped[time] = mapped_column(Time, default=time(21, 30))
-    quiet_hours_end: Mapped[time] = mapped_column(Time, default=time(8, 30))
-    timezone: Mapped[str] = mapped_column(String(64), default="UTC")
+    id: int | None = None
+    user_id: int | None = None
+    weekly_stage_enabled: bool = True
+    daily_exercises_enabled: bool = True
+    quiet_hours_start: time = time(21, 30)
+    quiet_hours_end: time = time(8, 30)
+    timezone: str = "UTC"
 
 
-class NotificationDelivery(Base):
+@model
+class NotificationDelivery:
     """One row per notification event (dedup_key is unique), so each event is delivered at most once."""
 
-    __tablename__ = "notification_deliveries"
-    __table_args__ = (
-        UniqueConstraint("dedup_key", name="uq_notification_delivery_dedup"),
-        CheckConstraint(
-            "status IN ('pending','sent','failed','skipped_quiet_hours','skipped_disabled')",
-            name="ck_delivery_status",
-        ),
-    )
+    __collection__: ClassVar[str] = "notification_deliveries"
+    __unique__: ClassVar[tuple[tuple[str, ...], ...]] = (('dedup_key',),)
 
-    id: Mapped[int] = mapped_column(primary_key=True)
-    dedup_key: Mapped[str] = mapped_column(String(160))
-    event_type: Mapped[str] = mapped_column(String(40), index=True)
-    user_id: Mapped[int] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"), index=True)
-    baby_id: Mapped[int | None] = mapped_column(ForeignKey("babies.id", ondelete="CASCADE"))
-    payload_json: Mapped[dict[str, Any]] = mapped_column(JSON, default=dict)
-    status: Mapped[str] = mapped_column(String(24), default="pending")
-    fcm_message_id: Mapped[str | None] = mapped_column(String(255))
-    error_code: Mapped[str | None] = mapped_column(String(64))
-    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
-    sent_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    id: int | None = None
+    dedup_key: str | None = None
+    event_type: str | None = None
+    user_id: int | None = None
+    baby_id: int | None = None
+    payload_json: dict[str, Any] = field(default_factory=dict)
+    status: str = "pending"
+    fcm_message_id: str | None = None
+    error_code: str | None = None
+    created_at: datetime = field(default_factory=_now)
+    sent_at: datetime | None = None
+    # A worker holds the row until then (Firestore has no row locks; see app/services/push_service.py).
+    lease_until: datetime | None = None

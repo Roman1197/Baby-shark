@@ -1,6 +1,6 @@
-"""Push notifications end to end against PostgreSQL: endpoints, delivery engine and worker events.
+"""Push notifications end to end against Firestore (the emulator): endpoints, delivery engine and worker events.
 
-Runs only when BS_TEST_DATABASE_URL is set (CI). FCM is replaced by RecordingSender.
+Runs only when FIRESTORE_EMULATOR_HOST is set (CI). FCM is replaced by RecordingSender.
 """
 
 import asyncio
@@ -9,8 +9,8 @@ from datetime import date, datetime, time, timedelta, timezone
 
 import pytest
 
-TEST_DB = os.environ.get("BS_TEST_DATABASE_URL")
-pytestmark = pytest.mark.skipif(not TEST_DB, reason="BS_TEST_DATABASE_URL not set")
+TEST_DB = os.environ.get("FIRESTORE_EMULATOR_HOST")
+pytestmark = pytest.mark.skipif(not TEST_DB, reason="FIRESTORE_EMULATOR_HOST not set")
 
 NOON_UTC = datetime.combine(date.today(), time(12, 0), tzinfo=timezone.utc)
 
@@ -19,7 +19,8 @@ NOON_UTC = datetime.combine(date.today(), time(12, 0), tzinfo=timezone.utc)
 def env():
     os.environ["BS_DATABASE_URL"] = TEST_DB  # type: ignore[assignment]
     httpx = pytest.importorskip("httpx")
-    from app.db import Base, SessionLocal, engine
+    from app.db import SessionLocal
+    from tests.fs_testing import reset_firestore
     from app.deps import push_sender
     from app.main import app
     from app.services.notifications import RecordingSender
@@ -29,9 +30,7 @@ def env():
     app.dependency_overrides[push_sender] = lambda: sender
 
     async def setup():
-        async with engine.begin() as conn:
-            await conn.run_sync(Base.metadata.drop_all)
-            await conn.run_sync(Base.metadata.create_all)
+        await reset_firestore()
         async with SessionLocal() as s:
             await seed_content(s)
             await seed_users(s, demo=False)
@@ -55,31 +54,24 @@ def env():
         return loop.run_until_complete(go())
 
     def deliveries(**where):
-        from sqlalchemy import select
-
         from app.models import NotificationDelivery
 
         async def go():
             async with SessionLocal() as s:
-                q = select(NotificationDelivery)
-                for k, v in where.items():
-                    q = q.where(getattr(NotificationDelivery, k) == v)
-                return list(await s.scalars(q))
+                return sorted(await s.find(NotificationDelivery, **where), key=lambda d: d.id)
         return loop.run_until_complete(go())
 
     def user_id(email):
-        from sqlalchemy import select
-
         from app.models import User
 
         async def go():
             async with SessionLocal() as s:
-                return await s.scalar(select(User.id).where(User.email == email))
+                user = await s.first(User, email=email)
+                return user.id if user else None
         return loop.run_until_complete(go())
 
     yield {"call": call, "run": run, "sender": sender, "deliveries": deliveries, "user_id": user_id}
     app.dependency_overrides.clear()
-    loop.run_until_complete(engine.dispose())
     loop.close()
 
 

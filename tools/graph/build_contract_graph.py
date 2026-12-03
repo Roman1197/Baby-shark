@@ -53,7 +53,8 @@ def scan_endpoints() -> dict[str, str]:
 
 def scan_tables() -> dict[str, str]:
     f = BACKEND / "models.py"
-    return {t: rel(f) for t in re.findall(r'__tablename__\s*=\s*"([^"]+)"', f.read_text())}
+    # Firestore collections (app/models.py: __collection__); they keep the former SQL table names.
+    return {t: rel(f) for t in re.findall(r'__collection__(?::\s*ClassVar\[str\])?\s*=\s*"([^"]+)"', f.read_text())}
 
 
 def scan_classes(files: list[Path], pattern: str) -> dict[str, str]:

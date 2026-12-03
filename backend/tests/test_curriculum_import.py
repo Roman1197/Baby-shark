@@ -1,5 +1,5 @@
 """The 52-week curriculum files: shape, database limits and the import rules. The database test needs
-PostgreSQL (BS_TEST_DATABASE_URL), like the other API tests."""
+the Firestore emulator (FIRESTORE_EMULATOR_HOST), like the other API tests."""
 
 import asyncio
 import os
@@ -8,11 +8,11 @@ import pytest
 
 from app.domain.age import MAX_WEEK
 
-TEST_DB = os.environ.get("BS_TEST_DATABASE_URL")
+TEST_DB = os.environ.get("FIRESTORE_EMULATOR_HOST")
 
 
 def _importer():
-    # Imported inside the tests: app.db builds its engine on import, and the database tests must set the URL first.
+    # Imported inside the tests: the database tests need the emulator settings first.
     from app.services import curriculum_import
 
     return curriculum_import
@@ -62,20 +62,18 @@ def test_seed_owned_weeks_are_not_in_the_files_to_import():
     assert all(w["week_number"] in WEEKS or w["week_number"] >= 5 for w in load_curriculum())
 
 
-@pytest.mark.skipif(not TEST_DB, reason="BS_TEST_DATABASE_URL not set")
+@pytest.mark.skipif(not TEST_DB, reason="FIRESTORE_EMULATOR_HOST not set")
 def test_import_fills_placeholders_once_and_keeps_admin_edits():
     os.environ["BS_DATABASE_URL"] = TEST_DB  # type: ignore[assignment]
-    from sqlalchemy import select
 
-    from app.db import Base, SessionLocal, engine
+    from app.db import SessionLocal
+    from tests.fs_testing import reset_firestore
     from app.models import DevelopmentWeek
     from app.services.curriculum_import import import_curriculum
     from seed import seed_content
 
     async def scenario():
-        async with engine.begin() as conn:
-            await conn.run_sync(Base.metadata.drop_all)
-            await conn.run_sync(Base.metadata.create_all)
+        await reset_firestore()
         async with SessionLocal() as s:
             await seed_content(s)
             await s.commit()
@@ -83,17 +81,16 @@ def test_import_fills_placeholders_once_and_keeps_admin_edits():
             first = await import_curriculum(s, publish=True)
             await s.commit()
         async with SessionLocal() as s:
-            week = await s.scalar(select(DevelopmentWeek).where(DevelopmentWeek.week_number == 6))
+            week = await s.first(DevelopmentWeek, week_number=6)
             week.title = "Week 6: Edited by an admin"
             await s.commit()
         async with SessionLocal() as s:
             second = await import_curriculum(s, publish=True)
             await s.commit()
         async with SessionLocal() as s:
-            week6 = await s.scalar(select(DevelopmentWeek).where(DevelopmentWeek.week_number == 6))
-            week5 = await s.scalar(select(DevelopmentWeek).where(DevelopmentWeek.week_number == 5))
+            week6 = await s.first(DevelopmentWeek, week_number=6)
+            week5 = await s.first(DevelopmentWeek, week_number=5)
             published = week5.is_published
-        await engine.dispose()
         return first, second, week6.title, published
 
     first, second, edited_title, published = asyncio.new_event_loop().run_until_complete(scenario())
@@ -104,38 +101,34 @@ def test_import_fills_placeholders_once_and_keeps_admin_edits():
     assert published
 
 
-@pytest.mark.skipif(not TEST_DB, reason="BS_TEST_DATABASE_URL not set")
+@pytest.mark.skipif(not TEST_DB, reason="FIRESTORE_EMULATOR_HOST not set")
 def test_translations_fill_missing_languages_and_keep_admin_text():
     os.environ["BS_DATABASE_URL"] = TEST_DB  # type: ignore[assignment]
-    from sqlalchemy import select
 
-    from app.db import Base, SessionLocal, engine
+    from app.db import SessionLocal
+    from tests.fs_testing import reset_firestore
     from app.models import DevelopmentWeek, WeekStep
     from app.services.curriculum_import import apply_translations, import_curriculum
     from seed import seed_content
 
     async def scenario():
-        async with engine.begin() as conn:
-            await conn.run_sync(Base.metadata.drop_all)
-            await conn.run_sync(Base.metadata.create_all)
+        await reset_firestore()
         async with SessionLocal() as s:
             await seed_content(s)
             await import_curriculum(s, publish=True)
             await s.commit()
         async with SessionLocal() as s:
-            week7 = await s.scalar(select(DevelopmentWeek).where(DevelopmentWeek.week_number == 7))
+            week7 = await s.first(DevelopmentWeek, week_number=7)
             week7.translations = {"ru": {"title": "Правка администратора"}}
             await s.commit()
         async with SessionLocal() as s:
             await apply_translations(s)
             await s.commit()
         async with SessionLocal() as s:
-            week5 = await s.scalar(select(DevelopmentWeek).where(DevelopmentWeek.week_number == 5))
-            week7 = await s.scalar(select(DevelopmentWeek).where(DevelopmentWeek.week_number == 7))
-            check_in = await s.scalar(select(WeekStep).where(WeekStep.week_id == week5.id,
-                                                            WeekStep.step_type == "check_in"))
+            week5 = await s.first(DevelopmentWeek, week_number=5)
+            week7 = await s.first(DevelopmentWeek, week_number=7)
+            check_in = await s.first(WeekStep, week_id=week5.id, step_type="check_in")
             result = week5.translations, week7.translations, check_in.translations
-        await engine.dispose()
         return result
 
     week5, week7, check_in = asyncio.new_event_loop().run_until_complete(scenario())

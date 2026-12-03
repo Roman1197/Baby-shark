@@ -9,12 +9,10 @@ from __future__ import annotations
 import logging
 from collections.abc import Callable
 from dataclasses import dataclass
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from uuid import uuid4
 
-from sqlalchemy import select, update
-from sqlalchemy.dialects.postgresql import insert as pg_insert
-from sqlalchemy.ext.asyncio import AsyncSession
+from app.fs import FsSession, IntegrityError, claim
 
 from app.domain import notifications as rules
 from app.models import DevicePushToken, NotificationDelivery, NotificationPreference, User
@@ -32,9 +30,9 @@ def _now() -> datetime:
 
 
 # ------------------------------------------------------------------ devices
-async def register_device(session: AsyncSession, user: User, body: PushDeviceRegister) -> DevicePushToken:
+async def register_device(session: FsSession, user: User, body: PushDeviceRegister) -> DevicePushToken:
     """Upsert by token. A token moves to the signed-in user; the same install's older tokens are retired."""
-    dev = await session.scalar(select(DevicePushToken).where(DevicePushToken.fcm_token == body.fcm_token))
+    dev = await session.first(DevicePushToken, fcm_token=body.fcm_token)
     if dev is None:
         dev = DevicePushToken(fcm_token=body.fcm_token)
         session.add(dev)
@@ -45,34 +43,23 @@ async def register_device(session: AsyncSession, user: User, body: PushDeviceReg
     dev.is_active = True
     dev.last_seen_at = _now()
     if body.device_id:
-        await session.execute(
-            update(DevicePushToken)
-            .where(
-                DevicePushToken.device_id == body.device_id,
-                DevicePushToken.fcm_token != body.fcm_token,
-                DevicePushToken.is_active.is_(True),
-            )
-            .values(is_active=False)
-        )
+        for other in await session.find(DevicePushToken, device_id=body.device_id, is_active=True):
+            if other.fcm_token != body.fcm_token:
+                other.is_active = False
     await session.commit()
     await session.refresh(dev)
     return dev
 
 
-async def unregister_device(session: AsyncSession, user: User, fcm_token: str) -> None:
+async def unregister_device(session: FsSession, user: User, fcm_token: str) -> None:
     """Sign-out or notifications turned off on the device. Idempotent; other users' tokens are untouched."""
-    await session.execute(
-        update(DevicePushToken)
-        .where(DevicePushToken.fcm_token == fcm_token, DevicePushToken.user_id == user.id)
-        .values(is_active=False)
-    )
+    for dev in await session.find(DevicePushToken, fcm_token=fcm_token, user_id=user.id):
+        dev.is_active = False
     await session.commit()
 
 
-async def active_tokens(session: AsyncSession, user_id: int) -> list[DevicePushToken]:
-    return list(await session.scalars(
-        select(DevicePushToken).where(DevicePushToken.user_id == user_id, DevicePushToken.is_active.is_(True))
-    ))
+async def active_tokens(session: FsSession, user_id: int) -> list[DevicePushToken]:
+    return await session.find(DevicePushToken, user_id=user_id, is_active=True)
 
 
 # ------------------------------------------------------------------ preferences
@@ -84,16 +71,16 @@ def default_preferences(user_id: int) -> NotificationPreference:
     )
 
 
-async def get_preferences(session: AsyncSession, user_id: int) -> NotificationPreference:
+async def get_preferences(session: FsSession, user_id: int) -> NotificationPreference:
     """The stored row, or unsaved defaults when the parent never changed anything."""
-    pref = await session.scalar(select(NotificationPreference).where(NotificationPreference.user_id == user_id))
+    pref = await session.first(NotificationPreference, user_id=user_id)
     return pref or default_preferences(user_id)
 
 
 async def update_preferences(
-    session: AsyncSession, user: User, body: NotificationPreferencesUpdate
+    session: FsSession, user: User, body: NotificationPreferencesUpdate
 ) -> NotificationPreference:
-    pref = await session.scalar(select(NotificationPreference).where(NotificationPreference.user_id == user.id))
+    pref = await session.first(NotificationPreference, user_id=user.id)
     if pref is None:
         pref = default_preferences(user.id)
         session.add(pref)
@@ -114,7 +101,7 @@ class DeliveryOutcome:
 
 
 async def deliver(
-    session: AsyncSession,
+    session: FsSession,
     sender: PushSender,
     *,
     dedup_key: str,
@@ -131,30 +118,35 @@ async def deliver(
 ) -> DeliveryOutcome:
     """Deliver one event at most once.
 
-    The unique dedup_key row is claimed first (insert or skip), then locked, so parallel workers can't
-    send the same event twice. Final statuses (sent, skipped_disabled) are never retried; pending,
-    failed and skipped_quiet_hours rows are retried on the next call.
+    The unique dedup_key row is claimed first (created, or leased in a transaction when it exists), so
+    parallel workers can't send the same event twice. Final statuses (sent, skipped_disabled) are never
+    retried; pending, failed and skipped_quiet_hours rows are retried on the next call.
     """
     now = now or _now()
-    await session.execute(
-        pg_insert(NotificationDelivery)
-        .values(
-            dedup_key=dedup_key, event_type=event_type, user_id=user_id, baby_id=baby_id,
-            payload_json={"event_id": f"evt_{uuid4().hex}"}, status=rules.PENDING,
-        )
-        .on_conflict_do_nothing(constraint="uq_notification_delivery_dedup")
-    )
-    row = await session.scalar(
-        select(NotificationDelivery)
-        .where(NotificationDelivery.dedup_key == dedup_key)
-        .with_for_update(skip_locked=True)
-    )
+    lease = now + timedelta(minutes=2)
+    row = await session.first(NotificationDelivery, dedup_key=dedup_key)
     if row is None:
-        await session.commit()
-        return DeliveryOutcome(None)
-    if row.status in rules.FINAL_STATUSES:
-        await session.commit()
+        row = NotificationDelivery(
+            dedup_key=dedup_key, event_type=event_type, user_id=user_id, baby_id=baby_id,
+            payload_json={"event_id": f"evt_{uuid4().hex}"}, status=rules.PENDING, lease_until=lease,
+        )
+        session.add(row)
+        try:
+            await session.commit()
+        except IntegrityError:  # another worker created it a moment ago and holds it
+            await session.rollback()
+            return DeliveryOutcome(None)
+    elif row.status in rules.FINAL_STATUSES:
         return DeliveryOutcome(row)
+    else:
+        row = await claim(
+            NotificationDelivery, row.id,
+            lambda r: r.status not in rules.FINAL_STATUSES and (r.lease_until is None or r.lease_until <= now),
+            lambda r: setattr(r, "lease_until", lease),
+        )
+        if row is None:  # another worker holds it, or it was just finished
+            return DeliveryOutcome(None)
+        session.add(row)
 
     event_id = (row.payload_json or {}).get("event_id") or f"evt_{uuid4().hex}"
     data = rules.deep_link_data(
@@ -204,7 +196,7 @@ async def deliver(
     return DeliveryOutcome(row, tokens_attempted=len(tokens), tokens_deactivated=deactivated)
 
 
-async def admin_test_send(session: AsyncSession, sender: PushSender, admin: User, req) -> DeliveryOutcome:
+async def admin_test_send(session: FsSession, sender: PushSender, admin: User, req) -> DeliveryOutcome:
     """Manual send from the admin portal or curl (POST /admin/notifications/test-send)."""
     from fastapi import HTTPException, status
 

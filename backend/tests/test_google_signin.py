@@ -62,7 +62,7 @@ def test_a_token_signed_by_another_key_is_refused():
         check(forged)
 
 
-TEST_DB = os.environ.get("BS_TEST_DATABASE_URL")
+TEST_DB = os.environ.get("FIRESTORE_EMULATOR_HOST")
 
 
 @pytest.fixture(scope="module")
@@ -71,13 +71,11 @@ def call():
     import asyncio
 
     httpx = pytest.importorskip("httpx")
-    from app.db import Base, engine
+    from tests.fs_testing import reset_firestore
     from app.main import app
 
     async def setup():
-        async with engine.begin() as conn:
-            await conn.run_sync(Base.metadata.drop_all)
-            await conn.run_sync(Base.metadata.create_all)
+        await reset_firestore()
 
     loop = asyncio.new_event_loop()
     loop.run_until_complete(setup())
@@ -90,7 +88,6 @@ def call():
         return loop.run_until_complete(run())
 
     yield go
-    loop.run_until_complete(engine.dispose())
     loop.close()
 
 
@@ -103,7 +100,7 @@ def google(monkeypatch):
     monkeypatch.setattr(google_auth, "_keys", lambda: _Keys())
 
 
-@pytest.mark.skipif(not TEST_DB, reason="BS_TEST_DATABASE_URL not set")
+@pytest.mark.skipif(not TEST_DB, reason="FIRESTORE_EMULATOR_HOST not set")
 def test_google_sign_in_creates_once_then_signs_in(call, google):
     first = call("POST", "/auth/google", json={"id_token": _token(sub="g-1", email="new@gmail.com")})
     assert first.status_code == 200 and first.json()["role"] == "parent"
@@ -115,7 +112,7 @@ def test_google_sign_in_creates_once_then_signs_in(call, google):
     assert call("POST", "/auth/login", json={"email": "new@gmail.com", "password": "google$no-password"}).status_code == 401
 
 
-@pytest.mark.skipif(not TEST_DB, reason="BS_TEST_DATABASE_URL not set")
+@pytest.mark.skipif(not TEST_DB, reason="FIRESTORE_EMULATOR_HOST not set")
 def test_google_links_an_existing_password_account_with_the_same_email(call, google):
     call("POST", "/auth/register", json={"email": "both@gmail.com", "password": "Sunshine2026"})
     token = call("POST", "/auth/login", json={"email": "both@gmail.com", "password": "Sunshine2026"}).json()["access_token"]
@@ -129,7 +126,7 @@ def test_google_links_an_existing_password_account_with_the_same_email(call, goo
     assert call("POST", "/auth/login", json={"email": "both@gmail.com", "password": "Sunshine2026"}).status_code == 200
 
 
-@pytest.mark.skipif(not TEST_DB, reason="BS_TEST_DATABASE_URL not set")
+@pytest.mark.skipif(not TEST_DB, reason="FIRESTORE_EMULATOR_HOST not set")
 def test_bad_google_tokens_are_401_and_sign_in_is_off_without_a_client_id(call, google, monkeypatch):
     assert call("POST", "/auth/google", json={"id_token": _token(aud="other-app")}).status_code == 401
     from app.services import google_auth

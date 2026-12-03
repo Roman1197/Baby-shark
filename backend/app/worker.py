@@ -24,8 +24,7 @@ from dataclasses import dataclass, field
 from datetime import datetime, timedelta, timezone
 from typing import Any
 
-from sqlalchemy import select
-from sqlalchemy.ext.asyncio import AsyncSession
+from app.fs import FsSession
 
 from app.config import get_settings
 from app.db import SessionLocal
@@ -49,22 +48,22 @@ class Event:
     kwargs: dict[str, Any] = field(default_factory=dict)  # the rest of push_service.deliver's arguments
 
 
-async def _preferences(session: AsyncSession) -> dict[int, NotificationPreference]:
-    return {p.user_id: p for p in await session.scalars(select(NotificationPreference))}
+async def _preferences(session: FsSession) -> dict[int, NotificationPreference]:
+    return {p.user_id: p for p in await session.find(NotificationPreference)}
 
 
-async def _published(session: AsyncSession) -> dict[int, DevelopmentWeek]:
+async def _published(session: FsSession) -> dict[int, DevelopmentWeek]:
     return {
         w.week_number: w
-        for w in await session.scalars(select(DevelopmentWeek).where(DevelopmentWeek.is_published.is_(True)))
+        for w in await session.find(DevelopmentWeek, is_published=True)
     }
 
 
-async def _babies(session: AsyncSession) -> AsyncIterator[list[Baby]]:
+async def _babies(session: FsSession) -> AsyncIterator[list[Baby]]:
     """All babies, BATCH at a time, in id order (keyset pagination: no long-open cursor)."""
     last_id = 0
     while True:
-        rows = list(await session.scalars(select(Baby).where(Baby.id > last_id).order_by(Baby.id).limit(BATCH)))
+        rows = await session.find(Baby, ("id", ">", last_id), order_by="id", limit=BATCH)
         if not rows:
             return
         yield rows
@@ -75,12 +74,12 @@ async def _already_final(keys: list[str]) -> set[str]:
     """Dedup keys among `keys` that are sent or skipped_disabled, so they are not even tried again."""
     if not keys:
         return set()
-    async with SessionLocal() as s:
-        return set(await s.scalars(
-            select(NotificationDelivery.dedup_key).where(
-                NotificationDelivery.dedup_key.in_(keys), NotificationDelivery.status.in_(rules.FINAL_STATUSES)
-            )
-        ))
+    s = SessionLocal()
+    final: set[str] = set()
+    for i in range(0, len(keys), 30):  # Firestore 'in' takes at most 30 values
+        rows = await s.find(NotificationDelivery, ("dedup_key", "in", keys[i:i + 30]))
+        final |= {r.dedup_key for r in rows if r.status in rules.FINAL_STATUSES}
+    return final
 
 
 async def deliver_all(sender: PushSender, events: list[Event], concurrency: int | None = None) -> int:
@@ -105,7 +104,7 @@ async def deliver_all(sender: PushSender, events: list[Event], concurrency: int 
 
 
 async def check_and_emit_weekly_advancements(
-    session: AsyncSession, sender: PushSender, now: datetime | None = None
+    session: FsSession, sender: PushSender, now: datetime | None = None
 ) -> int:
     """Emit baby_week_advanced for each baby whose current week (0..52) hasn't been notified yet.
 
@@ -140,7 +139,7 @@ async def check_and_emit_weekly_advancements(
     return sent
 
 
-async def emit_daily_plan_ready(session: AsyncSession, sender: PushSender, now: datetime | None = None) -> int:
+async def emit_daily_plan_ready(session: FsSession, sender: PushSender, now: datetime | None = None) -> int:
     """Emit daily_plan_ready once per baby per local day, from the baby's slot in 09:00–09:44 local time.
 
     Skipped on the first day of a week when the weekly notification is on (that one already says it).
@@ -176,17 +175,11 @@ async def emit_daily_plan_ready(session: AsyncSession, sender: PushSender, now: 
     return sent
 
 
-async def trial_reminders(session: AsyncSession, sender: PushSender, now: datetime | None = None) -> int:
+async def trial_reminders(session: FsSession, sender: PushSender, now: datetime | None = None) -> int:
     now = now or datetime.now(timezone.utc)
     prefs = await _preferences(session)
-    rows = list(await session.scalars(
-        select(SubscriptionState).where(
-            SubscriptionState.status == "trial",
-            SubscriptionState.expires_at.is_not(None),
-            SubscriptionState.expires_at > now,
-            SubscriptionState.expires_at <= now + TRIAL_REMINDER_WINDOW,
-        )
-    ))
+    rows = [st for st in await session.find(SubscriptionState, status="trial")
+            if st.expires_at is not None and now < st.expires_at <= now + TRIAL_REMINDER_WINDOW]
     events = [
         Event(
             rules.trial_ending_key(st.user_id, st.expires_at.date().isoformat()),  # type: ignore[union-attr]
