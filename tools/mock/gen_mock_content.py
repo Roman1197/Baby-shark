@@ -166,10 +166,10 @@ def generate() -> str:
         "                  val start: Int, val end: Int, val note: String, val i18n: Map<String, MsT> = emptyMap())",
         "    data class MsT(val title: String, val description: String, val note: String)",
         "",
-        "    val exercises: List<Ex> = listOf(",
     ]
+    ex_items: list[str] = []
     for key, e in EXERCISES.items():
-        lines.append(
+        ex_items.append(
             f"        Ex({ex_ids[key]}, {kstr(e['title'])}, {kstr(e['short_summary'])}, {klist(e['instructions_json'])},\n"
             f"           {kstr(e['what_to_watch_for'])}, {e['duration_minutes']}, Domain.{e['domain'].upper()}, "
             f"{klist(e['materials'])}, {'true' if e.get('is_free_preview') else 'false'}, "
@@ -180,13 +180,13 @@ def generate() -> str:
     for title, f in extra_ex.items():
         if title in seed_titles:
             continue
-        lines.append(
+        ex_items.append(
             f"        Ex({ex_title_ids[title]}, {kstr(f['title'])}, {kstr(f['short_summary'])}, {klist(f['instructions'])},\n"
             f"           {kstr(f['watch_for'])}, {f['minutes']}, Domain.{f['domain'].upper()}, "
             f"{klist(f['materials'])}, false, {kstr(f['animation']) if f['animation'] else 'null'},\n"
             f"           {curriculum_exT(ex_tr.get(title, {}))}),"
         )
-    lines += ["    )", "", "    val weeks: List<Week> = listOf("]
+    week_items: list[str] = []
 
     step_id = 1
     for n in range(0, MAX_WEEK + 1):
@@ -199,7 +199,7 @@ def generate() -> str:
                              f"{textT(step_translations(n, order - 1))})")
                 step_id += 1
             ex_list = ", ".join(str(ex_ids[k]) for k in w["exercises"])
-            lines.append(
+            week_items.append(
                 f"        Week({n}, {kstr(w['title'])}, {kstr(w['summary'])}, {kstr(w['parent_guidance'])},\n"
                 f"             {kstr(w['leap_or_stage_note'])}, true, listOf({ex_list}),\n"
                 f"             listOf({', '.join(steps)}),\n"
@@ -225,7 +225,7 @@ def generate() -> str:
             step_id += 1
             wt = {loc: {"title": tw["week_title"], "summary": tw["developmental_stage_summary"],
                         "parent_guidance": tw["why_this_week_matters"]} for loc, tw in week_tr.items()}
-            lines.append(
+            week_items.append(
                 f"        Week({n}, {kstr(w['week_title'])}, {kstr(w['developmental_stage_summary'])}, "
                 f"{kstr(w['why_this_week_matters'])},\n"
                 f"             \"\", true, listOf({', '.join(ids)}),\n"
@@ -237,19 +237,35 @@ def generate() -> str:
                     f"\"How did this week feel? Note one thing your baby enjoyed.\", null, "
                     f"{textT(placeholder_step_translations())})")
             step_id += 1
-            lines.append(
+            week_items.append(
                 f"        Week({n}, {kstr(placeholder_title(n))}, \"Content for this week is being prepared by our specialists.\", "
                 f"\"\", \"\", false, emptyList(), listOf({step}), {weekT(placeholder_week_translations(n, stage_index(n)))}),"
             )
-    lines += ["    )", "", "    val milestones: List<Ms> = listOf("]
+    ms_items: list[str] = []
     for i, m in enumerate(MILESTONES, start=1):
-        lines.append(
+        ms_items.append(
             f"        Ms({i}, {kstr(m['title'])}, {kstr(m['description'])}, Domain.{m['domain'].upper()}, "
             f"{m['typical_week_start']}, {m['typical_week_end']}, {kstr(m['supportive_note'])}, "
             f"{msT(i - 1)}),"
         )
-    lines += ["    )", "}", ""]
+    lines += chunked("exercises", "Ex", ex_items)
+    lines += chunked("weeks", "Week", week_items)
+    lines += chunked("milestones", "Ms", ms_items)
+    lines += ["}", ""]
     return "\n".join(lines)
+
+
+# The JVM caps one method at 64 KB of bytecode, so each list is built by several small functions
+# instead of one big initializer.
+CHUNK = 6
+
+
+def chunked(name: str, type_name: str, items: list[str]) -> list[str]:
+    parts = [items[i:i + CHUNK] for i in range(0, len(items), CHUNK)] or [[]]
+    out = [f"    val {name}: List<{type_name}> = " + " + ".join(f"{name}{i}()" for i in range(len(parts))), ""]
+    for i, part in enumerate(parts):
+        out += [f"    private fun {name}{i}(): List<{type_name}> = listOf(", *part, "    )", ""]
+    return out
 
 
 def plural_forms(forms: dict[str, str]) -> str:
