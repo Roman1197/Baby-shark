@@ -58,10 +58,18 @@ async def copy_table(pg: asyncpg.Connection, model: type) -> tuple[int, int]:
         writes.append((ref, fs.to_doc(obj)))
         for key in fs.unique_keys(obj):
             writes.append((db.collection(fs.UNIQUE).document(key), {"ref": ref.path, "at": now}))
-    for i in range(0, len(writes), BATCH):
+    # Rows deleted in PostgreSQL since an earlier run (an account deleted in between) go away here too.
+    keep = {str(r["id"]) for r in rows}
+    gone: list[Any] = []
+    async for snap in db.collection(coll).stream():
+        if snap.id not in keep:
+            gone.append(snap.reference)
+            gone += [db.collection(fs.UNIQUE).document(k) for k in fs.unique_keys(fs.from_doc(model, snap.to_dict()))]
+    ops = [("delete", ref, None) for ref in gone] + [("set", ref, data) for ref, data in writes]
+    for i in range(0, len(ops), BATCH):
         batch = db.batch()
-        for ref, data in writes[i:i + BATCH]:
-            batch.set(ref, data)
+        for op, ref, data in ops[i:i + BATCH]:
+            batch.set(ref, data) if op == "set" else batch.delete(ref)
         await batch.commit()
     top = max((r["id"] for r in rows), default=0)
     if top:
@@ -88,6 +96,9 @@ async def main(only_check: bool) -> int:
             for model in MODELS:
                 n, top = await copy_table(pg, model)
                 print(f"copied {model.__collection__:28} {n:>8} rows (ids up to {top})")
+            # The Cloud Run release step seeds only once this marker exists (backend/release.sh).
+            await fs.client().collection("_meta").document("migration").set(
+                {"from": "postgres", "at": datetime.now(timezone.utc)})
         return 0 if await check(pg) else 1
     finally:
         await pg.close()

@@ -1,5 +1,7 @@
 # Moving to Cloud Run + Supabase (when the VM is outgrown)
 
+> **Superseded:** production now runs on Firebase (Cloud Run + Firestore). See [FIREBASE.md](FIREBASE.md). This page describes the former PostgreSQL setup.
+
 > Production runs on the VM for now ([DEPLOY.md](DEPLOY.md)). This setup is built and tested in CI. Its
 > workflows (`deploy-cloudrun.yml`, `backup-db.yml`) do nothing until their secrets exist. To move, do the
 > steps below, restore a VM backup into Supabase (step 6, "Restore"), then point `API_BASE_URL` (or the

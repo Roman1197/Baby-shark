@@ -22,7 +22,7 @@ echo "▶ Project $PROJECT, region $REGION"
 echo "• Enabling APIs (Cloud Run, Artifact Registry, Cloud Scheduler, IAM, FCM, Firestore, Secret Manager)"
 gcloud services enable run.googleapis.com artifactregistry.googleapis.com cloudscheduler.googleapis.com \
   iam.googleapis.com iamcredentials.googleapis.com fcm.googleapis.com firestore.googleapis.com \
-  secretmanager.googleapis.com
+  secretmanager.googleapis.com firebasehosting.googleapis.com
 
 make_sa() {
   gcloud iam service-accounts describe "$1@$PROJECT.iam.gserviceaccount.com" > /dev/null 2>&1 \
@@ -46,6 +46,7 @@ grant "$DEPLOY_SA" roles/artifactregistry.admin
 grant "$DEPLOY_SA" roles/cloudscheduler.admin
 grant "$DEPLOY_SA" roles/secretmanager.admin         # keeps the app settings (secret babyshark-env)
 grant "$DEPLOY_SA" roles/datastore.user              # the one-time data copy from the old server
+grant "$DEPLOY_SA" roles/firebasehosting.admin       # the custom addresses in front of Cloud Run
 echo "• Firestore database ($REGION) with its indexes and a daily backup kept 7 days"
 gcloud firestore databases describe --database="(default)" > /dev/null 2>&1 \
   || gcloud firestore databases create --location="$REGION" --type=firestore-native

@@ -1,5 +1,7 @@
 # Staging: a test copy on the same VM
 
+> **Superseded:** production now runs on Firebase (Cloud Run + Firestore). See [FIREBASE.md](FIREBASE.md). This page describes the former PostgreSQL setup.
+
 Staging is a second, separate copy of the backend on the same server, with **demo content and demo accounts**.
 Every change goes there first; production only gets what you've tried.
 

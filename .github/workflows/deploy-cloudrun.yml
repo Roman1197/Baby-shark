@@ -13,6 +13,7 @@ on:
     branches: [main]
     paths:
       - "backend/**"
+      - "admin-web/**"
       - ".github/workflows/deploy-cloudrun.yml"
   workflow_dispatch:
 
@@ -28,6 +29,8 @@ env:
   REGION: ${{ vars.GCP_REGION || 'europe-west3' }}
   MAX_INSTANCES: ${{ vars.CLOUD_RUN_MAX_INSTANCES || '4' }}
   REPO: babyshark
+  API_PUBLIC_URL: ${{ vars.API_PUBLIC_URL || 'https://babyshark-api.yalla-v.com' }}
+  ADMIN_PUBLIC_URL: ${{ vars.ADMIN_PUBLIC_URL || 'https://babyshark-admin.yalla-v.com' }}
   SERVICE: babyshark-api
   RUNTIME_SA_NAME: babyshark-run
 
@@ -113,6 +116,7 @@ jobs:
             set_key BS_SMTP_PASSWORD "${SMTP_PASSWORD// /}"
             set_key BS_SMTP_FROM "Baby Shark <$SMTP_USERNAME>"
           fi
+          grep -q '^BS_CORS_ORIGINS:' /tmp/env.yaml || set_key BS_CORS_ORIGINS "[\\\"$ADMIN_PUBLIC_URL\\\"]"
           grep -q '^BS_ENV: *"\?prod' /tmp/env.yaml || { echo "The app settings must contain BS_ENV: prod"; exit 1; }
 
       - name: Migrate and seed (job babyshark-migrate)
@@ -150,6 +154,41 @@ jobs:
               --schedule "*/15 * * * *" --time-zone "UTC" --http-method POST --uri "$RUN_URI" \
               --oauth-service-account-email "$RUNTIME_SA"
           fi
+
+      - name: Admin site (service babyshark-admin)
+        if: steps.gate.outputs.ready == 'true'
+        run: |
+          ADMIN_IMAGE="$REGION-docker.pkg.dev/$PROJECT/$REPO/admin:${GITHUB_SHA::12}"
+          docker build -q -t "$ADMIN_IMAGE" --build-arg NEXT_PUBLIC_API_BASE_URL="$API_PUBLIC_URL" admin-web > /dev/null
+          docker push -q "$ADMIN_IMAGE"
+          gcloud run deploy babyshark-admin --image "$ADMIN_IMAGE" --region "$REGION" --project "$PROJECT" \
+            --port 3000 --cpu 1 --memory 512Mi --concurrency 80 --min-instances 0 --max-instances 2 \
+            --allow-unauthenticated --quiet
+
+      - name: Firebase Hosting in front of both (custom addresses, free certificates)
+        # Site "<project>" → babyshark-api, site "<project>-admin" → babyshark-admin. Connect the addresses once in
+        # the Firebase console (Hosting → Add custom domain), docs/FIREBASE.md. Hosting passes the Authorization
+        # header and caches only responses marked public (the API marks none).
+        if: steps.gate.outputs.ready == 'true'
+        run: |
+          mkdir -p /tmp/hosting/public && cd /tmp/hosting
+          cat > firebase.json <<JSON
+          {"hosting": [
+            {"target": "api", "public": "public", "rewrites": [{"source": "**", "run": {"serviceId": "$SERVICE", "region": "$REGION"}}]},
+            {"target": "admin", "public": "public", "rewrites": [{"source": "**", "run": {"serviceId": "babyshark-admin", "region": "$REGION"}}]}
+          ]}
+          JSON
+          printf '{"projects":{"default":"%s"},"targets":{"%s":{"hosting":{"api":["%s"],"admin":["%s-admin"]}}}}\n' \
+            "$PROJECT" "$PROJECT" "$PROJECT" "$PROJECT" > .firebaserc
+          FB="npx -y firebase-tools@13"
+          $FB hosting:sites:get "$PROJECT-admin" --project "$PROJECT" > /dev/null 2>&1 \
+            || $FB hosting:sites:create "$PROJECT-admin" --project "$PROJECT" --non-interactive
+          $FB deploy --only hosting --project "$PROJECT" --non-interactive
+          {
+            echo "### Addresses"
+            echo "- API: https://$PROJECT.web.app (connect babyshark-api.yalla-v.com in Firebase Hosting)"
+            echo "- Admin: https://$PROJECT-admin.web.app (connect babyshark-admin.yalla-v.com)"
+          } >> "$GITHUB_STEP_SUMMARY"
 
       - name: Health check
         if: steps.gate.outputs.ready == 'true'

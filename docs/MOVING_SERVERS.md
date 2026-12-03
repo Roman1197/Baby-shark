@@ -1,5 +1,7 @@
 # Moving Baby Shark to another server (or growing on the same one)
 
+> **Superseded:** production now runs on Firebase (Cloud Run + Firestore). See [FIREBASE.md](FIREBASE.md). This page describes the former PostgreSQL setup.
+
 The backend runs entirely in Docker Compose (`docker-compose.prod.yml`). Nothing in the code or the image knows which
 server it's on. Everything that differs between servers lives in that server's `.env`:
 

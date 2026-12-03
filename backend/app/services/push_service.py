@@ -148,6 +148,7 @@ async def deliver(
         if row is None:  # another worker holds it, or it was just finished
             return DeliveryOutcome(None)
         session.add(row)
+    row.lease_until = None  # released when this attempt's outcome is saved below
 
     event_id = (row.payload_json or {}).get("event_id") or f"evt_{uuid4().hex}"
     data = rules.deep_link_data(

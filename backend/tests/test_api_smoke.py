@@ -188,11 +188,12 @@ def test_a_removed_account_is_told_to_sign_in_again(client):
 
     from app.db import SessionLocal
     from app.models import User
+    from app.services import account_service
 
-    async def remove():
+    async def remove():  # as an admin or support deleting the account would
         async with SessionLocal() as s:
-            await s.delete_where(User, email="gone@example.com")
-            await s.commit()
+            user = await s.first(User, email="gone@example.com")
+            await account_service.delete_user(s, user.id)
 
     client.run(remove())
     assert client("GET", f"/babies/{baby['id']}/today", token).status_code == 401

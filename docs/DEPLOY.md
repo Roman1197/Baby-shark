@@ -1,5 +1,7 @@
 # Deploying the Baby Shark API to production (Oracle VM)
 
+> **Superseded:** production now runs on Firebase (Cloud Run + Firestore). See [FIREBASE.md](FIREBASE.md). This page describes the former PostgreSQL setup.
+
 Production runs on your Oracle VM (ARM64) as its own Compose project, `babyshark`, with its own Postgres,
 worker, volume and **its own Cloudflare tunnel**. The public address is a subdomain of yalla-v.com. Deploys come
 from GitHub Actions, through a self-hosted runner on the VM. Nothing of the sakura or yalla-v sites is used or changed.
