@@ -21,6 +21,31 @@ Before changing a node, find it here (or with `graphify query`) and update every
 
 ## Features
 
+### account-deletion
+
+- **endpoint**: `DELETE /me`, `GET /account/delete`, `POST /account/delete`, `GET /account/delete/confirm`, `POST /account/delete/confirm`
+- **domain_rule**: `Locale resolution (?lang / Accept-Language), CLDR plural rules, translation fallback to English`
+- **screen**: `ProfileScreen`
+
+```mermaid
+flowchart LR
+  feature_account_deletion(["account-deletion"])
+  endpoint_DELETE__me["DELETE /me"]
+  endpoint_DELETE__me --> feature_account_deletion
+  endpoint_GET__account_delete["GET /account/delete"]
+  endpoint_GET__account_delete --> feature_account_deletion
+  endpoint_POST__account_delete["POST /account/delete"]
+  endpoint_POST__account_delete --> feature_account_deletion
+  endpoint_GET__account_delete_confirm["GET /account/delete/confirm"]
+  endpoint_GET__account_delete_confirm --> feature_account_deletion
+  endpoint_POST__account_delete_confirm["POST /account/delete/confirm"]
+  endpoint_POST__account_delete_confirm --> feature_account_deletion
+  screen_ProfileScreen[/"ProfileScreen"/]
+  feature_account_deletion --> screen_ProfileScreen
+  rule_i18n{"Locale resolution (?lang / Accept-Language), CLDR plural rules, translation fallback to English"}
+  feature_account_deletion --> rule_i18n
+```
+
 ### ad-unlocks
 
 - **endpoint**: `POST /babies/{baby_id}/weeks/{week_number}/ad-unlock`, `POST /babies/{baby_id}/exercises/{exercise_id}/ad-unlock`
@@ -512,12 +537,12 @@ flowchart LR
 | deep_link_route | 2 |
 | domain_rule | 8 |
 | domain_rule_mirror | 1 |
-| endpoint | 51 |
+| endpoint | 56 |
 | event | 4 |
-| feature | 14 |
+| feature | 15 |
 | kt_dto | 34 |
 | schema | 61 |
 | screen | 19 |
 | table | 18 |
 | ts_type | 18 |
-| links | 335 |
+| links | 343 |

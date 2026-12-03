@@ -53,6 +53,17 @@ class AppRepository(
     suspend fun resetPassword(email: String, code: String, newPassword: String) = api.resetPassword(email, code, newPassword)
     private suspend fun save(p: TokenPair) = tokens.saveTokens(p.accessToken, p.refreshToken)
 
+    /** Delete the account on the server, then forget it on this phone like a sign-out. */
+    suspend fun deleteAccount() {
+        PushTokens.current.value?.let { t -> runCatching { api.unregisterPushDevice(PushDeviceUnregister(t.token)) } }
+        api.deleteAccount()
+        lastPushRegistration = null
+        changedAt.clear()
+        tokens.clear()
+        q.clearResponses()
+        q.clearActions()
+    }
+
     suspend fun signOut() {
         // Stop this parent's notifications on this phone before the account is forgotten.
         PushTokens.current.value?.let { t -> runCatching { api.unregisterPushDevice(PushDeviceUnregister(t.token)) } }

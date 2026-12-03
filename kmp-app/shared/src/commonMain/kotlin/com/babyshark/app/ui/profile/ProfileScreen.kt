@@ -114,6 +114,18 @@ class ProfileViewModel(private val repo: AppRepository, private val billing: Bil
     }
 
     fun signOut(done: () -> Unit) = viewModelScope.launch { premium.signedOut(); repo.signOut(); done() }
+
+    fun deleteAccount(done: () -> Unit) = viewModelScope.launch {
+        try {
+            repo.deleteAccount()
+            premium.signedOut()
+            _messages.send(I18n.strings.account.accountDeleted)
+            done()
+        } catch (e: Exception) {
+            if (e is kotlinx.coroutines.CancellationException) throw e
+            _messages.send(e.userMessage())
+        }
+    }
 }
 
 @Composable
@@ -193,6 +205,20 @@ fun ProfileScreen(
 
                 HorizontalDivider()
                 TextButton(onClick = { vm.signOut(onSignedOut) }) { Text(t.signOut, color = MaterialTheme.colorScheme.error) }
+                // Required by Google Play and the App Store: delete the account and its data from inside the app.
+                var confirmDelete by remember { mutableStateOf(false) }
+                TextButton(onClick = { confirmDelete = true }) { Text(t.account.deleteAccount, color = MaterialTheme.colorScheme.error) }
+                if (confirmDelete) AlertDialog(
+                    onDismissRequest = { confirmDelete = false },
+                    title = { Text(t.account.deleteAccountTitle) },
+                    text = { Text(t.account.deleteAccountBody) },
+                    confirmButton = {
+                        TextButton(onClick = { confirmDelete = false; vm.deleteAccount(onSignedOut) }) {
+                            Text(t.account.deleteAccountConfirm, color = MaterialTheme.colorScheme.error)
+                        }
+                    },
+                    dismissButton = { TextButton(onClick = { confirmDelete = false }) { Text(t.cancel) } },
+                )
                 DisclaimerCard(t.guidanceDisclaimer)
             }
             if (pickBirth) DatePickerSheet(f.birthDate, { pickBirth = false }) { d -> vm.edit { copy(birthDate = d) } }

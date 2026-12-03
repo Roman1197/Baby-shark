@@ -168,6 +168,8 @@ class BabySharkApi(baseUrl: String, engineClient: HttpClient, private val tokens
     override suspend fun login(email: String, password: String): TokenPair =
         call(authFlow = true) { client.post("auth/login") { setBody(LoginRequest(email, password)) } }
 
+    override suspend fun deleteAccount(): Unit = call { client.delete("me") }
+
     override suspend fun googleSignIn(idToken: String): TokenPair =
         call(authFlow = true) { client.post("auth/google") { setBody(GoogleSignInRequest(idToken)) } }
 

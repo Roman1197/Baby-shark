@@ -75,6 +75,25 @@
       ]
     },
     {
+      "id": "account-deletion",
+      "endpoints": [
+        "DELETE /me",
+        "GET /account/delete",
+        "POST /account/delete",
+        "GET /account/delete/confirm",
+        "POST /account/delete/confirm"
+      ],
+      "schemas": [],
+      "tables": [],
+      "rules": [
+        "rule:i18n"
+      ],
+      "kt_dtos": [],
+      "screens": [
+        "ProfileScreen"
+      ]
+    },
+    {
       "id": "baby-profile",
       "endpoints": [
         "GET /me/babies",

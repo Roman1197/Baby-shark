@@ -7,7 +7,7 @@ from app.db import engine
 from app.domain.notifications import is_valid_timezone
 from app.http_cache import ETagMiddleware
 from app.observability import init_error_reporting
-from app.routers import admin, auth, care, me, notifications, parent, webhooks
+from app.routers import account, admin, auth, care, me, notifications, parent, webhooks
 from app.services.baby_service import request_timezone
 
 settings = get_settings()
@@ -63,6 +63,7 @@ app.include_router(parent.router)
 app.include_router(care.router)
 app.include_router(admin.router)
 app.include_router(webhooks.router)
+app.include_router(account.router)
 
 
 @app.get("/health", tags=["meta"])

@@ -5,9 +5,15 @@ from app.deps import CurrentUser, Locale, OwnedBaby, SessionDep
 from app.models import DeviceToken
 from app.schemas.baby import BabyCreate, BabyOut, BabyUpdate, DeviceRegister, SubscriptionOut
 from app.schemas.notifications import PushDeviceRegister
-from app.services import baby_service, push_service, subscription_service
+from app.services import account_service, baby_service, push_service, subscription_service
 
 router = APIRouter(prefix="/me", tags=["me"])
+
+
+@router.delete("", status_code=status.HTTP_204_NO_CONTENT)
+async def delete_account(user: CurrentUser, session: SessionDep) -> None:
+    """Delete the signed-in account and everything tied to it. A store subscription must be cancelled in the store."""
+    await account_service.delete_user(session, user.id)
 
 
 @router.get("/babies", response_model=list[BabyOut])

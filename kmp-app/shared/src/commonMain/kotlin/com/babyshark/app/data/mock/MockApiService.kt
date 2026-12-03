@@ -158,6 +158,19 @@ class MockApiService(private val store: MockStore, private val latencyMs: Long =
         AppJson.parseToJsonElement(json).jsonObject["email"]?.jsonPrimitive?.content?.trim()?.lowercase()
     }.getOrNull()?.takeIf { '@' in it }
 
+    override suspend fun deleteAccount() = tx(write = true) { s ->
+        val email = s.me()
+        val gone = s.babies.filter { it.userEmail == email }.map { it.id }.toSet()
+        val mine = { key: String -> key.substringBefore(":").toLongOrNull() in gone }
+        s.copy(
+            users = s.users - email, currentEmail = null, babies = s.babies.filterNot { it.id in gone },
+            exerciseDone = s.exerciseDone.filterNot(mine).toSet(), stepDone = s.stepDone.filterNot(mine).toSet(),
+            milestones = s.milestones.filterKeys { !mine(it) }, exerciseDoneAt = s.exerciseDoneAt.filterKeys { !mine(it) },
+            careLogs = s.careLogs.filterNot { it.babyId in gone }, notificationPrefs = s.notificationPrefs - email,
+            pushTokens = s.pushTokens.filterValues { it != email },
+        ) to Unit
+    }
+
     override suspend fun forgotPassword(email: String) = tx { s -> s to Unit }
 
     override suspend fun resetPassword(email: String, code: String, newPassword: String) = tx(write = true) { s ->
