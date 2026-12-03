@@ -585,22 +585,67 @@
       ],
       "schemas": [
         "AdminMetrics",
+        "DayCount",
+        "LabelCount",
         "WeekBucket"
       ],
       "tables": [
-        "users",
         "babies",
+        "baby_exercise_completions",
+        "care_logs",
         "development_weeks",
-        "baby_exercise_completions"
+        "subscription_states",
+        "users"
       ],
       "rules": [
         "rule:age"
       ],
       "ts_types": [
-        "AdminMetrics"
+        "AdminMetrics",
+        "DayCount",
+        "LabelCount"
       ],
       "screens": [
         "DashboardPage"
+      ]
+    },
+    {
+      "id": "admin-parents",
+      "endpoints": [
+        "GET /admin/parents",
+        "GET /admin/parents/{user_id}",
+        "POST /admin/parents/{user_id}/premium",
+        "DELETE /admin/parents/{user_id}/premium",
+        "DELETE /admin/parents/{user_id}"
+      ],
+      "schemas": [
+        "AdminParentPage",
+        "AdminParentListItem",
+        "AdminParentDetail",
+        "AdminParentBaby",
+        "AdminPremiumGrant"
+      ],
+      "tables": [
+        "users",
+        "babies",
+        "subscription_states",
+        "care_logs",
+        "baby_exercise_completions",
+        "device_push_tokens"
+      ],
+      "rules": [
+        "rule:access",
+        "rule:age"
+      ],
+      "ts_types": [
+        "AdminParentPage",
+        "AdminParentListItem",
+        "AdminParentDetail",
+        "AdminParentBaby",
+        "AdminPremiumGrant"
+      ],
+      "screens": [
+        "ParentsPage"
       ]
     },
     {

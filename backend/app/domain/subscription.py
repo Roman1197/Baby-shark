@@ -44,3 +44,19 @@ def state_from_subscriber(body: dict, entitlement_id: str, now: datetime | None 
     else:
         status = "active"
     return StoreState(status, product, expires)
+
+
+# Premium given by an admin (testers, support), not bought in a store.
+ADMIN_PROVIDER = "admin"
+MAX_ADMIN_GRANT_DAYS = 3650
+
+
+def admin_grant_allowed(existing_provider: str | None, existing_has_premium: bool) -> bool:
+    """An admin may give or change free premium unless the parent has a live store subscription (a grant would
+    overwrite it, and the store's next update would overwrite the grant)."""
+    return existing_provider in (None, ADMIN_PROVIDER) or not existing_has_premium
+
+
+def keeps_state_without_store_record(provider: str | None) -> bool:
+    """A store sync that finds no purchase must not end premium an admin gave."""
+    return provider == ADMIN_PROVIDER

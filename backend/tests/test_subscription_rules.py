@@ -34,3 +34,13 @@ def test_no_entitlement():
     assert state_from_subscriber(_body(ent="other"), "premium", NOW) is None
     assert state_from_subscriber({"subscriber": {}}, "premium", NOW) is None
     assert state_from_subscriber({}, "premium", NOW) is None
+
+
+def test_admin_grants_never_replace_a_live_store_subscription():
+    from app.domain.subscription import admin_grant_allowed, keeps_state_without_store_record
+
+    assert admin_grant_allowed(None, False)
+    assert admin_grant_allowed("admin", True)  # extend a grant
+    assert admin_grant_allowed("revenuecat", False)  # a lapsed purchase
+    assert not admin_grant_allowed("revenuecat", True)
+    assert keeps_state_without_store_record("admin") and not keeps_state_without_store_record("revenuecat")

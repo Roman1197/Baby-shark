@@ -300,7 +300,10 @@ async def metrics(session: AsyncSession) -> AdminMetrics:
 
     buckets = [WeekBucket(label=f"Weeks {lo}–{hi}", count=c) for (lo, hi), c in zip(WEEK_BUCKETS, counts)]
     buckets.append(WeekBucket(label="Past Week 52", count=graduated))
+    from app.services.admin_parents_service import extra_metrics
+
     return AdminMetrics(
+        **await extra_metrics(session),
         registered_parents=parents,
         babies_total=babies,
         infants_by_week_bucket=buckets,

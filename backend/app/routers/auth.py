@@ -6,6 +6,7 @@ from sqlalchemy.exc import IntegrityError
 from sqlalchemy import select
 
 from app.deps import Locale, SessionDep
+from app.i18n import resolve_locale
 from app.domain.password import password_problems
 from app.models import User
 from app.schemas.auth import (
@@ -22,6 +23,13 @@ from app.services import google_auth, password_recovery
 from app.services.rate_limit import check_auth_attempt
 
 router = APIRouter(prefix="/auth", tags=["auth"])
+
+
+async def _seen(session: SessionDep, user: User, request: Request) -> None:
+    """Record that the parent is using the app now, and in which language (admin statistics)."""
+    user.last_active_at = datetime.now(timezone.utc)
+    user.locale = resolve_locale(None, request.headers.get("accept-language"))
+    await session.commit()
 
 
 def _pair(user: User) -> TokenPair:
@@ -49,6 +57,7 @@ async def register(body: RegisterRequest, request: Request, session: SessionDep)
         await session.rollback()
         raise HTTPException(status.HTTP_409_CONFLICT, "An account with this email already exists")
     await session.refresh(user)
+    await _seen(session, user, request)
     return _pair(user)
 
 
@@ -70,6 +79,7 @@ async def login(body: LoginRequest, request: Request, session: SessionDep) -> To
     stored = user.password_hash if user is not None else await _dummy_hash()
     if not await asyncio.to_thread(verify_password, body.password, stored) or user is None:
         raise HTTPException(status.HTTP_401_UNAUTHORIZED, "Email or password is incorrect")
+    await _seen(session, user, request)
     return _pair(user)
 
 
@@ -93,7 +103,9 @@ async def google(body: GoogleSignInRequest, request: Request, session: SessionDe
         who = await google_auth.verify(body.id_token)
     except google_auth.GoogleTokenError:
         raise HTTPException(status.HTTP_401_UNAUTHORIZED, "Google sign-in failed")
-    return _pair(await google_auth.user_for(session, who))
+    user = await google_auth.user_for(session, who)
+    await _seen(session, user, request)
+    return _pair(user)
 
 
 @router.post("/password/forgot", status_code=status.HTTP_202_ACCEPTED)
@@ -124,7 +136,7 @@ async def reset_password(body: ResetPasswordRequest, request: Request, session: 
 
 
 @router.post("/refresh", response_model=TokenPair)
-async def refresh(body: RefreshRequest, session: SessionDep) -> TokenPair:
+async def refresh(body: RefreshRequest, request: Request, session: SessionDep) -> TokenPair:
     try:
         payload = decode_token(body.refresh_token, "refresh")
     except TokenError:
@@ -134,6 +146,7 @@ async def refresh(body: RefreshRequest, session: SessionDep) -> TokenPair:
         raise HTTPException(status.HTTP_401_UNAUTHORIZED, "User not found")
     if not session_still_valid(payload, user.sessions_valid_after):
         raise HTTPException(status.HTTP_401_UNAUTHORIZED, "Please sign in again")
+    await _seen(session, user, request)
     return _pair(user)
 
 

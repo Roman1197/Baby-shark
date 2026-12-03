@@ -128,10 +128,10 @@ flowchart LR
 ### admin-metrics
 
 - **endpoint**: `GET /admin/metrics`
-- **schema**: `AdminMetrics`, `WeekBucket`
-- **table**: `users`, `babies`, `development_weeks`, `baby_exercise_completions`
+- **schema**: `AdminMetrics`, `DayCount`, `LabelCount`, `WeekBucket`
+- **table**: `babies`, `baby_exercise_completions`, `care_logs`, `development_weeks`, `subscription_states`, `users`
 - **domain_rule**: `Chronological/adjusted age, active week clamped 0..52`
-- **ts_type**: `AdminMetrics`
+- **ts_type**: `AdminMetrics`, `DayCount`, `LabelCount`
 - **screen**: `DashboardPage`
 
 ```mermaid
@@ -139,18 +139,64 @@ flowchart LR
   feature_admin_metrics(["admin-metrics"])
   endpoint_GET__admin_metrics["GET /admin/metrics"]
   endpoint_GET__admin_metrics --> feature_admin_metrics
-  table_users[("users")]
-  feature_admin_metrics --> table_users
   table_babies[("babies")]
   feature_admin_metrics --> table_babies
-  table_development_weeks[("development_weeks")]
-  feature_admin_metrics --> table_development_weeks
   table_baby_exercise_completions[("baby_exercise_completions")]
   feature_admin_metrics --> table_baby_exercise_completions
+  table_care_logs[("care_logs")]
+  feature_admin_metrics --> table_care_logs
+  table_development_weeks[("development_weeks")]
+  feature_admin_metrics --> table_development_weeks
+  table_subscription_states[("subscription_states")]
+  feature_admin_metrics --> table_subscription_states
+  table_users[("users")]
+  feature_admin_metrics --> table_users
   screen_DashboardPage[/"DashboardPage"/]
   feature_admin_metrics --> screen_DashboardPage
   rule_age{"Chronological/adjusted age, active week clamped 0..52"}
   feature_admin_metrics --> rule_age
+```
+
+### admin-parents
+
+- **endpoint**: `GET /admin/parents`, `GET /admin/parents/{user_id}`, `POST /admin/parents/{user_id}/premium`, `DELETE /admin/parents/{user_id}/premium`, `DELETE /admin/parents/{user_id}`
+- **schema**: `AdminParentPage`, `AdminParentListItem`, `AdminParentDetail`, `AdminParentBaby`, `AdminPremiumGrant`
+- **table**: `users`, `babies`, `subscription_states`, `care_logs`, `baby_exercise_completions`, `device_push_tokens`
+- **domain_rule**: `Premium and free tiers: weeks 0-10 open (first activity free, the rest by ad), 11-25 opened by ad, 26-52 paid`, `Chronological/adjusted age, active week clamped 0..52`
+- **ts_type**: `AdminParentPage`, `AdminParentListItem`, `AdminParentDetail`, `AdminParentBaby`, `AdminPremiumGrant`
+- **screen**: `ParentsPage`
+
+```mermaid
+flowchart LR
+  feature_admin_parents(["admin-parents"])
+  endpoint_GET__admin_parents["GET /admin/parents"]
+  endpoint_GET__admin_parents --> feature_admin_parents
+  endpoint_GET__admin_parents__user_id_["GET /admin/parents/{user_id}"]
+  endpoint_GET__admin_parents__user_id_ --> feature_admin_parents
+  endpoint_POST__admin_parents__user_id__premium["POST /admin/parents/{user_id}/premium"]
+  endpoint_POST__admin_parents__user_id__premium --> feature_admin_parents
+  endpoint_DELETE__admin_parents__user_id__premium["DELETE /admin/parents/{user_id}/premium"]
+  endpoint_DELETE__admin_parents__user_id__premium --> feature_admin_parents
+  endpoint_DELETE__admin_parents__user_id_["DELETE /admin/parents/{user_id}"]
+  endpoint_DELETE__admin_parents__user_id_ --> feature_admin_parents
+  table_users[("users")]
+  feature_admin_parents --> table_users
+  table_babies[("babies")]
+  feature_admin_parents --> table_babies
+  table_subscription_states[("subscription_states")]
+  feature_admin_parents --> table_subscription_states
+  table_care_logs[("care_logs")]
+  feature_admin_parents --> table_care_logs
+  table_baby_exercise_completions[("baby_exercise_completions")]
+  feature_admin_parents --> table_baby_exercise_completions
+  table_device_push_tokens[("device_push_tokens")]
+  feature_admin_parents --> table_device_push_tokens
+  screen_ParentsPage[/"ParentsPage"/]
+  feature_admin_parents --> screen_ParentsPage
+  rule_access{"Premium and free tiers: weeks 0-10 open (first activity free, the rest by ad), 11-25 opened by ad, 26-52 paid"}
+  feature_admin_parents --> rule_access
+  rule_age{"Chronological/adjusted age, active week clamped 0..52"}
+  feature_admin_parents --> rule_age
 ```
 
 ### admin-weeks
@@ -537,12 +583,12 @@ flowchart LR
 | deep_link_route | 2 |
 | domain_rule | 8 |
 | domain_rule_mirror | 1 |
-| endpoint | 56 |
+| endpoint | 61 |
 | event | 4 |
-| feature | 15 |
+| feature | 16 |
 | kt_dto | 34 |
-| schema | 61 |
-| screen | 19 |
+| schema | 68 |
+| screen | 20 |
 | table | 18 |
-| ts_type | 18 |
-| links | 343 |
+| ts_type | 25 |
+| links | 378 |
