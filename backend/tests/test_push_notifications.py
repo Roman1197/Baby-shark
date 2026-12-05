@@ -1,6 +1,6 @@
-"""Push notifications end to end against PostgreSQL: endpoints, delivery engine and worker events.
+"""Push notifications end to end against Firestore (the emulator): endpoints, delivery engine and worker events.
 
-Runs only when BS_TEST_DATABASE_URL is set (CI). FCM is replaced by RecordingSender.
+Runs only when FIRESTORE_EMULATOR_HOST is set (CI). FCM is replaced by RecordingSender.
 """
 
 import asyncio
@@ -9,8 +9,8 @@ from datetime import date, datetime, time, timedelta, timezone
 
 import pytest
 
-TEST_DB = os.environ.get("BS_TEST_DATABASE_URL")
-pytestmark = pytest.mark.skipif(not TEST_DB, reason="BS_TEST_DATABASE_URL not set")
+TEST_DB = os.environ.get("FIRESTORE_EMULATOR_HOST")
+pytestmark = pytest.mark.skipif(not TEST_DB, reason="FIRESTORE_EMULATOR_HOST not set")
 
 NOON_UTC = datetime.combine(date.today(), time(12, 0), tzinfo=timezone.utc)
 
@@ -19,7 +19,8 @@ NOON_UTC = datetime.combine(date.today(), time(12, 0), tzinfo=timezone.utc)
 def env():
     os.environ["BS_DATABASE_URL"] = TEST_DB  # type: ignore[assignment]
     httpx = pytest.importorskip("httpx")
-    from app.db import Base, SessionLocal, engine
+    from app.db import SessionLocal
+    from tests.fs_testing import reset_firestore
     from app.deps import push_sender
     from app.main import app
     from app.services.notifications import RecordingSender
@@ -29,9 +30,7 @@ def env():
     app.dependency_overrides[push_sender] = lambda: sender
 
     async def setup():
-        async with engine.begin() as conn:
-            await conn.run_sync(Base.metadata.drop_all)
-            await conn.run_sync(Base.metadata.create_all)
+        await reset_firestore()
         async with SessionLocal() as s:
             await seed_content(s)
             await seed_users(s, demo=False)
@@ -55,31 +54,24 @@ def env():
         return loop.run_until_complete(go())
 
     def deliveries(**where):
-        from sqlalchemy import select
-
         from app.models import NotificationDelivery
 
         async def go():
             async with SessionLocal() as s:
-                q = select(NotificationDelivery)
-                for k, v in where.items():
-                    q = q.where(getattr(NotificationDelivery, k) == v)
-                return list(await s.scalars(q))
+                return sorted(await s.find(NotificationDelivery, **where), key=lambda d: d.id)
         return loop.run_until_complete(go())
 
     def user_id(email):
-        from sqlalchemy import select
-
         from app.models import User
 
         async def go():
             async with SessionLocal() as s:
-                return await s.scalar(select(User.id).where(User.email == email))
+                user = await s.first(User, email=email)
+                return user.id if user else None
         return loop.run_until_complete(go())
 
     yield {"call": call, "run": run, "sender": sender, "deliveries": deliveries, "user_id": user_id}
     app.dependency_overrides.clear()
-    loop.run_until_complete(engine.dispose())
     loop.close()
 
 
@@ -199,3 +191,40 @@ def test_admin_test_send(env):
 
     r = call("POST", "/admin/notifications/test-send", admin, json={"user_id": user_id, "baby_id": 999999})
     assert r.status_code == 404
+
+
+def test_worker_pass_reads_only_due_babies_and_plans_the_next_push(env):
+    from app.models import Baby
+    from app.worker import run_once
+
+    call, sender = env["call"], env["sender"]
+    token, baby = _parent(call, "push9@example.com")
+    call("POST", "/notifications/devices/register", token, json={"platform": "android", "fcm_token": "tok-push9-aaaa"})
+
+    async def one_pass(s, sender_, now):
+        await run_once(sender_)
+        return (await s.get(Baby, baby["id"])).push_due_at
+
+    due = env["run"](one_pass)
+    assert due > datetime.now(timezone.utc)  # planned for later, so the next passes skip this baby
+    (_,) = env["deliveries"](dedup_key=f"baby_week_advanced:{baby['id']}:week_2")  # its week was announced once
+    before = len(sender.sent)
+    env["run"](one_pass)
+    assert len(sender.sent) == before  # nothing due: nothing read, nothing sent
+
+
+def test_next_due_is_the_daily_minute_or_the_next_week_morning():
+    from app.models import Baby
+    from app.services.push_service import default_preferences
+    from app.worker import next_due
+
+    baby = Baby(id=10, user_id=1, name="Noa", birth_date=date(2026, 1, 1))  # slot 09:10 (10 % 45)
+    pref = default_preferences(1)
+    at_8 = datetime(2026, 1, 20, 8, 0, tzinfo=timezone.utc)  # day 19: week 2, day 5
+    assert next_due(baby, pref, at_8) == datetime(2026, 1, 20, 9, 10, tzinfo=timezone.utc)
+    at_10 = datetime(2026, 1, 20, 10, 0, tzinfo=timezone.utc)
+    assert next_due(baby, pref, at_10) == datetime(2026, 1, 21, 9, 10, tzinfo=timezone.utc)
+    sat = datetime(2026, 1, 21, 22, 0, tzinfo=timezone.utc)  # day 20 (week 2, day 6): week 3 starts tomorrow
+    assert next_due(baby, pref, sat) == datetime(2026, 1, 22, 8, 30, tzinfo=timezone.utc)  # end of quiet hours
+    done = Baby(id=11, user_id=1, name="Ari", birth_date=date(2024, 1, 1))
+    assert next_due(done, pref, at_8) is None

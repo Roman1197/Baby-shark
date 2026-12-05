@@ -4,9 +4,10 @@ from __future__ import annotations
 
 import time
 
-from sqlalchemy.ext.asyncio import AsyncSession
+from datetime import datetime, timezone
 
 from app.domain.access import AD_LEVELS
+from app.fs import FsSession, client
 from app.models import AppSetting
 
 AD_LEVEL = "ad_level"
@@ -16,13 +17,17 @@ _cache: dict[str, str] = {}
 _loaded_at = 0.0
 
 
-async def refresh(session: AsyncSession) -> None:
-    """Reload the settings when this process's copy is older than a minute (one small query)."""
+def _doc(key: str):  # noqa: ANN202 (a Firestore document reference)
+    return client().collection(AppSetting.__collection__).document(key)
+
+
+async def refresh(session: FsSession) -> None:
+    """Reload the settings when this process's copy is older than a minute (one document read)."""
     global _cache, _loaded_at
     if time.monotonic() - _loaded_at < TTL_SECONDS:
         return
-    rows = await session.get(AppSetting, AD_LEVEL)
-    _cache = {AD_LEVEL: rows.value} if rows else {}
+    snap = await _doc(AD_LEVEL).get()
+    _cache = {AD_LEVEL: snap.get("value")} if snap.exists else {}
     _loaded_at = time.monotonic()
 
 
@@ -36,14 +41,9 @@ def strict_ads() -> bool:
     return ad_level() == "strict"
 
 
-async def set_ad_level(session: AsyncSession, value: str) -> str:
+async def set_ad_level(session: FsSession, value: str) -> str:
     global _loaded_at
-    row = await session.get(AppSetting, AD_LEVEL)
-    if row is None:
-        session.add(AppSetting(key=AD_LEVEL, value=value))
-    else:
-        row.value = value
-    await session.commit()
+    await _doc(AD_LEVEL).set({"key": AD_LEVEL, "value": value, "updated_at": datetime.now(timezone.utc)})
     _cache[AD_LEVEL] = value
     _loaded_at = time.monotonic()  # this process sees it now; the others within a minute
     return value

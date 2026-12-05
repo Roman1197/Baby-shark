@@ -1,0 +1,102 @@
+name: Move to Firebase
+
+# One-time move from the VM (PostgreSQL) to Firebase (Firestore + Cloud Run), docs/FIREBASE.md. Runs on the VM's
+# self-hosted runner, where the old database is. Safe to run more than once: each run overwrites the copy.
+#   1. The server's .env settings (BS_*, without the database ones) → Secret Manager secret babyshark-env, which
+#      the Cloud Run deploy uses. Same JWT secret, so signed-in parents stay signed in.
+#   2. Every PostgreSQL row → Firestore with the same id (backend/migrate_from_postgres.py), then a count check.
+# "final": stops the old API and worker first, so nothing is written to PostgreSQL during or after the copy.
+on:
+  workflow_dispatch:
+    inputs:
+      final:
+        description: "Final copy: stop the old API and worker on the VM first (do this right before switching the address)"
+        type: boolean
+        default: false
+
+concurrency:
+  group: move-to-firebase
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  move:
+    runs-on: [self-hosted, babyshark-prod]
+    timeout-minutes: 60
+    env:
+      PROJECT: ${{ vars.GCP_PROJECT_ID }}
+      APP_DIR_VAR: ${{ vars.BABYSHARK_APP_DIR }}
+    steps:
+      - name: Check the setup
+        env:
+          KEY: ${{ secrets.GCP_SA_KEY }}
+        run: |
+          [ -n "$KEY" ] && [ -n "$PROJECT" ] || { echo "Add the secret GCP_SA_KEY and the variable GCP_PROJECT_ID (docs/FIREBASE.md)."; exit 1; }
+          APP_DIR="${APP_DIR_VAR:-$HOME/babyshark}"
+          test -f "$APP_DIR/.env" || { echo "No $APP_DIR/.env on this server."; exit 1; }
+          echo "APP_DIR=$APP_DIR" >> "$GITHUB_ENV"
+          echo "WORK=$(mktemp -d)" >> "$GITHUB_ENV"
+
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Google key and settings files (never printed)
+        env:
+          KEY: ${{ secrets.GCP_SA_KEY }}
+        run: |
+          umask 077
+          printf '%s' "$KEY" > "$WORK/key.json"
+          # BS_* lines from .env as YAML, without the PostgreSQL settings. Surrounding quotes are dropped.
+          python3 - "$APP_DIR/.env" "$WORK/env.yaml" <<'PY'
+          import json, re, sys
+          out = {}
+          for line in open(sys.argv[1], encoding="utf-8"):
+              m = re.match(r"\s*(BS_[A-Z0-9_]+)\s*=\s*(.*?)\s*$", line)
+              if not m or re.match(r"BS_(DATABASE_URL|MIGRATION_DATABASE_URL|DB_)", m.group(1)):
+                  continue
+              v = m.group(2)
+              if len(v) >= 2 and v[0] == v[-1] and v[0] in "\"'":
+                  v = v[1:-1]
+              out[m.group(1)] = v
+          out["BS_ENV"] = "prod"
+          with open(sys.argv[2], "w", encoding="utf-8") as f:
+              for k, v in out.items():
+                  f.write(f"{k}: {json.dumps(v)}\n")
+          print(f"{len(out)} settings: {', '.join(sorted(out))}")
+          PY
+          # The database password, for the copy (an env file, so it is not on a command line).
+          PW="$(sed -n 's/^POSTGRES_PASSWORD=//p' "$APP_DIR/.env" | tail -1 | sed -e "s/^['\"]//" -e "s/['\"]$//")"
+          printf 'PG_URL=postgresql://babyshark:%s@postgres:5432/babyshark\n' "$PW" > "$WORK/pg.env"
+
+      - name: Settings → Secret Manager (babyshark-env)
+        run: |
+          docker run --rm -v "$WORK:/w:ro" google/cloud-sdk:slim sh -c '
+            gcloud auth activate-service-account --key-file=/w/key.json --quiet > /dev/null 2>&1 &&
+            (gcloud secrets describe babyshark-env --project "'"$PROJECT"'" > /dev/null 2>&1 ||
+             gcloud secrets create babyshark-env --replication-policy=automatic --project "'"$PROJECT"'" --quiet) &&
+            gcloud secrets versions add babyshark-env --data-file=/w/env.yaml --project "'"$PROJECT"'" --quiet'
+
+      - name: Stop the old API and worker (final copy only)
+        if: inputs.final
+        run: |
+          cd "$APP_DIR"
+          docker compose -p babyshark -f docker-compose.prod.yml stop backend worker
+          echo "Old API stopped. The app reaches the new one once the address is switched (docs/FIREBASE.md)."
+
+      - name: Copy the data (PostgreSQL → Firestore, same ids)
+        run: |
+          docker build -q -t babyshark-move:latest backend > /dev/null
+          NET="$(docker inspect -f '{{range $k, $v := .NetworkSettings.Networks}}{{$k}} {{end}}' babyshark_db | awk '{print $1}')"
+          docker run --rm --network "$NET" --env-file "$WORK/pg.env" -v "$WORK/key.json:/key.json:ro" \
+            -e GOOGLE_APPLICATION_CREDENTIALS=/key.json -e GOOGLE_CLOUD_PROJECT="$PROJECT" \
+            babyshark-move:latest sh -c "pip install -q --disable-pip-version-check asyncpg && python migrate_from_postgres.py" \
+            | tee -a "$GITHUB_STEP_SUMMARY"
+
+      - name: Clean up
+        if: always()
+        run: |
+          rm -rf "$WORK"
+          docker image rm babyshark-move:latest > /dev/null 2>&1 || true

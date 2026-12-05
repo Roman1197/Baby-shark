@@ -15,7 +15,6 @@ import argparse
 import asyncio
 from datetime import date, timedelta
 
-from sqlalchemy import delete, select
 
 from app.config import get_settings
 from app.db import SessionLocal
@@ -42,7 +41,7 @@ def _stage_index(n: int) -> int | None:
 async def _upsert_exercises(session) -> dict[str, int]:
     ids: dict[str, int] = {}
     for key, data in EXERCISES.items():
-        ex = await session.scalar(select(Exercise).where(Exercise.title == data["title"]))
+        ex = await session.first(Exercise, title=data["title"])
         if ex is None:
             ex = Exercise(**data)
             session.add(ex)
@@ -56,7 +55,7 @@ async def _upsert_exercises(session) -> dict[str, int]:
 
 
 async def _upsert_week(session, n: int, data: dict, published: bool) -> DevelopmentWeek:
-    week = await session.scalar(select(DevelopmentWeek).where(DevelopmentWeek.week_number == n))
+    week = await session.first(DevelopmentWeek, week_number=n)
     if week is None:
         week = DevelopmentWeek(week_number=n)
         session.add(week)
@@ -76,8 +75,8 @@ async def seed_content(session) -> None:
             week = await _upsert_week(session, n, data, published=True)
             week.translations = week_translations(n)
             # Seeded weeks own their steps and assignments, so rebuild them.
-            await session.execute(delete(WeekStep).where(WeekStep.week_id == week.id))
-            await session.execute(delete(WeekExercise).where(WeekExercise.week_id == week.id))
+            await session.delete_where(WeekStep, week_id=week.id)
+            await session.delete_where(WeekExercise, week_id=week.id)
             await session.flush()
             for order, (stype, title, desc, ex_key) in enumerate(data["steps"], start=1):
                 session.add(WeekStep(week_id=week.id, step_order=order, title=title, description=desc,
@@ -86,7 +85,7 @@ async def seed_content(session) -> None:
             for order, ex_key in enumerate(data["exercises"]):
                 session.add(WeekExercise(week_id=week.id, exercise_id=ex_ids[ex_key], sort_order=order))
         else:
-            existing = await session.scalar(select(DevelopmentWeek).where(DevelopmentWeek.week_number == n))
+            existing = await session.first(DevelopmentWeek, week_number=n)
             if existing is not None:
                 if not existing.translations:  # fill translations only; never overwrite an admin's edits
                     existing.translations = placeholder_week_translations(n, _stage_index(n))
@@ -103,7 +102,7 @@ async def seed_content(session) -> None:
                                  step_type="check_in", translations=placeholder_step_translations()))
 
     for i, m in enumerate(MILESTONES):
-        row = await session.scalar(select(Milestone).where(Milestone.title == m["title"]))
+        row = await session.first(Milestone, title=m["title"])
         if row is None:
             row = Milestone(**m)
             session.add(row)
@@ -116,13 +115,13 @@ async def seed_content(session) -> None:
 
 async def seed_users(session, demo: bool) -> None:
     s = get_settings()
-    admin = await session.scalar(select(User).where(User.email == s.seed_admin_email))
+    admin = await session.first(User, email=s.seed_admin_email)
     if admin is None:
         session.add(User(email=s.seed_admin_email, password_hash=hash_password(s.seed_admin_password), role="admin"))
 
     if demo:
         email = "parent@example.com"
-        parent = await session.scalar(select(User).where(User.email == email))
+        parent = await session.first(User, email=email)
         if parent is None:
             parent = User(email=email, password_hash=hash_password("parent12345"), role="parent")
             session.add(parent)
@@ -139,6 +138,7 @@ async def main(demo: bool, publish_curriculum: bool = False, translate_curriculu
         tr_counts = await apply_translations(session) if translate_curriculum else None
         await seed_users(session, demo)
         await session.commit()
+        await content_cache.changed(session)  # new content version: running API processes reload
     print(f"Seeded weeks 0–{MAX_WEEK} ({len(WEEKS)} rich), {len(EXERCISES)} exercises, {len(MILESTONES)} milestones.")
     print(f"Curriculum: {counts['imported']} weeks imported (published: {publish_curriculum}), "
           f"{counts['kept']} kept as they are, {counts['seed_owned']} owned by the seed.")

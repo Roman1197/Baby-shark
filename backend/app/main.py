@@ -1,10 +1,11 @@
 from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
-from sqlalchemy import text
 
 from app.config import get_settings
-from app.db import engine
+from app.fs import client
 from app.domain.notifications import is_valid_timezone
+from starlette.middleware.gzip import GZipMiddleware
+
 from app.http_cache import ETagMiddleware
 from app.observability import init_error_reporting
 from app.routers import account, admin, auth, care, me, notifications, parent, webhooks
@@ -55,6 +56,8 @@ app.add_middleware(
     allow_headers=["*"],
     expose_headers=["ETag"],
 )
+# Smaller responses through Firebase Hosting, whose transfer is what costs money first (after the free tier).
+app.add_middleware(GZipMiddleware, minimum_size=1024)
 
 app.include_router(auth.router)
 app.include_router(me.router)
@@ -76,8 +79,7 @@ async def health() -> dict[str, str]:
 async def ready() -> dict[str, str]:
     """Readiness: the database answers. Use this for deploy checks and uptime monitors."""
     try:
-        async with engine.connect() as conn:
-            await conn.execute(text("SELECT 1"))
+        await client().collection("_counters").document("users").get()
     except Exception:
         raise HTTPException(503, "database unavailable")
     return {"status": "ready"}

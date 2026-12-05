@@ -3,9 +3,7 @@
 from __future__ import annotations
 
 from fastapi import HTTPException, status
-from sqlalchemy import delete, func, select
-from sqlalchemy.ext.asyncio import AsyncSession
-from sqlalchemy.orm import selectinload
+from app.fs import FsSession
 
 from app.domain.age import MAX_WEEK, compute_infant_age
 from app.models import (
@@ -37,6 +35,7 @@ from app.schemas.admin import (
     WeekTranslation,
 )
 from app.i18n import DEFAULT, SUPPORTED
+from app.services import content_cache
 from app.services.baby_service import today_utc
 
 WEEK_BUCKETS = [(0, 4), (5, 8), (9, 13), (14, 26), (27, 39), (40, 52)]
@@ -47,35 +46,23 @@ def _check_week(week_number: int) -> None:
         raise HTTPException(status.HTTP_404_NOT_FOUND, "Week must be between 0 and 52")
 
 
-async def _load_week(session: AsyncSession, week_number: int, create: bool = False) -> DevelopmentWeek:
+async def _load_week(session: FsSession, week_number: int, create: bool = False) -> DevelopmentWeek:
     _check_week(week_number)
-    q = (
-        select(DevelopmentWeek)
-        .where(DevelopmentWeek.week_number == week_number)
-        .options(
-            selectinload(DevelopmentWeek.steps),
-            selectinload(DevelopmentWeek.week_exercises).selectinload(WeekExercise.exercise),
-        )
-        .execution_options(populate_existing=True)
-    )
-    week = await session.scalar(q)
-    if week is None:
-        if not create:
-            raise HTTPException(status.HTTP_404_NOT_FOUND, "Week not found")
-        session.add(DevelopmentWeek(week_number=week_number, title=f"Week {week_number}"))
-        await session.flush()
-        week = await session.scalar(q)
-    assert week is not None
+    weeks = await content_cache.load_weeks(session, week_number=week_number)
+    if weeks:
+        return weeks[0]
+    if not create:
+        raise HTTPException(status.HTTP_404_NOT_FOUND, "Week not found")
+    week = DevelopmentWeek(week_number=week_number, title=f"Week {week_number}")
+    session.add(week)
+    await session.commit()
     return week
 
 
-async def _detail(session: AsyncSession, week: DevelopmentWeek) -> AdminWeekDetail:
-    milestone_ids = list(
-        await session.scalars(
-            select(Milestone.id).where(
-                Milestone.typical_week_start <= week.week_number, Milestone.typical_week_end >= week.week_number
-            )
-        )
+async def _detail(session: FsSession, week: DevelopmentWeek) -> AdminWeekDetail:
+    milestone_ids = sorted(
+        m.id for m in await session.find(Milestone)
+        if m.typical_week_start <= week.week_number <= m.typical_week_end
     )
     return AdminWeekDetail(
         week_number=week.week_number,
@@ -103,14 +90,10 @@ async def _detail(session: AsyncSession, week: DevelopmentWeek) -> AdminWeekDeta
 
 
 # ---------------------------------------------------------------- weeks
-async def list_weeks(session: AsyncSession) -> list[AdminWeekListItem]:
+async def list_weeks(session: FsSession) -> list[AdminWeekListItem]:
     weeks = {
         w.week_number: w
-        for w in await session.scalars(
-            select(DevelopmentWeek).options(
-                selectinload(DevelopmentWeek.steps), selectinload(DevelopmentWeek.week_exercises)
-            )
-        )
+        for w in await content_cache.load_weeks(session)
     }
     out = []
     for n in range(0, MAX_WEEK + 1):  # always 53 rows, so admins can navigate every week
@@ -128,13 +111,13 @@ async def list_weeks(session: AsyncSession) -> list[AdminWeekListItem]:
     return out
 
 
-async def get_week(session: AsyncSession, week_number: int) -> AdminWeekDetail:
+async def get_week(session: FsSession, week_number: int) -> AdminWeekDetail:
     week = await _load_week(session, week_number, create=True)
     await session.commit()
     return await _detail(session, week)
 
 
-async def update_week(session: AsyncSession, week_number: int, data: AdminWeekUpdate) -> AdminWeekDetail:
+async def update_week(session: FsSession, week_number: int, data: AdminWeekUpdate) -> AdminWeekDetail:
     week = await _load_week(session, week_number, create=True)
     week.title = data.title
     week.summary = data.summary
@@ -145,14 +128,14 @@ async def update_week(session: AsyncSession, week_number: int, data: AdminWeekUp
     return await _detail(session, await _load_week(session, week_number))
 
 
-async def replace_steps(session: AsyncSession, week_number: int, data: AdminStepsReplace) -> AdminWeekDetail:
+async def replace_steps(session: FsSession, week_number: int, data: AdminStepsReplace) -> AdminWeekDetail:
     """Replace the ordered step list. Steps that come back with their id are updated
     in place, so parents' step completions survive a reorder or edit."""
     week = await _load_week(session, week_number, create=True)
 
     ex_ids = {s.exercise_id for s in data.steps if s.exercise_id is not None}
     if ex_ids:
-        found = set(await session.scalars(select(Exercise.id).where(Exercise.id.in_(ex_ids))))
+        found = set(await session.get_many(Exercise, ex_ids))
         if missing := ex_ids - found:
             raise HTTPException(status.HTTP_422_UNPROCESSABLE_ENTITY, f"Unknown exercise ids: {sorted(missing)}")
 
@@ -187,15 +170,15 @@ async def replace_steps(session: AsyncSession, week_number: int, data: AdminStep
 
 
 async def replace_week_exercises(
-    session: AsyncSession, week_number: int, data: AdminWeekExercisesReplace
+    session: FsSession, week_number: int, data: AdminWeekExercisesReplace
 ) -> AdminWeekDetail:
     week = await _load_week(session, week_number, create=True)
     ids = list(dict.fromkeys(data.exercise_ids))  # de-dupe and keep order
     if ids:
-        found = set(await session.scalars(select(Exercise.id).where(Exercise.id.in_(ids))))
+        found = set(await session.get_many(Exercise, ids))
         if missing := set(ids) - found:
             raise HTTPException(status.HTTP_422_UNPROCESSABLE_ENTITY, f"Unknown exercise ids: {sorted(missing)}")
-    await session.execute(delete(WeekExercise).where(WeekExercise.week_id == week.id))
+    await session.delete_where(WeekExercise, week_id=week.id)
     for order, ex_id in enumerate(ids):
         session.add(WeekExercise(week_id=week.id, exercise_id=ex_id, sort_order=order))
     await session.commit()
@@ -203,16 +186,14 @@ async def replace_week_exercises(
 
 
 # ---------------------------------------------------------------- exercises
-async def list_exercises(session: AsyncSession, domain: str | None = None, q: str | None = None) -> list[Exercise]:
-    stmt = select(Exercise).order_by(Exercise.id)
-    if domain:
-        stmt = stmt.where(Exercise.domain == domain)
+async def list_exercises(session: FsSession, domain: str | None = None, q: str | None = None) -> list[Exercise]:
+    rows = await session.find(Exercise, **({"domain": domain} if domain else {}))
     if q:
-        stmt = stmt.where(Exercise.title.ilike(f"%{q}%"))
-    return list(await session.scalars(stmt))
+        rows = [e for e in rows if q.lower() in (e.title or "").lower()]  # Firestore has no ILIKE
+    return sorted(rows, key=lambda e: e.id)
 
 
-async def create_exercise(session: AsyncSession, data: ExerciseCreate) -> Exercise:
+async def create_exercise(session: FsSession, data: ExerciseCreate) -> Exercise:
     ex = Exercise(**data.model_dump())
     session.add(ex)
     await session.commit()
@@ -220,7 +201,7 @@ async def create_exercise(session: AsyncSession, data: ExerciseCreate) -> Exerci
     return ex
 
 
-async def update_exercise(session: AsyncSession, exercise_id: int, data: ExerciseUpdate) -> Exercise:
+async def update_exercise(session: FsSession, exercise_id: int, data: ExerciseUpdate) -> Exercise:
     ex = await session.get(Exercise, exercise_id)
     if ex is None:
         raise HTTPException(status.HTTP_404_NOT_FOUND, "Exercise not found")
@@ -231,20 +212,23 @@ async def update_exercise(session: AsyncSession, exercise_id: int, data: Exercis
     return ex
 
 
-async def delete_exercise(session: AsyncSession, exercise_id: int) -> None:
+async def delete_exercise(session: FsSession, exercise_id: int) -> None:
     ex = await session.get(Exercise, exercise_id)
     if ex is None:
         raise HTTPException(status.HTTP_404_NOT_FOUND, "Exercise not found")
-    await session.delete(ex)  # week_exercises cascade; week_steps.exercise_id is set to NULL
+    await session.delete(ex)
+    await session.delete_where(WeekExercise, exercise_id=exercise_id)  # what SQL's cascade did
+    for step in await session.find(WeekStep, exercise_id=exercise_id):
+        step.exercise_id = None
     await session.commit()
 
 
 # ---------------------------------------------------------------- milestones
-async def list_milestones(session: AsyncSession) -> list[Milestone]:
-    return list(await session.scalars(select(Milestone).order_by(Milestone.typical_week_start, Milestone.id)))
+async def list_milestones(session: FsSession) -> list[Milestone]:
+    return sorted(await session.find(Milestone), key=lambda m: (m.typical_week_start, m.id))
 
 
-async def create_milestone(session: AsyncSession, data: MilestoneCreate) -> Milestone:
+async def create_milestone(session: FsSession, data: MilestoneCreate) -> Milestone:
     m = Milestone(**data.model_dump())
     session.add(m)
     await session.commit()
@@ -252,7 +236,7 @@ async def create_milestone(session: AsyncSession, data: MilestoneCreate) -> Mile
     return m
 
 
-async def update_milestone(session: AsyncSession, milestone_id: int, data: MilestoneUpdate) -> Milestone:
+async def update_milestone(session: FsSession, milestone_id: int, data: MilestoneUpdate) -> Milestone:
     m = await session.get(Milestone, milestone_id)
     if m is None:
         raise HTTPException(status.HTTP_404_NOT_FOUND, "Milestone not found")
@@ -266,20 +250,16 @@ async def update_milestone(session: AsyncSession, milestone_id: int, data: Miles
 
 
 # ---------------------------------------------------------------- metrics
-async def metrics(session: AsyncSession) -> AdminMetrics:
-    parents = await session.scalar(select(func.count()).select_from(User).where(User.role == "parent")) or 0
-    published = await session.scalar(
-        select(func.count()).select_from(DevelopmentWeek).where(DevelopmentWeek.is_published.is_(True))
-    ) or 0
-    completions = await session.scalar(select(func.count()).select_from(BabyExerciseCompletion)) or 0
+async def metrics(session: FsSession) -> AdminMetrics:
+    parents = await session.count(User, role="parent")
+    published = await session.count(DevelopmentWeek, is_published=True)
+    completions = await session.count(BabyExerciseCompletion)
 
     today = today_utc()
     counts = [0] * len(WEEK_BUCKETS)
     graduated = 0
-    # Only the four columns the age rules need (plain rows, not ORM objects): fast with 100k+ babies.
-    rows = await session.execute(
-        select(Baby.birth_date, Baby.is_premature, Baby.expected_due_date, Baby.gestational_weeks_at_birth)
-    )
+    # shortcut: reads every baby; past ~100k babies, keep these counts in a stats document updated by the worker.
+    rows = await session.find(Baby)
     babies = 0
     for b in rows:
         babies += 1
@@ -340,7 +320,7 @@ def _merge(existing: dict | None, locale: str, values: dict) -> dict:
     return out
 
 
-async def translate_exercise(session: AsyncSession, exercise_id: int, locale: str, data: ExerciseTranslation) -> Exercise:
+async def translate_exercise(session: FsSession, exercise_id: int, locale: str, data: ExerciseTranslation) -> Exercise:
     _check_locale(locale)
     ex = await session.get(Exercise, exercise_id)
     if ex is None:
@@ -351,7 +331,7 @@ async def translate_exercise(session: AsyncSession, exercise_id: int, locale: st
     return ex
 
 
-async def translate_milestone(session: AsyncSession, milestone_id: int, locale: str, data: MilestoneTranslation) -> Milestone:
+async def translate_milestone(session: FsSession, milestone_id: int, locale: str, data: MilestoneTranslation) -> Milestone:
     _check_locale(locale)
     m = await session.get(Milestone, milestone_id)
     if m is None:
@@ -362,7 +342,7 @@ async def translate_milestone(session: AsyncSession, milestone_id: int, locale: 
     return m
 
 
-async def translate_week(session: AsyncSession, week_number: int, locale: str, data: WeekTranslation) -> AdminWeekDetail:
+async def translate_week(session: FsSession, week_number: int, locale: str, data: WeekTranslation) -> AdminWeekDetail:
     _check_locale(locale)
     week = await _load_week(session, week_number, create=True)
     week.translations = _merge(week.translations, locale, data.model_dump(exclude={"steps"}))

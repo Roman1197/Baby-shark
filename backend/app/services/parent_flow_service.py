@@ -6,19 +6,18 @@ it to the response schemas.
 
 from __future__ import annotations
 
-from fastapi import HTTPException, status
 from dataclasses import dataclass
 
-from sqlalchemy import delete, func, literal_column, null, select, union_all
-from sqlalchemy.dialects.postgresql import insert as pg_insert
-from sqlalchemy.ext.asyncio import AsyncSession
+from fastapi import HTTPException, status
 
 from app.domain.access import Access, can_tick, exercise_access, week_access, week_ads_required
 from app.domain.age import MAX_WEEK, MIN_WEEK
 from app.domain.plan import Candidate, normalize_budget, select_daily_exercises
-from app.i18n import DEFAULT, localized as L
-from app.i18n.messages import budget_label, msg
 from app.domain.progress import StepInfo, domain_breakdown, is_step_done, week_status
+from app.fs import FsSession, IntegrityError
+from app.i18n import DEFAULT
+from app.i18n import localized as L
+from app.i18n.messages import budget_label, msg
 from app.models import (
     Baby,
     BabyExerciseCompletion,
@@ -41,7 +40,7 @@ from app.schemas.parent import (
     WeekDetailResponse,
     WeekSummary,
 )
-from app.services import content_cache, settings_service
+from app.services import content_cache, progress_store, settings_service
 from app.services.baby_service import infant_age, to_baby_age
 from app.services.content_cache import ExerciseSnap, WeekSnap
 from app.services.subscription_service import user_has_premium
@@ -50,7 +49,7 @@ from app.services.subscription_service import user_has_premium
 # ---------------------------------------------------------------- loaders
 # Shared curriculum content comes from the in-memory snapshot (app/services/content_cache.py).
 # Per-baby state (completions, milestone statuses, subscription) is always read from Postgres.
-async def _week(session: AsyncSession, week_number: int) -> WeekSnap | None:
+async def _week(session: FsSession, week_number: int) -> WeekSnap | None:
     return (await content_cache.get(session)).weeks.get(week_number)
 
 
@@ -61,44 +60,17 @@ class _Progress:
     milestone_status: dict[int, str]
 
 
-async def _progress(session: AsyncSession, baby_id: int) -> _Progress:
-    """All of one baby's progress in a single round trip (exercise ticks, step ticks, milestone statuses)."""
-    ex = select(
-        literal_column("'e'").label("kind"), BabyExerciseCompletion.week_number.label("week"),
-        BabyExerciseCompletion.exercise_id.label("target"), null().label("status"),
-    ).where(BabyExerciseCompletion.baby_id == baby_id)
-    st = select(
-        literal_column("'s'").label("kind"), null().label("week"), BabyStepCompletion.step_id.label("target"),
-        null().label("status"),
-    ).where(BabyStepCompletion.baby_id == baby_id)
-    ms = select(
-        literal_column("'m'").label("kind"), null().label("week"), BabyMilestoneStatus.milestone_id.label("target"),
-        BabyMilestoneStatus.status.label("status"),
-    ).where(BabyMilestoneStatus.baby_id == baby_id)
-    completed: set[tuple[int, int]] = set()
-    step_ids: set[int] = set()
-    statuses: dict[int, str] = {}
-    for kind, week, target, status_ in (await session.execute(union_all(ex, st, ms))).all():
-        if kind == "e":
-            completed.add((week, target))
-        elif kind == "s":
-            step_ids.add(target)
-        else:
-            statuses[target] = status_
-    return _Progress(completed, step_ids, statuses)
+async def _progress(session: FsSession, baby_id: int) -> _Progress:
+    """All of one baby's progress: exercise ticks, step ticks, milestone statuses (one summary read)."""
+    return _Progress(*await progress_store.load(session, baby_id))
 
 
-async def _completed_pairs(session: AsyncSession, baby_id: int) -> set[tuple[int, int]]:
-    rows = await session.execute(
-        select(BabyExerciseCompletion.week_number, BabyExerciseCompletion.exercise_id).where(
-            BabyExerciseCompletion.baby_id == baby_id
-        )
-    )
-    return {(w, e) for w, e in rows.all()}
+async def _completed_pairs(session: FsSession, baby_id: int) -> set[tuple[int, int]]:
+    return (await progress_store.load(session, baby_id))[0]
 
 
 async def _milestone_items(
-    session: AsyncSession, statuses: dict[int, str], week_number: int | None = None, locale: str = DEFAULT
+    session: FsSession, statuses: dict[int, str], week_number: int | None = None, locale: str = DEFAULT
 ) -> list[MilestoneItem]:
     content = await content_cache.get(session)
     milestones = list(content.milestones) if week_number is None else content.milestones_for_week(week_number)
@@ -167,7 +139,7 @@ def _paid_only(locale: str) -> HTTPException:
 
 
 async def _require_tick_allowed(
-    session: AsyncSession, week_number: int, exercise_id: int | None, premium: bool, locale: str
+    session: FsSession, week_number: int, exercise_id: int | None, premium: bool, locale: str
 ) -> None:
     """Ticks show nothing new, so they are allowed except on paid-only activities and in paid-only weeks."""
     if premium:
@@ -188,7 +160,7 @@ def _step_infos(week: WeekSnap) -> list[StepInfo]:
 
 
 # ---------------------------------------------------------------- Today
-async def today(session: AsyncSession, baby: Baby, locale: str = DEFAULT) -> TodayResponse:
+async def today(session: FsSession, baby: Baby, locale: str = DEFAULT) -> TodayResponse:
     age = infant_age(baby)
     premium = await user_has_premium(session, baby.user_id)
     week = await _week(session, age.active_week)
@@ -234,7 +206,7 @@ async def today(session: AsyncSession, baby: Baby, locale: str = DEFAULT) -> Tod
 
 
 # ---------------------------------------------------------------- Roadmap
-async def roadmap(session: AsyncSession, baby: Baby, locale: str = DEFAULT) -> RoadmapResponse:
+async def roadmap(session: FsSession, baby: Baby, locale: str = DEFAULT) -> RoadmapResponse:
     age = infant_age(baby)
     content = await content_cache.get(session)
     weeks = content.weeks
@@ -289,7 +261,7 @@ async def roadmap(session: AsyncSession, baby: Baby, locale: str = DEFAULT) -> R
 
 # ---------------------------------------------------------------- Week detail
 async def week_detail(
-    session: AsyncSession, baby: Baby, week_number: int, locale: str = DEFAULT, *, opened_by_ad: bool = False
+    session: FsSession, baby: Baby, week_number: int, locale: str = DEFAULT, *, opened_by_ad: bool = False
 ) -> WeekDetailResponse:
     """The week for this parent. ``opened_by_ad``: the parent just watched an ad for a week that opens that way."""
     age = infant_age(baby)
@@ -365,58 +337,48 @@ async def week_detail(
 
 
 # ---------------------------------------------------------------- mutations
+async def _commit_idempotent(session: FsSession) -> None:
+    """Commit; the same tick sent twice at once loses its unique claim and is simply already there."""
+    try:
+        await session.commit()
+    except IntegrityError:
+        await session.rollback()
+
+
 async def set_exercise_completion(
-    session: AsyncSession, baby: Baby, exercise_id: int, week_number: int | None, done: bool, locale: str = DEFAULT
+    session: FsSession, baby: Baby, exercise_id: int, week_number: int | None, done: bool, locale: str = DEFAULT
 ) -> CompletionOut:
     wk = week_number if week_number is not None else infant_age(baby).active_week
     exercise = await session.get(Exercise, exercise_id)
     if exercise is None:
         raise HTTPException(status.HTTP_404_NOT_FOUND, "Exercise not found")
 
+    cleared: list[int] = []
     if done:
         premium = await user_has_premium(session, baby.user_id)
         await _require_tick_allowed(session, wk, exercise_id, premium, locale)
         # Idempotent: completing twice is a no-op.
-        await session.execute(
-            pg_insert(BabyExerciseCompletion)
-            .values(baby_id=baby.id, exercise_id=exercise_id, week_number=wk)
-            .on_conflict_do_nothing(constraint="uq_baby_ex_week")
-        )
+        if await session.first(BabyExerciseCompletion, baby_id=baby.id, exercise_id=exercise_id, week_number=wk) is None:
+            session.add(BabyExerciseCompletion(baby_id=baby.id, exercise_id=exercise_id, week_number=wk))
     else:
-        await session.execute(
-            delete(BabyExerciseCompletion).where(
-                BabyExerciseCompletion.baby_id == baby.id,
-                BabyExerciseCompletion.exercise_id == exercise_id,
-                BabyExerciseCompletion.week_number == wk,
-            )
-        )
+        await session.delete_where(BabyExerciseCompletion, baby_id=baby.id, exercise_id=exercise_id, week_number=wk)
         # A step linked to this exercise may also have been ticked on its own (older app versions did that).
         # Clear those ticks too, or the week would still show the step as done after the parent unticked it.
-        linked_steps = (
-            select(WeekStep.id)
-            .join(DevelopmentWeek, DevelopmentWeek.id == WeekStep.week_id)
-            .where(WeekStep.exercise_id == exercise_id, WeekStep.step_type == "activity",
-                   DevelopmentWeek.week_number == wk)
-        )
-        await session.execute(
-            delete(BabyStepCompletion).where(
-                BabyStepCompletion.baby_id == baby.id, BabyStepCompletion.step_id.in_(linked_steps)
-            )
-        )
-    await session.commit()
-    row = await session.scalar(
-        select(BabyExerciseCompletion).where(
-            BabyExerciseCompletion.baby_id == baby.id,
-            BabyExerciseCompletion.exercise_id == exercise_id,
-            BabyExerciseCompletion.week_number == wk,
-        )
-    )
+        week_row = await session.first(DevelopmentWeek, week_number=wk)
+        if week_row is not None:
+            for step in await session.find(WeekStep, week_id=week_row.id, exercise_id=exercise_id, step_type="activity"):
+                if await session.delete_where(BabyStepCompletion, baby_id=baby.id, step_id=step.id):
+                    cleared.append(step.id)
+    await _commit_idempotent(session)
+    await progress_store.exercise(baby.id, wk, exercise_id, done)
+    await progress_store.steps(baby.id, cleared, False)
+    row = await session.first(BabyExerciseCompletion, baby_id=baby.id, exercise_id=exercise_id, week_number=wk)
     return CompletionOut(exercise_id=exercise_id, week_number=wk, completed=row is not None,
                          completed_at=row.completed_at if row else None)
 
 
 async def set_step_completion(
-    session: AsyncSession, baby: Baby, step_id: int, done: bool, locale: str = DEFAULT
+    session: FsSession, baby: Baby, step_id: int, done: bool, locale: str = DEFAULT
 ) -> StepCompletionOut:
     step = await session.get(WeekStep, step_id)
     if step is None:
@@ -429,32 +391,28 @@ async def set_step_completion(
             linked = step.exercise_id if step.step_type == "activity" else None
             await _require_tick_allowed(session, week_row.week_number, linked, premium, locale)
     if done:
-        await session.execute(
-            pg_insert(BabyStepCompletion)
-            .values(baby_id=baby.id, step_id=step_id)
-            .on_conflict_do_nothing(constraint="uq_baby_step")
-        )
+        if await session.first(BabyStepCompletion, baby_id=baby.id, step_id=step_id) is None:
+            session.add(BabyStepCompletion(baby_id=baby.id, step_id=step_id))
     else:
-        await session.execute(
-            delete(BabyStepCompletion).where(BabyStepCompletion.baby_id == baby.id, BabyStepCompletion.step_id == step_id)
-        )
-    await session.commit()
+        await session.delete_where(BabyStepCompletion, baby_id=baby.id, step_id=step_id)
+    await _commit_idempotent(session)
+    await progress_store.steps(baby.id, [step_id], done)
     return StepCompletionOut(step_id=step_id, done=done)
 
 
-async def set_milestone_status(session: AsyncSession, baby: Baby, milestone_id: int, value: str) -> MilestoneStatusOut:
+async def set_milestone_status(session: FsSession, baby: Baby, milestone_id: int, value: str) -> MilestoneStatusOut:
     if await session.get(Milestone, milestone_id) is None:
         raise HTTPException(status.HTTP_404_NOT_FOUND, "Milestone not found")
-    stmt = pg_insert(BabyMilestoneStatus).values(baby_id=baby.id, milestone_id=milestone_id, status=value)
-    await session.execute(
-        stmt.on_conflict_do_update(constraint="uq_baby_milestone", set_={"status": value, "updated_at": func.now()})
-    )
-    await session.commit()
-    row = await session.scalar(
-        select(BabyMilestoneStatus).where(
-            BabyMilestoneStatus.baby_id == baby.id, BabyMilestoneStatus.milestone_id == milestone_id
-        )
-    )
+    row = await session.first(BabyMilestoneStatus, baby_id=baby.id, milestone_id=milestone_id)
+    if row is None:
+        row = BabyMilestoneStatus(baby_id=baby.id, milestone_id=milestone_id, status=value)
+        session.add(row)
+    else:
+        row.status = value
+    await _commit_idempotent(session)
+    row = await session.first(BabyMilestoneStatus, baby_id=baby.id, milestone_id=milestone_id)
+    if row is not None:
+        await progress_store.milestone(baby.id, milestone_id, row.status)
     return MilestoneStatusOut(milestone_id=milestone_id, status=value, updated_at=row.updated_at if row else None)  # type: ignore[arg-type]
 
 
@@ -462,7 +420,7 @@ async def set_milestone_status(session: AsyncSession, baby: Baby, milestone_id: 
 # The app calls these right after the parent watched an ad. Nothing is stored: the content is sent once,
 # and opening it again needs another ad. Without ad verification (AdMob server-side verification) the server
 # trusts the app here; the rules still keep paid-only content out.
-async def week_opened_by_ad(session: AsyncSession, baby: Baby, week_number: int, locale: str = DEFAULT) -> WeekDetailResponse:
+async def week_opened_by_ad(session: FsSession, baby: Baby, week_number: int, locale: str = DEFAULT) -> WeekDetailResponse:
     premium = await user_has_premium(session, baby.user_id)
     if week_access(week_number, premium) == "paid":
         raise _paid_only(locale)
@@ -470,7 +428,7 @@ async def week_opened_by_ad(session: AsyncSession, baby: Baby, week_number: int,
 
 
 async def exercise_opened_by_ad(
-    session: AsyncSession, baby: Baby, exercise_id: int, week_number: int, locale: str = DEFAULT
+    session: FsSession, baby: Baby, exercise_id: int, week_number: int, locale: str = DEFAULT
 ) -> ExerciseCard:
     week = await _week(session, week_number)
     if week is None or not week.is_published:

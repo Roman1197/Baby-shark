@@ -122,18 +122,6 @@ def test_content_cache_ttl_and_invalidate(monkeypatch):
     content_cache.invalidate()
 
 
-# ------------------------------------------------------------------ hosted Postgres options
-def test_connect_args_for_transaction_pooler_and_ssl(clean_env):
-    from app.config import Settings
-    from app.db import connect_args
-
-    assert connect_args(Settings(_env_file=None)) == {}
-    args = connect_args(Settings(_env_file=None, db_transaction_pooler=True, db_ssl=True))
-    assert args["ssl"] == "require" and args["statement_cache_size"] == 0 and args["prepared_statement_cache_size"] == 0
-    a, b = args["prepared_statement_name_func"](), args["prepared_statement_name_func"]()
-    assert a != b and a.startswith("__asyncpg_")
-
-
 # ------------------------------------------------------------------ error reporting privacy
 def test_error_reports_carry_no_personal_data():
     from app.observability import scrub_event

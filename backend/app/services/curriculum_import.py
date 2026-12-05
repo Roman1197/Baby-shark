@@ -15,8 +15,7 @@ import json
 from pathlib import Path
 from typing import Any
 
-from sqlalchemy import delete, func, select
-from sqlalchemy.ext.asyncio import AsyncSession
+from app.fs import FsSession
 
 from app.models import DevelopmentWeek, Exercise, WeekExercise, WeekStep
 from app.seed_content import WEEKS, placeholder_title
@@ -68,26 +67,25 @@ def exercise_fields(ex: dict[str, Any]) -> dict[str, Any]:
     )
 
 
-async def import_curriculum(session: AsyncSession, *, publish: bool = False,
+async def import_curriculum(session: FsSession, *, publish: bool = False,
                             weeks: list[dict[str, Any]] | None = None) -> dict[str, int]:
     """Fill placeholder weeks from the curriculum files. Returns how many weeks were imported, kept or skipped."""
     weeks = load_curriculum() if weeks is None else weeks
     counts = {"imported": 0, "kept": 0, "seed_owned": 0}
-    exercises = {e.title: e for e in (await session.scalars(select(Exercise))).all()}
+    exercises = {e.title: e for e in await session.find(Exercise)}
 
     for data in weeks:
         n = data["week_number"]
         if n in WEEKS:
             counts["seed_owned"] += 1
             continue
-        week = await session.scalar(select(DevelopmentWeek).where(DevelopmentWeek.week_number == n))
+        week = await session.first(DevelopmentWeek, week_number=n)
         if week is None:
             week = DevelopmentWeek(week_number=n)
             session.add(week)
             await session.flush()
         else:
-            has_exercises = await session.scalar(
-                select(func.count()).select_from(WeekExercise).where(WeekExercise.week_id == week.id))
+            has_exercises = await session.count(WeekExercise, week_id=week.id)
             if has_exercises or week.title != placeholder_title(n):
                 counts["kept"] += 1
                 continue
@@ -96,8 +94,8 @@ async def import_curriculum(session: AsyncSession, *, publish: bool = False,
             setattr(week, key, value)
         week.translations = {}
         week.is_published = publish
-        await session.execute(delete(WeekStep).where(WeekStep.week_id == week.id))
-        await session.execute(delete(WeekExercise).where(WeekExercise.week_id == week.id))
+        await session.delete_where(WeekStep, week_id=week.id)
+        await session.delete_where(WeekExercise, week_id=week.id)
         await session.flush()
 
         for order, item in enumerate(data["exercises"], start=1):
@@ -147,7 +145,7 @@ def load_translations(i18n_dir: Path = I18N_DIR) -> dict[str, dict[int, dict[str
     return out
 
 
-async def apply_translations(session: AsyncSession, *,
+async def apply_translations(session: FsSession, *,
                             translations: dict[str, dict[int, dict[str, Any]]] | None = None) -> dict[str, int]:
     """Add translated text to imported weeks, their exercises and steps.
 
@@ -156,18 +154,17 @@ async def apply_translations(session: AsyncSession, *,
     """
     translations = load_translations() if translations is None else translations
     english = {w["week_number"]: w for w in load_curriculum()}
-    exercises = {e.title: e for e in (await session.scalars(select(Exercise))).all()}
+    exercises = {e.title: e for e in await session.find(Exercise)}
     counts = {"weeks": 0}
 
     for locale, by_week in translations.items():
         for n, tr in sorted(by_week.items()):
             if n in WEEKS or n not in english:
                 continue
-            week = await session.scalar(select(DevelopmentWeek).where(DevelopmentWeek.week_number == n))
+            week = await session.first(DevelopmentWeek, week_number=n)
             if week is None:
                 continue
-            has_exercises = await session.scalar(
-                select(func.count()).select_from(WeekExercise).where(WeekExercise.week_id == week.id))
+            has_exercises = await session.count(WeekExercise, week_id=week.id)
             if not has_exercises:
                 continue
 
@@ -182,7 +179,7 @@ async def apply_translations(session: AsyncSession, *,
                         title=t["title"], short_summary=trim_summary(t["purpose_and_benefits"]),
                         instructions_json=list(t["step_by_step_instructions"]),
                         what_to_watch_for=t["what_to_watch_for"], materials=list(t["materials_needed"]))}
-            steps = (await session.scalars(select(WeekStep).where(WeekStep.week_id == week.id))).all()
+            steps = await session.find(WeekStep, week_id=week.id)
             for step in steps:
                 if step.step_type == "activity" and 1 <= step.step_order <= len(tr["exercises"]):
                     t = tr["exercises"][step.step_order - 1]
@@ -194,12 +191,11 @@ async def apply_translations(session: AsyncSession, *,
     # The weekly check-in step has the same text every week, already translated for every language.
     # Weeks imported before it was set at import time get it here.
     check_in = placeholder_step_translations()
-    imported = select(WeekExercise.week_id).distinct()
-    for step in (await session.scalars(
-        select(WeekStep).join(DevelopmentWeek, DevelopmentWeek.id == WeekStep.week_id).where(
-            WeekStep.step_type == "check_in", WeekStep.week_id.in_(imported),
-            DevelopmentWeek.week_number.not_in(list(WEEKS)))
-    )).all():
+    imported = {we.week_id for we in await session.find(WeekExercise)}
+    seeded = {w.id for w in await session.find(DevelopmentWeek) if w.week_number in WEEKS}
+    for step in await session.find(WeekStep, step_type="check_in"):
+        if step.week_id not in imported or step.week_id in seeded:
+            continue
         current = step.translations or {}
         missing = {loc: text for loc, text in check_in.items() if loc not in current}
         if missing:

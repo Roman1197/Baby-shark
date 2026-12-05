@@ -3,14 +3,14 @@ from typing import Annotated
 
 from fastapi import Depends, Header, HTTPException, Query, status
 from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
-from sqlalchemy.ext.asyncio import AsyncSession
+from app.fs import FsSession
 
 from app.db import get_session
 from app.i18n import resolve_locale
 from app.models import Baby, User
 from app.security import TokenError, decode_token
 
-SessionDep = Annotated[AsyncSession, Depends(get_session)]
+SessionDep = Annotated[FsSession, Depends(get_session)]
 _bearer = HTTPBearer(auto_error=False)
 
 

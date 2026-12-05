@@ -6,8 +6,7 @@ from collections import defaultdict
 from datetime import date, datetime, timedelta, timezone
 
 from fastapi import HTTPException, status
-from sqlalchemy import select
-from sqlalchemy.ext.asyncio import AsyncSession
+from app.fs import FsSession
 
 from app.domain.care import CareEntry, CareInputError, check_entry, check_range, day_summary, local_day, range_bounds
 from app.domain.notifications import zone
@@ -35,17 +34,16 @@ def _entry(log: CareLog) -> CareEntry:
     return CareEntry(**{f: getattr(log, f) for f in _ENTRY_FIELDS})
 
 
-async def _owned_log(session: AsyncSession, baby: Baby, log_id: int) -> CareLog:
+async def _owned_log(session: FsSession, baby: Baby, log_id: int) -> CareLog:
     log = await session.get(CareLog, log_id)
     if log is None or log.baby_id != baby.id:
         raise HTTPException(status.HTTP_404_NOT_FOUND, "Care entry not found")
     return log
 
 
-async def create_log(session: AsyncSession, baby: Baby, body: CareLogCreate) -> CareLogOut:
+async def create_log(session: FsSession, baby: Baby, body: CareLogCreate) -> CareLogOut:
     if body.client_id:
-        existing = await session.scalar(
-            select(CareLog).where(CareLog.baby_id == baby.id, CareLog.client_id == body.client_id))
+        existing = await session.first(CareLog, baby_id=baby.id, client_id=body.client_id)
         if existing is not None:  # the same offline save sent again
             return CareLogOut.model_validate(existing)
     entry = _checked(baby, body.model_dump(include=set(_ENTRY_FIELDS)))
@@ -56,7 +54,7 @@ async def create_log(session: AsyncSession, baby: Baby, body: CareLogCreate) -> 
     return CareLogOut.model_validate(log)
 
 
-async def update_log(session: AsyncSession, baby: Baby, log_id: int, body: CareLogUpdate) -> CareLogOut:
+async def update_log(session: FsSession, baby: Baby, log_id: int, body: CareLogUpdate) -> CareLogOut:
     log = await _owned_log(session, baby, log_id)
     values = {f: getattr(log, f) for f in _ENTRY_FIELDS}
     changes = body.model_dump(exclude_unset=True)
@@ -73,12 +71,12 @@ async def update_log(session: AsyncSession, baby: Baby, log_id: int, body: CareL
     return CareLogOut.model_validate(log)
 
 
-async def delete_log(session: AsyncSession, baby: Baby, log_id: int) -> None:
+async def delete_log(session: FsSession, baby: Baby, log_id: int) -> None:
     await session.delete(await _owned_log(session, baby, log_id))
     await session.commit()
 
 
-async def calendar(session: AsyncSession, baby: Baby, start: date, end: date, locale: str = DEFAULT) -> CalendarResponse:
+async def calendar(session: FsSession, baby: Baby, start: date, end: date, locale: str = DEFAULT) -> CalendarResponse:
     """Every day from start to end in the parent's time zone: care entries and the activities marked done."""
     try:
         check_range(start, end)
@@ -87,16 +85,11 @@ async def calendar(session: AsyncSession, baby: Baby, start: date, end: date, lo
     tz = zone(request_timezone.get())
     lo, hi = range_bounds(start, end, tz)
 
-    logs = (await session.scalars(
-        select(CareLog).where(CareLog.baby_id == baby.id, CareLog.started_at >= lo, CareLog.started_at < hi)
-        .order_by(CareLog.started_at, CareLog.id)
-    )).all()
-    done = (await session.scalars(
-        select(BabyExerciseCompletion).where(
-            BabyExerciseCompletion.baby_id == baby.id,
-            BabyExerciseCompletion.completed_at >= lo, BabyExerciseCompletion.completed_at < hi,
-        ).order_by(BabyExerciseCompletion.completed_at)
-    )).all()
+    # Composite indexes (baby_id, started_at / completed_at): firestore.indexes.json
+    logs = sorted(await session.find(CareLog, ("started_at", ">=", lo), ("started_at", "<", hi), baby_id=baby.id),
+                  key=lambda r: (r.started_at, r.id))
+    done = sorted(await session.find(BabyExerciseCompletion, ("completed_at", ">=", lo), ("completed_at", "<", hi),
+                                     baby_id=baby.id), key=lambda r: r.completed_at)
 
     exercises = (await content_cache.get(session)).exercises
     care_by_day: dict[date, list[CareLog]] = defaultdict(list)

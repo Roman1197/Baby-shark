@@ -36,11 +36,11 @@ from app.services import content_cache
 from app.services import push_service, settings_service
 from app.services.notifications import PushSender
 
-async def _refresh_content_after_writes(request: Request):
-    """Any admin write may change the curriculum: drop this process's content snapshot afterwards."""
+async def _refresh_content_after_writes(request: Request, session: SessionDep):
+    """Any admin write may change the curriculum: record a new content version afterwards (all processes reload)."""
     yield
     if request.method != "GET":
-        content_cache.invalidate()
+        await content_cache.changed(session)
 
 
 router = APIRouter(

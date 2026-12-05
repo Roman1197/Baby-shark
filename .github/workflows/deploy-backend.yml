@@ -7,17 +7,14 @@ name: Deploy backend (VM)
 # Staging gets demo content and accounts; production never does (docs/STAGING.md).
 # Moving servers = register the runner on the new one (docs/MOVING_SERVERS.md).
 # (deploy-cloudrun.yml is the ready alternative for when the VM is outgrown; it does nothing until its secrets exist.)
+# RETIRED: production runs on Firebase (Cloud Run + Firestore, deploy-cloudrun.yml, docs/FIREBASE.md). This code
+# no longer uses PostgreSQL, so it must not be deployed to the VM; the workflow stays only so the history is clear.
 on:
-  push:
-    branches: [main, staging]
-    paths:
-      - "backend/**"
-      - "admin-web/**"
-      - "docker-compose.prod.yml"
-      - ".env.prod.example"
-      - ".github/workflows/deploy-backend.yml"
-      - "ops/**"
   workflow_dispatch:
+    inputs:
+      confirm:
+        description: "Type VM to deploy the Firestore code to the VM anyway (it needs Google credentials there)"
+        required: true
 
 concurrency:
   group: deploy-babyshark-${{ github.ref_name }}
@@ -29,7 +26,7 @@ permissions:
 jobs:
   deploy:
     name: Build and deploy on the VM (${{ github.ref_name }})
-    if: github.ref == 'refs/heads/main' || github.ref == 'refs/heads/staging'
+    if: inputs.confirm == 'VM' && (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/staging')
     runs-on: [self-hosted, babyshark-prod]
     timeout-minutes: 30
     env:

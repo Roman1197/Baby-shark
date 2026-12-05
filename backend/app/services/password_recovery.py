@@ -12,8 +12,7 @@ import logging
 import secrets
 from datetime import datetime, timedelta, timezone
 
-from sqlalchemy import delete, select
-from sqlalchemy.ext.asyncio import AsyncSession
+from app.fs import FsSession
 
 from app.config import get_settings
 from app.i18n import DEFAULT
@@ -29,12 +28,12 @@ def _code_hash(user_id: int, code: str) -> str:
     return hmac.new(key, f"{user_id}:{code}".encode(), hashlib.sha256).hexdigest()
 
 
-async def request_code(session: AsyncSession, user: User, locale: str = DEFAULT) -> None:
+async def request_code(session: FsSession, user: User, locale: str = DEFAULT) -> None:
     """Issue a new code for the account and e-mail it. Callers answer the same way whether or not the account exists."""
     s = get_settings()
     code = f"{secrets.randbelow(1_000_000):06d}"
     now = datetime.now(timezone.utc)
-    await session.execute(delete(PasswordResetCode).where(PasswordResetCode.user_id == user.id))
+    await session.delete_where(PasswordResetCode, user_id=user.id)
     session.add(PasswordResetCode(
         user_id=user.id,
         code_hash=_code_hash(user.id, code),
@@ -47,20 +46,16 @@ async def request_code(session: AsyncSession, user: User, locale: str = DEFAULT)
         log.warning("DEV ONLY: reset code for user %s is %s", user.id, code)
 
 
-async def consume_code(session: AsyncSession, user: User, code: str) -> bool:
+async def consume_code(session: FsSession, user: User, code: str) -> bool:
     """True when the code is right and still valid. Each wrong try counts; a right code clears all codes."""
     s = get_settings()
     now = datetime.now(timezone.utc)
-    row = await session.scalar(
-        select(PasswordResetCode)
-        .where(PasswordResetCode.user_id == user.id, PasswordResetCode.expires_at > now)
-        .order_by(PasswordResetCode.id.desc())
-        .limit(1)
-    )
+    live = [c for c in await session.find(PasswordResetCode, user_id=user.id) if c.expires_at > now]
+    row = max(live, key=lambda c: c.id) if live else None
     if row is None or row.attempts >= s.password_reset_max_attempts:
         return False
     if hmac.compare_digest(row.code_hash, _code_hash(user.id, code)):
-        await session.execute(delete(PasswordResetCode).where(PasswordResetCode.user_id == user.id))
+        await session.delete_where(PasswordResetCode, user_id=user.id)
         await session.commit()
         return True
     row.attempts += 1

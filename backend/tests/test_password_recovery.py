@@ -1,4 +1,4 @@
-"""Password policy and e-mail code recovery. The policy tests need no database; the flow tests need PostgreSQL
+"""Password policy and e-mail code recovery. The policy tests need no database; the flow tests need the Firestore emulator
 (BS_TEST_DATABASE_URL), like the other API tests."""
 
 import asyncio
@@ -9,7 +9,7 @@ import pytest
 
 from app.domain.password import PASSWORD_MIN_LENGTH, password_problems
 
-TEST_DB = os.environ.get("BS_TEST_DATABASE_URL")
+TEST_DB = os.environ.get("FIRESTORE_EMULATOR_HOST")
 
 
 def test_strong_password_passes():
@@ -34,20 +34,18 @@ def test_password_containing_the_email_name_is_refused():
     assert "contains_email" in password_problems("noa.levy2026x", "noa.levy@example.com")
 
 
-pytestmark_db = pytest.mark.skipif(not TEST_DB, reason="BS_TEST_DATABASE_URL not set")
+pytestmark_db = pytest.mark.skipif(not TEST_DB, reason="FIRESTORE_EMULATOR_HOST not set")
 
 
 @pytest.fixture(scope="module")
 def call():
     os.environ["BS_DATABASE_URL"] = TEST_DB  # type: ignore[assignment]
     httpx = pytest.importorskip("httpx")
-    from app.db import Base, engine
+    from tests.fs_testing import reset_firestore
     from app.main import app
 
     async def setup():
-        async with engine.begin() as conn:
-            await conn.run_sync(Base.metadata.drop_all)
-            await conn.run_sync(Base.metadata.create_all)
+        await reset_firestore()
 
     loop = asyncio.new_event_loop()
     loop.run_until_complete(setup())
@@ -60,7 +58,6 @@ def call():
         return loop.run_until_complete(run())
 
     yield go
-    loop.run_until_complete(engine.dispose())
     loop.close()
 
 
@@ -81,7 +78,7 @@ def _code(mail):
     return re.search(r"code is: (\d{6})", mail[-1][1]).group(1)
 
 
-@pytest.mark.skipif(not TEST_DB, reason="BS_TEST_DATABASE_URL not set")
+@pytest.mark.skipif(not TEST_DB, reason="FIRESTORE_EMULATOR_HOST not set")
 def test_weak_password_is_refused_at_register_with_reasons(call):
     r = call("POST", "/auth/register", json={"email": "weak@example.com", "password": "short"})
     assert r.status_code == 422
@@ -89,14 +86,14 @@ def test_weak_password_is_refused_at_register_with_reasons(call):
     assert "too_short" in r.json()["detail"]["reasons"]
 
 
-@pytest.mark.skipif(not TEST_DB, reason="BS_TEST_DATABASE_URL not set")
+@pytest.mark.skipif(not TEST_DB, reason="FIRESTORE_EMULATOR_HOST not set")
 def test_login_with_wrong_password_is_401(call):
     call("POST", "/auth/register", json={"email": "wrong@example.com", "password": "Sunshine2026"})
     r = call("POST", "/auth/login", json={"email": "wrong@example.com", "password": "not-the-password1"})
     assert r.status_code == 401
 
 
-@pytest.mark.skipif(not TEST_DB, reason="BS_TEST_DATABASE_URL not set")
+@pytest.mark.skipif(not TEST_DB, reason="FIRESTORE_EMULATOR_HOST not set")
 def test_forgot_answers_the_same_for_unknown_email(call, sent):
     unknown = call("POST", "/auth/password/forgot", json={"email": "nobody@example.com"})
     call("POST", "/auth/register", json={"email": "known@example.com", "password": "Sunshine2026"})
@@ -106,7 +103,7 @@ def test_forgot_answers_the_same_for_unknown_email(call, sent):
     assert [to for to, _ in sent] == ["known@example.com"]
 
 
-@pytest.mark.skipif(not TEST_DB, reason="BS_TEST_DATABASE_URL not set")
+@pytest.mark.skipif(not TEST_DB, reason="FIRESTORE_EMULATOR_HOST not set")
 def test_reset_with_code_changes_password_and_code_is_single_use(call, sent):
     call("POST", "/auth/register", json={"email": "reset@example.com", "password": "Sunshine2026"})
     call("POST", "/auth/password/forgot", json={"email": "reset@example.com"})
@@ -118,7 +115,7 @@ def test_reset_with_code_changes_password_and_code_is_single_use(call, sent):
     assert call("POST", "/auth/password/reset", json=body).status_code == 400  # code already used
 
 
-@pytest.mark.skipif(not TEST_DB, reason="BS_TEST_DATABASE_URL not set")
+@pytest.mark.skipif(not TEST_DB, reason="FIRESTORE_EMULATOR_HOST not set")
 def test_wrong_code_is_refused_and_weak_new_password_keeps_the_code(call, sent):
     call("POST", "/auth/register", json={"email": "otp@example.com", "password": "Sunshine2026"})
     call("POST", "/auth/password/forgot", json={"email": "otp@example.com"})
@@ -134,7 +131,7 @@ def test_wrong_code_is_refused_and_weak_new_password_keeps_the_code(call, sent):
     assert good.status_code == 204  # the weak try did not use up the code
 
 
-@pytest.mark.skipif(not TEST_DB, reason="BS_TEST_DATABASE_URL not set")
+@pytest.mark.skipif(not TEST_DB, reason="FIRESTORE_EMULATOR_HOST not set")
 def test_code_stops_working_after_max_wrong_tries(call, sent):
     call("POST", "/auth/register", json={"email": "tries@example.com", "password": "Sunshine2026"})
     call("POST", "/auth/password/forgot", json={"email": "tries@example.com"})
@@ -146,7 +143,7 @@ def test_code_stops_working_after_max_wrong_tries(call, sent):
     assert r.status_code == 400
 
 
-@pytest.mark.skipif(not TEST_DB, reason="BS_TEST_DATABASE_URL not set")
+@pytest.mark.skipif(not TEST_DB, reason="FIRESTORE_EMULATOR_HOST not set")
 def test_reset_signs_out_other_devices_and_new_sign_in_works(call, sent):
     old = call("POST", "/auth/register", json={"email": "phones@example.com", "password": "Sunshine2026"}).json()
     call("POST", "/auth/password/forgot", json={"email": "phones@example.com"})
@@ -158,7 +155,7 @@ def test_reset_signs_out_other_devices_and_new_sign_in_works(call, sent):
     assert call("POST", "/auth/refresh", json={"refresh_token": new["refresh_token"]}).status_code == 200
 
 
-@pytest.mark.skipif(not TEST_DB, reason="BS_TEST_DATABASE_URL not set")
+@pytest.mark.skipif(not TEST_DB, reason="FIRESTORE_EMULATOR_HOST not set")
 def test_reset_e_mail_is_in_the_parents_language(call, sent):
     call("POST", "/auth/register", json={"email": "ru@example.com", "password": "Sunshine2026"})
     call("POST", "/auth/password/forgot", json={"email": "ru@example.com"}, headers={"Accept-Language": "ru-RU"})

@@ -6,8 +6,7 @@ from contextvars import ContextVar
 from datetime import date, datetime, timezone
 
 from fastapi import HTTPException, status
-from sqlalchemy import select
-from sqlalchemy.ext.asyncio import AsyncSession
+from app.fs import FsSession
 
 from app.domain.age import AgeInputError, InfantAge, WeekDay, compute_infant_age
 from app.domain.notifications import zone
@@ -80,12 +79,11 @@ def _validate_age_inputs(baby: Baby) -> None:
         raise HTTPException(status.HTTP_422_UNPROCESSABLE_ENTITY, str(exc))
 
 
-async def list_babies(session: AsyncSession, user: User) -> list[Baby]:
-    rows = await session.scalars(select(Baby).where(Baby.user_id == user.id).order_by(Baby.id))
-    return list(rows)
+async def list_babies(session: FsSession, user: User) -> list[Baby]:
+    return sorted(await session.find(Baby, user_id=user.id), key=lambda b: b.id)
 
 
-async def create_baby(session: AsyncSession, user: User, data: BabyCreate) -> Baby:
+async def create_baby(session: FsSession, user: User, data: BabyCreate) -> Baby:
     baby = Baby(user_id=user.id, **data.model_dump())
     if not baby.is_premature:
         baby.expected_due_date = None
@@ -97,13 +95,14 @@ async def create_baby(session: AsyncSession, user: User, data: BabyCreate) -> Ba
     return baby
 
 
-async def update_baby(session: AsyncSession, baby: Baby, data: BabyUpdate) -> Baby:
+async def update_baby(session: FsSession, baby: Baby, data: BabyUpdate) -> Baby:
     for field, value in data.model_dump(exclude_unset=True).items():
         setattr(baby, field, value)
     if not baby.is_premature:
         baby.expected_due_date = None
         baby.gestational_weeks_at_birth = None
     _validate_age_inputs(baby)
+    baby.push_due_at = datetime.now(timezone.utc)  # the age may have changed: the worker re-plans its pushes
     await session.commit()
     await session.refresh(baby)
     return baby
