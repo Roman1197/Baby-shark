@@ -323,3 +323,16 @@ class NotificationDelivery:
     sent_at: datetime | None = None
     # A worker holds the row until then (Firestore has no row locks; see app/services/push_service.py).
     lease_until: datetime | None = None
+
+
+@model
+class AppSetting:
+    """Runtime settings the admin changes (app/services/settings_service.py), e.g. ad_level. The document id is
+    the key (``app_settings/ad_level``), not a number, so the service reads it directly."""
+
+    __collection__: ClassVar[str] = "app_settings"
+
+    key: str | None = None
+    value: str | None = None
+    updated_at: datetime = field(default_factory=_now)
+

@@ -217,6 +217,12 @@
       "file": "backend/app/routers/admin.py"
     },
     {
+      "id": "endpoint:GET /admin/settings/ads",
+      "kind": "endpoint",
+      "label": "GET /admin/settings/ads",
+      "file": "backend/app/routers/admin.py"
+    },
+    {
       "id": "endpoint:GET /admin/weeks",
       "kind": "endpoint",
       "label": "GET /admin/weeks",
@@ -463,6 +469,12 @@
       "file": "backend/app/routers/admin.py"
     },
     {
+      "id": "endpoint:PUT /admin/settings/ads",
+      "kind": "endpoint",
+      "label": "PUT /admin/settings/ads",
+      "file": "backend/app/routers/admin.py"
+    },
+    {
       "id": "endpoint:PUT /admin/weeks/{week_number}",
       "kind": "endpoint",
       "label": "PUT /admin/weeks/{week_number}",
@@ -526,6 +538,12 @@
       "id": "feature:account-deletion",
       "kind": "feature",
       "label": "account-deletion",
+      "file": null
+    },
+    {
+      "id": "feature:ad-level",
+      "kind": "feature",
+      "label": "ad-level",
       "file": null
     },
     {
@@ -887,6 +905,12 @@
       "kind": "domain_rule",
       "label": "RevenueCat customer record -> trial/active/cancelled/expired, entitlement 'premium', grace period keeps access",
       "file": "backend/app/domain/subscription.py"
+    },
+    {
+      "id": "schema:AdSettings",
+      "kind": "schema",
+      "label": "AdSettings",
+      "file": "backend/app/schemas/admin.py"
     },
     {
       "id": "schema:AdminMetrics",
@@ -1417,6 +1441,12 @@
       "file": "admin-web/src/app/(admin)/weeks/page.tsx"
     },
     {
+      "id": "table:app_settings",
+      "kind": "table",
+      "label": "app_settings",
+      "file": "backend/app/models.py"
+    },
+    {
       "id": "table:babies",
       "kind": "table",
       "label": "babies",
@@ -1523,6 +1553,12 @@
       "kind": "table",
       "label": "week_steps",
       "file": "backend/app/models.py"
+    },
+    {
+      "id": "ts_type:AdSettings",
+      "kind": "ts_type",
+      "label": "AdSettings",
+      "file": "admin-web/src/lib/types.ts"
     },
     {
       "id": "ts_type:AdminMetrics",
@@ -3277,6 +3313,41 @@
       "relation": "applies_rule"
     },
     {
+      "source": "feature:ad-level",
+      "target": "endpoint:GET /admin/settings/ads",
+      "relation": "exposes"
+    },
+    {
+      "source": "feature:ad-level",
+      "target": "endpoint:PUT /admin/settings/ads",
+      "relation": "exposes"
+    },
+    {
+      "source": "feature:ad-level",
+      "target": "schema:AdSettings",
+      "relation": "uses_schema"
+    },
+    {
+      "source": "feature:ad-level",
+      "target": "table:app_settings",
+      "relation": "reads_writes"
+    },
+    {
+      "source": "feature:ad-level",
+      "target": "ts_type:AdSettings",
+      "relation": "admin_type"
+    },
+    {
+      "source": "feature:ad-level",
+      "target": "screen:DashboardPage",
+      "relation": "shown_in"
+    },
+    {
+      "source": "feature:ad-level",
+      "target": "rule:access",
+      "relation": "applies_rule"
+    },
+    {
       "source": "feature:meta",
       "target": "endpoint:GET /health",
       "relation": "exposes"
@@ -3359,6 +3430,16 @@
     {
       "source": "client:admin-web",
       "target": "endpoint:GET /admin/metrics",
+      "relation": "calls"
+    },
+    {
+      "source": "client:admin-web",
+      "target": "endpoint:GET /admin/settings/ads",
+      "relation": "calls"
+    },
+    {
+      "source": "client:admin-web",
+      "target": "endpoint:PUT /admin/settings/ads",
       "relation": "calls"
     },
     {

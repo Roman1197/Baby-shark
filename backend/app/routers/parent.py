@@ -2,7 +2,7 @@
 
 from typing import Annotated
 
-from fastapi import APIRouter, Path, Query
+from fastapi import APIRouter, Depends, Path, Query
 
 from app.deps import Locale, OwnedBaby, SessionDep
 from app.schemas.common import WeekNumber
@@ -17,8 +17,14 @@ from app.schemas.parent import (
     WeekDetailResponse,
 )
 from app.services import parent_flow_service as svc
+from app.services import settings_service
 
-router = APIRouter(prefix="/babies/{baby_id}", tags=["parent"])
+async def _runtime_settings(session: SessionDep) -> None:
+    """The admin's ad level, at most one small query per process per minute."""
+    await settings_service.refresh(session)
+
+
+router = APIRouter(prefix="/babies/{baby_id}", tags=["parent"], dependencies=[Depends(_runtime_settings)])
 
 WeekQuery = Annotated[int | None, Query(ge=0, le=52, description="Defaults to the baby's active week")]
 

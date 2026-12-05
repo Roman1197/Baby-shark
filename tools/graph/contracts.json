@@ -649,6 +649,28 @@
       ]
     },
     {
+      "id": "ad-level",
+      "endpoints": [
+        "GET /admin/settings/ads",
+        "PUT /admin/settings/ads"
+      ],
+      "schemas": [
+        "AdSettings"
+      ],
+      "tables": [
+        "app_settings"
+      ],
+      "rules": [
+        "rule:access"
+      ],
+      "ts_types": [
+        "AdSettings"
+      ],
+      "screens": [
+        "DashboardPage"
+      ]
+    },
+    {
       "id": "meta",
       "endpoints": [
         "GET /health",

@@ -163,6 +163,11 @@ export interface LabelCount {
   count: number;
 }
 
+/** normal: today's rules. strict: every activity needs an ad, including the first one in weeks 0–10. */
+export interface AdSettings {
+  ad_level: "normal" | "strict";
+}
+
 export interface AdminMetrics {
   registered_parents: number;
   babies_total: number;

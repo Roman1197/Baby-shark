@@ -96,6 +96,10 @@ async def main(only_check: bool) -> int:
             for model in MODELS:
                 n, top = await copy_table(pg, model)
                 print(f"copied {model.__collection__:28} {n:>8} rows (ids up to {top})")
+            # Admin settings (text keys, not numeric ids): app_settings/<key>.
+            for row in await pg.fetch("SELECT key, value, updated_at FROM app_settings"):
+                await fs.client().collection("app_settings").document(row["key"]).set(dict(row))
+                print(f"copied setting {row['key']} = {row['value']}")
             # The Cloud Run release step seeds only once this marker exists (backend/release.sh).
             await fs.client().collection("_meta").document("migration").set(
                 {"from": "postgres", "at": datetime.now(timezone.utc)})

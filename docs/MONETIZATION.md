@@ -22,6 +22,11 @@ The rules live in `backend/app/domain/access.py`; the demo backend mirrors them.
 | 11–25 | The week is locked. A rewarded ad opens it (each visit) with its first two activities; the third is paid only. | Everything, no ads |
 | 26–52 | Locked. Two rewarded ads in a row open the week for that visit; then each activity opens with one more ad, each time. | Everything, no ads |
 
+**Ad level** (admin site → Overview → "Ads for free parents", applies within a minute, no app update):
+*normal* is the table above; *strict* makes the first activity of weeks 0–10 need an ad too, so no activity is
+free. Even on *normal*, ads cover the Firebase bill many times over (docs/FIREBASE.md); *strict* is a safety switch
+for when AdMob income would fall below it.
+
 Locked activities send only their title, length and domain: no summary, steps or instructions. Ticking an activity
 done is allowed unless it is paid only. Nothing opened by an ad is stored or cached.
 

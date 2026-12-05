@@ -7,6 +7,7 @@ from fastapi import APIRouter, Depends, Path, Query, Request, status
 from app.deps import AdminUser, SessionDep, push_sender, require_admin
 from app.schemas.admin import (
     AdminMetrics,
+    AdSettings,
     AdminParentDetail,
     AdminParentPage,
     AdminPremiumGrant,
@@ -32,7 +33,7 @@ from app.schemas.notifications import AdminTestSendOut, AdminTestSendRequest, No
 from app.services import admin_parents_service as parents_svc
 from app.services import admin_service as svc
 from app.services import content_cache
-from app.services import push_service
+from app.services import push_service, settings_service
 from app.services.notifications import PushSender
 
 async def _refresh_content_after_writes(request: Request, session: SessionDep):
@@ -138,6 +139,17 @@ async def media_upload_url(body: UploadUrlRequest) -> UploadUrlResponse:
     from app.services.media_service import create_upload_url  # lazy: boto3 only needed here
 
     return create_upload_url(body)
+
+
+@router.get("/settings/ads", response_model=AdSettings)
+async def get_ad_settings(session: SessionDep) -> AdSettings:
+    await settings_service.refresh(session)
+    return AdSettings(ad_level=settings_service.ad_level())
+
+
+@router.put("/settings/ads", response_model=AdSettings)
+async def put_ad_settings(body: AdSettings, session: SessionDep) -> AdSettings:
+    return AdSettings(ad_level=await settings_service.set_ad_level(session, body.ad_level))
 
 
 @router.get("/metrics", response_model=AdminMetrics)
