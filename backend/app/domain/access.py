@@ -44,11 +44,19 @@ def week_ads_required(week_number: int, premium: bool) -> int:
     return 1 if week_number <= AD_WEEKS_LAST else LATE_WEEK_ADS
 
 
-def exercise_access(week_number: int, position: int, premium: bool, *, week_opened_by_ad: bool = False) -> Access:
+AD_LEVELS = ("normal", "strict")  # admin setting (app/services/settings_service.py)
+
+
+def exercise_access(
+    week_number: int, position: int, premium: bool, *, week_opened_by_ad: bool = False, strict: bool = False
+) -> Access:
     """Access to the activity at ``position`` (1-based, in the week's order).
 
     open: its instructions are sent. ad: one ad opens it, each time it is opened. paid: the full plan only.
+    strict (ad level "strict"): no activity is free; the first one in weeks 0–10 also needs an ad.
     """
+    if strict and not premium and week_number <= FREE_WEEKS_LAST:
+        return "ad"
     if premium:
         return "open"
     if week_number <= FREE_WEEKS_LAST:
@@ -60,6 +68,6 @@ def exercise_access(week_number: int, position: int, premium: bool, *, week_open
     return "ad"  # weeks 26–52: one ad per activity, even in a week opened by ads
 
 
-def can_tick(week_number: int, position: int, premium: bool) -> bool:
+def can_tick(week_number: int, position: int, premium: bool, *, strict: bool = False) -> bool:
     """Ticking an activity done shows nothing new, so anything that isn't paid-only can be ticked."""
-    return exercise_access(week_number, position, premium) != "paid"
+    return exercise_access(week_number, position, premium, strict=strict) != "paid"

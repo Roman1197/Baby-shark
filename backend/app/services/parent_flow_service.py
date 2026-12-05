@@ -41,7 +41,7 @@ from app.schemas.parent import (
     WeekDetailResponse,
     WeekSummary,
 )
-from app.services import content_cache
+from app.services import content_cache, settings_service
 from app.services.baby_service import infant_age, to_baby_age
 from app.services.content_cache import ExerciseSnap, WeekSnap
 from app.services.subscription_service import user_has_premium
@@ -157,7 +157,8 @@ def _positions(week: WeekSnap) -> dict[int, int]:
 
 
 def _access(week: WeekSnap, premium: bool, *, opened_by_ad: bool = False) -> dict[int, Access]:
-    return {ex_id: exercise_access(week.week_number, pos, premium, week_opened_by_ad=opened_by_ad)
+    strict = settings_service.strict_ads()
+    return {ex_id: exercise_access(week.week_number, pos, premium, week_opened_by_ad=opened_by_ad, strict=strict)
             for ex_id, pos in _positions(week).items()}
 
 
@@ -178,7 +179,7 @@ async def _require_tick_allowed(
         raise _paid_only(locale)
     if exercise_id is not None:
         pos = _positions(week).get(exercise_id)
-        if pos is None or not can_tick(week_number, pos, premium):
+        if pos is None or not can_tick(week_number, pos, premium, strict=settings_service.strict_ads()):
             raise _paid_only(locale)
 
 

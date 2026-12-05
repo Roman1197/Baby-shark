@@ -106,3 +106,12 @@ def test_weeks_26_to_52_open_with_two_ads_then_one_per_activity_and_premium_open
     assert week_ads_required(10, premium=False) == 0 and week_ads_required(40, premium=True) == 0
     assert week_access(40, premium=True) == "open"
     assert exercise_access(40, 3, premium=True) == "open"
+
+
+def test_strict_ad_level_leaves_no_free_activity():
+    assert exercise_access(3, 1, premium=False) == "open"
+    assert exercise_access(3, 1, premium=False, strict=True) == "ad"
+    assert exercise_access(3, 1, premium=True, strict=True) == "open"
+    assert exercise_access(15, 1, premium=False, week_opened_by_ad=True, strict=True) == "open"  # behind the week's ad
+    assert exercise_access(15, 3, premium=False, week_opened_by_ad=True, strict=True) == "paid"
+

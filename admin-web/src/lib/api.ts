@@ -1,6 +1,7 @@
 // Typed client for the FastAPI admin endpoints. All network access goes through request().
 import type {
   AdminMetrics,
+  AdSettings,
   AdminParentDetail,
   AdminParentPage,
   AdminPremiumGrant,
@@ -118,6 +119,8 @@ export const api = {
     request<UploadUrlResponse>("POST", "/admin/media/upload-url", { filename, content_type }),
 
   metrics: () => request<AdminMetrics>("GET", "/admin/metrics"),
+  getAdSettings: () => request<AdSettings>("GET", "/admin/settings/ads"),
+  setAdSettings: (body: AdSettings) => request<AdSettings>("PUT", "/admin/settings/ads", body),
 
   listParents: (q: string, offset = 0, limit = 50) =>
     request<AdminParentPage>("GET", `/admin/parents?q=${encodeURIComponent(q)}&offset=${offset}&limit=${limit}`),

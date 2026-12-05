@@ -346,3 +346,30 @@ def test_admin_statistics_and_parent_management(client):
     assert client("DELETE", f"/admin/parents/{pid}", admin).status_code == 204
     assert client("POST", "/auth/login", json={"email": "stats.mom@example.com", "password": "Sunshine2026"}).status_code == 401
     assert client("GET", f"/admin/parents/{pid}", admin).status_code == 404
+
+
+def test_admin_ad_level_strict_puts_an_ad_on_every_activity(client):
+    admin = client("POST", "/auth/login", json={"email": "admin@example.com", "password": "admin12345"}).json()[
+        "access_token"]
+    parent = client("POST", "/auth/register", json={"email": "strict@example.com", "password": "Sunshine2026"}).json()[
+        "access_token"]
+    baby = client("POST", "/me/babies", parent, json={
+        "name": "Tal", "birth_date": (date.today() - timedelta(days=8)).isoformat()}).json()
+    b = f"/babies/{baby['id']}"
+
+    assert client("GET", "/admin/settings/ads", admin).json() == {"ad_level": "normal"}
+    assert client("GET", "/admin/settings/ads", parent).status_code == 403
+    first = client("GET", f"{b}/weeks/1", parent).json()["exercises"][0]
+    assert first["unlock"] == "open"  # normal: the first activity of weeks 0–10 is free
+
+    assert client("PUT", "/admin/settings/ads", admin, json={"ad_level": "strict"}).json() == {"ad_level": "strict"}
+    try:
+        cards = client("GET", f"{b}/weeks/1", parent).json()["exercises"]
+        assert all(c["unlock"] == "ad" and c["instructions"] is None for c in cards)  # strict: none is free
+        opened = client("POST", f"{b}/exercises/{cards[0]['id']}/ad-unlock?week_number=1", parent)
+        assert opened.status_code == 200 and opened.json()["instructions"]
+        assert client("POST", f"{b}/exercises/{cards[0]['id']}/complete?week_number=1", parent).status_code == 200
+        assert client("PUT", "/admin/settings/ads", admin, json={"ad_level": "everything"}).status_code == 422
+    finally:
+        client("PUT", "/admin/settings/ads", admin, json={"ad_level": "normal"})
+    assert client("GET", f"{b}/weeks/1", parent).json()["exercises"][0]["unlock"] == "open"
