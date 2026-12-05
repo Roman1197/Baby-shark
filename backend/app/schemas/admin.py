@@ -1,6 +1,7 @@
 """Admin portal contracts. Mirror any change in admin-web/src/lib/types.ts."""
 
 from datetime import date, datetime
+from typing import Literal
 
 from pydantic import BaseModel, Field, model_validator
 
@@ -209,6 +210,13 @@ class DayCount(BaseModel):
 class LabelCount(BaseModel):
     label: str
     count: int
+
+
+class AdSettings(BaseModel):
+    """normal: today's rules. strict: every activity needs an ad, including the first one in weeks 0–10.
+    Applies to all parents within a minute, without an app update."""
+
+    ad_level: Literal["normal", "strict"]
 
 
 class AdminMetrics(BaseModel):

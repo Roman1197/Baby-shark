@@ -1,7 +1,8 @@
 "use client";
 import { AsyncView } from "@/components/StateViews";
 import { api } from "@/lib/api";
-import type { AdminMetrics, LabelCount } from "@/lib/types";
+import { useState } from "react";
+import type { AdminMetrics, AdSettings, LabelCount } from "@/lib/types";
 import { useAsync } from "@/lib/useAsync";
 
 function Stat({ label, value, hint }: { label: string; value: string | number; hint?: string }) {
@@ -64,6 +65,53 @@ function Signups({ m }: { m: AdminMetrics }) {
   );
 }
 
+/** The ad level: applies to every free parent within a minute, without an app update. */
+function Ads() {
+  const { state, reload } = useAsync(api.getAdSettings);
+  const [saving, setSaving] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const save = async (ad_level: AdSettings["ad_level"]) => {
+    setSaving(true);
+    setError(null);
+    try {
+      await api.setAdSettings({ ad_level });
+      reload();
+    } catch (e) {
+      setError(e instanceof Error ? e.message : "Couldn't save the ad level.");
+    } finally {
+      setSaving(false);
+    }
+  };
+  return (
+    <div className="card">
+      <p className="font-medium">Ads for free parents</p>
+      <p className="mt-1 text-sm text-slate-500">
+        Applies to everyone within a minute, without an app update. Premium parents never see ads.
+      </p>
+      <AsyncView state={state} onRetry={reload}>
+        {(s) => (
+          <div className="mt-4 space-y-2">
+            {([
+              ["normal", "Normal", "Weeks 0–10: the first activity is free, each other one opens with an ad. Weeks 11–25: one ad opens the week. Weeks 26–52: two ads open the week, then one per activity."],
+              ["strict", "Strict", "No free activities: the first activity in weeks 0–10 also needs an ad. Use it only if ad income falls below the server bill."],
+            ] as const).map(([value, label, help]) => (
+              <label key={value} className="flex cursor-pointer gap-3 rounded-lg border border-slate-200 p-3">
+                <input type="radio" name="ad_level" checked={s.ad_level === value} disabled={saving}
+                  onChange={() => save(value)} />
+                <span>
+                  <span className="font-medium">{label}</span>
+                  <span className="block text-sm text-slate-500">{help}</span>
+                </span>
+              </label>
+            ))}
+            {error && <p className="text-sm text-red-600">{error}</p>}
+          </div>
+        )}
+      </AsyncView>
+    </div>
+  );
+}
+
 const LANGUAGE = { en: "English", he: "Hebrew", ru: "Russian", es: "Spanish", ar: "Arabic", de: "German", fr: "French", it: "Italian", nl: "Dutch", unknown: "Not known yet" };
 const CARE = { feeding: "Feeding", diaper: "Diaper", sleep: "Sleep", play: "Play", mood: "Mood", health: "Health note" };
 const STATUS = { trial: "Free trial", active: "Paid", cancelled: "Cancelled (runs to end)", expired: "Ended", none: "None" };
@@ -89,6 +137,8 @@ export default function DashboardPage() {
               </div>
 
               <Signups m={m} />
+
+              <Ads />
 
               <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
                 <Stat label="Activities done, last 7 days" value={m.completed_exercises_7d} hint={`${m.completed_exercises} in total`} />

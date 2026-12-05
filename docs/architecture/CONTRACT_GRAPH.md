@@ -46,6 +46,30 @@ flowchart LR
   feature_account_deletion --> rule_i18n
 ```
 
+### ad-level
+
+- **endpoint**: `GET /admin/settings/ads`, `PUT /admin/settings/ads`
+- **schema**: `AdSettings`
+- **table**: `app_settings`
+- **domain_rule**: `Premium and free tiers: weeks 0-10 open (first activity free, the rest by ad), 11-25 opened by ad, 26-52 paid`
+- **ts_type**: `AdSettings`
+- **screen**: `DashboardPage`
+
+```mermaid
+flowchart LR
+  feature_ad_level(["ad-level"])
+  endpoint_GET__admin_settings_ads["GET /admin/settings/ads"]
+  endpoint_GET__admin_settings_ads --> feature_ad_level
+  endpoint_PUT__admin_settings_ads["PUT /admin/settings/ads"]
+  endpoint_PUT__admin_settings_ads --> feature_ad_level
+  table_app_settings[("app_settings")]
+  feature_ad_level --> table_app_settings
+  screen_DashboardPage[/"DashboardPage"/]
+  feature_ad_level --> screen_DashboardPage
+  rule_access{"Premium and free tiers: weeks 0-10 open (first activity free, the rest by ad), 11-25 opened by ad, 26-52 paid"}
+  feature_ad_level --> rule_access
+```
+
 ### ad-unlocks
 
 - **endpoint**: `POST /babies/{baby_id}/weeks/{week_number}/ad-unlock`, `POST /babies/{baby_id}/exercises/{exercise_id}/ad-unlock`
@@ -583,12 +607,12 @@ flowchart LR
 | deep_link_route | 2 |
 | domain_rule | 8 |
 | domain_rule_mirror | 1 |
-| endpoint | 61 |
+| endpoint | 63 |
 | event | 4 |
-| feature | 16 |
+| feature | 17 |
 | kt_dto | 34 |
-| schema | 68 |
+| schema | 69 |
 | screen | 20 |
-| table | 18 |
-| ts_type | 25 |
-| links | 378 |
+| table | 19 |
+| ts_type | 26 |
+| links | 387 |
